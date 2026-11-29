@@ -37,6 +37,10 @@ const read = (...p) => readFileSync(path.join(root, ...p), "utf8");
 const pkg = JSON.parse(read("package.json"));
 const tokens = JSON.parse(read("tokens.json"));
 const repoUrl = "https://github.com/instacks/peak";
+// Site search (Siteweiser): one script per page sets up every [data-siteweiser-search] box, in
+// its own shadow DOM. The key is the site's public one; it is sent with every query.
+const SEARCH_SCRIPT = `<script src="https://api.siteweiser.com/widget/search.js" data-site="pk_8z4cidzkgj5vn77s7mxzs6je" defer></script>`;
+const searchBox = (where) => `<div class="docs-search docs-search-${where}" data-siteweiser-search data-mode="dropdown"></div>`;
 
 // Sidebar groups, in order. A page's `group` must be one of these.
 const GROUPS = ["Getting started", "Foundations", "Layout", "Components", "Examples", "Reference"];
@@ -441,6 +445,7 @@ function layout(page, pages, { body, toc }) {
 <script src="assets/peak-commands.js" defer></script>
 ${THEME_SCRIPT}
 <script src="assets/docs.js" defer></script>
+${SEARCH_SCRIPT}
 </head>
 <body id="top" class="docs" data-page="${page.file.replace(/\.html$/, "")}">
 <a class="peak-skip-link" href="#content">Skip to content</a>
@@ -451,6 +456,7 @@ ${THEME_SCRIPT}
 <li><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a><small class="docs-version">v${esc(pkg.version)}</small></li>
 </ul>
 <ul>
+<li class="docs-header-search">${searchBox("header")}</li>
 <li class="docs-header-link"><a href="getting-started.html" class="secondary">Docs</a></li>
 <li class="docs-header-link"><a href="customize.html" class="secondary">Customize</a></li>
 <li class="docs-header-link"><a href="examples.html" class="secondary">Examples</a></li>
@@ -462,6 +468,7 @@ ${THEME_SCRIPT}
 <dialog class="peak-drawer start docs-drawer" id="docs-drawer" closedby="any" aria-label="Pages">
 <article>
 <header><button aria-label="Close" rel="prev" command="close" commandfor="docs-drawer"></button><strong>Peak</strong></header>
+${searchBox("drawer")}
 <nav class="peak-sidebar-nav docs-nav" aria-label="Pages">${nav}
 <p class="docs-nav-group">Links</p><ul><li><a href="${repoUrl}">GitHub</a></li><li><a href="https://www.npmjs.com/package/${pkg.name}">npm</a></li></ul>
 </nav>
