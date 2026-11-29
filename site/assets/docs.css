@@ -59,6 +59,39 @@ body.docs {
   line-height: 1.2;
 }
 
+/* Site search (Siteweiser). The widget draws its own input and dropdown in a shadow DOM; these
+   custom properties inherit into it, so it follows the scheme and Peak's theme. */
+.docs-search {
+  --sw-accent: var(--pico-primary);
+  --sw-bg: var(--pico-background-color);
+  --sw-text: var(--pico-color);
+  --sw-radius: var(--pico-border-radius);
+  font-size: 0.9375rem;
+}
+
+.docs-header-search {
+  inline-size: 15rem;
+  padding-block: 0;
+}
+
+/* Below 1024px the drawer holds the navigation, so the search moves there too: above the page
+   list (the header has no room for it next to the links) */
+.docs-search-drawer {
+  margin-block-end: 1.5rem;
+}
+
+@media (width < 1024px) {
+  .docs-header-search {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  .docs-search-drawer {
+    display: none;
+  }
+}
+
 .docs-custom-theme {
   font-size: 0.75rem;
 }

@@ -38,6 +38,15 @@ function cssFiles(dir) {
   );
 }
 
+// The site search widget is a third-party script: stubbed, so the tests run offline and the
+// pages are checked without it
+const SEARCH_WIDGET = "https://api.siteweiser.com/widget/search.js";
+async function newPage(options) {
+  const page = await browser.newPage(options);
+  await page.route(SEARCH_WIDGET, (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+  return page;
+}
+
 const mentioned = (name) => new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(all);
 
 test("every Peak and site class in src is documented", () => {
@@ -86,7 +95,7 @@ test("internal links point to pages and anchors that exist", () => {
 test("pages load without errors and fit a phone screen", async () => {
   const problems = [];
   for (const width of [390, 1280]) {
-    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    const page = await newPage({ viewport: { width, height: 844 } });
     page.on("console", (m) => m.type() === "error" && problems.push(`${width} console: ${m.text()}`));
     page.on("pageerror", (e) => problems.push(`${width} error: ${e.message}`));
     for (const file of pages) {
@@ -102,14 +111,14 @@ test("pages load without errors and fit a phone screen", async () => {
 });
 
 test("page list: a sidebar on wide screens, a drawer on phones; the current page marked", async () => {
-  const wide = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const wide = await newPage({ viewport: { width: 1280, height: 800 } });
   await wide.goto(url("cards.html"));
   assert.equal(await wide.isVisible(".docs-sidebar"), true);
   assert.equal(await wide.isVisible(".docs-menu-button"), false);
   assert.equal(await wide.textContent('.docs-sidebar [aria-current="page"]'), "Cards");
   await wide.close();
 
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const phone = await newPage({ viewport: { width: 390, height: 844 } });
   await phone.goto(url("cards.html"));
   assert.equal(await phone.isVisible(".docs-sidebar"), false);
   await phone.click(".docs-menu-button");
@@ -122,8 +131,29 @@ test("page list: a sidebar on wide screens, a drawer on phones; the current page
   await phone.close();
 });
 
+test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
+  for (const file of docs) {
+    assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
+    assert.equal((html[file].match(/data-siteweiser-search/g) ?? []).length, 2, `${file}: search boxes`);
+  }
+  for (const file of examples) assert.ok(!html[file].includes("siteweiser"), `${file}: no search on example pages`);
+
+  const shown = (page) =>
+    page.evaluate(() => ["header", "drawer"].filter((w) => document.querySelector(`.docs-search-${w}`).checkVisibility()));
+  const wide = await newPage({ viewport: { width: 1280, height: 800 } });
+  await wide.goto(url("cards.html"));
+  assert.deepEqual(await shown(wide), ["header"]);
+  await wide.close();
+
+  const phone = await newPage({ viewport: { width: 390, height: 844 } });
+  await phone.goto(url("cards.html"));
+  await phone.click(".docs-menu-button");
+  assert.deepEqual(await shown(phone), ["drawer"]);
+  await phone.close();
+});
+
 test("the customizer writes CSS, themes every page, and resets", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(url("customize.html"));
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -167,7 +197,7 @@ test("the customizer writes CSS, themes every page, and resets", async () => {
 });
 
 test("the scheme switch turns the docs dark; examples render live", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
+  const page = await newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
   await page.goto(url("badges.html"));
   await page.evaluate(() => localStorage.clear());
   await page.selectOption("header select.peak-scheme", "dark");
@@ -184,7 +214,7 @@ test("the scheme switch turns the docs dark; examples render live", async () => 
 });
 
 test("dialogs in examples open centered, whatever the docs' example styles do", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(url("dialogs.html"));
   for (const [button, id] of [["Open dialog", "dialog-basic"], ["Wide dialog", "dialog-wide"]]) {
     await page.click(`text=${button}`);
@@ -202,7 +232,7 @@ test("dialogs in examples open centered, whatever the docs' example styles do", 
 
 test("the example gallery: one live preview per example, links to the full pages", async () => {
   assert.ok(examples.length > 0);
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(url("examples.html"));
   const gallery = await page.evaluate(() => ({
     frames: [...document.querySelectorAll(".docs-frame iframe")].map((f) => f.getAttribute("src")),
