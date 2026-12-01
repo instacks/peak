@@ -29,20 +29,25 @@
 
 .peak-avatar-group {
   display: inline-flex;
+  /* role="group" names the group, but Pico styles it as a field group: 100% wide, with a margin */
+  inline-size: auto;
+  margin-block-end: 0;
 }
 
 /*
  * A group written as a <div> stands on its own (a page builder's Avatar Group stack writes one):
  * a block with the space below it that a row has, instead of an inline box touching the next
- * block. A <span> group stays inline, in a byline or a table cell. The margin has zero
- * specificity, so a layout's margin reset on its children still wins.
+ * block. A <span> group stays inline, in a byline or a table cell. Inside a Peak layout the
+ * layout spaces its items, so the margin goes; that reset is written here because the layouts'
+ * own resets are in an earlier layer, which loses to this one whatever the specificity.
  */
 div.peak-avatar-group {
   display: flex;
+  margin-block-end: var(--pico-typography-spacing-vertical);
 }
 
-:where(div.peak-avatar-group) {
-  margin-block-end: var(--pico-typography-spacing-vertical);
+:is(.peak-cluster, .peak-grid-auto, .peak-grid, .peak-switcher, .peak-media) > div.peak-avatar-group {
+  margin-block-end: 0;
 }
 
 /* Each one overlaps the previous; a ring in the page color keeps them apart */

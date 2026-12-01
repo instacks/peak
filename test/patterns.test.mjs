@@ -402,8 +402,10 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     for (const x of [1, 1278]) {
       const inside = await pixel(page, x, Math.round(h.top + h.height / 2));
       assert.ok(near(inside, colors.surface), `surface at x=${x}: ${inside} vs ${colors.surface}`);
-      const below = await pixel(page, x, Math.ceil(h.bottom));
-      assert.ok(near(below, colors.rule), `rule below at x=${x}: ${below} vs ${colors.rule}`);
+      // The 1px rule's row depends on where the header's bottom edge falls between pixels
+      const rows = [];
+      for (let y = Math.floor(h.bottom) - 1; y <= Math.ceil(h.bottom); y++) rows.push(await pixel(page, x, y));
+      assert.ok(rows.some((c) => near(c, colors.rule)), `rule below at x=${x}: ${rows.join(" | ")} vs ${colors.rule}`);
       const under = await pixel(page, x, Math.ceil(h.bottom) + 3);
       assert.ok(near(under, colors.bg), `page below the rule at x=${x}: ${under} vs ${colors.bg}`);
     }
@@ -590,6 +592,20 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(block.display, "flex", "a <div> group is a block");
     assert.ok(Math.abs(block.gap - block.spacing) < 1, `a paragraph's space below it (${block.gap} vs ${block.spacing})`);
     assert.equal(block.inline, "inline-flex", "a <span> group stays inline");
+    // role="group" (Pico's field group) must not stretch it; in a row the row spaces it (B40, B41)
+    const inRow = await page.evaluate(() => {
+      const g = document.getElementById("avatar-in-row");
+      const t = document.getElementById("avatar-row-text");
+      const avatars = [...g.children].map((a) => a.getBoundingClientRect());
+      return {
+        fits: Math.abs(g.getBoundingClientRect().width - (avatars[2].right - avatars[0].left)) < 1,
+        margin: getComputedStyle(g).marginBottom,
+        beside: Math.abs(t.getBoundingClientRect().top + t.getBoundingClientRect().height / 2 - (g.getBoundingClientRect().top + g.getBoundingClientRect().height / 2)) < 2,
+      };
+    });
+    assert.ok(inRow.fits, "in a row, as wide as its avatars despite role=group");
+    assert.equal(inRow.margin, "0px", "in a row, the row spaces it");
+    assert.ok(inRow.beside, "beside the text in the row, centered on it");
     await page.close();
   });
 
