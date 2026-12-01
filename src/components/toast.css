@@ -1,8 +1,10 @@
 /*
  * Toast (docs: site/pages/callouts.html): a popover in the inline-end bottom corner.
  *   <div id="saved" class="peak-toast success" popover="manual" role="status">
- *     Saved. <button popovertarget="saved" popovertargetaction="hide">Close</button>
+ *     Saved. <button rel="prev" aria-label="Close" popovertarget="saved" popovertargetaction="hide"></button>
  *   </div>
+ * A close button with rel="prev" (or .close) is an × in the corner, as in Blades' dialogs; any
+ * other button stays a small text button beside the message.
  * popover="manual" stays until it's closed (a plain popover closes on the next click elsewhere).
  * Showing it after an action, or hiding it after a delay, needs script: showPopover()/hidePopover().
  * Variants as the callout, as a colored start edge. One toast at a time: a second one in the same
@@ -50,4 +52,38 @@
   margin-inline-start: 0.5rem;
   padding: 0.125rem 0.5rem;
   font-size: 0.875em;
+}
+
+/*
+ * The × close button, drawn like Blades' dialog close (rel="prev" or .close, Pico's close icon).
+ * A background image, not a mask, so the focus ring isn't masked away. 1.5rem square: WCAG 2.5.8
+ * asks for a 24px target. The message keeps clear of it.
+ */
+[popover].peak-toast:has(> :is(button, a):is([rel="prev"], .close)) {
+  padding-inline-end: 2.5rem;
+}
+
+[popover].peak-toast > :is(button, a):is([rel="prev"], .close) {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-icon-close) center / 0.875rem no-repeat transparent;
+  box-shadow: none;
+  opacity: 0.6;
+  transition: opacity var(--pico-transition);
+}
+
+[popover].peak-toast > :is(button, a):is([rel="prev"], .close):is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+[popover].peak-toast > :is(button, a):is([rel="prev"], .close):focus-visible {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  outline-offset: 0;
 }
