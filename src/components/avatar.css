@@ -31,6 +31,20 @@
   display: inline-flex;
 }
 
+/*
+ * A group written as a <div> stands on its own (a page builder's Avatar Group stack writes one):
+ * a block with the space below it that a row has, instead of an inline box touching the next
+ * block. A <span> group stays inline, in a byline or a table cell. The margin has zero
+ * specificity, so a layout's margin reset on its children still wins.
+ */
+div.peak-avatar-group {
+  display: flex;
+}
+
+:where(div.peak-avatar-group) {
+  margin-block-end: var(--pico-typography-spacing-vertical);
+}
+
 /* Each one overlaps the previous; a ring in the page color keeps them apart */
 .peak-avatar-group > .peak-avatar {
   box-shadow: 0 0 0 calc(var(--pico-border-width) * 2) var(--peak-bg);

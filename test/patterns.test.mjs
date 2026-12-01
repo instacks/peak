@@ -577,6 +577,19 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(avatars.radius, "50%");
     assert.ok(contrast(avatars.fg, avatars.bg) >= 4.5, "initials readable");
     assert.ok(avatars.overlap, "group overlaps");
+    const block = await page.evaluate(() => {
+      const g = document.getElementById("avatar-block");
+      const p = document.getElementById("after-avatar-block");
+      return {
+        display: getComputedStyle(g).display,
+        gap: p.getBoundingClientRect().top - g.getBoundingClientRect().bottom,
+        spacing: parseFloat(getComputedStyle(p).marginBottom),
+        inline: getComputedStyle(document.getElementById("avatar-inline")).display,
+      };
+    });
+    assert.equal(block.display, "flex", "a <div> group is a block");
+    assert.ok(Math.abs(block.gap - block.spacing) < 1, `a paragraph's space below it (${block.gap} vs ${block.spacing})`);
+    assert.equal(block.inline, "inline-flex", "a <span> group stays inline");
     await page.close();
   });
 
