@@ -534,7 +534,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
-  test(`${file}: toast in the inline-end bottom corner, with its status edge`, async () => {
+  test(`${file}: toast in the inline-end bottom corner, with its status edge and an × to close it`, async () => {
     const page = await open(file);
     await page.evaluate(() => document.getElementById("toast").showPopover());
     await page.waitForTimeout(400);
@@ -544,7 +544,25 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.evaluate(colorHelpers);
     const edge = await page.evaluate(() => [getComputedStyle(document.getElementById("toast")).borderInlineStartColor, resolveColor("var(--peak-success)").css]);
     assert.equal(edge[0], edge[1]);
-    await page.click("#toast button");
+    // The × close button: a 24px+ target in the inline-end top corner, the icon drawn, the
+    // message clear of it
+    const x = await page.evaluate(() => {
+      const b = document.getElementById("toast-close");
+      const t = document.getElementById("toast").getBoundingClientRect();
+      const r = b.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(document.getElementById("toast").firstChild);
+      return { w: r.width, h: r.height, right: t.right - r.right, top: r.top - t.top, icon: getComputedStyle(b).backgroundImage.startsWith("url("), textEnd: text.getBoundingClientRect().right, left: r.left, label: b.textContent.trim() };
+    });
+    assert.ok(x.w >= 24 && x.h >= 24, `target at least 24px (${x.w}x${x.h})`);
+    assert.ok(x.right < 12 && x.top < 12, `in the corner (${x.right}, ${x.top})`);
+    assert.ok(x.icon && x.label === "", "an × icon, no text");
+    assert.ok(x.textEnd <= x.left, "the message keeps clear of it");
+    await page.focus("#toast-close");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    assert.notEqual(await page.evaluate(() => getComputedStyle(document.getElementById("toast-close")).outlineStyle), "none", "a visible focus ring");
+    await page.click("#toast-close");
     assert.equal(await page.evaluate(() => document.getElementById("toast").matches(":popover-open")), false, "closes");
     await page.close();
   });

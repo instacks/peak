@@ -50,13 +50,15 @@ description: Tinted notes inside the content, and short messages in the corner o
 <p>
   <code>.peak-toast</code> is a popover in the bottom corner at the inline end. With
   <code>popover="manual"</code> it stays until it's closed. A button with
-  <code>popovertarget</code> opens and closes it without script; it slides in and out.
+  <code>popovertarget</code> opens and closes it without script; it slides in and out. A close
+  button with <code>rel="prev"</code> (and an <code>aria-label</code>) is an × in the corner, as in a
+  dialog; any other button sits beside the message as a small text button (an Undo, say).
 </p>
 <peak-example>
   <button popovertarget="toast-saved" popovertargetaction="show">Show toast</button>
   <div id="toast-saved" class="peak-toast success" popover="manual" role="status">
     Theme saved.
-    <button class="secondary outline" popovertarget="toast-saved" popovertargetaction="hide">Close</button>
+    <button rel="prev" aria-label="Close" popovertarget="toast-saved" popovertargetaction="hide"></button>
   </div>
 </peak-example>
 <p>
