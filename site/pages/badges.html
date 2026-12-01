@@ -105,7 +105,11 @@ description: Small labels for status and counts, interactive chips for tags and 
     <span class="peak-avatar"><img src="assets/favicon.svg" alt="Peak"></span>
   </div>
 </peak-example>
-<p><code>.peak-avatar-group</code> overlaps a row of avatars, with a ring in the page color between them.</p>
+<p>
+  <code>.peak-avatar-group</code> overlaps a row of avatars, with a ring in the page color between them.
+  Written as a <code>&lt;div&gt;</code>, the group is a block of its own with the space below it that
+  a row has; as a <code>&lt;span&gt;</code> it stays inline, in a byline or a table cell.
+</p>
 <peak-example>
   <div class="peak-avatar-group" role="group" aria-label="Team">
     <span class="peak-avatar" role="img" aria-label="Ada Lovelace">AL</span>
