@@ -1,0 +1,195 @@
+---
+title: Slider and lightbox
+group: Components
+order: 10
+description: A row of slides that scrolls and snaps, with buttons and dots from CSS where the browser can draw them, and a full-screen lightbox in a dialog.
+---
+
+<h2>Slider</h2>
+<p>
+  <code>.peak-slider</code> holds a <code>.peak-slider-track</code>, and every child of the track is a
+  slide: an <code>&lt;img&gt;</code>, a <code>&lt;picture&gt;</code>, a <code>&lt;figure&gt;</code> or
+  any other element. The track scrolls sideways and each slide snaps into place, so swiping, a
+  trackpad and the arrow keys move it without script (<code>tabindex="0"</code> lets the keyboard
+  reach it). Images and videos cover their slide.
+</p>
+<peak-example>
+  <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Places">
+    <div class="peak-slider-track" tabindex="0">
+      <img src="assets/landscape.svg" alt="Hills under a pale sky">
+      <img src="assets/shapes.svg" alt="Overlapping shapes">
+      <img src="assets/product.svg" alt="A product on a table">
+    </div>
+  </div>
+</peak-example>
+<p>
+  Where the browser has CSS carousels (<code>::scroll-button</code> and <code>::scroll-marker</code>,
+  Chromium 135 and later), the slider also gets previous and next buttons and a dot per slide, with
+  CSS alone. Elsewhere a thin scrollbar stays visible instead, so a mouse can move it too.
+</p>
+<aside class="peak-callout info">
+  <strong>The script</strong>
+  <p>
+    The optional <a href="https://github.com/instacks/peak-slider">peak-slider</a> script
+    (<code>@instacks/peak-slider</code>) adds buttons and dots in every browser, captions from
+    <code>data-caption</code>, autoplay with a pause button, dragging with a mouse and the lightbox's
+    "open at this image". Peak styles its parts, below.
+  </p>
+</aside>
+
+<h2>Captions</h2>
+<p>
+  A <code>&lt;figure&gt;</code> slide shows its <code>&lt;figcaption&gt;</code> on the image, above the
+  dots.
+</p>
+<peak-example>
+  <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Captioned">
+    <div class="peak-slider-track" tabindex="0">
+      <figure>
+        <img src="assets/landscape.svg" alt="Hills under a pale sky">
+        <figcaption>Morning in the hills</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/product.svg" alt="A product on a table">
+        <figcaption>The new model</figcaption>
+      </figure>
+    </div>
+  </div>
+</peak-example>
+
+<h2>Several per view</h2>
+<p>
+  <code>--peak-slider-per-view</code> shows several slides at once and <code>--peak-slider-gap</code>
+  spaces them: a row of cards, a logo strip, product images. <code>--peak-slider-min</code> keeps
+  each slide at least that wide, so a phone shows fewer, wider slides and a peek of the next one.
+  With <code>--peak-slider-ratio: auto</code> the row is as tall as its slides, and
+  <code>.below</code> puts the buttons and dots under the track instead of on the slides, where they
+  would cover text.
+</p>
+<peak-example>
+  <div class="peak-slider below" role="region" aria-roledescription="carousel" aria-label="Plans" style="--peak-slider-per-view: 3; --peak-slider-gap: 1rem; --peak-slider-min: 14rem; --peak-slider-ratio: auto">
+    <div class="peak-slider-track" tabindex="0">
+      <article><h4>Starter</h4><p>One site, every component.</p></article>
+      <article><h4>Studio</h4><p>Ten sites and the customizer.</p></article>
+      <article><h4>Agency</h4><p>Unlimited sites and priority help.</p></article>
+      <article><h4>Enterprise</h4><p>A contract and an invoice.</p></article>
+    </div>
+  </div>
+</peak-example>
+
+<h3>Knobs</h3>
+<p>Set them on the slider or any ancestor, in a <code>style</code> attribute or your CSS.</p>
+<table>
+  <thead>
+    <tr><th>Knob</th><th>Default</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--peak-slider-ratio</code></td><td><code>2 / 1</code></td><td>Aspect ratio of the track; <code>auto</code>: as tall as the slides</td></tr>
+    <tr><td><code>--peak-slider-per-view</code></td><td><code>1</code></td><td>Slides in view at once</td></tr>
+    <tr><td><code>--peak-slider-gap</code></td><td><code>0px</code></td><td>Space between slides</td></tr>
+    <tr><td><code>--peak-slider-min</code></td><td><code>0px</code></td><td>Narrowest slide</td></tr>
+    <tr><td><code>--peak-slider-fit</code></td><td><code>cover</code></td><td><code>object-fit</code> of image and video slides; <code>contain</code> shows the whole image</td></tr>
+  </tbody>
+</table>
+<p>
+  The track has the theme's corner radius and the sunken surface behind its slides; the slides
+  have square corners so that no notch shows at the seam while they move. Buttons, dots and
+  captions on the slides are light on a dark translucent scrim in both color schemes, because they
+  have to read on any photo; with <code>.below</code> they're mid grey, which reads on both
+  schemes' page backgrounds.
+</p>
+
+<h2>The script's parts</h2>
+<p>
+  The script creates these when the markup doesn't have them. Write them yourself to place or
+  label them. Where a slider has real buttons or dots, the CSS ones are off.
+</p>
+<peak-code lang="html">
+<div class="peak-slider" aria-label="Places">
+  <div class="peak-slider-track">…</div>
+  <button class="peak-slider-prev" aria-label="Previous slide"></button>
+  <button class="peak-slider-next" aria-label="Next slide"></button>
+  <button class="peak-slider-play" aria-label="Stop slide show" data-playing></button>
+  <div class="peak-slider-caption"></div>
+  <div class="peak-slider-dots"></div>
+</div>
+</peak-code>
+<ul>
+  <li>
+    <code>.peak-slider-prev</code> and <code>.peak-slider-next</code> sit at the sides, and
+    <code>.peak-slider-play</code> in the top corner. An empty one gets an icon (chevrons, and pause
+    while it has <code>data-playing</code>, play while it doesn't); one with content of its own keeps
+    it. A disabled one is dimmed.
+  </li>
+  <li><code>.peak-slider-caption</code> sits above the dots, like a figure's caption; empty, it's hidden.</li>
+  <li>
+    <code>.peak-slider-dots</code> holds a button per slide: each is a 24px target with a smaller
+    dot, and the current one has <code>aria-current="true"</code>.
+  </li>
+</ul>
+
+<h2>Lightbox</h2>
+<p>
+  <code>dialog.peak-lightbox</code> is a slider in a modal dialog that fills the viewport over a dark
+  backdrop. Its slides show the whole image (<code>--peak-slider-fit: contain</code>), and a close
+  button (<code>rel="prev"</code> or <code>.close</code>) sits in the top corner.
+  <code>.peak-lightbox-thumb</code> makes a button just its image, square by default
+  (<code>--peak-lightbox-thumb-ratio</code>), which zooms in a little on hover and focus.
+  Thumbnails open the dialog with <code>command="show-modal"</code>, as any
+  <a href="dialogs.html">dialog</a>.
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 8rem">
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="0" aria-label="Open: hills">
+      <img src="assets/landscape.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="1" aria-label="Open: shapes">
+      <img src="assets/shapes.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="2" aria-label="Open: product">
+      <img src="assets/product.svg" alt="">
+    </button>
+  </div>
+  <dialog id="lightbox-docs" class="peak-lightbox" closedby="any" aria-label="Photos">
+    <button rel="prev" aria-label="Close" command="close" commandfor="lightbox-docs"></button>
+    <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Photos">
+      <div class="peak-slider-track" tabindex="0">
+        <img src="assets/landscape.svg" alt="Hills under a pale sky" loading="lazy">
+        <img src="assets/shapes.svg" alt="Overlapping shapes" loading="lazy">
+        <img src="assets/product.svg" alt="A product on a table" loading="lazy">
+      </div>
+    </div>
+  </dialog>
+</peak-example>
+<p>
+  Without script the lightbox opens at the slide it was last on. With the script, it opens at the
+  thumbnail's <code>data-peak-slide</code> (counted from 0). Esc and a click on the backdrop close it
+  (<code>closedby="any"</code>).
+</p>
+
+<h2>Accessibility</h2>
+<ul>
+  <li>
+    Give the slider <code>role="region"</code>, <code>aria-roledescription="carousel"</code> and an
+    <code>aria-label</code> (the script adds the first two). The CSS buttons are named
+    "Previous slide" and "Next slide", and the CSS dots "Slide 1", "Slide 2"…
+  </li>
+  <li>
+    Don't put <code>role="group"</code> on the slides, as the WAI-ARIA carousel pattern suggests:
+    Pico, and so Peak, styles every <code>[role="group"]</code> as an input group, which lays a
+    card's content out in a row and restyles the buttons and fields in it. The script hides
+    off-screen slides from assistive technology (<code>inert</code>) instead.
+  </li>
+  <li>
+    The track scrolls smoothly; with reduced motion it jumps. A fast swipe stops at the next slide
+    (<code>scroll-snap-stop: always</code>).
+  </li>
+  <li>
+    Images need their <code>alt</code> text as anywhere else. In a lightbox thumbnail the button
+    carries the name, so its image can be <code>alt=""</code>.
+  </li>
+  <li>
+    Autoplay needs a way to stop it (WCAG 2.2.2): the script's <code>.peak-slider-play</code>
+    button, and it pauses on hover and focus.
+  </li>
+</ul>

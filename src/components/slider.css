@@ -1,0 +1,529 @@
+/*
+ * Slider and lightbox (docs: site/pages/slider.html): a row of slides that scrolls and snaps.
+ *   <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Landscapes">
+ *     <div class="peak-slider-track" tabindex="0">
+ *       <img src="…" alt="…">
+ *       <figure><img src="…" alt="…"><figcaption>…</figcaption></figure>
+ *     </div>
+ *   </div>
+ * Every child of the track is a slide. Without script, swiping, a trackpad, Shift + wheel and the
+ * arrow keys (the track is focusable) move it, and each slide snaps into place. Where the browser
+ * has CSS carousels (::scroll-button, ::scroll-marker: Chromium 135+) the slider also gets
+ * previous/next buttons and dots; elsewhere a thin scrollbar stays visible instead.
+ *
+ * The optional script (@instacks/peak-slider) adds real buttons and dots in every browser,
+ * captions from data-caption, autoplay with a pause button, mouse dragging and the lightbox's
+ * "open at this image". Its parts are styled here. Where the slider has real buttons or dots
+ * (from the script or the markup), the CSS ones are off, by :has().
+ *
+ * Knobs, on the slider or an ancestor:
+ *   --peak-slider-ratio     aspect ratio of the track (2 / 1); auto: as tall as the slides
+ *   --peak-slider-per-view  slides in view at once (1); a card row or a logo strip shows several
+ *   --peak-slider-gap       space between slides (0px)
+ *   --peak-slider-min       narrowest slide (0px): with several per view, a phone shows fewer,
+ *                           wider slides and a peek of the next instead of squeezing them all in
+ *   --peak-slider-fit       object-fit of image and video slides (cover)
+ *
+ * Buttons, dots and captions sit on the slides, so they are drawn light on a dark translucent
+ * scrim in both schemes: they must read on any photo, not on the page. .below puts the buttons and
+ * dots in a row under the track instead, for slides with text (a card row).
+ */
+:where(.peak-slider, .peak-lightbox) {
+  --_peak-slider-scrim: oklch(0.15 0 0 / 0.65);
+  --_peak-slider-scrim-hover: oklch(0.15 0 0 / 0.85);
+  --_peak-slider-ink: oklch(0.99 0 0);
+  --_peak-slider-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+  --_peak-slider-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+  --_peak-slider-pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='6' y='5' width='4' height='14' rx='1'/%3E%3Crect x='14' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E");
+  --_peak-slider-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+  --_peak-slider-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+
+/* In a right-to-left page the previous button is on the right and points right */
+:where(.peak-slider, .peak-lightbox):dir(rtl) {
+  --_peak-slider-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+  --_peak-slider-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+}
+
+.peak-slider {
+  position: relative;
+  margin-block: 0 var(--pico-spacing);
+}
+
+.peak-slider-track {
+  display: flex;
+  gap: var(--peak-slider-gap, 0px);
+  aspect-ratio: var(--peak-slider-ratio, 2 / 1);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  border-radius: var(--pico-border-radius);
+  background-color: var(--peak-surface-sunken);
+  counter-reset: peak-slide;
+}
+
+/* Blades' reduced-motion rule (!important) turns this back to auto */
+@media (prefers-reduced-motion: no-preference) {
+  .peak-slider-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* With buttons to move it, the scrollbar is noise */
+.peak-slider:has(> .peak-slider-prev, > .peak-slider-next) > .peak-slider-track {
+  scrollbar-width: none;
+}
+
+.peak-slider-track:focus-visible {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  outline-offset: var(--pico-outline-width);
+}
+
+.peak-slider-track > * {
+  position: relative;
+  flex: 0 0 min(100%, max(var(--peak-slider-min, 0px), (100% - (var(--peak-slider-per-view, 1) - 1) * var(--peak-slider-gap, 0px)) / var(--peak-slider-per-view, 1)));
+  min-inline-size: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  /* A fast swipe stops at the next slide instead of flying past several */
+  scroll-snap-stop: always;
+  counter-increment: peak-slide;
+}
+
+/*
+ * Media fill their slide. Square corners: the track clips to its radius, and Peak's rounded images
+ * would show notches at the seam between two slides while they move.
+ */
+.peak-slider-track > :is(img, video),
+.peak-slider-track > :is(picture, figure) :is(img, video) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  border-radius: 0;
+  object-fit: var(--peak-slider-fit, cover);
+}
+
+.peak-slider-track > :is(picture, figure) > picture {
+  display: contents;
+}
+
+/* A figure's caption, and the script's caption, on the slide above the dots */
+.peak-slider-track > figure > figcaption,
+.peak-slider > .peak-slider-caption {
+  position: absolute;
+  inset-block-end: calc(var(--peak-space-2xs) + 2.25rem);
+  inset-inline-start: 50%;
+  max-inline-size: 90%;
+  margin: 0;
+  padding: var(--peak-space-3xs) var(--peak-space-xs);
+  border-radius: var(--pico-border-radius);
+  background-color: var(--_peak-slider-scrim);
+  color: var(--_peak-slider-ink);
+  font-size: 0.875em;
+  text-align: center;
+  translate: -50% 0;
+  forced-color-adjust: none;
+}
+
+.peak-slider-track > figure > figcaption:dir(rtl),
+.peak-slider > .peak-slider-caption:dir(rtl) {
+  translate: 50% 0;
+}
+
+.peak-slider > .peak-slider-caption:empty {
+  display: none;
+}
+
+/*
+ * Previous, next and the autoplay toggle (script or markup). An empty button gets an icon; one
+ * with content of its own (a .peak-icon, text) keeps it.
+ */
+.peak-slider > :is(.peak-slider-prev, .peak-slider-next, .peak-slider-play) {
+  --_peak-slider-icon: none;
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_peak-slider-icon) center / 1.25rem no-repeat var(--_peak-slider-scrim);
+  color: var(--_peak-slider-ink);
+  forced-color-adjust: none;
+}
+
+.peak-slider > :is(.peak-slider-prev, .peak-slider-next, .peak-slider-play):is(:hover, :focus-visible) {
+  background-color: var(--_peak-slider-scrim-hover);
+  color: var(--_peak-slider-ink);
+}
+
+.peak-slider > :is(.peak-slider-prev, .peak-slider-next) {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.peak-slider > .peak-slider-prev {
+  inset-inline-start: var(--peak-space-2xs);
+}
+
+.peak-slider > .peak-slider-next {
+  inset-inline-end: var(--peak-space-2xs);
+}
+
+.peak-slider > .peak-slider-prev:empty {
+  --_peak-slider-icon: var(--_peak-slider-prev);
+}
+
+.peak-slider > .peak-slider-next:empty {
+  --_peak-slider-icon: var(--_peak-slider-next);
+}
+
+/* At the first or last slide (without wrap-around) */
+.peak-slider > :is(.peak-slider-prev, .peak-slider-next):disabled {
+  opacity: 0.4;
+}
+
+/* The autoplay toggle: pause while it plays (data-playing), play while it doesn't */
+.peak-slider > .peak-slider-play {
+  inset-block-start: var(--peak-space-2xs);
+  inset-inline-end: var(--peak-space-2xs);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}
+
+.peak-slider > .peak-slider-play:empty {
+  --_peak-slider-icon: var(--_peak-slider-play);
+}
+
+.peak-slider > .peak-slider-play[data-playing]:empty {
+  --_peak-slider-icon: var(--_peak-slider-pause);
+}
+
+/*
+ * Dots (script or markup): a 1.5rem target each (WCAG 2.5.8 asks for 24px), the visible dot is
+ * smaller. The current one has aria-current="true".
+ */
+.peak-slider > .peak-slider-dots {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: var(--peak-space-2xs);
+  inset-inline-start: 50%;
+  display: flex;
+  max-inline-size: calc(100% - 7rem);
+  overflow: hidden;
+  padding-inline: var(--peak-space-3xs);
+  border-radius: 999px;
+  background-color: var(--_peak-slider-scrim);
+  translate: -50% 0;
+  forced-color-adjust: none;
+}
+
+.peak-slider > .peak-slider-dots:dir(rtl) {
+  translate: 50% 0;
+}
+
+.peak-slider > .peak-slider-dots:empty {
+  display: none;
+}
+
+.peak-slider > .peak-slider-dots > button {
+  --_peak-slider-dot: oklch(0.99 0 0 / 0.45);
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--_peak-slider-dot) 0.3rem, transparent calc(0.3rem + 0.5px));
+}
+
+/* Blades gives buttons a background on hover, focus and aria-current: not these */
+.peak-slider > .peak-slider-dots > button:is(:hover, :active, :focus, [aria-current]) {
+  background: radial-gradient(circle, var(--_peak-slider-dot) 0.3rem, transparent calc(0.3rem + 0.5px));
+}
+
+.peak-slider > .peak-slider-dots > button:is(:hover, :focus-visible) {
+  --_peak-slider-dot: oklch(0.99 0 0 / 0.8);
+}
+
+.peak-slider > .peak-slider-dots > button[aria-current="true"] {
+  --_peak-slider-dot: var(--_peak-slider-ink);
+}
+
+/*
+ * .below: buttons and dots in a row under the track, not on the slides. On the page they need
+ * 3:1 against both schemes' backgrounds (WCAG 1.4.11), and the white icons 3:1 against them: a
+ * mid grey does both.
+ */
+.peak-slider.below {
+  --_peak-slider-scrim: oklch(0.5 0 0);
+  --_peak-slider-scrim-hover: oklch(0.4 0 0);
+  padding-block-end: calc(2.75rem + var(--peak-space-2xs));
+}
+
+.peak-slider.below > :is(.peak-slider-prev, .peak-slider-next) {
+  inset-block: auto 0;
+  translate: none;
+}
+
+.peak-slider.below > .peak-slider-prev {
+  inset-inline-start: 0;
+}
+
+.peak-slider.below > .peak-slider-next {
+  inset-inline-end: 0;
+}
+
+.peak-slider.below > .peak-slider-play {
+  inset-block: auto 0;
+  inset-inline-end: calc(2.75rem + var(--peak-space-2xs));
+  translate: 0 -0.25rem;
+}
+
+.peak-slider.below > .peak-slider-dots {
+  inset-block-end: 0.625rem;
+}
+
+/*
+ * CSS carousels: buttons and dots without script, in Chromium 135+. ::scroll-button and
+ * ::scroll-marker-group are laid out next to the track, so they are positioned in .peak-slider like
+ * the script's parts. Each pseudo-element has a rule of its own: in a selector list, a
+ * pseudo-element the browser doesn't know voids the whole rule.
+ */
+@supports selector(::scroll-button(*)) {
+  .peak-slider-track {
+    scrollbar-width: none;
+  }
+
+  .peak-slider-track::scroll-button(*) {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 50%;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--_peak-slider-icon) center / 1.25rem no-repeat var(--_peak-slider-scrim);
+    cursor: pointer;
+    translate: 0 -50%;
+    forced-color-adjust: none;
+  }
+
+  .peak-slider-track::scroll-button(inline-start) {
+    --_peak-slider-icon: var(--_peak-slider-prev);
+    content: "" / "Previous slide";
+    inset-inline-start: var(--peak-space-2xs);
+  }
+
+  .peak-slider-track::scroll-button(inline-end) {
+    --_peak-slider-icon: var(--_peak-slider-next);
+    content: "" / "Next slide";
+    inset-inline-end: var(--peak-space-2xs);
+  }
+
+  .peak-slider-track::scroll-button(*):hover {
+    background-color: var(--_peak-slider-scrim-hover);
+  }
+
+  .peak-slider-track::scroll-button(*):focus-visible {
+    outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+    outline-offset: var(--pico-outline-width);
+  }
+
+  .peak-slider-track::scroll-button(*):disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .peak-slider.below > .peak-slider-track::scroll-button(*) {
+    inset-block: auto 0;
+    translate: none;
+  }
+
+  .peak-slider.below > .peak-slider-track::scroll-button(inline-start) {
+    inset-inline-start: 0;
+  }
+
+  .peak-slider.below > .peak-slider-track::scroll-button(inline-end) {
+    inset-inline-end: 0;
+  }
+
+  /* Real buttons (script or markup) replace them */
+  .peak-slider:has(> .peak-slider-prev, > .peak-slider-next) > .peak-slider-track::scroll-button(*) {
+    content: none;
+  }
+}
+
+@supports selector(::scroll-marker) {
+  .peak-slider-track {
+    scroll-marker-group: after;
+  }
+
+  .peak-slider-track::scroll-marker-group {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: var(--peak-space-2xs);
+    inset-inline-start: 50%;
+    display: flex;
+    max-inline-size: calc(100% - 7rem);
+    overflow: hidden;
+    padding-inline: var(--peak-space-3xs);
+    border-radius: 999px;
+    background-color: var(--_peak-slider-scrim);
+    translate: -50% 0;
+    forced-color-adjust: none;
+  }
+
+  .peak-slider-track:dir(rtl)::scroll-marker-group {
+    translate: 50% 0;
+  }
+
+  .peak-slider-track > *::scroll-marker {
+    --_peak-slider-dot: oklch(0.99 0 0 / 0.45);
+    content: "" / "Slide " counter(peak-slide);
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--_peak-slider-dot) 0.3rem, transparent calc(0.3rem + 0.5px));
+  }
+
+  .peak-slider-track > *::scroll-marker:hover {
+    --_peak-slider-dot: oklch(0.99 0 0 / 0.8);
+  }
+
+  .peak-slider-track > *::scroll-marker:target-current {
+    --_peak-slider-dot: var(--_peak-slider-ink);
+  }
+
+  .peak-slider-track > *::scroll-marker:focus-visible {
+    outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+    outline-offset: calc(var(--pico-outline-width) * -1);
+  }
+
+  .peak-slider.below > .peak-slider-track::scroll-marker-group {
+    inset-block-end: 0.625rem;
+  }
+
+  /* Real dots (script or markup) replace them */
+  .peak-slider:has(> .peak-slider-dots) > .peak-slider-track {
+    scroll-marker-group: none;
+  }
+}
+
+/*
+ * Lightbox: a slider in a full-screen modal dialog, opened by thumbnail buttons.
+ *   <button class="peak-lightbox-thumb" command="show-modal" commandfor="photos" data-peak-slide="2">
+ *     <img src="thumb.jpg" alt="…">
+ *   </button>
+ *   <dialog id="photos" class="peak-lightbox" closedby="any" aria-label="Photos">
+ *     <button rel="prev" aria-label="Close" command="close" commandfor="photos"></button>
+ *     <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Photos">
+ *       <div class="peak-slider-track" tabindex="0">…</div>
+ *     </div>
+ *   </dialog>
+ * Without script it opens at the slide it was on; the script opens it at data-peak-slide.
+ * The dialog is the whole viewport in both of Blades' modals (classic, and closedby), and the
+ * slides show the whole image (--peak-slider-fit: contain) on a dark backdrop. The backdrop, not
+ * the dialog, is dark: a closing [closedby] dialog loses its background (starting-style.css).
+ */
+dialog.peak-lightbox {
+  --peak-slider-ratio: auto;
+  --peak-slider-fit: contain;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  color: var(--_peak-slider-ink);
+}
+
+/* [closedby]: a step more specific than starting-style.css's dialog[closedby]::backdrop */
+dialog.peak-lightbox::backdrop,
+dialog.peak-lightbox[closedby]::backdrop {
+  background-color: oklch(0.12 0 0 / 0.94);
+  backdrop-filter: none;
+}
+
+dialog.peak-lightbox > .peak-slider {
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+}
+
+dialog.peak-lightbox > .peak-slider > .peak-slider-track {
+  block-size: 100%;
+  border-radius: 0;
+  background: none;
+}
+
+dialog.peak-lightbox > .peak-slider > .peak-slider-track > * {
+  padding: var(--peak-space-l) var(--peak-space-s);
+}
+
+dialog.peak-lightbox > :is(button, a):is([rel="prev"], .close) {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--peak-space-2xs);
+  inset-inline-end: var(--peak-space-2xs);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_peak-slider-close) center / 1.25rem no-repeat var(--_peak-slider-scrim);
+  opacity: 1;
+  forced-color-adjust: none;
+}
+
+dialog.peak-lightbox > :is(button, a):is([rel="prev"], .close):is(:hover, :focus-visible) {
+  background-color: var(--_peak-slider-scrim-hover);
+}
+
+/* The autoplay toggle would sit under the close button */
+dialog.peak-lightbox > .peak-slider > .peak-slider-play {
+  inset-inline-end: calc(var(--peak-space-2xs) * 2 + 2.75rem);
+}
+
+/* A thumbnail that opens the lightbox: just its image, which zooms a little on hover and focus */
+.peak-lightbox-thumb {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: none;
+  cursor: zoom-in;
+}
+
+.peak-lightbox-thumb:is(:hover, :active, :focus) {
+  background: none;
+}
+
+.peak-lightbox-thumb > img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: var(--peak-lightbox-thumb-ratio, 1);
+  border-radius: 0;
+  object-fit: cover;
+  transition: scale var(--pico-transition);
+}
+
+.peak-lightbox-thumb:is(:hover, :focus-visible) > img {
+  scale: 1.04;
+}
