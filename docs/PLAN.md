@@ -917,6 +917,10 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
   scrim in both schemes; icons are white SVG backgrounds, since `::scroll-button` can't hold a mask
   child. `.below` (controls under the track, on the page) uses mid grey `oklch(0.5 0 0)`: 3:1
   against both schemes' backgrounds and under the white icons.
+- **No `role="group"` on slides.** The APG carousel pattern puts it on each slide, but Blades
+  (from Pico) styles every `[role="group"]` as an input group: `inline-flex`, no card shadow, no
+  bottom margin on its children, and group styling on any button, input or select inside. The
+  script leaves slides without a role and makes off-screen ones `inert`.
 - **Lightbox backdrop.** `starting-style.css`'s `dialog[closedby]::backdrop` comes later in the
   layer, so the lightbox's backdrop rule repeats with `[closedby]` to be a step more specific. The
   backdrop, not the dialog, is dark, because a closing `[closedby]` dialog loses its background.

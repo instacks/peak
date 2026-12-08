@@ -175,6 +175,12 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
     "Previous slide" and "Next slide", and the CSS dots "Slide 1", "Slide 2"…
   </li>
   <li>
+    Don't put <code>role="group"</code> on the slides, as the WAI-ARIA carousel pattern suggests:
+    Pico, and so Peak, styles every <code>[role="group"]</code> as an input group, which lays a
+    card's content out in a row and restyles the buttons and fields in it. The script hides
+    off-screen slides from assistive technology (<code>inert</code>) instead.
+  </li>
+  <li>
     The track scrolls smoothly; with reduced motion it jumps. A fast swipe stops at the next slide
     (<code>scroll-snap-stop: always</code>).
   </li>
