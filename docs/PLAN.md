@@ -705,7 +705,8 @@ Priority: **P1** = needed before a public 1.0, **P2** = strong value,
 | `@scope` for components, and an optional scoped build | See R2 | P1 |
 | A small utility set: visually hidden, layout helpers, spacing | Only what a site builder needs | P2 |
 | Found by the example pages (docs/EXAMPLES.md), added: `--peak-media-min` on `.peak-media` (a byline in a card), `.site-footer-nav.stacked` and headings in footer navs (link columns), `.peak-hide-below-*` / `.peak-hide-from-*` at sm/md/lg/xl (a sidebar that is a drawer on phones), group labels in `.peak-sidebar-nav` (a paragraph or heading between the lists), `<meter>` as wide as `<progress>`, `a.peak-chip[aria-current]` (the current tag in a tag list); in 1.3.0 also `article.peak-prose` (an article of running text, not a card), fields in a `.peak-cluster` at their own width (`field-sizing: content`), `.peak-card.featured`, `.peak-rating` | — | Done |
-| Found by the example pages, deferred: an icon button for table rows and toolbars (`⋯`, close; Pico has one button size on purpose, so a square icon button rather than a size scale); a horizontal scroll-snap row (carousels, logo strips, card rows on phones, a product image gallery; markers to switch images with `::scroll-marker` are Chromium-only so far) | Decide the names first | P3 |
+| Found by the example pages, deferred: an icon button for table rows and toolbars (`⋯`, close; Pico has one button size on purpose, so a square icon button rather than a size scale) | Decide the names first | P3 |
+| ~~A horizontal scroll-snap row (carousels, logo strips, card rows on phones, a product image gallery)~~ Done in 1.8.0: `.peak-slider` (§8.8), with `.below`, five knobs and `dialog.peak-lightbox` | — | Done |
 | Found by the example pages, not planned: charts (a component of its own, and anything beyond bars needs SVG or script: the docs point to inline SVG or a CSS-only chart library instead); a quantity stepper's +/− buttons (need script; number inputs have arrows) | — | Won't do |
 | Components Pico lacks but a site theme needs: callout/alert (status tokens from §1.3), badge, toast (a `popover="manual"`), tabs (exclusive `details`) | Keep them classless or attribute-driven where possible | P2 |
 
@@ -894,6 +895,31 @@ the output) is unchanged; with sub-layers the order comes from first appearance,
 `test/layers.test.mjs` checks in all four dist files; the scoped build restores the statement. B13: both files are implemented and the README documents
 the inputs and markup. B14, B15 and B16 concerned a theme built on Peak and are tracked there.
 B17, B18 and B19 (found while building the documentation site), B20 (found on the published docs) B21 (found by the Stacks theme's stack probe), and B22 and B23 (found while building its stacks) are fixed.
+
+### 8.8 Slider and lightbox (1.8.0, `src/components/slider.css`)
+
+- **Scroll-snap, not transforms.** The track is the scroll container, so swiping, trackpads, Shift
+  + wheel and the arrow keys work without script, and the optional script
+  (`@instacks/peak-slider`, a separate package) only scrolls it. Names: `.peak-slider`,
+  `.peak-slider-track`, and the script's parts `.peak-slider-prev/-next/-play/-caption/-dots`;
+  `dialog.peak-lightbox` and `.peak-lightbox-thumb`.
+- **CSS carousels are progressive.** `::scroll-button()` and `::scroll-marker` (Chromium 135+) give
+  buttons and dots without script, behind `@supports selector(…)`, one rule per pseudo-element (a
+  selector list with an unknown pseudo-element is void). Lightning CSS 1.33 passes them through
+  unchanged (it writes `> *::scroll-marker` as `> ::scroll-marker`, which is equivalent).
+  `getComputedStyle(track, "::scroll-button(inline-end)").content` reads `normal` once
+  `content: none` turns one off. Playwright's aria snapshot doesn't list pseudo-elements; the test
+  reads their names from CDP's accessibility tree. Alt text with a counter
+  (`"" / "Slide " counter(peak-slide)`) names the markers.
+- **Real parts win by `:has()`.** Where a slider has `.peak-slider-prev/-next` or `.peak-slider-dots`
+  (script or markup), `content: none` and `scroll-marker-group: none` turn the CSS ones off.
+- **Overlay colors don't follow the scheme.** Controls on photos are white on a dark translucent
+  scrim in both schemes; icons are white SVG backgrounds, since `::scroll-button` can't hold a mask
+  child. `.below` (controls under the track, on the page) uses mid grey `oklch(0.5 0 0)`: 3:1
+  against both schemes' backgrounds and under the white icons.
+- **Lightbox backdrop.** `starting-style.css`'s `dialog[closedby]::backdrop` comes later in the
+  layer, so the lightbox's backdrop rule repeats with `[closedby]` to be a step more specific. The
+  backdrop, not the dialog, is dark, because a closing `[closedby]` dialog loses its background.
 
 ---
 
