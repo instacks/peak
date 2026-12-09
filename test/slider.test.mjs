@@ -118,6 +118,17 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  test(`${file}: thumbnails line up at the top of a grid row, also next to a figure with a caption (B42)`, async () => {
+    const page = await open(file);
+    const thumb = await rect(page, "thumb");
+    const img = await rect(page, "thumb-img");
+    const other = await rect(page, "thumb-figure-img");
+    assert.equal(img.top, other.top, "both images start at the row's top");
+    assert.equal(thumb.height, img.height, "the button isn't stretched to the row's height");
+    assert.equal(Math.round(img.width), Math.round(img.height), "square by default");
+    await page.close();
+  });
+
   test(`${file}: the lightbox fills the viewport over a dark backdrop and shows whole images`, async () => {
     const page = await open(file);
     await page.click("#thumb");

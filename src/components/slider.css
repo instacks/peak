@@ -498,9 +498,14 @@ dialog.peak-lightbox > .peak-slider > .peak-slider-play {
   inset-inline-end: calc(var(--peak-space-2xs) * 2 + 2.75rem);
 }
 
-/* A thumbnail that opens the lightbox: just its image, which zooms a little on hover and focus */
+/*
+ * A thumbnail that opens the lightbox: just its image, which zooms a little on hover and focus.
+ * align-self: a grid row (or a flex line) would stretch the button to its tallest item, such as
+ * a figure with a caption, and a button centres its content, so the images wouldn't line up (B42).
+ */
 .peak-lightbox-thumb {
   display: block;
+  align-self: start;
   inline-size: 100%;
   margin: 0;
   padding: 0;

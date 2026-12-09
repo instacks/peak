@@ -46,8 +46,14 @@
   <!-- Lightbox -->
   <div class="peak-grid-auto" style="--peak-grid-min: 6rem">
     <button class="peak-lightbox-thumb" id="thumb" command="show-modal" commandfor="lightbox" data-peak-slide="1">
-      <img alt="Red" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='rgb(200,0,0)'/%3E%3C/svg%3E">
+      <img id="thumb-img" alt="Red" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='rgb(200,0,0)'/%3E%3C/svg%3E">
     </button>
+    <figure>
+      <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox" data-peak-slide="0">
+        <img id="thumb-figure-img" alt="Blue" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='rgb(0,0,200)'/%3E%3C/svg%3E">
+      </button>
+      <figcaption>A thumbnail with a caption makes the row taller</figcaption>
+    </figure>
   </div>
   <dialog id="lightbox" class="peak-lightbox" closedby="any" aria-label="Photos">
     <button rel="prev" id="lightbox-close" aria-label="Close" command="close" commandfor="lightbox"></button>

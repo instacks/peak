@@ -134,7 +134,9 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   backdrop. Its slides show the whole image (<code>--peak-slider-fit: contain</code>), and a close
   button (<code>rel="prev"</code> or <code>.close</code>) sits in the top corner.
   <code>.peak-lightbox-thumb</code> makes a button just its image, square by default
-  (<code>--peak-lightbox-thumb-ratio</code>), which zooms in a little on hover and focus.
+  (<code>--peak-lightbox-thumb-ratio</code>), which zooms in a little on hover and focus. In a
+  grid it keeps its own height, so thumbnails line up at the top of a row, also next to a
+  <code>figure</code> with a caption.
   Thumbnails open the dialog with <code>command="show-modal"</code>, as any
   <a href="dialogs.html">dialog</a>.
 </p>
