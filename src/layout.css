@@ -46,12 +46,12 @@
 }
 
 /*
- * On a filled band, everything that takes the page's text, muted or primary color would be dark on
- * the fill, or the fill's own color: headings, lead text, eyebrows, links and the focus ring take
+ * On a filled band (or over a backdrop image), everything that takes the page's text, muted or
+ * primary color would be dark on the fill, or the fill's own color: headings, lead text, eyebrows, links and the focus ring take
  * the band's text color instead. The bridge resolves at the theme root, so the --pico-* colors
  * are set here too. Filled buttons keep theirs (a primary button needs .contrast or .secondary).
  */
-.peak-band:is(.primary, .contrast) {
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop) {
   --pico-color: var(--_peak-band-fg);
   --pico-h1-color: var(--_peak-band-fg);
   --pico-h2-color: var(--_peak-band-fg);
@@ -69,6 +69,67 @@
   --pico-primary-hover-underline: var(--_peak-band-fg);
   --pico-primary-focus: var(--_peak-band-fg);
   color: var(--_peak-band-fg);
+}
+
+/*
+ * Cover: at least as tall as the screen (svh: the height with the browser's bars shown, so it
+ * doesn't jump), less --peak-cover-offset for a sticky header; the content centered in it, or at
+ * .align-start/.align-end.
+ */
+.peak-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: calc(100svh - var(--peak-cover-offset, 0px));
+}
+
+.peak-cover.align-start {
+  justify-content: start;
+}
+
+.peak-cover.align-end {
+  justify-content: end;
+}
+
+/*
+ * Seams: the bottom edge of a section slanted, curved or wavy, --peak-seam-size (3rem) deep. A
+ * mask, not a clip-path, so it can reach past the box: mask-clip: no-clip, the shape is sized to
+ * the viewport (100vw) around the section's center, and a solid layer keeps the rest, the band's
+ * edges included. The section gets the depth as extra padding, so no content is cut.
+ */
+:is(.peak-seam-slant, .peak-seam-curve, .peak-seam-wave) {
+  --_peak-seam: var(--peak-seam-size, 3rem);
+  padding-block-end: var(--_peak-seam);
+  mask-image: linear-gradient(#000 0 0), var(--_peak-seam-shape);
+  mask-size:
+    calc(100% + 200vmax) calc(100% - var(--_peak-seam) + 1px),
+    100vw var(--_peak-seam);
+  mask-position:
+    -100vmax 0,
+    50% 100%;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+}
+
+.peak-band:is(.peak-seam-slant, .peak-seam-curve, .peak-seam-wave) {
+  padding-block-end: calc(var(--peak-section-spacing, calc(var(--pico-block-spacing-vertical) * 2)) + var(--_peak-seam));
+}
+
+.peak-seam-slant {
+  --_peak-seam-shape: linear-gradient(to bottom right, #000 50%, transparent calc(50% + 0.5px));
+}
+
+.peak-seam-curve {
+  --_peak-seam-shape: radial-gradient(50% 100% at 50% 0, #000 calc(100% - 1px), transparent);
+}
+
+/* One wave a strip six times as wide as deep, repeated across */
+.peak-seam-wave {
+  --_peak-seam-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V5C45 -1.5 45 11.5 30 5S15 -1.5 0 5Z'/%3E%3C/svg%3E");
+  mask-size:
+    calc(100% + 200vmax) calc(100% - var(--_peak-seam) + 1px),
+    calc(var(--_peak-seam) * 6) var(--_peak-seam);
+  mask-repeat: no-repeat, repeat-x;
 }
 
 /*

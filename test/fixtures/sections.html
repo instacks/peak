@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak sections: backdrop image, cover, seams</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p>Before</p>
+      <!-- The worst case for white text: a white image -->
+      <section class="peak-band peak-backdrop" id="backdrop" style="background-image: linear-gradient(#fff, #fff)">
+        <h2 id="backdrop-h">Over a photo</h2>
+        <p id="backdrop-p">Body text <a href="#x" id="backdrop-a">and a link</a></p>
+      </section>
+      <section class="peak-band peak-backdrop light" id="backdrop-light" style="background-image: linear-gradient(#000, #000)">
+        <h2 id="light-h">Over a dark photo</h2>
+        <p id="light-p">Body text</p>
+      </section>
+      <article class="peak-card peak-backdrop" id="backdrop-card" style="background-image: linear-gradient(rgb(200, 30, 30), rgb(200, 30, 30)); --peak-backdrop-overlay: 0.3">
+        <p id="card-p">A card with an image</p>
+      </article>
+
+      <section class="peak-band peak-cover" id="cover" style="--peak-cover-offset: 4rem">
+        <div class="peak-hero center" id="cover-hero"><h1>Cover</h1></div>
+      </section>
+      <section class="peak-cover align-end" id="cover-end"><p id="cover-end-p">At the end</p></section>
+
+      <section class="peak-band primary peak-seam-slant" id="seam-slant"><p>Slant</p></section>
+      <p>Between</p>
+      <section class="peak-band primary peak-seam-curve" id="seam-curve"><p>Curve</p></section>
+      <p>Between</p>
+      <section class="peak-band primary peak-seam-wave" id="seam-wave" style="--peak-seam-size: 2rem"><p>Wave</p></section>
+      <p id="after">After</p>
+      <div style="block-size: 50vh"></div>
+    </main>
+  </body>
+</html>

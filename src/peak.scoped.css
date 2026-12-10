@@ -12,6 +12,7 @@
 @import "./stacks.css" layer(peak.layout);
 @import "./popover-anchor.css" layer(peak.components);
 @import "./components/card.css" layer(peak.components);
+@import "./components/backdrop.css" layer(peak.components);
 @import "./components/badge.css" layer(peak.components);
 @import "./components/table.css" layer(peak.components);
 @import "./components/accordion.css" layer(peak.components);

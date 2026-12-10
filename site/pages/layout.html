@@ -80,6 +80,66 @@ description: Containers, sections, full-width bands and heroes. The building blo
 </peak-example>
 <p>Without a container around it, a band is as wide as its parent; its padding is <code>--peak-section-spacing</code>.</p>
 
+<h3 id="backdrop">Backdrop image</h3>
+<p>
+  <code>.peak-backdrop</code> covers a section, a band or a card with its
+  <code>background-image</code>, with a scrim over it so text stays readable. Set the image in a
+  <code>style</code> attribute (a relative path works there; in a custom property it wouldn't), and
+  move its focus with <code>background-position</code> (<code>center</code>). Text, headings and
+  links turn white, as on a filled band. The scrim's
+  opacity is <code>--peak-backdrop-overlay</code>, 0.6 by default: at that, white text has 5.7:1
+  even over a white image, and it stays above 4.5:1 down to 0.55. <code>.light</code> makes it a
+  white scrim under dark text.
+</p>
+<peak-example>
+  <section class="peak-band peak-backdrop" style="background-image: url(assets/landscape.svg)">
+    <h3>Over a photo</h3>
+    <p>The scrim keeps this text readable on any image. <a href="#backdrop">A link</a>.</p>
+    <button>Button</button>
+  </section>
+  <section class="peak-band peak-backdrop light" style="background-image: url(assets/landscape.svg); --peak-backdrop-overlay: 0.75">
+    <h3>A light scrim</h3>
+    <p>Dark text over the image.</p>
+  </section>
+</peak-example>
+<p>
+  On a band the image runs to the viewport edges, like the band's color. That uses anchor
+  positioning, and needs no positioned element (<code>position: relative</code>) between the band
+  and the page; without anchor positioning the image fills the band's own box and the scrim's
+  color runs to the edges.
+</p>
+
+<h3 id="cover">Cover</h3>
+<p>
+  <code>.peak-cover</code> makes a section at least as tall as the screen, with its content
+  centered in it (<code>.align-start</code> or <code>.align-end</code> to move it): a first screen
+  with a backdrop and a hero. It uses the small viewport height, so it doesn't jump as a phone's
+  browser bars hide. <code>--peak-cover-offset</code> takes off the height of a sticky header.
+</p>
+<peak-example>
+  <section class="peak-band peak-backdrop peak-cover" style="background-image: url(assets/landscape.svg); --peak-cover-offset: 60svh">
+    <div class="peak-hero center"><h3>Centered in the cover</h3></div>
+  </section>
+</peak-example>
+<peak-code lang="html">
+  <section class="peak-band peak-backdrop peak-cover" style="background-image: url(hero.jpg)">
+    <div class="peak-hero center">…</div>
+  </section>
+</peak-code>
+
+<h3 id="seams">Seams</h3>
+<p>
+  <code>.peak-seam-slant</code>, <code>.peak-seam-curve</code> and <code>.peak-seam-wave</code>
+  shape a section's bottom edge, <code>--peak-seam-size</code> deep (3rem). The shape spans the
+  viewport, so a band keeps its full width, and the section gets that depth as extra padding so
+  nothing in it is cut.
+</p>
+<peak-example>
+  <section class="peak-band primary peak-seam-slant"><p>Slanted</p></section>
+  <section class="peak-band peak-seam-curve"><p>Curved</p></section>
+  <section class="peak-band primary peak-seam-wave" style="--peak-seam-size: 1.5rem"><p>Wavy</p></section>
+</peak-example>
+
 <h2>Hero</h2>
 <p>
   <code>.peak-hero</code>: generous space above and below, at most about two lines of h1 wide.
