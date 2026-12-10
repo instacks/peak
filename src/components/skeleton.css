@@ -1,0 +1,64 @@
+/*
+ * Skeleton (docs: site/pages/badges.html#skeletons): a placeholder in the shape of what is still
+ * loading, with a shimmer that doesn't move under reduced motion.
+ *   <div class="peak-skeleton" style="--peak-ratio: 16 / 9"></div>   an image or a card
+ *   <p class="peak-skeleton text" style="--peak-lines: 3"></p>       lines of text, the last shorter
+ *   <span class="peak-skeleton circle"></span>                       an avatar (--peak-avatar-size)
+ * Mark the region that is loading with aria-busy="true", and hide the placeholders from screen
+ * readers (aria-hidden="true"). Content inside a skeleton keeps its size but isn't shown.
+ */
+.peak-skeleton {
+  --_peak-skeleton-base: var(--peak-surface-sunken);
+  --_peak-skeleton-shine: light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.08));
+  display: block;
+  aspect-ratio: var(--peak-ratio, auto);
+  min-block-size: 1lh;
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  border-radius: var(--pico-border-radius);
+  background:
+    linear-gradient(90deg, transparent 25%, var(--_peak-skeleton-shine) 50%, transparent 75%) 0 0 / 200% 100% no-repeat,
+    var(--_peak-skeleton-base);
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.peak-skeleton > * {
+  visibility: hidden;
+}
+
+/* Lines of text: --peak-lines bars a line apart, the last at 60% */
+.peak-skeleton.text {
+  block-size: calc(var(--peak-lines, 3) * 1lh);
+  min-block-size: 0;
+  border-radius: 0;
+  mask:
+    repeating-linear-gradient(transparent 0 0.2lh, #000 0.2lh 0.8lh, transparent 0.8lh 1lh) 0 0 / 100% calc(100% - 1lh) no-repeat,
+    linear-gradient(transparent 0.2lh, #000 0.2lh 0.8lh, transparent 0.8lh) 0 100% / 60% 1lh no-repeat;
+}
+
+.peak-skeleton.circle {
+  display: inline-block;
+  inline-size: var(--peak-avatar-size, 2.5rem);
+  block-size: var(--peak-avatar-size, 2.5rem);
+  min-block-size: 0;
+  margin: 0;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .peak-skeleton {
+    animation: peak-skeleton 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes peak-skeleton {
+  from {
+    background-position: 150% 0, 0 0;
+  }
+
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}

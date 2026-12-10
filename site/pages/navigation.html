@@ -161,6 +161,28 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   </div>
 </peak-code>
 
+<h3 id="toc">Table of contents</h3>
+<p>
+  <code>.peak-toc</code> on a <code>&lt;nav&gt;</code> lists the sections of the page: nested
+  lists of links, small, every level open and indented. Mark the section in view with
+  <code>aria-current="true"</code> (a script that watches the headings sets it); a heading or
+  paragraph first labels the list.
+</p>
+<peak-example>
+  <nav class="peak-toc" aria-label="On this page" style="max-inline-size: 16rem">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#toc">Getting started</a>
+        <ul>
+          <li><a href="#toc" aria-current="true">Install</a></li>
+          <li><a href="#toc">Configure</a></li>
+        </ul>
+      </li>
+      <li><a href="#toc">Theming</a></li>
+    </ul>
+  </nav>
+</peak-example>
+
 <h2>Breadcrumb</h2>
 <p>Pico styles <code>nav[aria-label="breadcrumb"]</code>; <code>.site-breadcrumb</code> makes it smaller and adds space below.</p>
 <peak-example>

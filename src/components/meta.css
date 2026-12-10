@@ -1,0 +1,60 @@
+/*
+ * Meta line (docs: site/pages/typography.html#meta): an article's author, date and reading time,
+ * a product's details. Small muted items in a wrapping row, separated by a middle dot; an avatar
+ * first gets no dot after it, and <strong> (the author) is in the text color.
+ *   <p class="peak-meta"><span class="peak-avatar">…</span><strong>Ada</strong><time>12 Dec</time><span>4 min</span></p>
+ */
+.peak-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.5em;
+  color: var(--peak-muted);
+  font-size: 0.875em;
+}
+
+.peak-meta > :not(:first-child, .peak-avatar + *)::before {
+  content: "·";
+  content: "·" / "";
+  margin-inline-end: 0.5em;
+}
+
+.peak-meta > .peak-avatar {
+  --peak-avatar-size: 2em;
+}
+
+.peak-meta strong {
+  color: var(--peak-text);
+}
+
+/*
+ * Timeline: Blades' <dl class="timeline"> (or a <dl> in .has-timeline), each <dt> a point (a date)
+ * with a dot on the line and its <dd> the entry. The line runs through the dots' centers.
+ */
+:is(dl.timeline, .has-timeline > dl) {
+  --_peak-timeline-dot: 0.75rem;
+  --_peak-timeline-line: calc(var(--pico-border-width) * 2);
+}
+
+:is(dl.timeline, .has-timeline > dl) > dt {
+  position: relative;
+  padding-inline-start: calc(var(--_peak-timeline-dot) + 0.75rem);
+  font-weight: 600;
+}
+
+:is(dl.timeline, .has-timeline > dl) > dt::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(0.5lh - var(--_peak-timeline-dot) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--_peak-timeline-dot);
+  block-size: var(--_peak-timeline-dot);
+  border-radius: 50%;
+  background-color: var(--peak-primary-fill);
+}
+
+:is(dl.timeline, .has-timeline > dl) > dd {
+  margin-inline-start: calc((var(--_peak-timeline-dot) - var(--_peak-timeline-line)) / 2);
+  padding-inline-start: calc(var(--_peak-timeline-dot) / 2 + 0.75rem - var(--_peak-timeline-line) / 2);
+  border-inline-start: var(--_peak-timeline-line) solid var(--peak-border);
+}

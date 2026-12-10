@@ -53,6 +53,20 @@ description: Small labels for status and counts, interactive chips for tags and 
   </article>
 </peak-example>
 
+<h3 id="counters">Counters</h3>
+<p>
+  <code>.peak-counter</code> puts a number on the top end corner of a button, a link or an
+  <a href="icons.html">icon</a>: unread messages, items in a cart. Empty, it is a dot. Say what the
+  number counts for screen readers, in a visually hidden span.
+</p>
+<peak-example>
+  <div class="peak-cluster">
+    <button class="secondary outline">Inbox <span class="peak-counter">12<span class="peak-visually-hidden"> unread</span></span></button>
+    <a href="#counters">Updates <span class="peak-counter"><span class="peak-visually-hidden">new</span></span></a>
+    <span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3Cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3C/svg%3E&quot;); font-size: 1.5rem" role="img" aria-label="Notifications, 3 new"><span class="peak-counter" aria-hidden="true">3</span></span>
+  </div>
+</peak-example>
+
 <h2>Chips</h2>
 <p>
   <code>.peak-chip</code> is larger than a badge and meant to be interacted with. As a link, it's a
@@ -117,6 +131,39 @@ description: Small labels for status and counts, interactive chips for tags and 
     <span class="peak-avatar" role="img" aria-label="Alan Turing">AT</span>
     <span class="peak-avatar" role="img" aria-label="12 more">+12</span>
   </div>
+</peak-example>
+
+<h2 id="skeletons">Skeletons</h2>
+<p>
+  <code>.peak-skeleton</code> stands in for content that is still loading, in its shape, with a
+  shimmer that stays still under reduced motion: a box at <code>--peak-ratio</code> (an image, a
+  card), <code>.text</code> for <code>--peak-lines</code> lines of text (3, the last one shorter)
+  and <code>.circle</code> for an avatar (<code>--peak-avatar-size</code>). Mark the region that is
+  loading <code>aria-busy="true"</code> and the placeholders <code>aria-hidden="true"</code>.
+</p>
+<peak-example>
+  <article class="peak-card" aria-busy="true" style="max-inline-size: 22rem">
+    <div class="peak-skeleton" style="--peak-ratio: 16 / 9" aria-hidden="true"></div>
+    <p class="peak-meta" aria-hidden="true"><span class="peak-skeleton circle"></span><span class="peak-skeleton" style="inline-size: 8rem; margin: 0"></span></p>
+    <p class="peak-skeleton text" style="--peak-lines: 3" aria-hidden="true"></p>
+  </article>
+</peak-example>
+
+<h2 id="empty-state">Empty state</h2>
+<p>
+  When a list or a search has nothing to show, say so and offer the next step. No class of its own:
+  a centered <a href="layout.html#hero">hero</a> in a card, with an <a href="icons.html">icon</a>,
+  a heading, a line of text and a button.
+</p>
+<peak-example>
+  <article class="peak-card">
+    <div class="peak-hero center" style="padding-block: 2rem">
+      <span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E&quot;); font-size: 2.5rem; color: var(--peak-muted)" aria-hidden="true"></span>
+      <h3>No results</h3>
+      <p class="peak-text-muted">Nothing matches “pastel”. Try a shorter search or clear the filters.</p>
+      <div class="peak-cluster"><button class="secondary outline">Clear filters</button></div>
+    </div>
+  </article>
 </peak-example>
 
 <h2>Ratings</h2>

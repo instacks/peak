@@ -224,6 +224,26 @@
 }
 
 /*
+ * Truncate: one line, cut with an ellipsis (it needs a width: a block, or a flex item, which this
+ * lets shrink). Clamp: at most --peak-lines lines (3), the last one cut with an ellipsis.
+ * line-clamp still needs its -webkit- form and display: -webkit-box everywhere.
+ */
+.peak-truncate {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.peak-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--peak-lines, 3);
+  line-clamp: var(--peak-lines, 3);
+  overflow: hidden;
+}
+
+/*
  * Image fit: the image fills a box of a set shape, --peak-ratio (1 for a square, 16 / 9…), cropped
  * (.peak-fit-cover) or whole with space around it (.peak-fit-contain), centered either way. The
  * box's ratio can't come from the width and height attributes: once the image loads, the browser

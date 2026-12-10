@@ -193,3 +193,58 @@
 .peak-sidebar-nav li:not(:has([aria-current="page"])) > ul {
   display: none;
 }
+
+/*
+ * Table of contents: <nav class="peak-toc" aria-label="On this page"> with nested lists of links to
+ * the page's headings, small, every level open and indented. The current section (set by a
+ * script, aria-current="true" or "location") is marked as in the sidebar nav.
+ */
+.peak-toc {
+  display: block;
+  font-size: 0.875em;
+}
+
+.peak-toc ul {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peak-toc ul ul {
+  padding-inline-start: 0.75em;
+}
+
+.peak-toc li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.peak-toc a {
+  display: block;
+  margin: 0;
+  padding: 0.25em 0.75em;
+  border-inline-start: calc(var(--pico-border-width) * 2) solid var(--pico-muted-border-color);
+  border-radius: 0;
+  color: var(--pico-muted-color);
+  text-decoration: none;
+}
+
+.peak-toc a:hover {
+  color: var(--pico-color);
+}
+
+.peak-toc a:is([aria-current="true"], [aria-current="location"]) {
+  border-inline-start-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.peak-toc > :is(h2, h3, h4, h5, h6, p) {
+  margin-block: 0 0.5em;
+  color: var(--pico-h6-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

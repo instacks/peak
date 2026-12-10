@@ -100,3 +100,58 @@
   border-radius: 50%;
   background-color: currentcolor;
 }
+
+/*
+ * Counter (docs: site/pages/badges.html#counters): a number on the top end corner of a button, a
+ * link or an icon; empty, a dot. In the danger pair, ringed in the page background so it stands
+ * off the button.
+ *   <button>Inbox <span class="peak-counter">3<span class="peak-visually-hidden"> unread</span></span></button>
+ */
+:is(button, [role="button"], a, .peak-icon):has(> .peak-counter) {
+  position: relative;
+}
+
+.peak-counter {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  translate: 50% -50%;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 1.5em;
+  block-size: 1.5em;
+  padding-inline: 0.375em;
+  border-radius: 0.75em;
+  background-color: var(--peak-danger);
+  box-shadow: 0 0 0 0.125rem var(--pico-background-color);
+  color: var(--peak-on-danger);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.peak-counter:dir(rtl) {
+  translate: -50% -50%;
+}
+
+.peak-counter:empty {
+  min-inline-size: 0.75em;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  padding: 0;
+}
+
+/* On an icon, which is 1em: the corner of the glyph, a little further in */
+.peak-icon > .peak-counter {
+  translate: 60% -40%;
+}
+
+.peak-icon > .peak-counter:dir(rtl) {
+  translate: -60% -40%;
+}

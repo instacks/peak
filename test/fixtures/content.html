@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak text and loading states: clamp, skeletons, counters, meta, TOC, timeline</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p class="peak-truncate" id="truncate" style="inline-size: 12rem">A long line that will not fit in twelve rem of width at all</p>
+      <p class="peak-clamp" id="clamp" style="inline-size: 12rem; --peak-lines: 2">One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen</p>
+      <p id="unclamped" style="inline-size: 12rem">One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen</p>
+
+      <div aria-busy="true" id="loading">
+        <div class="peak-skeleton" id="sk-box" style="--peak-ratio: 16 / 9; inline-size: 320px" aria-hidden="true"></div>
+        <p class="peak-skeleton text" id="sk-text" style="--peak-lines: 3" aria-hidden="true"></p>
+        <span class="peak-skeleton circle" id="sk-circle" aria-hidden="true"></span>
+        <div class="peak-skeleton" id="sk-content" aria-hidden="true"><h3 id="sk-h">Hidden</h3></div>
+      </div>
+
+      <p class="peak-cluster">
+        <button id="btn">Inbox <span class="peak-counter" id="counter">12<span class="peak-visually-hidden"> unread</span></span></button>
+        <a href="#x" id="link">Alerts <span class="peak-counter" id="dot"></span></a>
+      </p>
+
+      <p class="peak-meta" id="meta">
+        <span class="peak-avatar" id="meta-avatar" role="img" aria-label="Ada Lovelace">AL</span>
+        <strong id="meta-name">Ada Lovelace</strong>
+        <time id="meta-date" datetime="2026-12-12">12 Dec 2026</time>
+        <span id="meta-time">4 min read</span>
+      </p>
+
+      <nav class="peak-toc" aria-label="On this page" id="toc">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#a" id="toc-a">Setup</a>
+            <ul><li><a href="#b" id="toc-b" aria-current="true">Install</a></li></ul>
+          </li>
+          <li><a href="#c" id="toc-c">Use</a></li>
+        </ul>
+      </nav>
+
+      <dl class="timeline" id="timeline">
+        <dt id="t-dt1">May 2026</dt>
+        <dd id="t-dd1">First entry</dd>
+        <dt id="t-dt2">June 2026</dt>
+        <dd id="t-dd2">Second entry, long enough to wrap onto more than a single line when the column is narrow.</dd>
+      </dl>
+    </main>
+  </body>
+</html>

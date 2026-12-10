@@ -61,6 +61,20 @@ description: A deliberately small set of single-purpose classes. They live in th
   <p class="peak-mt-0">The paragraph sits right below it.</p>
 </peak-example>
 
+<h2 id="truncate">Truncate and clamp</h2>
+<p>
+  <code>.peak-truncate</code> keeps text on one line and cuts it with an ellipsis: a file name, a
+  title in a narrow column. <code>.peak-clamp</code> shows at most <code>--peak-lines</code> lines
+  (3), the last one cut: teasers in a grid of cards, so they line up. The full text stays in the
+  page for screen readers and search.
+</p>
+<peak-example>
+  <div style="max-inline-size: 18rem">
+    <p class="peak-truncate">annual-report-2026-final-version-for-the-board.pdf</p>
+    <p class="peak-clamp" style="--peak-lines: 2">Peak is a CSS framework on Blades: a design system in custom properties, layout patterns, components and utilities, for pages built by hand or in a page builder.</p>
+  </div>
+</peak-example>
+
 <h2>Tabular numbers</h2>
 <p><code>.peak-tabular</code>: digits of equal width, for columns of numbers and counters.</p>
 <peak-example>

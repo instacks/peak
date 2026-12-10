@@ -118,6 +118,22 @@ description: A fluid base size, a modular heading scale, and a few text patterns
 </peak-example>
 <p>When printed, links in prose show their address after the text.</p>
 
+<h2 id="meta">Meta line</h2>
+<p>
+  <code>.peak-meta</code> is a row of small, muted details: an article's author, date and reading
+  time, a product's details. A middle dot separates the items (not read aloud); an
+  <a href="badges.html#avatars">avatar</a> first gets none, and a <code>&lt;strong&gt;</code>
+  (the author) is in the text color. It wraps on narrow screens.
+</p>
+<peak-example>
+  <p class="peak-meta">
+    <span class="peak-avatar" role="img" aria-label="Ada Lovelace">AL</span>
+    <strong>Ada Lovelace</strong>
+    <time datetime="2026-12-12">12 Dec 2026</time>
+    <span>4 min read</span>
+  </p>
+</peak-example>
+
 <h2>Heading anchors</h2>
 <p>
   A <code>.peak-anchor</code> link inside a heading appears on hover and keyboard focus (always on
