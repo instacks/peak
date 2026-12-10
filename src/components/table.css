@@ -18,3 +18,54 @@ tbody th[scope="rowgroup"] {
   font-size: 0.8em;
   overflow-wrap: anywhere;
 }
+
+/*
+ * Table wrapper: <div class="peak-table"><table>…</table></div>. It scrolls sideways when the
+ * table is wider than its column, and carries the options, so a table that can't take classes
+ * (written in Markdown) gets them too:
+ *   .compact        less padding in the cells
+ *   .striped        stripes, as Pico's table.striped
+ *   .numeric        every column after the first right-aligned (end) in equal-width digits
+ *   .sticky-header  the header row stays in view: the wrapper is then at most
+ *                   --peak-table-max-height (70vh) tall and scrolls inside, since a box that
+ *                   scrolls sideways also scrolls vertically and would hold a sticky header
+ * A single cell takes .peak-numeric.
+ */
+.peak-table {
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  overflow-x: auto;
+}
+
+.peak-table > table {
+  margin-block-end: 0;
+}
+
+.peak-table.compact :is(th, td) {
+  padding: calc(var(--pico-spacing) / 4) calc(var(--pico-spacing) / 2);
+}
+
+.peak-table.striped tbody tr:nth-child(odd) :is(th, td) {
+  background-color: var(--pico-table-row-stripped-background-color);
+}
+
+.peak-table.numeric tr > :not(:first-child),
+:is(th, td).peak-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* A group label spans the row: it stays at the start */
+.peak-table.numeric tbody th[scope="rowgroup"] {
+  text-align: start;
+}
+
+.peak-table.sticky-header {
+  max-block-size: var(--peak-table-max-height, 70vh);
+  overflow: auto;
+}
+
+.peak-table.sticky-header thead :is(th, td) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--peak-z-raised);
+}

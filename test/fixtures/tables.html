@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak menus with separators and labels; table options</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <span data-peak-anchor>
+        <button popovertarget="menu" id="menu-button">Actions</button>
+        <ul id="menu" popover>
+          <li class="peak-menu-label" id="label">Edit</li>
+          <li><a href="#x" id="item-1">Rename</a></li>
+          <li><a href="#x" id="item-2">Duplicate</a></li>
+          <li role="separator" id="sep"></li>
+          <li><a href="#x" id="item-3">Delete</a></li>
+        </ul>
+      </span>
+      <details class="dropdown" id="dropdown">
+        <summary>Dropdown</summary>
+        <ul>
+          <li><a href="#x" id="d-1">One</a></li>
+          <li role="separator" id="d-sep"></li>
+          <li class="peak-menu-label" id="d-label">More</li>
+          <li><a href="#x" id="d-2">Two</a></li>
+        </ul>
+      </details>
+
+      <div class="peak-table" id="plain"><table><thead><tr><th id="plain-th">Name</th><th>Count</th></tr></thead><tbody><tr><td id="plain-td">A</td><td id="plain-num">1</td></tr></tbody></table></div>
+      <div class="peak-table compact striped numeric" id="opts">
+        <table>
+          <thead><tr><th>Item</th><th id="opts-th2">Price</th></tr></thead>
+          <tbody>
+            <tr><td id="opts-td1">Apples</td><td id="opts-td2">1.50</td></tr>
+            <tr><td>Pears</td><td>12.25</td></tr>
+            <tr><th colspan="2" scope="rowgroup" id="opts-group">Other</th></tr>
+            <tr><td>Plums</td><td class="peak-numeric">3.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="peak-table" id="wide"><table><tbody><tr><td><span style="display: inline-block; inline-size: 3000px">A very wide cell</span></td></tr></tbody></table></div>
+      <div class="peak-table sticky-header" id="sticky" style="--peak-table-max-height: 200px">
+        <table>
+          <thead><tr><th id="sticky-th">Row</th><th>Value</th></tr></thead>
+          <tbody id="sticky-body"></tbody>
+        </table>
+      </div>
+      <p id="after">After</p>
+    </main>
+    <script>
+      for (let i = 1; i <= 40; i++) document.getElementById("sticky-body").insertAdjacentHTML("beforeend", `<tr><td>${i}</td><td>${i * 3}</td></tr>`);
+    </script>
+  </body>
+</html>

@@ -98,12 +98,12 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
 
 <h2>Tables</h2>
 <p>
-  Wrap a wide table in <code>.overflow-auto</code> so it scrolls on small screens.
-  <code>.striped</code> adds stripes. Peak adds group labels
+  Wrap a table in <code>.peak-table</code> so it scrolls sideways on small screens instead of
+  widening the page. <code>.striped</code> adds stripes. Peak adds group labels
   (<code>&lt;th scope="rowgroup"&gt;</code>) and smaller, wrapping code in cells.
 </p>
 <peak-example>
-  <div class="overflow-auto">
+  <div class="peak-table">
     <table class="striped">
       <thead>
         <tr><th scope="col">Stack</th><th scope="col">Version</th><th scope="col">Setting</th></tr>
@@ -118,6 +118,39 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
       <tfoot>
         <tr><td>3 stacks</td><td></td><td></td></tr>
       </tfoot>
+    </table>
+  </div>
+</peak-example>
+
+<h3 id="table-options">Table options</h3>
+<p>
+  The options go on the wrapper, so a table written in Markdown, which can't take classes, gets
+  them too:
+</p>
+<ul>
+  <li><code>.compact</code>: half the padding in the cells.</li>
+  <li><code>.striped</code>: stripes, as on the table.</li>
+  <li><code>.numeric</code>: every column after the first aligned to the end, in digits of equal width (a single cell: <code>.peak-numeric</code>).</li>
+  <li>
+    <code>.sticky-header</code>: the header row stays in view. The wrapper is then at most
+    <code>--peak-table-max-height</code> tall (70vh) and the table scrolls inside it: a box that
+    scrolls sideways can't let its header stick to the page.
+  </li>
+</ul>
+<peak-example>
+  <div class="peak-table compact striped numeric sticky-header" style="--peak-table-max-height: 14rem">
+    <table>
+      <thead><tr><th scope="col">Month</th><th scope="col">Visits</th><th scope="col">Orders</th><th scope="col">Revenue</th></tr></thead>
+      <tbody>
+        <tr><td>January</td><td>12,480</td><td>312</td><td>€ 9,860.00</td></tr>
+        <tr><td>February</td><td>11,925</td><td>298</td><td>€ 9,120.50</td></tr>
+        <tr><td>March</td><td>14,110</td><td>371</td><td>€ 11,744.25</td></tr>
+        <tr><td>April</td><td>13,402</td><td>340</td><td>€ 10,305.00</td></tr>
+        <tr><td>May</td><td>15,870</td><td>402</td><td>€ 12,911.75</td></tr>
+        <tr><td>June</td><td>16,204</td><td>419</td><td>€ 13,388.00</td></tr>
+        <tr><td>July</td><td>14,996</td><td>385</td><td>€ 12,040.10</td></tr>
+        <tr><td>August</td><td>13,051</td><td>333</td><td>€ 10,598.40</td></tr>
+      </tbody>
     </table>
   </div>
 </peak-example>
