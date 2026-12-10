@@ -144,6 +144,48 @@ description: A deliberately small set of single-purpose classes. They live in th
   stack they work through the class field too.
 </p>
 
+<h2 id="color-scheme">Show by color scheme</h2>
+<p>
+  <code>.peak-only-light</code> and <code>.peak-only-dark</code> show an element in one scheme only:
+  a logo, a screenshot or a diagram made for a light or a dark background. They follow whatever
+  sets the scheme: the system setting, the <a href="theming.html">light/dark switch</a>, and
+  <code>data-theme</code> on the page or around the element, so a dark band in a light page shows
+  the dark version (nested up to four deep). Printing shows the light version.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 2">
+    <div>
+      <span class="peak-badge peak-only-light">Light version</span>
+      <span class="peak-badge contrast peak-only-dark">Dark version</span>
+    </div>
+    <div class="peak-band" data-theme="dark" style="padding: 1rem">
+      <span class="peak-badge peak-only-light">Light version</span>
+      <span class="peak-badge contrast peak-only-dark">Dark version</span>
+    </div>
+  </div>
+</peak-example>
+<peak-code lang="html">
+  <img class="peak-only-light" src="logo.svg" alt="Peak">
+  <img class="peak-only-dark" src="logo-white.svg" alt="Peak">
+</peak-code>
+<p>
+  They read <code>data-theme</code>, the switch and the system setting, not
+  <code>color-scheme</code> itself: a scheme set only with CSS <code>color-scheme</code> isn't
+  followed.
+</p>
+
+<h2 id="print">Print</h2>
+<p>
+  <code>.peak-hide-print</code> leaves an element out when the page is printed;
+  <code>.peak-hide-screen</code> shows one only in print: a footer with the page's address, a
+  note that replaces an interactive map. Peak already leaves out the site's navigation and
+  sidebar when printing.
+</p>
+<peak-code lang="html">
+  <button class="peak-hide-print" onclick="print()">Print this page</button>
+  <p class="peak-hide-screen">Printed from example.com/prices</p>
+</peak-code>
+
 <h2>Scoping</h2>
 <ul>
   <li><code>.peak</code> and <code>.peak-ignore</code> choose where the <a href="scoped.html">scoped build</a> applies.</li>

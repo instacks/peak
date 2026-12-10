@@ -153,6 +153,77 @@
 }
 
 /*
+ * Shown in one color scheme only: a logo or a screenshot made for a light or a dark background.
+ * The scheme an element is in comes from the nearest data-theme (on the element or around it, up
+ * to four nested: a light page, a dark band, a light card in it, a dark badge in that), the page's light/dark select
+ * (site.css), or the system setting; printing is light (media.css). Firefox 128 has no style
+ * queries, so these follow the same inputs as Blades' color-scheme rules instead of the used
+ * scheme: a scheme set with color-scheme alone isn't seen. Written as conditions on the element
+ * itself (`:is(A *)` and `:not(A B *)`, which match against the whole document), so in the scoped
+ * build a data-theme on <html> outside the scope still counts. `not print and (…)` would negate
+ * the whole query, hence `screen and`.
+ */
+@media not print {
+  /* Dark: the nearest data-theme is dark */
+  .peak-only-light:is([data-theme="dark"], [data-theme="dark"] *):not([data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *),
+  .peak-only-light:is([data-theme="dark"] [data-theme="light"] [data-theme="dark"], [data-theme="dark"] [data-theme="light"] [data-theme="dark"] *):not([data-theme="dark"] [data-theme="light"] [data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] [data-theme="dark"] [data-theme="light"] *) {
+    display: none;
+  }
+
+  /* Dark: the page's select set to dark, and no light data-theme around */
+  :scope:has(select.peak-scheme option[value="dark"]:checked) .peak-only-light:not([data-theme="light"], [data-theme="light"] *) {
+    display: none;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  /* Dark: the system setting, unless a data-theme or the select says light */
+  .peak-only-light:not(
+      [data-theme="light"],
+      [data-theme="light"] *,
+      :scope:has(select.peak-scheme option[value="light"]:checked) *
+    ) {
+    display: none;
+  }
+}
+
+/* Light: the nearest data-theme is light */
+.peak-only-dark:is([data-theme="light"], [data-theme="light"] *):not([data-theme="light"] [data-theme="dark"], [data-theme="light"] [data-theme="dark"] *),
+.peak-only-dark:is([data-theme="light"] [data-theme="dark"] [data-theme="light"], [data-theme="light"] [data-theme="dark"] [data-theme="light"] *):not([data-theme="light"] [data-theme="dark"] [data-theme="light"] [data-theme="dark"], [data-theme="light"] [data-theme="dark"] [data-theme="light"] [data-theme="dark"] *) {
+  display: none;
+}
+
+/* Light: the page's select set to light, and no dark data-theme around */
+:scope:has(select.peak-scheme option[value="light"]:checked) .peak-only-dark:not([data-theme="dark"], [data-theme="dark"] *) {
+  display: none;
+}
+
+@media not (prefers-color-scheme: dark) {
+  /* Light: the system setting, unless a data-theme or the select says dark */
+  .peak-only-dark:not(
+      [data-theme="dark"],
+      [data-theme="dark"] *,
+      :scope:has(select.peak-scheme option[value="dark"]:checked) *
+    ) {
+    display: none;
+  }
+}
+
+/* Print, or screen only */
+@media print {
+  .peak-only-dark,
+  .peak-hide-print {
+    display: none;
+  }
+}
+
+@media not print {
+  .peak-hide-screen {
+    display: none;
+  }
+}
+
+/*
  * Image fit: the image fills a box of a set shape, --peak-ratio (1 for a square, 16 / 9…), cropped
  * (.peak-fit-cover) or whole with space around it (.peak-fit-contain), centered either way. The
  * box's ratio can't come from the width and height attributes: once the image loads, the browser

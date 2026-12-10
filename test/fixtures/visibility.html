@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak visibility: color scheme and print</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+    <style>
+      /* Shows the scheme an element is really in: light-dark() follows the used color-scheme */
+      .probe { color: light-dark(rgb(255, 0, 0), rgb(0, 0, 255)); }
+    </style>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <select class="peak-scheme" id="scheme" aria-label="Scheme">
+        <option value="">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <!-- Each context: a light-only and a dark-only element, and a probe for the real scheme -->
+      <div class="context" id="c-page"><span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i></div>
+      <section class="peak-band context" data-theme="dark" id="c-dark">
+        <span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i>
+        <div class="context" data-theme="light" id="c-dark-light">
+          <span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i>
+          <div class="context" data-theme="dark" id="c-dark-light-dark"><span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i></div>
+        </div>
+      </section>
+      <section class="peak-band context" data-theme="light" id="c-light">
+        <span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i>
+        <div class="context" data-theme="dark" id="c-light-dark">
+          <span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i>
+          <div class="context" data-theme="light" id="c-light-dark-light"><span class="peak-only-light">L</span><span class="peak-only-dark">D</span><i class="probe"></i></div>
+        </div>
+      </section>
+      <p class="peak-hide-print" id="hide-print">Not printed</p>
+      <p class="peak-hide-screen" id="hide-screen">Printed only</p>
+    </main>
+  </body>
+</html>
