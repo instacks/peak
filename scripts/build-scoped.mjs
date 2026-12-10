@@ -4,7 +4,9 @@
 //
 // Lightning CSS can't wrap imports in @scope, so this post-processes its bundle:
 //   - each `@layer name { … }` body is wrapped in @scope, except @keyframes, @property and
-//     @font-face, which are global and are kept outside the wrapper;
+//     @font-face, which are global and are kept outside the wrapper, and rules for an opt-in Peak
+//     class on <html> (`html.peak-smooth-scroll`): the document scrolls on <html>, which isn't in
+//     the scope when only parts of a page are .peak, and nothing but that class can match them;
 //   - src/inputs.css stays unscoped, so input defaults live on :root as in the global build;
 //   - the layer order statement, which Lightning CSS drops from bundles, is put back (taken from
 //     src/peak.css), and the order the layers first appear in is checked against it.
@@ -54,7 +56,13 @@ function statements(css) {
   return out.filter(Boolean);
 }
 
-const isGlobal = (s) => /^@(-webkit-)?(keyframes|property|font-face)\b/.test(s);
+// Every style rule in the statement (also inside @media) is for an opt-in class on <html>
+const isRootOptIn = (s) => {
+  const code = s.replace(/\/\*[\s\S]*?\*\//g, "");
+  const preludes = [...code.matchAll(/([^{};]+)\{/g)].map((m) => m[1].trim()).filter((p) => !p.startsWith("@"));
+  return preludes.length > 0 && preludes.every((p) => p.split(",").every((sel) => /^html\.peak-[a-z0-9-]+$/.test(sel.trim())));
+};
+const isGlobal = (s) => /^@(-webkit-)?(keyframes|property|font-face)\b/.test(s) || isRootOptIn(s);
 
 function scopeLayer(statement) {
   const open = statement.indexOf("{");

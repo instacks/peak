@@ -58,6 +58,44 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   <p>Below</p>
 </peak-example>
 
+<h3 id="dividers">Dividers</h3>
+<p>
+  <code>.peak-divider</code> on an <code>&lt;hr&gt;</code> takes modifiers: <code>.short</code>
+  (centered, or at <code>.start</code>/<code>.end</code>), <code>.thick</code>,
+  <code>.dashed</code>, <code>.dotted</code>, and a color: <code>.strong</code>,
+  <code>.primary</code>, <code>.secondary</code>, <code>.accent</code>, <code>.contrast</code>.
+  The knobs <code>--peak-divider-color</code>, <code>--peak-divider-thickness</code>,
+  <code>--peak-divider-style</code> and <code>--peak-divider-size</code> (the length) set any value.
+</p>
+<peak-example>
+  <hr class="peak-divider short">
+  <hr class="peak-divider short start thick primary">
+  <hr class="peak-divider dashed accent">
+  <hr class="peak-divider dotted strong" style="--peak-divider-size: 60%">
+</peak-example>
+<p>
+  On another element it draws a line on both sides of its text, for "or" between two forms or a
+  label between groups. <code>.start</code> or <code>.end</code> puts the text at that end. Give it
+  <code>role="separator"</code>.
+</p>
+<peak-example>
+  <div class="peak-divider" role="separator">or</div>
+  <div class="peak-divider start dashed" role="separator">Older posts</div>
+</peak-example>
+<p>
+  <code>.vertical</code> stands between the items of a row (a <a href="grids.html#cluster">cluster</a>
+  or any flex row) and is as tall as the row.
+</p>
+<peak-example>
+  <div class="peak-cluster">
+    <a href="#dividers">Docs</a>
+    <hr class="peak-divider vertical">
+    <a href="#dividers">Blog</a>
+    <hr class="peak-divider vertical">
+    <a href="#dividers">Support</a>
+  </div>
+</peak-example>
+
 <h2>Tables</h2>
 <p>
   Wrap a wide table in <code>.overflow-auto</code> so it scrolls on small screens.

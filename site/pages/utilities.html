@@ -82,6 +82,30 @@ description: A deliberately small set of single-purpose classes. They live in th
   </div>
 </peak-example>
 
+<h2 id="lift">Lift</h2>
+<p>
+  <code>.peak-lift</code> raises an element and gives it the large shadow when the pointer is over
+  it, or while something in it has keyboard focus: for cards and tiles that are links. With
+  reduced motion only the shadow changes; on touch screens nothing does.
+</p>
+<peak-example>
+  <div class="peak-grid">
+    <article class="peak-card peak-lift peak-mb-0"><a class="peak-card-link" href="#lift">A card that lifts</a></article>
+    <article class="peak-card peak-mb-0">One that doesn't</article>
+  </div>
+</peak-example>
+
+<h2 id="smooth-scrolling">Smooth scrolling</h2>
+<p>
+  <code>.peak-smooth-scroll</code> on <code>&lt;html&gt;</code> scrolls smoothly to the target of
+  an in-page link, and never when the visitor asks for reduced motion. It's off by default: a long
+  smooth scroll can be slower than a jump. In the scoped build it works with only parts of the page
+  in <code>.peak</code> too.
+</p>
+<peak-code lang="html">
+  <html lang="en" class="peak-smooth-scroll">
+</peak-code>
+
 <h2>Visually hidden</h2>
 <p>
   <code>.peak-visually-hidden</code> hides an element on screen but keeps it for screen readers: a

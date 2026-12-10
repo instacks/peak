@@ -16,6 +16,7 @@
 @import "./components/tabs.css" layer(peak.components);
 @import "./components/chip.css" layer(peak.components);
 @import "./components/callout.css" layer(peak.components);
+@import "./components/divider.css" layer(peak.components);
 @import "./components/pagination.css" layer(peak.components);
 @import "./components/dialog.css" layer(peak.components);
 @import "./components/slider.css" layer(peak.components);

@@ -279,3 +279,46 @@
 .peak-shadow-lg {
   box-shadow: var(--peak-shadow-lg);
 }
+
+/*
+ * Lift: rises and takes the large shadow on hover, or while something in it has keyboard focus.
+ * Hover only where there is a pointer that hovers (a tap would leave it lifted); without motion
+ * it doesn't move, the shadow still changes.
+ */
+.peak-lift {
+  transition:
+    transform var(--pico-transition),
+    box-shadow var(--pico-transition);
+}
+
+.peak-lift:has(:focus-visible) {
+  box-shadow: var(--peak-shadow-lg);
+}
+
+@media (hover: hover) {
+  .peak-lift:hover {
+    box-shadow: var(--peak-shadow-lg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .peak-lift:has(:focus-visible) {
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .peak-lift:hover {
+    transform: translateY(-0.25rem);
+  }
+}
+
+/*
+ * Smooth scrolling to anchors, opt-in on <html> and never with reduced motion. Kept unscoped in
+ * the scoped build (scripts/build-scoped.mjs): the page scrolls on <html>, outside any .peak part.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.peak-smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}
