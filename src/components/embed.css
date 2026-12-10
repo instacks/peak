@@ -1,0 +1,42 @@
+/*
+ * Embeds at a ratio (docs: site/pages/elements.html#embeds): a video, an iframe (a map, a player)
+ * or a wrapper around a pasted embed code, as wide as its column and --peak-ratio (16 / 9) tall.
+ *   <iframe class="peak-embed" src="…" title="…"></iframe>
+ *   <video class="peak-embed" controls poster="…">…</video>
+ *   <div class="peak-embed" style="--peak-ratio: 4 / 3"><iframe …></iframe></div>
+ * The width and height attributes that embed codes carry are overridden: the ratio decides. On
+ * <audio> it only makes the player as wide as its column.
+ */
+.peak-embed {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--peak-ratio, 16 / 9);
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background-color: var(--peak-surface-sunken);
+}
+
+.peak-embed > :is(iframe, video, embed, object, img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.peak-embed > :is(video, img) {
+  object-fit: cover;
+}
+
+audio.peak-embed {
+  aspect-ratio: auto;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* In a figure the caption spaces it, as an image's */
+figure > .peak-embed {
+  margin-block-end: 0;
+}
