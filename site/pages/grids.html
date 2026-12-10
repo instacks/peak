@@ -13,7 +13,8 @@ description: Layouts that adapt to the space they get, not to the viewport. None
 <ul>
   <li><code>--peak-gap</code>: the gap of grids, clusters, switchers, media objects and sidebar layouts.</li>
   <li><code>--peak-grid-min</code>: the narrowest column of a grid (an input, 15rem by default).</li>
-  <li><code>--peak-cols</code>: the most columns of <code>.peak-grid</code> (3).</li>
+  <li><code>--peak-cols</code>: the most columns of <code>.peak-grid</code> and <code>.peak-masonry</code> (3).</li>
+  <li><code>--peak-cols-md</code>, <code>--peak-cols-sm</code>: the exact columns of <code>.peak-grid</code> on tablets and phones (<a href="#columns-per-width">below</a>).</li>
   <li><code>--peak-sidebar-width</code>: the sidebar's width in <code>.peak-with-sidebar</code> (an input, 16rem).</li>
   <li><code>--peak-switch-at</code>: where <code>.peak-switcher</code> stacks (40rem).</li>
   <li><code>--peak-media-min</code>: the narrowest the text of <code>.peak-media</code> gets before it wraps below the image (16rem).</li>
@@ -70,6 +71,46 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   minimum the grid gets its extra columns before the spans switch on; with a larger one a span
   can add a column. <code>.peak-span-full</code> is always safe.
 </p>
+
+<h3 id="columns-per-width">Columns on tablets and phones</h3>
+<p>
+  <code>--peak-cols-md</code> sets the columns below 1024px (tablets), <code>--peak-cols-sm</code>
+  below 576px (phones). Each is an exact count: the minimum column width doesn't apply, so two
+  columns stay two on a phone. Unset, a width keeps the grid's own behavior, with the count of the
+  width above it as the maximum.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 4; --peak-cols-md: 2; --peak-cols-sm: 2">
+    <div class="docs-box">1</div>
+    <div class="docs-box">2</div>
+    <div class="docs-box">3</div>
+    <div class="docs-box">4</div>
+  </div>
+</peak-example>
+
+<h3 id="grid-alignment">Alignment and row spans</h3>
+<p>
+  Items in a row are as tall as the tallest, so cards line up. <code>.align-start</code>,
+  <code>.align-center</code> or <code>.align-end</code> on <code>.peak-grid</code> or
+  <code>.peak-grid-auto</code> keeps each at its own height instead. <code>.peak-row-span-2</code>
+  makes an item two rows tall once the grid has two columns.
+</p>
+<peak-example>
+  <div class="peak-grid align-center">
+    <div class="docs-box" style="block-size: 8rem">Tall</div>
+    <div class="docs-box">.align-center</div>
+    <div class="docs-box">Centered</div>
+  </div>
+</peak-example>
+<peak-example>
+  <div class="peak-grid">
+    <div class="docs-box peak-row-span-2">.peak-row-span-2</div>
+    <div class="docs-box">1</div>
+    <div class="docs-box">2</div>
+    <div class="docs-box">3</div>
+    <div class="docs-box">4</div>
+  </div>
+</peak-example>
 
 <h3>Blades' grid</h3>
 <p><code>.grid</code> from Blades: equal columns from 768px, stacked below.</p>
@@ -191,6 +232,40 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   </article>
 </peak-example>
 
+<h2 id="reversed-when-stacked">Reversed when stacked</h2>
+<p>
+  <code>.reverse-stacked</code> on <code>.peak-grid</code>, <code>.peak-cluster</code>,
+  <code>.peak-with-sidebar</code> or <code>.peak-media</code> puts the last item first once the
+  layout stacks: alternating image-and-text rows whose image should always come first on a phone,
+  or a sidebar that goes below the content. Side by side nothing changes. The flex layouts reverse
+  their wrapped lines; the grid reverses its last twelve items while it has one column (below
+  31rem, with the default minimum).
+</p>
+<peak-example>
+  <div class="peak-grid reverse-stacked" style="--peak-cols: 2">
+    <div class="docs-box">Text first on wide screens</div>
+    <div class="docs-box">Image first on phones</div>
+  </div>
+</peak-example>
+
+<h2 id="masonry">Masonry</h2>
+<p>
+  <code>.peak-masonry</code> packs items of different heights into columns, as many as fit up to
+  <code>--peak-cols</code>, none narrower than <code>--peak-grid-min</code>: for image walls and
+  quotes. Browsers with CSS grid lanes keep the items in reading order across the rows; elsewhere
+  it falls back to CSS columns, where they run down each column in turn.
+</p>
+<peak-example>
+  <div class="peak-masonry">
+    <div class="docs-box" style="block-size: 6rem">1</div>
+    <div class="docs-box" style="block-size: 9rem">2</div>
+    <div class="docs-box" style="block-size: 4rem">3</div>
+    <div class="docs-box" style="block-size: 7rem">4</div>
+    <div class="docs-box" style="block-size: 5rem">5</div>
+    <div class="docs-box" style="block-size: 8rem">6</div>
+  </div>
+</peak-example>
+
 <h2>Switcher</h2>
 <p>
   <code>.peak-switcher</code> puts its items in one row while it is at least
@@ -213,6 +288,7 @@ description: Layouts that adapt to the space they get, not to the viewport. None
     <tbody>
       <tr><td><code>.peak-grid-auto</code></td><td>Cards and tiles of equal importance, any number</td></tr>
       <tr><td><code>.peak-grid</code></td><td>A fixed maximum of columns, items that span</td></tr>
+      <tr><td><code>.peak-masonry</code></td><td>Items of different heights packed without gaps: image walls, quotes</td></tr>
       <tr><td><code>.peak-cluster</code></td><td>Inline things of different widths: buttons, tags, logos</td></tr>
       <tr><td><code>.peak-switcher</code></td><td>A few equal blocks that should line up or stack, together</td></tr>
       <tr><td><code>.peak-with-sidebar</code></td><td>Navigation, filters or a table of contents next to content</td></tr>

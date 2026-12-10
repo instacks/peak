@@ -185,22 +185,40 @@
 /*
  * Column grid: at most --peak-cols equal columns (default 3), none narrower than --peak-grid-min.
  * With less room it drops to fewer columns by itself (auto-fill), so it needs no breakpoint.
+ * --peak-cols-md (tablets, below 1024px) and --peak-cols-sm (phones, below 576px) set an exact
+ * count instead, ignoring the minimum; unset, the width below keeps the count of the one above it
+ * as its maximum. A knob can't be tested for being set, so 0 stands for unset:
+ * min(1, n) is 1 for a count and 0 for none.
  */
 .peak-grid {
   --_peak-gap: var(--peak-gap, var(--pico-grid-column-gap));
+  --_peak-cols: var(--peak-cols, 3);
+  --_peak-track-min: var(--peak-grid-min);
   display: grid;
   grid-template-columns: repeat(
     auto-fill,
     minmax(
-      min(
-        100%,
-        max(var(--peak-grid-min), (100% - (var(--peak-cols, 3) - 1) * var(--_peak-gap)) / var(--peak-cols, 3))
-      ),
+      min(100%, max(var(--_peak-track-min), (100% - (var(--_peak-cols) - 1) * var(--_peak-gap)) / var(--_peak-cols))),
       1fr
     )
   );
   gap: var(--peak-gap, var(--pico-grid-row-gap)) var(--_peak-gap);
   container: peak-grid / inline-size;
+}
+
+@media (width < 1024px) {
+  .peak-grid {
+    --_peak-cols-md: calc(var(--peak-cols-md, 0) + var(--peak-cols, 3) * (1 - min(1, var(--peak-cols-md, 0))));
+    --_peak-cols: var(--_peak-cols-md);
+    --_peak-track-min: calc(var(--peak-grid-min) * (1 - min(1, var(--peak-cols-md, 0))));
+  }
+}
+
+@media (width < 576px) {
+  .peak-grid {
+    --_peak-cols: calc(var(--peak-cols-sm, 0) + var(--_peak-cols-md) * (1 - min(1, var(--peak-cols-sm, 0))));
+    --_peak-track-min: calc(var(--peak-grid-min) * (1 - min(1, var(--peak-cols-sm, 0))));
+  }
 }
 
 .peak-grid > * {
@@ -215,11 +233,16 @@
 /*
  * A container query can't change the grid's own columns, only its items, so spans switch on at the
  * width where the grid has that many columns with the default 15rem minimum (a larger minimum
- * can make a span add a column). .peak-span-full is always safe.
+ * can make a span add a column). .peak-span-full is always safe. Row spans need two columns to
+ * mean anything, so they switch on with span-2.
  */
 @container peak-grid (width >= 31rem) {
   .peak-span-2 {
     grid-column: span 2;
+  }
+
+  .peak-row-span-2 {
+    grid-row: span 2;
   }
 }
 
@@ -227,6 +250,85 @@
   .peak-span-3 {
     grid-column: span 3;
   }
+}
+
+/* Item alignment in a grid's rows (stretched by default, so cards in a row are as tall) */
+:is(.peak-grid, .peak-grid-auto).align-start {
+  align-items: start;
+}
+
+:is(.peak-grid, .peak-grid-auto).align-center {
+  align-items: center;
+}
+
+:is(.peak-grid, .peak-grid-auto).align-end {
+  align-items: end;
+}
+
+/*
+ * Reversed when stacked (.reverse-stacked): the last item first once the layout is one column, for
+ * an image-and-text pair whose image comes second on wide screens. The flex layouts wrap their
+ * lines bottom-up, which reverses them only once they wrap; beside each other nothing changes
+ * (align-items uses start/end, which wrap-reverse doesn't flip). The grid has no reversed flow, so
+ * its items are ordered from the end, the last twelve of them, in one column at the default
+ * minimum (below 31rem).
+ */
+:is(.peak-cluster, .peak-media, .peak-with-sidebar).reverse-stacked {
+  flex-wrap: wrap-reverse;
+}
+
+@container peak-grid (width < 31rem) {
+  .peak-grid.reverse-stacked > * {
+    order: 13;
+  }
+
+  .peak-grid.reverse-stacked > :nth-last-child(1) { order: 1; }
+  .peak-grid.reverse-stacked > :nth-last-child(2) { order: 2; }
+  .peak-grid.reverse-stacked > :nth-last-child(3) { order: 3; }
+  .peak-grid.reverse-stacked > :nth-last-child(4) { order: 4; }
+  .peak-grid.reverse-stacked > :nth-last-child(5) { order: 5; }
+  .peak-grid.reverse-stacked > :nth-last-child(6) { order: 6; }
+  .peak-grid.reverse-stacked > :nth-last-child(7) { order: 7; }
+  .peak-grid.reverse-stacked > :nth-last-child(8) { order: 8; }
+  .peak-grid.reverse-stacked > :nth-last-child(9) { order: 9; }
+  .peak-grid.reverse-stacked > :nth-last-child(10) { order: 10; }
+  .peak-grid.reverse-stacked > :nth-last-child(11) { order: 11; }
+  .peak-grid.reverse-stacked > :nth-last-child(12) { order: 12; }
+}
+
+/*
+ * Masonry: items of any height packed into columns, as many as fit up to --peak-cols, none
+ * narrower than --peak-grid-min. CSS columns where grid-lanes isn't supported: the items then run
+ * down each column in turn instead of across the rows.
+ */
+.peak-masonry {
+  --_peak-gap: var(--peak-gap, var(--pico-grid-column-gap));
+  columns: var(--peak-grid-min) var(--peak-cols, 3);
+  column-gap: var(--_peak-gap);
+}
+
+.peak-masonry > * {
+  break-inside: avoid;
+  margin-block: 0 var(--peak-gap, var(--pico-grid-row-gap));
+}
+
+@supports (display: grid-lanes) {
+  .peak-masonry {
+    display: grid-lanes;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, max(var(--peak-grid-min), (100% - (var(--peak-cols, 3) - 1) * var(--_peak-gap)) / var(--peak-cols, 3))), 1fr)
+    );
+    gap: var(--peak-gap, var(--pico-grid-row-gap)) var(--_peak-gap);
+  }
+
+  .peak-masonry > * {
+    margin-block: 0;
+  }
+}
+
+:where(.peak-masonry):where(:not(:last-child)) {
+  margin-block-end: var(--pico-block-spacing-vertical);
 }
 
 /*

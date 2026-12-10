@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak grids: columns per width, alignment, row spans, reversed, masonry</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+    <style>
+      .tall { block-size: 12rem; }
+      .box { background: #ddd; min-block-size: 2rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <div class="peak-grid" id="g-default"><div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div></div>
+      <div class="peak-grid" id="g-md" style="--peak-cols: 3; --peak-cols-md: 2"><div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div></div>
+      <div class="peak-grid" id="g-sm" style="--peak-cols: 3; --peak-cols-md: 3; --peak-cols-sm: 2"><div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div></div>
+      <div class="peak-grid" id="g-sm-only" style="--peak-cols: 3; --peak-cols-sm: 2"><div class="box">1</div><div class="box">2</div><div class="box">3</div><div class="box">4</div></div>
+
+      <div class="peak-grid align-center" id="g-align"><div class="box tall">Tall</div><div class="box" id="g-align-item">Short</div></div>
+      <div class="peak-grid align-end" id="g-align-end"><div class="box tall">Tall</div><div class="box" id="g-align-end-item">Short</div></div>
+      <div class="peak-grid" id="g-stretch"><div class="box tall">Tall</div><div class="box" id="g-stretch-item">Short</div></div>
+
+      <div class="peak-grid" id="g-rows">
+        <div class="box peak-row-span-2" id="row-span">Spans two rows</div>
+        <div class="box tall" id="row-a">A</div>
+        <div class="box tall" id="row-b">B</div>
+        <div class="box" id="row-c">C</div>
+      </div>
+
+      <div class="peak-grid reverse-stacked" id="g-reverse"><div class="box" id="rev-1">1</div><div class="box" id="rev-2">2</div><div class="box" id="rev-3">3</div></div>
+      <div class="peak-cluster reverse-stacked" id="c-reverse"><button id="crev-1">Cancel</button><button id="crev-2" style="min-inline-size: 85%">A long confirmation button</button></div>
+      <div class="peak-media reverse-stacked" id="m-reverse"><img id="mrev-img" alt="" width="200" height="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'/%3E" /><div id="mrev-text"><p>Text beside the image, below it when narrow.</p></div></div>
+      <div class="peak-with-sidebar reverse-stacked" id="s-reverse"><aside id="srev-aside">Aside</aside><div id="srev-main">Content</div></div>
+
+      <div class="peak-masonry" id="masonry">
+        <div class="box" style="block-size: 6rem" id="mas-1">1</div>
+        <div class="box" style="block-size: 10rem" id="mas-2">2</div>
+        <div class="box" style="block-size: 4rem" id="mas-3">3</div>
+        <div class="box" style="block-size: 8rem" id="mas-4">4</div>
+        <div class="box" style="block-size: 5rem" id="mas-5">5</div>
+        <div class="box" style="block-size: 7rem" id="mas-6">6</div>
+      </div>
+      <p id="after">After</p>
+    </main>
+  </body>
+</html>
