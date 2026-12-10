@@ -191,3 +191,20 @@
 .peak-tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Shadows, on the scale in tokens.css */
+.peak-shadow-none {
+  box-shadow: none;
+}
+
+.peak-shadow-sm {
+  box-shadow: var(--peak-shadow-sm);
+}
+
+.peak-shadow-md {
+  box-shadow: var(--peak-shadow-md);
+}
+
+.peak-shadow-lg {
+  box-shadow: var(--peak-shadow-lg);
+}

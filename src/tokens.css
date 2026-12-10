@@ -95,11 +95,38 @@
     oklch(from var(--_peak-neutral) 0.82 var(--peak-neutral-chroma) h),
     oklch(from var(--_peak-neutral-dark) 0.36 var(--peak-neutral-chroma) h)
   );
-  --peak-shadow: 0 0.5rem 2.5rem
+  /*
+   * Shadow scale: sm for controls and small raised parts, md (--peak-shadow, cards and dropdowns),
+   * lg for overlays. Tinted with the neutral hue; --peak-shadow-strength scales every alpha.
+   */
+  --peak-shadow-sm: 0 0.125rem 0.5rem
     light-dark(
-      oklch(from var(--_peak-neutral) 0.6 calc(var(--peak-neutral-chroma) * 4) h / 0.2),
-      oklch(from var(--_peak-neutral-dark) 0.08 var(--peak-neutral-chroma) h / 0.2)
+      oklch(from var(--_peak-neutral) 0.6 calc(var(--peak-neutral-chroma) * 4) h / calc(0.16 * var(--peak-shadow-strength))),
+      oklch(from var(--_peak-neutral-dark) 0.08 var(--peak-neutral-chroma) h / calc(0.3 * var(--peak-shadow-strength)))
     );
+  --peak-shadow-md: 0 0.5rem 2.5rem
+    light-dark(
+      oklch(from var(--_peak-neutral) 0.6 calc(var(--peak-neutral-chroma) * 4) h / calc(0.2 * var(--peak-shadow-strength))),
+      oklch(from var(--_peak-neutral-dark) 0.08 var(--peak-neutral-chroma) h / calc(0.2 * var(--peak-shadow-strength)))
+    );
+  --peak-shadow-lg: 0 1.25rem 4rem
+    light-dark(
+      oklch(from var(--_peak-neutral) 0.6 calc(var(--peak-neutral-chroma) * 4) h / calc(0.28 * var(--peak-shadow-strength))),
+      oklch(from var(--_peak-neutral-dark) 0.08 var(--peak-neutral-chroma) h / calc(0.4 * var(--peak-shadow-strength)))
+    );
+  --peak-shadow: var(--peak-shadow-md);
+
+  /*
+   * Stacking order. Values Blades already uses (dropdowns and tooltips 99, dialogs 999) are kept;
+   * modal dialogs, popover menus and toasts sit in the top layer, above all of these.
+   */
+  --peak-z-raised: 1;
+  --peak-z-sticky: 10;
+  --peak-z-dropdown: 99;
+  --peak-z-skip-link: 100;
+  --peak-z-drawer: 900;
+  --peak-z-dialog: 999;
+  --peak-z-toast: 1000;
 
   /*
    * Gamut shift, for the light scheme. Saturated greens and cyans are outside sRGB at L 0.54 and

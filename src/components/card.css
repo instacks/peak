@@ -148,7 +148,7 @@ article.peak-prose > footer {
 :is(article:not(.peak-prose), .peak-card):has(.peak-card-link)
   :is(a, button, input, select, textarea, summary, label):not(.peak-card-link) {
   position: relative;
-  z-index: 1;
+  z-index: var(--peak-z-raised);
 }
 
 :is(article:not(.peak-prose), .peak-card):has(.peak-card-link):hover {

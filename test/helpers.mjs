@@ -113,3 +113,22 @@ export async function pixel(page, x, y) {
   }
   return [...inflateSync(Buffer.concat(idat)).subarray(1, 1 + channels)].slice(0, 3);
 }
+
+// Opens a fixture in one of the two builds: the scoped build swaps the stylesheet and puts the
+// scope class on <html>, as a page that uses Peak everywhere would.
+export async function openFixture(browser, fixture, file, { width = 1280, height = 900, reducedMotion = "no-preference", colorScheme = "light", media } = {}) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion, colorScheme });
+  page.setDefaultTimeout(5000);
+  if (media) await page.emulateMedia({ media });
+  await page.goto(fixtureUrl(fixture));
+  await page.evaluate(async (file) => {
+    if (file.includes("scoped")) document.documentElement.classList.add("peak");
+    const link = document.querySelector("link[rel=stylesheet]");
+    if (link.getAttribute("href").endsWith(file)) return;
+    await new Promise((resolve) => {
+      link.onload = resolve;
+      link.href = `../../dist/${file}`;
+    });
+  }, file);
+  return page;
+}

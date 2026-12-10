@@ -67,6 +67,21 @@ description: A deliberately small set of single-purpose classes. They live in th
   <p class="peak-tabular">€ 1,111.11<br>€ 8,888.88</p>
 </peak-example>
 
+<h2 id="shadows">Shadows</h2>
+<p>
+  <code>.peak-shadow-sm</code>, <code>.peak-shadow-md</code> and <code>.peak-shadow-lg</code> give
+  an element a shadow from the <a href="tokens.html#shadows">shadow scale</a>;
+  <code>.peak-shadow-none</code> removes one, a card's for example.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 4">
+    <article class="peak-card peak-shadow-none peak-mb-0">None</article>
+    <article class="peak-card peak-shadow-sm peak-mb-0">Small</article>
+    <article class="peak-card peak-shadow-md peak-mb-0">Medium</article>
+    <article class="peak-card peak-shadow-lg peak-mb-0">Large</article>
+  </div>
+</peak-example>
+
 <h2>Visually hidden</h2>
 <p>
   <code>.peak-visually-hidden</code> hides an element on screen but keeps it for screen readers: a

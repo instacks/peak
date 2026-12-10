@@ -33,7 +33,7 @@ description: Every input you can set, with its default and tested range, and the
       <tr><td><code>--peak-card-bg</code></td><td>Card background (the surface)</td></tr>
       <tr><td><code>--peak-border</code>, <code>--peak-border-strong</code></td><td>Rules and outlines; the strong one for controls</td></tr>
       <tr><td><code>--peak-text</code>, <code>--peak-heading</code>, <code>--peak-muted</code></td><td>Body text, headings, captions and hints</td></tr>
-      <tr><td><code>--peak-shadow</code></td><td>Shadow of cards, menus and dialogs</td></tr>
+      <tr><td><code>--peak-shadow</code></td><td>Shadow of cards, menus and dialogs (the <code>md</code> shadow below)</td></tr>
     </tbody>
   </table>
 </div>
@@ -96,6 +96,43 @@ description: Every input you can set, with its default and tested range, and the
       <tr><td><code>--peak-space-xl</code></td><td>× 3</td><td><span class="docs-swatch" style="inline-size: var(--peak-space-xl); block-size: 0.75rem; background: var(--peak-primary)"></span></td></tr>
       <tr><td><code>--peak-space-2xl</code></td><td>× 4</td><td><span class="docs-swatch" style="inline-size: var(--peak-space-2xl); block-size: 0.75rem; background: var(--peak-primary)"></span></td></tr>
       <tr><td><code>--peak-space-3xl</code></td><td>× 6</td><td><span class="docs-swatch" style="inline-size: var(--peak-space-3xl); block-size: 0.75rem; background: var(--peak-primary)"></span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="shadows">Shadows</h3>
+<p>
+  Three sizes, tinted with the neutral hue: <code>--peak-shadow-sm</code> for small raised parts,
+  <code>--peak-shadow-md</code> (also <code>--peak-shadow</code>) for cards and menus, and
+  <code>--peak-shadow-lg</code> for overlays. The input <code>--peak-shadow-strength</code>
+  multiplies the opacity of all of them: <code>0</code> turns shadows off, <code>2</code> doubles
+  them. On an element, use the <a href="utilities.html#shadows">shadow utilities</a>.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 3">
+    <div class="peak-shadow-sm" style="padding: 1rem; border-radius: var(--peak-radius)">--peak-shadow-sm</div>
+    <div class="peak-shadow-md" style="padding: 1rem; border-radius: var(--peak-radius)">--peak-shadow-md</div>
+    <div class="peak-shadow-lg" style="padding: 1rem; border-radius: var(--peak-radius)">--peak-shadow-lg</div>
+  </div>
+</peak-example>
+
+<h3 id="stacking">Stacking</h3>
+<p>
+  The <code>z-index</code> of everything Peak positions above the page, lowest first. Use them for
+  your own positioned elements so they fall in line, or move a layer by setting the token. Modal
+  dialogs, popover menus and toasts open in the browser's top layer, above all of them.
+</p>
+<div class="overflow-auto docs-table">
+  <table class="striped">
+    <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used by</th></tr></thead>
+    <tbody>
+      <tr><td><code>--peak-z-raised</code></td><td><code>1</code></td><td>Parts raised inside a component: slider arrows, the card link's hit area, the open tab</td></tr>
+      <tr><td><code>--peak-z-sticky</code></td><td><code>10</code></td><td><code>.nav-sticky</code>, sticky headers</td></tr>
+      <tr><td><code>--peak-z-dropdown</code></td><td><code>99</code></td><td>Dropdown menus and tooltips</td></tr>
+      <tr><td><code>--peak-z-skip-link</code></td><td><code>100</code></td><td><code>.peak-skip-link</code></td></tr>
+      <tr><td><code>--peak-z-drawer</code></td><td><code>900</code></td><td>Navigation drawers that aren't dialogs</td></tr>
+      <tr><td><code>--peak-z-dialog</code></td><td><code>999</code></td><td>A non-modal <code>&lt;dialog&gt;</code></td></tr>
+      <tr><td><code>--peak-z-toast</code></td><td><code>1000</code></td><td>Notifications that aren't popovers</td></tr>
     </tbody>
   </table>
 </div>

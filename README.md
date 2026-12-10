@@ -134,6 +134,7 @@ the contrast guarantee:
 | `--peak-radius` | `0.375rem` | 0–1.5rem | Corner radius |
 | `--peak-border-width` | `0.0625rem` | 0–0.25rem | Border width |
 | `--peak-outline-width` | `0.125rem` | 0.0625–0.25rem | Focus ring width |
+| `--peak-shadow-strength` | `1` | 0–2 | Shadow strength. Multiplies the opacity of every shadow; 0 turns them off |
 | `--peak-container-sm` | `510px` | 360–544px | Content width ≥ 576px. `.container` width from the 576px breakpoint |
 | `--peak-container-md` | `700px` | 480–736px | Content width ≥ 768px |
 | `--peak-container-lg` | `950px` | 640–992px | Content width ≥ 1024px |

@@ -18,3 +18,42 @@ meter {
 :is([role="group"], [role="search"]):has(> :is(input, select, textarea)) > :is(button, [role="button"]) {
   flex-shrink: 0;
 }
+
+/*
+ * States, ARIA first (docs: site/pages/forms.html#states). Blades dims [disabled] buttons but only
+ * changes the cursor for aria-disabled, which keeps a control focusable and announced (a link
+ * can't take `disabled` at all). Both look the same; a link also stops taking clicks, but it still
+ * follows its href from the keyboard, so remove the href too.
+ */
+:where(button, [type="submit"], [type="reset"], [type="button"], [role="button"])[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+a[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+/*
+ * A toggle button (aria-pressed="true") gets the look of Blades' aria-current, the hover fill, and
+ * an inset edge, so it reads as pressed without hovering; an outline toggle is tinted as well.
+ */
+:is(button, [type="button"], [role="button"])[aria-pressed="true"] {
+  --pico-background-color: var(--pico-primary-hover-background);
+  --pico-border-color: var(--pico-primary-hover-border);
+  box-shadow: inset 0 0.125rem 0.25rem oklch(0 0 0 / 0.2), var(--pico-box-shadow);
+}
+
+:is(button, [type="button"], [role="button"]).secondary[aria-pressed="true"] {
+  --pico-background-color: var(--pico-secondary-hover-background);
+  --pico-border-color: var(--pico-secondary-hover-border);
+}
+
+:is(button, [type="button"], [role="button"]).contrast[aria-pressed="true"] {
+  --pico-background-color: var(--pico-contrast-hover-background);
+  --pico-border-color: var(--pico-contrast-hover-border);
+}
+
+:is(button, [type="button"], [role="button"]).outline[aria-pressed="true"] {
+  --pico-background-color: color-mix(in oklab, currentColor 12%, transparent);
+  --pico-border-color: currentColor;
+}

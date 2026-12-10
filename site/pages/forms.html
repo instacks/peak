@@ -25,6 +25,40 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   </div>
 </peak-example>
 
+<h3 id="states">States</h3>
+<p>
+  Peak styles the ARIA states, so the markup that tells assistive technology about a state is also
+  what draws it:
+</p>
+<ul>
+  <li>
+    <code>aria-disabled="true"</code> looks like <code>disabled</code>, but the control stays
+    focusable and is announced as unavailable. Use it on links, which can't be
+    <code>disabled</code>: they stop taking clicks (remove the <code>href</code> as well, for the
+    keyboard).
+  </li>
+  <li><code>aria-pressed="true"</code> marks a toggle button as on: the hover fill and an inset edge.</li>
+  <li><code>aria-busy="true"</code> shows a spinner in a button or link (from Blades).</li>
+  <li>
+    <code>aria-current</code> marks the current item: the hovered look on a button, the link color
+    in a menu or the <a href="navigation.html#pagination">pagination</a>.
+  </li>
+</ul>
+<p>
+  Every control shows a focus ring of <code>--peak-outline-width</code> when it is reached with the
+  keyboard, in the focus color of its role.
+</p>
+<peak-example>
+  <div class="peak-cluster">
+    <button aria-disabled="true">ARIA disabled</button>
+    <a role="button" class="secondary" aria-disabled="true">Disabled link</a>
+    <button class="secondary outline" aria-pressed="false">Bold</button>
+    <button class="secondary outline" aria-pressed="true">Italic</button>
+    <button aria-pressed="true">On</button>
+    <button aria-busy="true">Saving</button>
+  </div>
+</peak-example>
+
 <h3>Groups</h3>
 <p><code>role="group"</code> joins buttons (or an input and a button) into one control.</p>
 <peak-example>

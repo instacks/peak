@@ -58,7 +58,7 @@
 
   .peak-tabs > details > summary {
     position: relative;
-    z-index: 1;
+    z-index: var(--peak-z-raised);
     grid-row: 1;
     margin: 0 0 calc(var(--pico-border-width) * -1);
     padding: calc(var(--pico-spacing) * 0.5) var(--pico-spacing);

@@ -35,7 +35,7 @@
 .nav-sticky {
   position: sticky;
   inset-block-start: 0;
-  z-index: 10;
+  z-index: var(--peak-z-sticky);
   background-color: var(--pico-background-color);
 }
 
@@ -120,7 +120,7 @@
   position: absolute;
   inset-block-start: 0.5rem;
   inset-inline-start: 0.5rem;
-  z-index: 100;
+  z-index: var(--peak-z-skip-link);
   padding: 0.5rem 1rem;
   border-radius: var(--pico-border-radius);
   background-color: var(--peak-primary-fill);

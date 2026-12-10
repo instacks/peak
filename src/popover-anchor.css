@@ -15,6 +15,13 @@
  * [data-peak-anchor], and [data-tooltip] is only touched where anchor-scope is supported.
  */
 
+/* Blades' own layers, on the stacking tokens (tokens.css): a theme can move them together */
+details.dropdown > summary + ul,
+[data-tooltip]::before,
+[data-tooltip]::after {
+  z-index: var(--peak-z-dropdown);
+}
+
 /* -------------------------------------------------------------------------------------------------
  * Generic popovers (§2.5): `<div popover>` gets no Blades styling. Themed as a raised surface and
  * left centered, as the UA places it; opt in to anchoring with [data-peak-anchor] (below).

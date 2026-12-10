@@ -5,6 +5,11 @@
  * Selectors are a step more specific than starting-style.css's `dialog > article`, which comes
  * later in this layer.
  */
+/* A non-modal dialog stays in the page; a modal one is in the top layer, above every z-index */
+dialog {
+  z-index: var(--peak-z-dialog);
+}
+
 dialog.peak-wide > article {
   max-inline-size: min(64rem, 100%);
 }

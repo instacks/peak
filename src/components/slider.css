@@ -144,7 +144,7 @@
 .peak-slider > :is(.peak-slider-prev, .peak-slider-next, .peak-slider-play) {
   --_peak-slider-icon: none;
   position: absolute;
-  z-index: 1;
+  z-index: var(--peak-z-raised);
   display: grid;
   place-items: center;
   inline-size: 2.75rem;
@@ -211,7 +211,7 @@
  */
 .peak-slider > .peak-slider-dots {
   position: absolute;
-  z-index: 1;
+  z-index: var(--peak-z-raised);
   inset-block-end: var(--peak-space-2xs);
   inset-inline-start: 50%;
   display: flex;
@@ -304,7 +304,7 @@
 
   .peak-slider-track::scroll-button(*) {
     position: absolute;
-    z-index: 1;
+    z-index: var(--peak-z-raised);
     inset-block-start: 50%;
     inline-size: 2.75rem;
     block-size: 2.75rem;
@@ -368,7 +368,7 @@
 
   .peak-slider-track::scroll-marker-group {
     position: absolute;
-    z-index: 1;
+    z-index: var(--peak-z-raised);
     inset-block-end: var(--peak-space-2xs);
     inset-inline-start: 50%;
     display: flex;
@@ -475,7 +475,7 @@ dialog.peak-lightbox > .peak-slider > .peak-slider-track > * {
 
 dialog.peak-lightbox > :is(button, a):is([rel="prev"], .close) {
   position: absolute;
-  z-index: 2;
+  z-index: calc(var(--peak-z-raised) + 1);
   inset-block-start: var(--peak-space-2xs);
   inset-inline-end: var(--peak-space-2xs);
   inline-size: 2.75rem;

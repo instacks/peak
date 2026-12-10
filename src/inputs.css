@@ -129,6 +129,12 @@
   initial-value: 1;
 }
 
+@property --peak-shadow-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @property --peak-duration {
   syntax: "<time>";
   inherits: true;
