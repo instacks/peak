@@ -663,6 +663,36 @@ that neither Pico nor Blades offers, and that suits slider-driven editors.
 Priority: **P1** = needed before a public 1.0, **P2** = strong value,
 **P3** = nice to have. Browser support notes are from memory; verify them before relying on them.
 
+**Next: Peak 1.9.0, for the Stacks theme's Wave 5** (decided 10 Dec 2026; the stacks side is
+jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers are in brackets)
+
+All of it is built first, then the stacks, and 1.9.0 is released only after the stacks have
+been checked in Stacks 6. Building stacks is what finds Peak's Stacks bugs (B38–B42), and a
+released class or input can't be renamed without a major release; a beta can.
+
+- **One branch** for 1.9.0. Each item gets its tests and its docs page there, as always
+  (`test/docs.test.mjs`). `main` and the docs site stay on 1.8.x until 1.9.0 is merged.
+- **Betas:** `1.9.0-beta.N`, published from the branch on npm's `next` tag, never `latest`
+  (`npm publish --tag next` while the publish job in `release.yml` is off). The Stacks theme
+  installs `@instacks/peak@next`.
+- **While the stacks are built:** a fix is the next beta. Until 1.9.0, a name or a knob may still
+  change; note each change in the beta's commit so the theme follows it.
+- **1.9.0:** once the theme's last Wave 5 step has passed its check in Stacks 6. Fixes to 1.8.x
+  features found on the way go into 1.8.x patch releases too if the theme needs them before.
+
+| Step | Peak work | Notes |
+|---|---|---|
+| 5.1 Foundations | A shadow scale (sm/md/lg) and z-index tokens (dropdown, sticky, drawer, dialog, toast) [52]; an audit of states: hover, active, disabled, loading, ARIA first (`aria-disabled`, `aria-busy`) [53] | New inputs go into `tokens.json` (minor release); the theme turns them into controls |
+| 5.2 Visibility | `.peak-only-light` / `.peak-only-dark`, following `prefers-color-scheme` and `data-theme` (also nested); print classes: hide when printed, print only [1, 2] | `.peak-visually-hidden` exists; the theme puts all of them in one *Show* select |
+| 5.3 Small things | Divider variants and a divider with text [7]; smooth scrolling to anchors, off under reduced motion [8]; a hover lift class [11] | Smooth scrolling opt-in (a class on the root), not a default |
+| 5.4 Layout | `.peak-grid`: columns on tablets and phones, item alignment, items spanning two rows [12–14]; reverse order on phones for grid, cluster, sidebar, media [15]; masonry [16] | Masonry: native where supported, a column fallback; reverse must keep reading order sensible (note the a11y cost in the docs) |
+| 5.5 Section | A background image with an overlay (text over a photo, contrast-safe scrim) [19]; cover, a full-height hero [20]; seams: slanted, curved, wavy edges [21] | `svh` units; seams with `clip-path` or `mask` |
+| 5.6 Media | Video and embed at a ratio (`iframe`, `video`) [23, 24]; an image for dark mode in a figure [25] | The dark image builds on 5.2's classes or `<picture>` |
+| 5.7 Menu and table | Menu separators and group labels; table: horizontal scroll, compact, sticky header, numeric columns | From the theme's §9.2 |
+| 5.8 Text and states | Truncate and line clamp [31]; skeletons for text, card, avatar (no animation under reduced motion) [32]; a notification counter on buttons and icons [34]; an author/article meta pattern [35]; a table-of-contents list style [38]; a timeline from Blades' `dl.timeline` [40] | An empty state [33] is built from existing classes unless a gap shows |
+| 5.9 Components | A banner: a site-wide announcement bar that can be closed [44]; horizontal steps [45]; tab navigation, links styled as tabs with `aria-current` [46]; input prefix, suffix and icon [48] | Closing the banner: `peak-commands.js` or a small opt-in script, CSS works without it |
+| 5.10 Theme | Overlay navigation: drawer, full screen, top/bottom sheet, an optional mega menu [54]; a collapsible sidebar and app shell, a sidebar nav that collapses to icons [18, 55]; a font token if the theme's custom fonts need one [56] | `site-*` classes for the theme |
+
 **Layout**
 
 | Gap | Why | Priority |
