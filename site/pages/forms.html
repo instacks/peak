@@ -129,6 +129,20 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <small id="bad-help">Please enter a full address.</small>
 </peak-example>
 
+<h3 id="adornments">Prefix and suffix</h3>
+<p>
+  <code>.peak-input</code> around an input (or select) adds text or an icon before or after it,
+  inside the field: a currency, a unit, an @. The wrapper takes the field's border, background,
+  focus ring and invalid color; it's as tall as a plain input. Label the input itself (with
+  <code>&lt;label for&gt;</code> or <code>aria-label</code>); the prefix and suffix are only shown.
+</p>
+<peak-example>
+  <label for="price">Price</label>
+  <div class="peak-input"><span>€</span><input type="number" id="price" value="49"><span>EUR</span></div>
+  <label for="handle">Username</label>
+  <div class="peak-input"><span>@</span><input type="text" id="handle" value="ada" aria-invalid="true"></div>
+</peak-example>
+
 <h3>Float labels</h3>
 <p>Blades' float labels: a <code>&lt;span&gt;</code> inside the label moves up once the field has a value or focus. The field needs a placeholder.</p>
 <peak-example>

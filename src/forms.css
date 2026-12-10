@@ -57,3 +57,64 @@ a[aria-disabled="true"] {
   --pico-background-color: color-mix(in oklab, currentColor 12%, transparent);
   --pico-border-color: currentColor;
 }
+
+/*
+ * Input with a prefix, a suffix or an icon (docs: site/pages/forms.html#adornments):
+ *   <div class="peak-input"><span>€</span><input type="number" aria-label="Price"><span>EUR</span></div>
+ * The wrapper is the field (its border, background and focus ring); the input inside is bare.
+ * The wrapper reads the input's state with :has(), since Blades sets the input's focus and
+ * invalid styles with !important, which wins over every later layer.
+ */
+.peak-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* A plain input's height (Blades' formula); the input inside stretches to it. Not the input's own
+     height plus the wrapper's border: Chromium rounds a 0.0625rem border to whole pixels. */
+  min-block-size: calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);
+  margin-block-end: var(--pico-spacing);
+  padding-inline: var(--pico-form-element-spacing-horizontal);
+  border: var(--pico-border-width) solid var(--pico-form-element-border-color);
+  border-radius: var(--pico-border-radius);
+  background-color: var(--pico-form-element-background-color);
+  color: var(--pico-muted-color);
+  transition:
+    border-color var(--pico-transition),
+    box-shadow var(--pico-transition);
+}
+
+.peak-input > :is(input, select) {
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+  block-size: auto;
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.peak-input > :not(input, select) {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.peak-input:has(> :is(input, select):focus) {
+  border-color: var(--pico-form-element-active-border-color);
+  box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color);
+}
+
+.peak-input:has(> [aria-invalid="true"]) {
+  border-color: var(--pico-form-element-invalid-border-color);
+}
+
+.peak-input:has(> [aria-invalid="true"]:focus) {
+  box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color);
+}
+
+.peak-input:has(> :disabled) {
+  opacity: var(--pico-form-element-disabled-opacity);
+}

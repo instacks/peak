@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak banner, horizontal steps, tab navigation, input adornments</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <div class="container">
+    <div class="peak-banner" id="banner" role="region" aria-label="Announcement">
+      <p id="banner-p">Winter sale: 20% off. <a href="#x" id="banner-a">Shop now</a></p>
+      <button class="peak-banner-close" id="banner-close" aria-label="Close">✕</button>
+    </div>
+    </div>
+    <main class="container" id="main">
+      <ol class="peak-steps horizontal" id="steps">
+        <li id="s1">Cart</li>
+        <li id="s2" aria-current="step">Address</li>
+        <li id="s3">Payment</li>
+        <li id="s4">Done</li>
+      </ol>
+
+      <nav class="peak-tab-nav" aria-label="Account" id="tabnav">
+        <ul>
+          <li><a href="#x" id="tab-1">Profile</a></li>
+          <li><a href="#x" id="tab-2" aria-current="page">Security</a></li>
+          <li><a href="#x" id="tab-3">Billing</a></li>
+          <li><a href="#x">Notifications</a></li>
+          <li><a href="#x">Integrations</a></li>
+          <li><a href="#x">Danger zone</a></li>
+        </ul>
+      </nav>
+
+      <input id="plain-input" aria-label="Plain" />
+      <div class="peak-input" id="adorned"><span id="prefix">€</span><input type="number" id="adorned-input" aria-label="Price" /><span id="suffix">EUR</span></div>
+      <div class="peak-input" id="invalid"><span>@</span><input id="invalid-input" aria-invalid="true" aria-label="User" /></div>
+    </main>
+  </body>
+</html>

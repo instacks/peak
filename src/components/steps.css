@@ -6,6 +6,8 @@
  *     <li>Activate</li>
  *   </ol>
  * aria-current="step" marks the current step; the steps before it show as done (✓).
+ * .horizontal (data.html#horizontal-steps) puts them in a row, labels under the numbers, once the
+ * list is 30rem wide (a container query: narrower, it stays a column).
  */
 .peak-steps {
   margin-block: 0 var(--pico-typography-spacing-vertical);
@@ -66,4 +68,37 @@
   border-color: var(--peak-primary);
   background-color: var(--peak-primary-tint);
   color: var(--peak-primary-hover);
+}
+
+/* Horizontal: a row where there is room. The list is the container its steps query. */
+.peak-steps.horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  container: peak-steps / inline-size;
+}
+
+.peak-steps.horizontal > li {
+  flex: 0 0 100%;
+}
+
+@container peak-steps (width >= 30rem) {
+  .peak-steps.horizontal > li {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-block: 2.5rem 0;
+    padding-inline: 0.25rem;
+    text-align: center;
+  }
+
+  .peak-steps.horizontal > li::before {
+    inset-inline-start: calc(50% - 0.875rem);
+  }
+
+  /* The line runs from this number to the next one, half a step on either side of the gap */
+  .peak-steps.horizontal > li:not(:last-child)::after {
+    inset-block: calc(0.875rem - var(--pico-border-width)) auto;
+    inset-inline: calc(50% + 1.125rem) calc(-50% + 1.125rem);
+    border-inline-start: 0;
+    border-block-start: calc(var(--pico-border-width) * 2) solid var(--peak-border);
+  }
 }

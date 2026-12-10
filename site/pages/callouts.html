@@ -46,6 +46,39 @@ description: Tinted notes inside the content, and short messages in the corner o
   <code>role="note"</code> or <code>role="alert"</code> when that describes it better.
 </p>
 
+<h2 id="banner">Banner</h2>
+<p>
+  <code>.peak-banner</code> is an announcement bar across the whole width, above the header or at
+  the top of the content. Like a band it sits in the page's container and its background reaches
+  past it to the edges of the viewport. Colors: primary (default), <code>.contrast</code>,
+  <code>.accent</code>, <code>.surface</code>; text and links take the bar's text color.
+</p>
+<peak-example>
+  <div class="peak-banner" id="banner-sale" role="region" aria-label="Announcement">
+    <p>Winter sale: 20% off every add-on. <a href="#banner">Shop now</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="banner-sale" aria-label="Close">✕</button>
+  </div>
+  <div class="peak-banner surface" role="region" aria-label="Notice">
+    <p>Stacks 6 is out. <a href="#banner">What's new</a></p>
+  </div>
+</peak-example>
+<p>
+  <code>.peak-banner-close</code> is its close button, a 2.75rem target at the end.
+  <code>command="--peak-dismiss"</code> hides the element named by <code>commandfor</code> (it sets
+  <code>hidden</code>); this needs <code>peak-commands.js</code>, see
+  <a href="dialogs.html">Dialogs</a>. With <code>data-peak-dismiss="remember"</code> on the banner
+  (and an <code>id</code>) it stays closed on every page of the site in that browser: the id is
+  kept in <code>localStorage</code> under <code>peak-dismissed</code>. Give a new announcement a new
+  id. Load the script without <code>defer</code> (in the head) to hide a closed banner before the
+  page is first drawn; with <code>defer</code> it can show for a moment.
+</p>
+<peak-code lang="html">
+  <div class="peak-banner accent" id="sale-2026" data-peak-dismiss="remember" role="region" aria-label="Announcement">
+    <p>Winter sale: 20% off. <a href="/sale/">Shop now</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="sale-2026" aria-label="Close">✕</button>
+  </div>
+</peak-code>
+
 <h2>Toasts</h2>
 <p>
   <code>.peak-toast</code> is a popover in the bottom corner at the inline end. With

@@ -90,3 +90,51 @@
     display: none;
   }
 }
+
+/*
+ * Tab navigation (docs: site/pages/accordion.html#tab-navigation): tabs that are links to sibling
+ * pages, the current one with aria-current="page".
+ *   <nav class="peak-tab-nav" aria-label="Account"><ul>
+ *     <li><a href="profile.html" aria-current="page">Profile</a></li> …
+ *   </ul></nav>
+ * The same look as the tabs above; the row scrolls sideways when the tabs don't fit.
+ */
+.peak-tab-nav {
+  display: block;
+  margin-block-end: var(--pico-spacing);
+  overflow-x: auto;
+  border-block-end: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+.peak-tab-nav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peak-tab-nav li {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+
+.peak-tab-nav a {
+  display: block;
+  margin: 0;
+  padding: calc(var(--pico-spacing) * 0.5) var(--pico-spacing);
+  border-block-end: calc(var(--pico-border-width) * 2) solid transparent;
+  border-radius: 0;
+  color: var(--pico-muted-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.peak-tab-nav a:hover {
+  color: var(--pico-color);
+}
+
+.peak-tab-nav a:is([aria-current="page"], [aria-current="true"]) {
+  border-block-end-color: var(--pico-primary);
+  color: var(--pico-primary);
+}

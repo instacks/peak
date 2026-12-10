@@ -51,7 +51,7 @@
  * the band's text color instead. The bridge resolves at the theme root, so the --pico-* colors
  * are set here too. Filled buttons keep theirs (a primary button needs .contrast or .secondary).
  */
-:is(.peak-band:is(.primary, .contrast), .peak-backdrop) {
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) {
   --pico-color: var(--_peak-band-fg);
   --pico-h1-color: var(--_peak-band-fg);
   --pico-h2-color: var(--_peak-band-fg);

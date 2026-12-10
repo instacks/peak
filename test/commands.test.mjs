@@ -48,3 +48,23 @@ for (const native of [false, true]) {
     await page.close();
   });
 }
+
+for (const native of [false, true]) {
+  test(`--peak-dismiss hides a banner; data-peak-dismiss="remember" keeps it hidden (${native ? "native" : "the script stands in"})`, async () => {
+    const page = await open({ native });
+    const shown = (id) => page.evaluate((id) => getComputedStyle(document.getElementById(id)).display !== "none", id);
+    await page.evaluate(() => localStorage.clear());
+    assert.equal(await shown("banner"), true);
+    await page.click("#banner-close");
+    assert.equal(await shown("banner"), false, "closed");
+    await page.click("#kept-close");
+    assert.equal(await shown("kept"), false, "closed");
+    await page.reload();
+    await page.waitForLoadState("load");
+    assert.equal(await shown("banner"), true, "a plain one is back on the next page");
+    assert.equal(await shown("kept"), false, "a remembered one stays hidden");
+    assert.equal(await page.evaluate(() => document.getElementById("kept").hidden), true);
+    await page.evaluate(() => localStorage.clear());
+    await page.close();
+  });
+}

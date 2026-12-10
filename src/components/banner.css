@@ -1,0 +1,76 @@
+/*
+ * Banner (docs: site/pages/callouts.html#banner): a site-wide announcement bar, full width like a
+ * band, that the visitor can close.
+ *   <div class="peak-banner" id="winter-sale" role="region" aria-label="Announcement">
+ *     <p>Winter sale: 20% off. <a href="/sale/">Shop now</a></p>
+ *     <button class="peak-banner-close" command="--peak-dismiss" commandfor="winter-sale" aria-label="Close">✕</button>
+ *   </div>
+ * peak-commands.js hides it (and with data-peak-dismiss="remember", keeps it hidden on the next
+ * pages); without the script the button does nothing. Colors: primary (default), .contrast,
+ * .accent, .surface; text and links take the bar's text color as on a filled band (layout.css).
+ */
+.peak-banner {
+  --_peak-band-bg: var(--peak-primary-fill);
+  --_peak-band-fg: var(--peak-on-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--pico-spacing);
+  margin-block-end: var(--pico-spacing);
+  padding-block: calc(var(--pico-spacing) * 0.5);
+  background-color: var(--_peak-band-bg);
+  border-image: linear-gradient(var(--_peak-band-bg), var(--_peak-band-bg)) fill 0 / 0 / 0 100vmax;
+  font-size: 0.9375em;
+}
+
+.peak-banner[hidden] {
+  display: none;
+}
+
+.peak-banner > :not(.peak-banner-close) {
+  flex: 1;
+  margin: 0;
+}
+
+.peak-banner.contrast {
+  --_peak-band-bg: var(--peak-contrast);
+  --_peak-band-fg: var(--peak-on-contrast);
+}
+
+.peak-banner.accent {
+  --_peak-band-bg: var(--peak-accent-fill);
+  --_peak-band-fg: var(--peak-on-accent);
+}
+
+.peak-banner.surface {
+  --_peak-band-bg: var(--peak-surface-sunken);
+  --_peak-band-fg: var(--peak-text);
+}
+
+/* The close button: just the glyph, in the bar's text color, a 2.75rem target */
+.peak-banner-close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin: calc(var(--pico-spacing) * -0.5) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.peak-banner-close:is(:hover, :active, :focus) {
+  --pico-background-color: transparent;
+  --pico-border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.peak-banner-close:focus-visible {
+  outline: var(--pico-outline-width) solid currentColor;
+  outline-offset: calc(var(--pico-outline-width) * -2);
+  box-shadow: none;
+}
