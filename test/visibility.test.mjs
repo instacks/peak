@@ -89,3 +89,18 @@ test("peak.scoped.css: a stack scope follows data-theme on <html> outside it", a
     }
   }
 });
+
+for (const file of ["peak.css", "peak.scoped.css"]) {
+  test(`${file}: .peak-visually-hidden leaves no box on any element (button, card, band), and shows a focused link`, async () => {
+    const page = await openFixture(browser, "visibility.html", file);
+    for (const id of ["vh-button", "vh-card", "vh-band", "vh-link"]) {
+      const r = await page.evaluate((id) => document.getElementById(id).getBoundingClientRect().toJSON(), id);
+      assert.ok(r.width <= 1 && r.height <= 1, `${id}: ${r.width}×${r.height}`);
+    }
+    assert.equal(await page.evaluate(() => document.getElementById("hidden-boxes").getBoundingClientRect().height), 0, "nothing in the flow");
+    await page.focus("#vh-link");
+    const r = await page.evaluate(() => document.getElementById("vh-link").getBoundingClientRect().toJSON());
+    assert.ok(r.width > 10 && r.height > 10, "focused: shown");
+    await page.close();
+  });
+}

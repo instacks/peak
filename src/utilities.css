@@ -268,6 +268,8 @@
  * Hidden on screen, still read by screen readers. Positioned against the nearest positioned
  * ancestor, often the page: at its own place in a scrolling table (a column header far to the
  * right), it would make the whole page scroll sideways, so it's pinned to the inline start.
+ * No padding, border or margin: on a button, card or band (a page builder's "screen readers only"
+ * on any element) they kept a visible, clickable box of their own around the 1px.
  */
 .peak-visually-hidden:not(:focus-within) {
   position: absolute;
@@ -275,6 +277,9 @@
   clip-path: inset(50%);
   inline-size: 1px;
   block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   white-space: nowrap;
 }

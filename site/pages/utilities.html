@@ -124,7 +124,8 @@ description: A deliberately small set of single-purpose classes. They live in th
 <p>
   <code>.peak-visually-hidden</code> hides an element on screen but keeps it for screen readers: a
   legend for a row of chips, a label for an icon button. It shows again when something inside it
-  has focus.
+  has focus. It works on any element: a button, card or band keeps no padding, border or margin
+  around it.
 </p>
 <peak-example>
   <button><span aria-hidden="true">🔍</span><span class="peak-visually-hidden">Search</span></button>
