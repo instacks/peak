@@ -693,6 +693,39 @@ released class or input can't be renamed without a major release; a beta can.
 | 5.9 Components | A banner: a site-wide announcement bar that can be closed [44]; horizontal steps [45]; tab navigation, links styled as tabs with `aria-current` [46]; input prefix, suffix and icon [48] | Closing the banner: `peak-commands.js` or a small opt-in script, CSS works without it |
 | 5.10 Theme | Overlay navigation: drawer, full screen, top/bottom sheet, an optional mega menu [54]; a collapsible sidebar and app shell, a sidebar nav that collapses to icons [18, 55]; a font token if the theme's custom fonts need one [56] | `site-*` classes for the theme |
 
+**As built in 1.9.0-beta.1** (the names the theme's stacks use; each is documented on the docs
+site and tested in both builds):
+
+- **5.1** Inputs `--peak-shadow-strength`; tokens `--peak-shadow-sm/-md/-lg` and
+  `--peak-z-raised/-sticky/-dropdown/-skip-link/-drawer/-dialog/-toast`; `.peak-shadow-none/-sm/-md/-lg`;
+  `[aria-disabled="true"]` and `[aria-pressed="true"]` on buttons. The focus-ring audit found no gaps.
+- **5.2** `.peak-only-light`, `.peak-only-dark` (nearest `data-theme` up to four levels, the
+  `select.peak-scheme`, then the system); `.peak-hide-print`, `.peak-hide-screen`.
+- **5.3** `hr.peak-divider` (`.short`, `.start`, `.end`, `.thick`, `.dashed`, `.dotted`, colors,
+  `.vertical`) and a text divider on other elements; `html.peak-smooth-scroll`; `.peak-lift`.
+- **5.4** `--peak-cols-md`, `--peak-cols-sm` (0 = unset); `.align-start/-center/-end`;
+  `.peak-row-span-2`; `.reverse-stacked`; `.peak-masonry` (columns, `grid-lanes` where supported).
+- **5.5** `.peak-backdrop` (the element's own `background-image`, an inset-shadow scrim,
+  `--peak-backdrop-overlay`, `.light`); `.peak-cover` (`--peak-cover-offset`);
+  `.peak-seam-slant/-curve/-wave` (`--peak-seam-size`). A custom property can't carry the image:
+  Chromium resolves a relative `url()` in it against the stylesheet.
+- **5.6** `.peak-embed` (`--peak-ratio`, iframe, video, audio); the dark-mode figure is 5.2's classes
+  or `<picture>`, documented, no new CSS.
+- **5.7** `li[role="separator"]` and `li.peak-menu-label` in menus; `.peak-table` (`.compact`,
+  `.striped`, `.numeric`, `.sticky-header` with `--peak-table-max-height`; `.peak-numeric` cells).
+- **5.8** `.peak-truncate`, `.peak-clamp` (`--peak-lines`); `.peak-skeleton` (`.text`, `.circle`);
+  `.peak-counter`; `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. The empty state is
+  built from existing classes (documented).
+- **5.9** `.peak-banner` (+ `.peak-banner-close`; `--peak-dismiss` in `peak-commands.js`,
+  `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`.
+- **5.10** `data-peak-menu-kind` (`drawer`, `drawer-start`, `fullscreen`, `sheet-top`,
+  `sheet-bottom`) with `.site-menu-close`; `.site-mega` (`--peak-mega-offset` without anchor
+  positioning); `.peak-with-sidebar.shell`; `data-collapsed` on `.site-sidebar`
+  (`--peak-sidebar-collapsed-width`, `.site-sidebar-toggle`, `--peak-collapse` in
+  `peak-commands.js`, `data-peak-collapse="remember"`) and `.peak-sidebar-nav.icons`. No font token
+  was missing [56]: body, heading and monospace stacks are inputs already; font files,
+  `font-display` and preloading stay in the theme.
+
 **Layout**
 
 | Gap | Why | Priority |
