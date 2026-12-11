@@ -81,6 +81,37 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 </peak-example>
 <p>This example folds below 1024px: make the window narrower to see the button.</p>
 
+<h3 id="menu-kinds">Menu kinds</h3>
+<p>
+  <code>data-peak-menu-kind</code> on the nav opens the folded menu as an overlay instead of a
+  dropdown under the button: <code>"drawer"</code> (a full-height panel at the end,
+  <code>--peak-drawer-width</code> wide, 24rem), <code>"drawer-start"</code>,
+  <code>"fullscreen"</code>, <code>"sheet-top"</code> or <code>"sheet-bottom"</code> (a panel along
+  the bottom edge, within a thumb's reach). It's still the same popover: Esc and a click outside
+  close it, no JavaScript. Drawers and sheets slide in from their edge and dim the page.
+</p>
+<p>
+  A <code>.site-menu-close</code> button first in the popover closes it from inside the panel. It
+  only shows in these kinds; in the bar and in the dropdown it's hidden.
+</p>
+<peak-example preview-class="tall">
+  <nav class="site-nav" data-peak-menu="1024" data-peak-menu-kind="drawer">
+    <ul><li><a href="#menu-kinds" class="site-title contrast">Brand</a></li></ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-drawer-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <div class="site-menu-popover" id="demo-drawer-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="demo-drawer-menu" popovertargetaction="hide" aria-label="Close the menu">✕</button>
+        <ul>
+          <li><a href="#menu-kinds" aria-current="page">Home</a></li>
+          <li><a href="#menu-kinds">Products</a></li>
+          <li><a href="#menu-kinds">Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</peak-example>
+<p>Make the window narrower than 1024px and open the menu: it's a drawer.</p>
+
 <h2>Dropdowns in the bar</h2>
 <p>Two ways to give a link sub-pages:</p>
 <ul>
@@ -115,6 +146,32 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
     </ul>
   </nav>
 </peak-example>
+
+<h3 id="mega-menu">Mega menu</h3>
+<p>
+  <code>.site-mega</code> on a <code>&lt;div popover&gt;</code> after a
+  <code>.site-dropdown-toggle</code> is a panel across the whole width, right under the
+  <code>.site-header</code>, for a large site's sections in columns. A <code>.container</code>
+  inside lines its content up with the page; group headings are small labels, the lists one link
+  per line. Where anchor positioning is missing (older browsers) the panel sits
+  <code>--peak-mega-offset</code> from the top of the screen: set it to the header's height.
+</p>
+<peak-code lang="html">
+  <li>
+    <button type="button" class="site-dropdown-toggle" data-link-style="secondary" popovertarget="mega-products">Products</button>
+    <div class="site-mega" id="mega-products" popover>
+      <div class="container peak-grid">
+        <div><h3>Stacks</h3><ul><li><a href="/poster/">Poster</a></li>…</ul></div>
+        <div><h3>Themes</h3><ul><li><a href="/peak/">Peak</a></li>…</ul></div>
+      </div>
+    </div>
+  </li>
+</peak-code>
+<p>
+  A popover floats over the links of an open mobile menu instead of opening in place: in a header
+  that folds, use a <code>&lt;details&gt;</code> dropdown for the folded menu, or show the mega menu
+  only in the bar.
+</p>
 
 <h2>Sidebar navigation</h2>
 <p>
@@ -160,6 +217,39 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
     <main class="site-main">…</main>
   </div>
 </peak-code>
+
+<h3 id="collapsible-sidebar">Collapsible sidebar</h3>
+<p>
+  <code>data-collapsed</code> on a <code>.site-sidebar</code> narrows it to
+  <code>--peak-sidebar-collapsed-width</code> (4rem) and its sidebar navigation to icons: the
+  <code>&lt;i&gt;</code> before each link's text, or the first letter of a link without one. The
+  text stays for screen readers; nested lists and group labels are hidden. A
+  <code>.site-sidebar-toggle</code> button with <code>command="--peak-collapse"</code> toggles it
+  (<code>peak-commands.js</code>, see <a href="dialogs.html">Dialogs</a>) and keeps its
+  <code>aria-expanded</code> in step; an <code>aria-hidden</code> glyph in it turns around while
+  collapsed. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
+  the next pages. <code>.peak-sidebar-nav.icons</code> shows the icons only, always.
+</p>
+<peak-example>
+  <div class="peak-with-sidebar" style="--peak-sidebar-width: 12rem">
+    <aside class="site-sidebar" id="demo-sidebar">
+      <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="demo-sidebar" aria-label="Collapse the sidebar"><span aria-hidden="true">‹</span></button>
+      <nav class="peak-sidebar-nav" aria-label="Workspace">
+        <ul>
+          <li><a href="#collapsible-sidebar"><i>🏠</i> Dashboard</a></li>
+          <li><a href="#collapsible-sidebar" aria-current="page"><i>📦</i> Products</a></li>
+          <li><a href="#collapsible-sidebar">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="docs-box">The content gets the room when the sidebar collapses.</div>
+  </div>
+</peak-example>
+<p>
+  For an app-like page, put it in a
+  <a href="grids.html#app-shell"><code>.peak-with-sidebar.shell</code></a>: the sidebar stays in
+  view and scrolls on its own.
+</p>
 
 <h3 id="toc">Table of contents</h3>
 <p>

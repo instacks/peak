@@ -430,11 +430,23 @@
  * switches at 45rem, where the default 16rem aside and its gap stop wrapping (like the grid spans).
  */
 @container peak-sidebar (width >= 45rem) {
-  .peak-with-sidebar.sticky > :is(aside, .peak-sidebar),
-  .peak-with-sidebar.sticky > .out:has(> .peak-sidebar) {
+  .peak-with-sidebar:is(.sticky, .shell) > :is(aside, .peak-sidebar),
+  .peak-with-sidebar:is(.sticky, .shell) > .out:has(> .peak-sidebar) {
     position: sticky;
     inset-block-start: var(--peak-sticky-offset, var(--pico-spacing));
     align-self: start;
+  }
+
+  /*
+   * App shell: the sticky aside is at most as tall as the screen below the offset and scrolls on
+   * its own, so a long sidebar nav stays reachable to its end (a plain sticky aside taller than
+   * the screen hides its bottom until the page ends).
+   */
+  .peak-with-sidebar.shell > :is(aside, .peak-sidebar),
+  .peak-with-sidebar.shell > .out:has(> .peak-sidebar) {
+    max-block-size: calc(100dvh - var(--peak-sticky-offset, var(--pico-spacing)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 

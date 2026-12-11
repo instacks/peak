@@ -170,6 +170,13 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   height). It applies from a layout width of 45rem, where the default aside stops wrapping: a
   wrapped aside scrolls with the page instead of sliding over the content.
 </p>
+<p id="app-shell">
+  <code>.shell</code> is <code>.sticky</code> for an app-like page: the aside is at most as tall as
+  the screen (below the offset) and scrolls on its own, so a long sidebar navigation stays
+  reachable to its end while the content scrolls beside it. With a
+  <a href="navigation.html#collapsible-sidebar">collapsible sidebar</a> it gives the content the
+  room back.
+</p>
 <peak-example>
   <div class="peak-with-sidebar" style="--peak-sidebar-width: 12rem">
     <aside class="docs-box">Aside, 12rem</aside>

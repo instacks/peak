@@ -168,6 +168,11 @@
   font-weight: 600;
 }
 
+/* An icon before a link's text (Blades floats it in a block link, which drops its gap) */
+.peak-sidebar-nav a > i {
+  margin-inline-end: 0.5ch;
+}
+
 /* A heading or paragraph between the lists labels the group of links below it */
 .peak-sidebar-nav > :is(h2, h3, h4, h5, h6, p) {
   margin-block: calc(var(--pico-spacing) * 1.5) calc(var(--pico-spacing) * 0.375);
@@ -247,4 +252,279 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/*
+ * Menu kinds (docs: site/pages/navigation.html#menu-kinds): data-peak-menu-kind on the nav turns
+ * the open mobile menu from a dropdown under its button into an overlay:
+ *   drawer        a full-height panel at the inline end (drawer-start: the inline start)
+ *   fullscreen    the whole screen
+ *   sheet-top     a panel across the top; sheet-bottom: across the bottom, for a thumb
+ * Still the same popover (light dismiss, Esc), so no script; a .site-menu-close button inside it
+ * (popovertargetaction="hide") closes it from the panel, and shows only in these kinds. The
+ * popover's anchoring (popover-anchor.css, [data-peak-anchor]) is undone by position-area: none.
+ */
+.site-menu-close {
+  display: none;
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+  --_peak-menu-from: 0 calc(var(--peak-popover-offset, 0.25rem) * -1);
+  position: fixed;
+  position-area: none;
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--pico-spacing) calc(var(--pico-spacing) * 1.5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--peak-shadow-lg);
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open:has(> .site-menu-close) {
+  padding-block-start: calc(2.75rem + var(--pico-spacing));
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open::backdrop {
+  background-color: var(--pico-modal-overlay-background-color);
+}
+
+.site-nav[data-peak-menu-kind="fullscreen"] .site-menu-popover:popover-open::backdrop {
+  background-color: transparent;
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close {
+  display: inline-grid;
+  place-items: center;
+  position: absolute;
+  inset-block-start: calc(var(--pico-spacing) * 0.5);
+  inset-inline-end: calc(var(--pico-spacing) * 0.5);
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pico-muted-color);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:is(:hover, :focus-visible) {
+  color: var(--pico-color);
+}
+
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:focus-visible {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  box-shadow: none;
+}
+
+.site-nav:is([data-peak-menu-kind="drawer"], [data-peak-menu-kind="drawer-start"]) .site-menu-popover:popover-open {
+  --_peak-menu-from: 100% 0;
+  inset-inline-start: auto;
+  inline-size: min(var(--peak-drawer-width, 24rem), 100%);
+}
+
+.site-nav[data-peak-menu-kind="drawer-start"] .site-menu-popover:popover-open {
+  --_peak-menu-from: -100% 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+.site-nav[data-peak-menu-kind="drawer"] .site-menu-popover:popover-open:dir(rtl) {
+  --_peak-menu-from: -100% 0;
+}
+
+.site-nav[data-peak-menu-kind="drawer-start"] .site-menu-popover:popover-open:dir(rtl) {
+  --_peak-menu-from: 100% 0;
+}
+
+.site-nav[data-peak-menu-kind="sheet-top"] .site-menu-popover:popover-open {
+  --_peak-menu-from: 0 -100%;
+  inset-block-end: auto;
+  border-end-start-radius: var(--peak-radius);
+  border-end-end-radius: var(--peak-radius);
+}
+
+.site-nav[data-peak-menu-kind="sheet-bottom"] .site-menu-popover:popover-open {
+  --_peak-menu-from: 0 100%;
+  inset-block-start: auto;
+  max-block-size: 85dvh;
+  border-start-start-radius: var(--peak-radius);
+  border-start-end-radius: var(--peak-radius);
+}
+
+/* Full screen: bigger links, so the menu doesn't look lost on a tablet */
+.site-nav[data-peak-menu-kind="fullscreen"] .site-menu-popover:popover-open > ul {
+  font-size: 1.25em;
+}
+
+/* Slides in from its edge (fullscreen: the popovers' short slide); starting-style.css transitions translate */
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+    translate: none;
+  }
+
+  @starting-style {
+    .site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+      translate: var(--_peak-menu-from);
+    }
+  }
+}
+
+/*
+ * Mega menu (docs: site/pages/navigation.html#mega-menu): a panel across the whole width under
+ * the header, for a .site-dropdown-toggle in the bar:
+ *   <li><button class="site-dropdown-toggle" popovertarget="mega-products">Products</button>
+ *     <div class="site-mega" id="mega-products" popover><div class="container">…</div></div></li>
+ * Under the header where anchor positioning is supported (the header is the anchor), else at
+ * --peak-mega-offset from the top. Inside the nav, so Blades' nav list rules are undone. For a
+ * menu that folds into a mobile menu, a <details> dropdown opens in place instead (see above).
+ */
+:is(.site-header, :scope.site-header) {
+  anchor-name: --peak-site-header;
+}
+
+.site-nav .site-mega[popover] {
+  max-inline-size: none;
+  padding: calc(var(--pico-spacing) * 1.5) 0;
+  border: 0;
+  border-block-end: var(--pico-border-width) solid var(--peak-border);
+  border-radius: 0;
+  box-shadow: var(--peak-shadow-md);
+}
+
+.site-nav .site-mega[popover]:popover-open {
+  position: fixed;
+  position-area: none;
+  inset: auto;
+  inset-inline: 0;
+  inset-block-start: var(--peak-mega-offset, 0px);
+  inline-size: auto;
+  max-block-size: calc(100dvh - var(--peak-mega-offset, 0px));
+  margin: 0;
+  overflow-y: auto;
+}
+
+@supports (top: anchor(bottom)) {
+  .site-nav .site-mega[popover]:popover-open {
+    inset-block-start: anchor(--peak-site-header bottom, var(--peak-mega-offset, 0px));
+    max-block-size: calc(100dvh - anchor(--peak-site-header bottom, var(--peak-mega-offset, 0px)));
+  }
+}
+
+.site-nav .site-mega :is(ul, ol) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav .site-mega li {
+  display: block;
+  padding: 0;
+}
+
+.site-nav .site-mega li a {
+  display: block;
+  margin: 0;
+  padding-block: calc(var(--pico-nav-link-spacing-vertical) * 0.5);
+  padding-inline: 0;
+}
+
+.site-nav .site-mega :is(h2, h3, h4, h5, h6) {
+  margin-block-end: calc(var(--pico-spacing) * 0.5);
+  color: var(--pico-h6-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/*
+ * Collapsible sidebar (docs: site/pages/navigation.html#collapsible-sidebar): data-collapsed on the
+ * sidebar narrows it to --peak-sidebar-collapsed-width and its .peak-sidebar-nav to icons. A
+ * .site-sidebar-toggle with command="--peak-collapse" (peak-commands.js) toggles it.
+ * .peak-sidebar-nav.icons shows the icons only, always. A link's text stays for screen readers
+ * (font-size 0); a link without an <i> shows its first letter. Nested lists and group labels are
+ * hidden while collapsed.
+ */
+:is(.site-sidebar, :scope.site-sidebar)[data-collapsed] {
+  --peak-sidebar-width: var(--peak-sidebar-collapsed-width, 4rem);
+}
+
+.site-sidebar-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin: 0 0 calc(var(--pico-spacing) * 0.5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pico-muted-color);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+/* Collapsed, the toggle sits centered above the icons */
+:is(.site-sidebar, :scope.site-sidebar)[data-collapsed] > .site-sidebar-toggle {
+  display: grid;
+  margin-inline: auto;
+}
+
+.site-sidebar-toggle:is(:hover, :active, :focus) {
+  --pico-background-color: transparent;
+  --pico-border-color: transparent;
+  background: transparent;
+  color: var(--pico-color);
+}
+
+.site-sidebar-toggle:focus-visible {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  box-shadow: none;
+}
+
+/* The glyph (a chevron or ‹) points back while open and turns around while collapsed */
+.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] {
+  rotate: 180deg;
+}
+
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a {
+  gap: 0;
+  padding-inline: 0;
+  font-size: 0;
+  text-align: center;
+}
+
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a > i {
+  display: inline-block;
+  float: none;
+  margin: 0;
+  font-size: 1.25rem;
+  font-style: normal;
+  line-height: var(--pico-line-height);
+}
+
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) ul ul {
+  display: none;
+}
+
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
