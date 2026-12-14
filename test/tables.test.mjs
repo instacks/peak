@@ -71,4 +71,24 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.ok(hit, "drawn over the rows");
     await page.close();
   });
+
+  test(`${file}: a table in a Stacks built-in stack (Markdown, HTML) inside .peak-table scrolls and keeps its header, as without the wrapper (B44)`, async () => {
+    const page = await openFixture(browser, "tables.html", file, { width: 600 });
+    assert.equal(await overflow(page), 0, "the page doesn't scroll");
+    assert.equal(await style(page, "s-in", "overflow"), "visible", "over Stacks' overflow: hidden");
+    const box = await rect(page, "s-sticky");
+    assert.ok(Math.abs(box.height - 200) < 1, `capped at 200px: ${box.height}`);
+    const m = await page.evaluate(() => {
+      const w = document.getElementById("s-sticky");
+      w.scrollTop = 400;
+      w.scrollLeft = 300;
+      return { top: w.scrollTop, left: w.scrollLeft };
+    });
+    assert.deepEqual(m, { top: 400, left: 300 }, "the wrapper scrolls both ways");
+    const th = await rect(page, "s-th");
+    assert.ok(Math.abs(th.top - box.top) < 1, `header at the top after scrolling (${th.top} vs ${box.top})`);
+    assert.ok(th.left < box.left - 250, "and moved sideways with the table");
+    assert.equal(await style(page, "s-table", "marginBottom"), "0px", "no margin of its own inside");
+    await page.close();
+  });
 }

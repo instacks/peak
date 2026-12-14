@@ -136,6 +136,21 @@
   margin-block-end: 0;
 }
 
+/*
+ * A table written in a built-in stack (Markdown or HTML) inside .peak-table, as the Stacks theme's
+ * Table stack has it, since a Markdown table can't take classes: Stacks' wrapper between the two
+ * clipped a wide table instead of letting .peak-table scroll it, and its overflow: hidden made it
+ * the scroller a sticky header row sticks to, which never scrolls. The table's own margin, which
+ * .peak-table > table removes, sat inside the wrapper (B44).
+ */
+.peak-table > .out > .stacks_in {
+  overflow: visible !important;
+}
+
+.peak-table > .out > .stacks_in > table {
+  margin-block-end: 0;
+}
+
 /* Stacks' display: block would show a hidden stack */
 @media (width < 576px) {
   .stacks_in.peak-hide-below-sm {
