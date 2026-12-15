@@ -40,3 +40,76 @@ audio.peak-embed {
 figure > .peak-embed {
   margin-block-end: 0;
 }
+
+/*
+ * An embed that loads on request (docs: site/pages/elements.html#load-on-request): nothing reaches
+ * the provider (a video platform, a map) until the visitor asks, as privacy rules such as the GDPR
+ * want. The frame waits in a <template>; a cover with a button sits in its place, and
+ * peak-commands.js swaps them (--peak-load):
+ *   <div class="peak-embed" id="e" data-peak-load>
+ *     <template><iframe src="…" title="…" allowfullscreen></iframe></template>
+ *     <div class="peak-embed-cover peak-backdrop" style="background-image: url('preview.jpg')">
+ *       <p>Loads the video from YouTube, whose privacy policy applies.</p>
+ *       <button type="button" command="--peak-load" commandfor="e">Load video</button>
+ *       <label><input type="checkbox" data-peak-remember /> Always load videos from YouTube</label>
+ *     </div>
+ *   </div>
+ * The whole cover is the button's (its ::after spans it), so a click on the preview image loads
+ * too; the text and the checkbox sit above that layer. .peak-backdrop puts a scrim over a preview
+ * image and makes the text light (.light: a light scrim, dark text).
+ */
+.peak-embed:has(> .peak-embed-cover) {
+  position: relative;
+}
+
+.peak-embed-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pico-spacing) * 0.5);
+  padding: var(--pico-spacing);
+  overflow: auto;
+  background-color: var(--peak-surface-sunken);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-align: center;
+}
+
+.peak-embed-cover > * {
+  position: relative;
+  z-index: 1;
+  max-inline-size: 40ch;
+  margin: 0;
+}
+
+.peak-embed-cover > p,
+.peak-embed-cover > label {
+  font-size: 0.875em;
+}
+
+/*
+ * The button stays in the flow: its ::after takes the cover as its box and catches every click.
+ * No z-index on it: a flex item with one is a stacking context, which would lift the ::after over
+ * the text and the checkbox.
+ */
+.peak-embed-cover > button {
+  position: static;
+  z-index: auto;
+  inline-size: auto;
+  margin: 0;
+}
+
+.peak-embed-cover > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.peak-embed-cover > label > input {
+  margin-block: 0;
+}

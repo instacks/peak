@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak embeds that load on request</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+    <script src="../../dist/peak-commands.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- A frame with a preview image, a notice and the remember checkbox -->
+      <div class="peak-embed" id="video" data-peak-load>
+        <template><iframe id="video-frame" src="https://player.example/embed/1" title="Player" allowfullscreen></iframe></template>
+        <div class="peak-embed-cover peak-backdrop" id="cover" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%229%22%3E%3Crect width=%2216%22 height=%229%22 fill=%22%23fff%22/%3E%3C/svg%3E')">
+          <p id="notice">Loads the video from Player, whose privacy policy applies.</p>
+          <button type="button" id="load" command="--peak-load" commandfor="video">Load video</button>
+          <label id="remember-label"><input type="checkbox" id="remember" data-peak-remember /> Always load videos from Player</label>
+        </div>
+      </div>
+      <!-- A second frame from the same host, and pasted code with a script, at 1:1 -->
+      <div class="peak-embed" id="second" data-peak-load>
+        <template><iframe id="second-frame" src="https://player.example/embed/2" title="Second"></iframe></template>
+        <div class="peak-embed-cover"><button type="button" command="--peak-load" commandfor="second">Load video</button></div>
+      </div>
+      <div class="peak-embed" id="code" style="--peak-ratio: 1 / 1" data-peak-load>
+        <template><div id="widget">Widget</div><script>document.getElementById("widget").dataset.ran = "yes";</script></template>
+        <div class="peak-embed-cover"><button type="button" id="code-load" command="--peak-load" commandfor="code">Load the map</button></div>
+      </div>
+      <p id="after">After</p>
+    </main>
+  </body>
+</html>

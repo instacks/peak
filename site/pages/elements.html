@@ -161,6 +161,37 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   </div>
 </peak-example>
 
+<h3 id="csv">Tables from CSV</h3>
+<p>
+  <code>peak-csv.js</code> builds a table from CSV, for a page builder without a table editor or
+  data kept in a spreadsheet: paste it into a <code>&lt;pre&gt;</code>, or link a file, inside a
+  <code>.peak-table</code> with <code>data-peak-csv</code> (a file's address as its value). The
+  table takes the place of the text or the link, which stay where the script doesn't run. The
+  table options above apply.
+</p>
+<ul>
+  <li><code>data-peak-csv-delimiter</code>: <code>,</code>, <code>;</code> or <code>tab</code>. By default the one the first line has most of; a tie between comma and semicolon goes to the semicolon (a spreadsheet saved with decimal commas).</li>
+  <li><code>data-peak-csv-header="none"</code>: the first row is data (by default it's the header row).</li>
+  <li><code>data-peak-csv-row-headers</code>: the first column as row headers.</li>
+</ul>
+<p>
+  Quoted fields (commas, quotes as <code>""</code>, line breaks) follow RFC 4180; the cells are
+  text, never HTML. A file must be UTF-8 and on the same site, or allow other sites to read it
+  (CORS), as a Google Sheet published as CSV does. If it can't be loaded, the link stays and the
+  element gets <code>data-peak-csv-error</code>.
+</p>
+<peak-example>
+  <div class="peak-table numeric striped" data-peak-csv><pre>Plan,Price,Users
+Basic,9.00,1
+Pro,129.00,10
+Team,"1,290.00",100</pre></div>
+</peak-example>
+<peak-code lang="html">
+  <div class="peak-table numeric" data-peak-csv><pre>Plan,Price,Users
+  Basic,9.00,1</pre></div>
+  <div class="peak-table" data-peak-csv="prices.csv"><a href="prices.csv">Prices (CSV)</a></div>
+</peak-code>
+
 <h2>Details</h2>
 <p>Every <code>&lt;details&gt;</code> is an accordion item; see <a href="accordion.html">Accordions and tabs</a>.</p>
 <peak-example>
@@ -235,6 +266,43 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   without controls takes <code>muted</code>, <code>autoplay</code>, <code>loop</code> and
   <code>playsinline</code>; respect reduced motion by not autoplaying it.
 </p>
+
+<h3 id="load-on-request">Load on request</h3>
+<p>
+  A video platform or a map learns about every visitor of a page that embeds it. Where privacy
+  rules such as the GDPR ask for consent first, put the frame in a <code>&lt;template&gt;</code>
+  (nothing in it loads) and a <code>.peak-embed-cover</code> with a button over it. The button's
+  <code>--peak-load</code> command (<code>peak-commands.js</code>) swaps the cover for the frame,
+  runs any script a pasted embed code has, and moves the focus to the frame. The whole cover
+  is the button's, so a click on the preview image loads too.
+</p>
+<p>
+  A checked <code>data-peak-remember</code> checkbox in the cover remembers the frame's host in
+  the browser (<code>localStorage</code>, <code>peak-loaded-hosts</code>): from then on, embeds
+  from that host load at once. To let visitors withdraw that, for example on the privacy page:
+  <code>localStorage.removeItem("peak-loaded-hosts")</code>. With a preview image, add
+  <code>.peak-backdrop</code> to the cover for a scrim and light text (<code>.light</code>: a
+  light scrim and dark text).
+</p>
+<peak-example>
+  <div class="peak-embed" id="load-demo" data-peak-load>
+    <template><iframe title="An embedded page" srcdoc="<body style='margin:0;display:grid;place-items:center;height:100vh;font:1rem system-ui'>Loaded on request</body>"></iframe></template>
+    <div class="peak-embed-cover">
+      <p>Loads the page from example.com, whose privacy policy applies.</p>
+      <button type="button" command="--peak-load" commandfor="load-demo">Load</button>
+    </div>
+  </div>
+</peak-example>
+<peak-code lang="html">
+  <div class="peak-embed" id="tour" data-peak-load>
+    <template><iframe src="https://www.youtube-nocookie.com/embed/…" title="Product tour" allowfullscreen></iframe></template>
+    <div class="peak-embed-cover peak-backdrop" style="background-image: url('tour.jpg')">
+      <p>Loads the video from YouTube, whose privacy policy applies.</p>
+      <button type="button" command="--peak-load" commandfor="tour">Load video</button>
+      <label><input type="checkbox" data-peak-remember> Always load videos from YouTube</label>
+    </div>
+  </div>
+</peak-code>
 
 <h3 id="figure-schemes">An image for each color scheme</h3>
 <p>

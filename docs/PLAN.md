@@ -715,6 +715,11 @@ site and tested in both builds):
   or `<picture>`, documented, no new CSS.
 - **5.7** `li[role="separator"]` and `li.peak-menu-label` in menus; `.peak-table` (`.compact`,
   `.striped`, `.numeric`, `.sticky-header` with `--peak-table-max-height`; `.peak-numeric` cells).
+  From beta.4, `peak-csv.js` (new): a table from CSV pasted in a `<pre>` or a file
+  (`data-peak-csv`, `-delimiter`, `-header`, `-row-headers`).
+- **5.6, from beta.4**: embeds that load on request (privacy, GDPR): `data-peak-load`, the frame in
+  a `<template>`, `.peak-embed-cover` with a `--peak-load` button (`peak-commands.js`), and
+  `data-peak-remember` (`localStorage` `peak-loaded-hosts`).
 - **5.8** `.peak-truncate`, `.peak-clamp` (`--peak-lines`); `.peak-skeleton` (`.text`, `.circle`);
   `.peak-counter`; `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. The empty state is
   built from existing classes (documented).

@@ -1,7 +1,7 @@
 /*!
  * peak-commands.js: command/commandfor and closedby="any" for browsers that don't have them yet
- * (docs: site/pages/dialogs.html), and Peak's own commands --peak-dismiss (callouts.html#banner)
- * and --peak-collapse (navigation.html#collapsible-sidebar).
+ * (docs: site/pages/dialogs.html), and Peak's own commands --peak-dismiss (callouts.html#banner),
+ * --peak-collapse (navigation.html#collapsible-sidebar) and --peak-load (elements.html#load-on-request).
  *
  * Peak's dialogs and drawers open and close with attributes only (Invoker Commands,
  * <button command="show-modal" commandfor="id">), which reached the major browsers during 2025,
@@ -16,10 +16,19 @@
  * <button command="--peak-collapse" commandfor="id"> toggles data-collapsed on the element with that
  * id (a sidebar) and keeps aria-expanded of every button that controls it in step. With
  * data-peak-collapse="remember" on it, the state carries over to later pages (localStorage).
+ *
+ * <button command="--peak-load" commandfor="id"> loads an embed that waits to be asked (nothing
+ * reaches the provider before, for privacy rules such as the GDPR): the element with that id (a
+ * .peak-embed with data-peak-load) gets the content of its <template> in place of the cover with
+ * the button, scripts in it included, and the focus moves to the loaded frame. A checked
+ * [data-peak-remember] checkbox in it remembers the host of the template's first src
+ * (localStorage "peak-loaded-hosts"), and from then on embeds from that host load at once.
+ * Removing that key withdraws the consent.
  */
 (() => {
   const KEY = "peak-dismissed";
   const COLLAPSED = "peak-collapsed";
+  const LOADED = "peak-loaded-hosts";
   const read = (key) => {
     try {
       const list = JSON.parse(localStorage.getItem(key) || "[]");
@@ -56,8 +65,44 @@
     }
   };
 
+  const hostOf = (template) => {
+    const src = template.content.querySelector("[src]")?.getAttribute("src");
+    try {
+      return src ? new URL(src, location.href).host : "";
+    } catch {
+      return "";
+    }
+  };
+  const load = (target, focus = true) => {
+    const template = target.querySelector(":scope > template");
+    if (!template) return;
+    if (target.querySelector("[data-peak-remember]")?.checked) {
+      const host = hostOf(template);
+      if (host) write(LOADED, [...read(LOADED), host]);
+    }
+    const content = document.importNode(template.content, true);
+    // A cloned script doesn't always run: a new one does (an embed code's loader)
+    for (const old of content.querySelectorAll("script")) {
+      const script = document.createElement("script");
+      for (const { name, value } of old.attributes) script.setAttribute(name, value);
+      script.textContent = old.textContent;
+      old.replaceWith(script);
+    }
+    const hadFocus = target.contains(document.activeElement);
+    target.replaceChildren(content);
+    target.setAttribute("data-peak-load", "loaded");
+    if (focus && hadFocus) target.querySelector("iframe, video, audio, a[href], button, [tabindex]")?.focus();
+  };
+
   // Collapsed ones from earlier pages, and every toggle's aria-expanded from the start
   ready(() => {
+    const hosts = read(LOADED);
+    if (hosts.length) {
+      for (const target of document.querySelectorAll("[data-peak-load]:not([data-peak-load='loaded'])")) {
+        const template = target.querySelector(":scope > template");
+        if (template && hosts.includes(hostOf(template))) load(target, false);
+      }
+    }
     for (const id of read(COLLAPSED)) {
       const el = document.getElementById(id);
       if (el?.dataset.peakCollapse === "remember") el.setAttribute("data-collapsed", "");
@@ -91,6 +136,7 @@
       if (event.defaultPrevented) return;
       if (event.command === "--peak-dismiss") dismiss(event.target);
       else if (event.command === "--peak-collapse") collapse(event.target);
+      else if (event.command === "--peak-load") load(event.target);
     },
     true,
   );
@@ -104,6 +150,7 @@
       if (!target) return;
       if (command === "--peak-dismiss") dismiss(target);
       else if (command === "--peak-collapse") collapse(target);
+      else if (command === "--peak-load") load(target);
       else if (command === "show-modal") target.showModal();
       else if (command === "close") target.close(button.value || undefined);
       else if (command === "request-close") (target.requestClose ?? target.close).call(target);
