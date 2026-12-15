@@ -65,3 +65,20 @@
 :where(a:not([role="button"], aside li a, .dropdown li a, [popover] li a)) > .peak-icon::before {
   content: "\200b" / "";
 }
+
+/*
+ * An icon with a counter (.peak-counter, badges.css) draws its shape in ::before: the mask on the
+ * icon itself would clip the counter away with everything else outside the shape.
+ */
+.peak-icon:has(> .peak-counter) {
+  background-color: transparent;
+  mask: none;
+}
+
+.peak-icon:has(> .peak-counter)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  mask: var(--peak-icon) center / contain no-repeat;
+}

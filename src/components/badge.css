@@ -103,7 +103,7 @@
 
 /*
  * Counter (docs: site/pages/badges.html#counters): a number on the top end corner of a button, a
- * link or an icon; empty, a dot. In the danger pair, ringed in the page background so it stands
+ * link or an icon; empty (or .dot), a dot. In the danger pair, ringed in the page background so it stands
  * off the button.
  *   <button>Inbox <span class="peak-counter">3<span class="peak-visually-hidden"> unread</span></span></button>
  */
@@ -140,7 +140,8 @@
   translate: -50% -50%;
 }
 
-.peak-counter:empty {
+/* .dot: a dot that still says something to screen readers (a visually hidden span isn't :empty) */
+:is(.peak-counter:empty, .peak-counter.dot) {
   min-inline-size: 0.75em;
   inline-size: 0.75em;
   block-size: 0.75em;

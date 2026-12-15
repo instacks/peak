@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Peak text and loading states: clamp, skeletons, counters, meta, TOC, timeline</title>
     <link rel="stylesheet" href="../../dist/peak.css" />
+    <!-- Stacks 6's own unlayered wrapper rule, from an export (B47) -->
+    <style>.stacks_in{border:0;display:block;margin:0;overflow:hidden;padding:0;position:relative}</style>
   </head>
   <body>
     <main class="container" id="main">
       <p class="peak-truncate" id="truncate" style="inline-size: 12rem">A long line that will not fit in twelve rem of width at all</p>
       <p class="peak-clamp" id="clamp" style="inline-size: 12rem; --peak-lines: 2">One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen</p>
+      <!-- A built-in Text stack in Stacks' wrappers, inside an Element stack with the class (B47) -->
+      <div class="peak-truncate" id="s-truncate" style="inline-size: 12rem"><div class="out"><div class="stacks_in text_stack" id="s-truncate-in">A long line that will not fit in twelve rem of width at all</div></div></div>
+      <div class="peak-clamp" id="s-clamp" style="inline-size: 12rem; --peak-lines: 2"><div class="out"><div class="stacks_in text_stack"><p>One two three four five six seven eight nine ten eleven twelve</p><p>thirteen fourteen fifteen sixteen seventeen eighteen</p></div></div></div>
       <p id="unclamped" style="inline-size: 12rem">One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen</p>
 
       <div aria-busy="true" id="loading">
@@ -22,6 +27,8 @@
       <p class="peak-cluster">
         <button id="btn">Inbox <span class="peak-counter" id="counter">12<span class="peak-visually-hidden"> unread</span></span></button>
         <a href="#x" id="link">Alerts <span class="peak-counter" id="dot"></span></a>
+        <a href="#x">Updates <span class="peak-counter dot" id="dot-label"><span class="peak-visually-hidden">new</span></span></a>
+        <span class="peak-icon" id="icon-counter" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24'/%3E%3C/svg%3E&quot;); font-size: 2rem; color: rgb(0, 0, 255)" role="img" aria-label="Notifications, 3 new"><span class="peak-counter" id="icon-count" aria-hidden="true">3</span></span>
       </p>
 
       <p class="peak-meta" id="meta">
@@ -40,6 +47,16 @@
           <li><a href="#c" id="toc-c">Use</a></li>
         </ul>
       </nav>
+
+      <article class="peak-card" id="empty-card">
+        <div class="peak-empty" id="empty">
+          <span class="peak-icon" id="empty-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+          <h3 id="empty-h">No results</h3>
+          <p id="empty-p">Nothing matches. Try a shorter search.</p>
+          <div class="peak-cluster" id="empty-buttons"><button class="secondary outline">Clear filters</button></div>
+        </div>
+        <div class="peak-empty"><span class="peak-icon lg" id="empty-icon-lg" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><p>Small</p></div>
+      </article>
 
       <dl class="timeline" id="timeline">
         <dt id="t-dt1">May 2026</dt>

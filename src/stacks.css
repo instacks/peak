@@ -151,6 +151,21 @@
   margin-block-end: 0;
 }
 
+/*
+ * Clamp and truncate on an element around a built-in Text stack (the Stacks theme's Element
+ * stack): Stacks' .stacks_in has overflow: hidden, which makes it a formatting context the line
+ * clamp doesn't reach into, and text-overflow applies only to a box's own lines, so the ellipsis
+ * has to be set on the wrapper that holds the text (B47).
+ */
+.peak-clamp .stacks_in {
+  overflow: visible !important;
+}
+
+.peak-truncate :is(.stacks_in, .stacks_in > p) {
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+
 /* Stacks' display: block would show a hidden stack */
 @media (width < 576px) {
   .stacks_in.peak-hide-below-sm {

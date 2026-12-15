@@ -2,7 +2,7 @@
 // docs/PLAN.md §7.3 step 5.8). Both builds.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { launch, openFixture, contrast } from "./helpers.mjs";
+import { launch, openFixture, contrast, pixel } from "./helpers.mjs";
 
 let browser;
 before(async () => {
@@ -55,6 +55,33 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     }
   });
 
+  test(`${file}: truncate and clamp reach a built-in Text stack through Stacks' wrappers (B47)`, async () => {
+    const page = await openFixture(browser, "content.html", file);
+    const lh = await lineHeight(page, "s-truncate");
+    assert.ok((await rect(page, "s-truncate")).height < lh * 1.5, "one line");
+    assert.equal(await style(page, "s-truncate-in", "textOverflow"), "ellipsis", "the ellipsis on the wrapper that holds the text");
+    assert.ok(Math.abs((await rect(page, "s-clamp")).height - 2 * lh) < 2, `two lines, across the Text stack's paragraphs: ${(await rect(page, "s-clamp")).height / lh}`);
+    await page.close();
+  });
+
+  test(`${file}: empty state: a centered column, a large muted icon (a size class still wins), spaced in a card`, async () => {
+    const page = await openFixture(browser, "content.html", file);
+    const [card, icon, h, p, buttons] = await Promise.all(["empty-card", "empty-icon", "empty-h", "empty-p", "empty-buttons"].map((id) => rect(page, id)));
+    const mid = card.left + card.width / 2;
+    for (const [name, r] of Object.entries({ icon, h, p })) assert.ok(Math.abs(r.left + r.width / 2 - mid) < 2, `${name} centered`);
+    const button = await page.evaluate(() => document.querySelector("#empty-buttons button").getBoundingClientRect().toJSON());
+    assert.ok(Math.abs(button.left + button.width / 2 - mid) < 2, "the buttons centered");
+    assert.ok(icon.top < h.top && h.top < p.top && p.top < buttons.top, "icon, heading, text, buttons");
+    const fs = await style(page, "empty", "fontSize").then(parseFloat);
+    assert.ok(Math.abs(icon.width - 2.5 * fs) < 1, `a 2.5em icon: ${icon.width}`);
+    assert.notEqual(await style(page, "empty-icon", "color"), await style(page, "empty-h", "color"), "muted icon");
+    assert.equal(await style(page, "empty-p", "color"), await style(page, "empty-icon", "color"), "muted text");
+    assert.ok(icon.top - card.top > 40 && icon.top - card.top < 120, `spaced, not a hero's padding: ${icon.top - card.top}`);
+    const lg = await rect(page, "empty-icon-lg");
+    assert.ok(Math.abs(lg.width - 1.75 * fs) < 1, `.lg (1.75em) wins over the default: ${lg.width}`);
+    await page.close();
+  });
+
   test(`${file}: a counter sits on the top end corner, readable, a dot when empty; mirrored in RTL`, async () => {
     for (const dir of ["ltr", "rtl"]) {
       const page = await openFixture(browser, "content.html", file);
@@ -67,9 +94,25 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       assert.ok(ratio >= 4.5, `contrast ${ratio.toFixed(2)}`);
       const dot = await rect(page, "dot");
       assert.ok(dot.width < 12 && Math.abs(dot.width - dot.height) < 0.5, "empty: a dot");
+      const labelled = await rect(page, "dot-label");
+      assert.ok(Math.abs(labelled.width - dot.width) < 0.5 && Math.abs(labelled.height - dot.height) < 0.5, ".dot with a hidden label: the same dot");
       assert.equal(await style(page, "btn", "position"), "relative");
       await page.close();
     }
+  });
+
+  test(`${file}: a counter on an icon shows (the icon's mask moves to ::before), and the icon still does`, async () => {
+    const page = await openFixture(browser, "content.html", file);
+    const [icon, c] = [await rect(page, "icon-counter"), await rect(page, "icon-count")];
+    assert.ok(c.right > icon.right + 4 && c.top < icon.top, "on the top end corner, partly outside the icon's box");
+    // Pixels: the counter's red at its center, the icon's blue inside the square glyph
+    const [r1, g1, b1] = await pixel(page, Math.round(c.right - 3), Math.round(c.top + c.height / 2));
+    const [r2, g2, b2] = await pixel(page, Math.round(icon.left + icon.width / 3), Math.round(icon.top + icon.height * 0.66));
+    const red = { r: r1, g: g1, b: b1 };
+    const blue = { r: r2, g: g2, b: b2 };
+    assert.ok(red.r > 120 && red.g < 100 && red.b < 100, `the counter shows: ${JSON.stringify(red)}`);
+    assert.ok(blue.b > 200 && blue.r < 60, `the icon shows: ${JSON.stringify(blue)}`);
+    await page.close();
   });
 
   test(`${file}: meta line: muted items with dots between, none after the avatar; the name in the text color`, async () => {

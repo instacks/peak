@@ -616,6 +616,9 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B42 | Low | In a grid row with a `figure` that has a caption (as peak-slider's gallery writes it), the other `.peak-lightbox-thumb` buttons were stretched to the row's height, and a button centres its content, so their images sat lower than the captioned one. | Building the Stacks theme's Gallery stack (9 Dec 2026) | **Fixed** in 1.8.1: `.peak-lightbox-thumb` has `align-self: start`; `test/slider.test.mjs` |
 | B43 | Low | `.peak-visually-hidden` on an element with padding, a border or a margin (a button, card or band) left a visible, clickable box around its 1px: the class set the size but kept the box model. | Building the Stacks theme's *Show* select (Wave 5.2, 11 Dec 2026), which offers "Only for screen readers" on every stack | **Fixed** in 1.9.0-beta.2: no padding, border or margin; `test/visibility.test.mjs` |
 | B44 | Medium | A table in a Stacks built-in stack (Markdown, HTML) inside `.peak-table` didn't scroll sideways and its `.sticky-header` didn't stick: Stacks' `.stacks_in` between them has `overflow: hidden`, which clipped the table and became the scroller the header stuck to. The table's margin also stayed inside the wrapper. | Building the Stacks theme's Table stack (Wave 5.7, 14 Dec 2026), which wraps a Markdown or HTML stack | **Fixed** in 1.9.0-beta.3: `src/stacks.css` lets that wrapper overflow and removes the table's margin; `test/tables.test.mjs` |
+| B45 | Medium | A `.peak-counter` on a `.peak-icon` didn't show: the icon is a mask over its own box, and the mask clipped the counter with everything else outside the shape (the docs' bell had no counter). | Building the Stacks theme's Counter on the Icon stack (Wave 5.8, 15 Dec 2026) | **Fixed** in 1.9.0-beta.6: an icon with a counter draws its shape in `::before`; `test/content.test.mjs` |
+| B46 | Low | A counter dot with a visually hidden label (as the docs showed it) wasn't `:empty`, so it was a full-size circle, not the small dot. | The same | **Fixed** in 1.9.0-beta.6: `.peak-counter.dot`; the docs' example uses it |
+| B47 | Medium | `.peak-clamp` and `.peak-truncate` on an element around a Stacks 6 built-in Text stack did nothing: `.stacks_in`'s `overflow: hidden` made it a formatting context the line clamp doesn't reach into, and `text-overflow` applies only to a box's own lines. | The same (the Element stack's clamp option) | **Fixed** in 1.9.0-beta.6: `src/stacks.css`; `test/content.test.mjs` |
 
 ---
 
@@ -724,8 +727,8 @@ site and tested in both builds):
   `@instacks/peak-slider` is retired. The docs' slider page shows each part with CSS only and with
   the script.
 - **5.8** `.peak-truncate`, `.peak-clamp` (`--peak-lines`); `.peak-skeleton` (`.text`, `.circle`);
-  `.peak-counter`; `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. The empty state is
-  built from existing classes (documented).
+  `.peak-counter` (from beta.6 `.dot`, and on an icon: B45, B46); `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. From beta.6 the empty
+  state is `.peak-empty` (the hero-based example needed an inline padding).
 - **5.9** `.peak-banner` (+ `.peak-banner-close`; `--peak-dismiss` in `peak-commands.js`,
   `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`.
 - **5.10** `data-peak-menu-kind` (`drawer`, `drawer-start`, `fullscreen`, `sheet-top`,

@@ -31,6 +31,7 @@
 @import "./components/avatar.css" layer(peak.components);
 @import "./components/skeleton.css" layer(peak.components);
 @import "./components/meta.css" layer(peak.components);
+@import "./components/empty.css" layer(peak.components);
 @import "./components/rating.css" layer(peak.components);
 @import "./components/icon.css" layer(peak.components);
 @import "./nav.css" layer(peak.components);
