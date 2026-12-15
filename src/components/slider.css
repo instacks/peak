@@ -11,7 +11,7 @@
  * has CSS carousels (::scroll-button, ::scroll-marker: Chromium 135+) the slider also gets
  * previous/next buttons and dots; elsewhere a thin scrollbar stays visible instead.
  *
- * The optional script (@instacks/peak-slider) adds real buttons and dots in every browser,
+ * The optional script (src/js/peak-slider.js) adds real buttons and dots in every browser,
  * captions from data-caption, autoplay with a pause button, mouse dragging and the lightbox's
  * "open at this image". Its parts are styled here. Where the slider has real buttons or dots
  * (from the script or the markup), the CSS ones are off, by :has().
