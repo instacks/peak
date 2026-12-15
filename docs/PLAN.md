@@ -720,6 +720,9 @@ site and tested in both builds):
 - **5.6, from beta.4**: embeds that load on request (privacy, GDPR): `data-peak-load`, the frame in
   a `<template>`, `.peak-embed-cover` with a `--peak-load` button (`peak-commands.js`), and
   `data-peak-remember` (`localStorage` `peak-loaded-hosts`).
+- **From beta.5**: the slider's script is part of Peak (§8.8), `@instacks/peak/slider`;
+  `@instacks/peak-slider` is retired. The docs' slider page shows each part with CSS only and with
+  the script.
 - **5.8** `.peak-truncate`, `.peak-clamp` (`--peak-lines`); `.peak-skeleton` (`.text`, `.circle`);
   `.peak-counter`; `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. The empty state is
   built from existing classes (documented).
@@ -971,7 +974,7 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
 
 - **Scroll-snap, not transforms.** The track is the scroll container, so swiping, trackpads, Shift
   + wheel and the arrow keys work without script, and the optional script
-  (`@instacks/peak-slider`, a separate package) only scrolls it. Names: `.peak-slider`,
+  (`peak-slider.js`; the separate package `@instacks/peak-slider` until 1.9) only scrolls it. Names: `.peak-slider`,
   `.peak-slider-track`, and the script's parts `.peak-slider-prev/-next/-play/-caption/-dots`;
   `dialog.peak-lightbox` and `.peak-lightbox-thumb`.
 - **CSS carousels are progressive.** `::scroll-button()` and `::scroll-marker` (Chromium 135+) give
@@ -992,6 +995,13 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
   (from Pico) styles every `[role="group"]` as an input group: `inline-flex`, no card shadow, no
   bottom margin on its children, and group styling on any button, input or select inside. The
   script leaves slides without a role and makes off-screen ones `inert`.
+- **The script joined Peak in 1.9.0-beta.5** (`src/js/peak-slider.js`, from `instacks/peak-slider`
+  1.2.0, unchanged but for its header; its tests are `test/slider-script.test.mjs`). It is Peak's
+  only script built by rollup (`rollup.config.mjs`): UMD (`dist/peak-slider.js`, `.min.js`) for a
+  `<script>` tag and an ES module (`.mjs`, the `./slider` export, types in
+  `dist/peak-slider.d.ts`), each with a source map. The docs load it on every page; it starts only
+  `[data-peak-slider]` and `[data-peak-gallery]`, so the slider page's CSS-only examples (no
+  attribute, thumbnails without `data-peak-slide`) stay CSS only next to the script's.
 - **Lightbox backdrop.** `starting-style.css`'s `dialog[closedby]::backdrop` comes later in the
   layer, so the lightbox's backdrop rule repeats with `[closedby]` to be a step more specific. The
   backdrop, not the dialog, is dark, because a closing `[closedby]` dialog loses its background.

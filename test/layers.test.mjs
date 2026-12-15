@@ -82,9 +82,13 @@ test("the builds contain no `:(` (a Stacks template token)", () => {
 test("package: exports point at files that exist, and only dist/ and tokens.json ship", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   assert.deepEqual(pkg.files, ["dist", "tokens.json"]);
-  for (const [key, target] of Object.entries(pkg.exports)) {
-    if (target.includes("*")) continue;
-    assert.ok(readFileSync(path.join(root, target)), `${key} → ${target}`);
+  // An export is a path, or conditions (./slider: types, import, require, default)
+  for (const [key, value] of Object.entries(pkg.exports)) {
+    for (const target of typeof value === "string" ? [value] : Object.values(value)) {
+      if (target.includes("*")) continue;
+      assert.ok(readFileSync(path.join(root, target)), `${key} → ${target}`);
+    }
   }
+  assert.deepEqual(Object.keys(pkg.exports["./slider"]), ["types", "import", "require", "default"], "types first, default last (Node and TypeScript read conditions in order)");
   assert.equal(pkg.dependencies, undefined, "no runtime dependencies: the builds bundle Blades");
 });

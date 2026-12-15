@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.9.0-beta.4",
+  "version": "1.9.0-beta.5",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -38,6 +38,12 @@
     "./scheme": "./dist/peak-scheme.js",
     "./commands": "./dist/peak-commands.js",
     "./csv": "./dist/peak-csv.js",
+    "./slider": {
+      "types": "./dist/peak-slider.d.ts",
+      "import": "./dist/peak-slider.mjs",
+      "require": "./dist/peak-slider.js",
+      "default": "./dist/peak-slider.js"
+    },
     "./tokens.json": "./tokens.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
@@ -49,7 +55,11 @@
   "sideEffects": [
     "*.css",
     "./dist/peak-scheme.js",
-    "./dist/peak-commands.js"
+    "./dist/peak-commands.js",
+    "./dist/peak-csv.js",
+    "./dist/peak-slider.js",
+    "./dist/peak-slider.min.js",
+    "./dist/peak-slider.mjs"
   ],
   "publishConfig": {
     "access": "public"
@@ -59,7 +69,7 @@
     "build:css": "lightningcss --bundle --browserslist src/peak.css -o dist/peak.css",
     "build:min": "lightningcss --bundle --minify --browserslist src/peak.css -o dist/peak.min.css",
     "build:scoped": "node scripts/build-scoped.mjs",
-    "build:js": "node -e \"for (const f of ['peak-scheme.js', 'peak-commands.js', 'peak-csv.js']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\"",
+    "build:js": "node -e \"for (const f of ['peak-scheme.js', 'peak-commands.js', 'peak-csv.js', 'peak-slider.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\" && rollup -c --silent",
     "build": "npm run tokens && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js",
     "test": "node scripts/tokens.mjs --check && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js && node --test \"test/*.test.mjs\"",
     "watch": "node --watch-path=src --watch-preserve-output scripts/watch.mjs",
@@ -70,8 +80,10 @@
     "update:upstream": "npm update @sveti/blades && npm run build"
   },
   "devDependencies": {
+    "@rollup/plugin-terser": "^1.1.0",
     "@sveti/blades": "~3.1.4",
-    "lightningcss-cli": "1.33.0"
+    "lightningcss-cli": "1.33.0",
+    "rollup": "^4.71.0"
   },
   "allowScripts": {
     "lightningcss-cli@1.33.0": true

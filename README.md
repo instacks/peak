@@ -287,14 +287,18 @@ All of these work without JavaScript.
 <aside><nav class="peak-sidebar-nav"><ul><li><a aria-current="page">…</a></li></ul></nav></aside>
 ```
 
-Three small scripts ship for what CSS can't do. `@instacks/peak/scheme` (`dist/peak-scheme.js`)
+Small scripts ship for what CSS can't do. `@instacks/peak/scheme` (`dist/peak-scheme.js`)
 remembers a `<select class="peak-scheme">` light/dark choice across pages. Load it in `<head>`
 without `defer`; the select works for the current page without it. `@instacks/peak/commands`
 (`dist/peak-commands.js`) makes `command`/`commandfor` buttons and `closedby="any"` work in
 browsers that don't have them yet (they arrived in 2025); where the browser has them it does
 nothing. It also runs Peak's own commands, such as `--peak-load` for an embed that loads only
 when asked (privacy). `@instacks/peak/csv` (`dist/peak-csv.js`) turns CSV, pasted or a file,
-into a table inside `.peak-table`.
+into a table inside `.peak-table`. `@instacks/peak/slider` (`dist/peak-slider.min.js` for a
+`<script defer>`, or an ES module with types through a bundler) is the slider's and the
+lightbox's optional script: buttons and dots in every browser, autoplay, dragging, commands and
+events, and galleries built from one list of images; the slider and the lightbox work with CSS
+only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.
 
 ## Accessibility preferences
 
