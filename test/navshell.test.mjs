@@ -83,6 +83,38 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  // B51: hovered or clicked, the sidebar toggle and the menu's close button turned white (Pico's
+  // --pico-color on a button is the primary inverse) and a click left Pico's focus ring
+  test(`${file}: the sidebar toggle and the menu's close button keep the text color when hovered or clicked`, async () => {
+    const look = (page, id) =>
+      page.evaluate((id) => {
+        const b = document.getElementById(id);
+        const p = document.createElement("p");
+        document.body.append(p);
+        const text = getComputedStyle(p).color;
+        p.remove();
+        const s = getComputedStyle(b);
+        return { same: s.color === text, color: s.color, text, ring: s.boxShadow.includes("px") && !/^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/.test(s.boxShadow) ? s.boxShadow : "" };
+      }, id);
+    const wide = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
+    await wide.hover("#side-toggle");
+    assert.deepEqual(await look(wide, "side-toggle"), { ...(await look(wide, "side-toggle")), same: true, ring: "" }, "hovered");
+    await wide.click("#side-toggle");
+    await wide.mouse.move(900, 700);
+    const clicked = await look(wide, "side-toggle");
+    assert.equal(clicked.same, true, `clicked: ${clicked.color} vs ${clicked.text}`);
+    assert.equal(clicked.ring, "", "no ring after a mouse click");
+    await wide.close();
+
+    const narrow = await openFixture(browser, "navshell.html", file, { width: W, height: H, reducedMotion: "reduce" });
+    await narrow.evaluate(() => document.getElementById("nav").setAttribute("data-peak-menu-kind", "drawer"));
+    await narrow.click("#toggle");
+    await narrow.hover("#close");
+    const hovered = await look(narrow, "close");
+    assert.equal(hovered.same, true, `close hovered: ${hovered.color} vs ${hovered.text}`);
+    await narrow.close();
+  });
+
   // B50: an icon in a mega menu's or a popover menu's link kept no space before the text
   test(`${file}: an <i> icon in a mega menu or popover menu link keeps its space before the text`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });

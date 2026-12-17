@@ -315,8 +315,10 @@
   line-height: 1;
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:is(:hover, :focus-visible) {
-  color: var(--pico-color);
+/* --peak-text, not --pico-color: Pico sets that to the primary inverse (white) on every button (B51) */
+.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:is(:hover, :active, :focus) {
+  color: var(--peak-text);
+  box-shadow: none;
 }
 
 .site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:focus-visible {
@@ -478,11 +480,13 @@
   margin-inline: auto;
 }
 
+/* As the menu's close button (B51): the text color, and no ring for a mouse click (:focus-visible has the outline) */
 .site-sidebar-toggle:is(:hover, :active, :focus) {
   --pico-background-color: transparent;
   --pico-border-color: transparent;
   background: transparent;
-  color: var(--pico-color);
+  color: var(--peak-text);
+  box-shadow: none;
 }
 
 .site-sidebar-toggle:focus-visible {
