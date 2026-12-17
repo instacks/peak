@@ -620,6 +620,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B46 | Low | A counter dot with a visually hidden label (as the docs showed it) wasn't `:empty`, so it was a full-size circle, not the small dot. | The same | **Fixed** in 1.9.0-beta.6: `.peak-counter.dot`; the docs' example uses it |
 | B47 | Medium | `.peak-clamp` and `.peak-truncate` on an element around a Stacks 6 built-in Text stack did nothing: `.stacks_in`'s `overflow: hidden` made it a formatting context the line clamp doesn't reach into, and `text-overflow` applies only to a box's own lines. | The same (the Element stack's clamp option) | **Fixed** in 1.9.0-beta.6: `src/stacks.css`; `test/content.test.mjs` |
 | B48 | Low | A banner's content in a block of its own (a `<div>` around the text, or Stacks' `.out > .stacks_in` wrappers around a Text stack) kept its last paragraph's margin, which pushed the text above the bar's middle and made the bar taller. | Building the Stacks theme's Banner stack (Wave 5.9, 16 Dec 2026) | **Fixed** in 1.9.0-beta.7: `banner.css` and `src/stacks.css`; `test/components19.test.mjs` |
+| B49 | Low | The current step's description was bold with its title: `li[aria-current="step"]` set the weight on the whole item, and the description inherited it (the docs' `<small>` too). | Checking the Stacks theme's horizontal Steps in an export (Wave 5.9, 17 Dec 2026) | **Fixed** in 1.9.0-beta.8: the item's children other than `strong`/`b` take `--peak-font-weight`; `test/patterns.test.mjs` |
 
 ---
 
@@ -732,7 +733,7 @@ site and tested in both builds):
   state is `.peak-empty` (the hero-based example needed an inline padding).
 - **5.9** `.peak-banner` (+ `.peak-banner-close`; `--peak-dismiss` in `peak-commands.js`,
   `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`. From
-  beta.7 a banner's content block drops its last margin (B48).
+  beta.7 a banner's content block drops its last margin (B48). From beta.8 a current step's description isn't bold (B49).
 - **5.10** `data-peak-menu-kind` (`drawer`, `drawer-start`, `fullscreen`, `sheet-top`,
   `sheet-bottom`) with `.site-menu-close`; `.site-mega` (`--peak-mega-offset` without anchor
   positioning); `.peak-with-sidebar.shell`; `data-collapsed` on `.site-sidebar`

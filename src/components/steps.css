@@ -57,6 +57,11 @@
   font-weight: 600;
 }
 
+/* Only the title is bold: a description under it keeps the text's weight (B49) */
+.peak-steps > li[aria-current="step"] > :not(strong, b) {
+  font-weight: var(--peak-font-weight);
+}
+
 .peak-steps > li[aria-current="step"]::before {
   border-color: var(--peak-primary-fill);
   background-color: var(--peak-primary-fill);

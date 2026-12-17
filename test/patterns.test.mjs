@@ -581,6 +581,12 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(steps[0][0], '"✓"', "done");
     assert.equal(steps[1][1], fill, "current filled");
     assert.notEqual(steps[2][0], '"✓"', "upcoming numbered");
+    // The current step's title is bold, its description in the text's weight (B49)
+    const weights = await page.evaluate(() => Object.fromEntries(["desc-1", "desc-2", "desc-3", "desc-title", "desc-bare", "desc-strong"].map((id) => [id, Number(getComputedStyle(document.getElementById(id)).fontWeight)])));
+    assert.equal(weights["desc-2"], weights["desc-1"], "the current step's description isn't bold");
+    assert.equal(weights["desc-3"], weights["desc-1"], "nor a Stacks Text stack's paragraph");
+    assert.ok(weights["desc-title"] > weights["desc-1"] && weights["desc-bare"] > weights["desc-1"], "the title is");
+    assert.ok(weights["desc-strong"] > weights["desc-3"], "bold text in the description stays bold");
     const avatars = await page.evaluate(() => {
       const el = document.getElementById("avatar-1");
       const cs = getComputedStyle(el);
