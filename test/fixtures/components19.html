@@ -5,12 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Peak banner, horizontal steps, tab navigation, input adornments</title>
     <link rel="stylesheet" href="../../dist/peak.css" />
+    <!-- Stacks' own site CSS for its wrappers (the wrapped banner below) -->
+    <style>
+      .stacks_in>p{margin-top:0}.stacks_in,.stacks_top{border:0;display:block;margin:0;overflow:hidden;padding:0;position:relative}
+    </style>
   </head>
   <body>
     <div class="container">
     <div class="peak-banner" id="banner" role="region" aria-label="Announcement">
       <p id="banner-p">Winter sale: 20% off. <a href="#x" id="banner-a">Shop now</a></p>
       <button class="peak-banner-close" id="banner-close" aria-label="Close">✕</button>
+    </div>
+    <!-- The content in a block of its own, and as the Stacks theme's Banner stack writes it: a Text
+         stack's paragraph inside Stacks' .out > .stacks_in wrappers -->
+    <div class="peak-banner" id="banner-div" role="region" aria-label="Wrapped">
+      <div><p id="banner-div-p">In a div.</p></div>
+      <button class="peak-banner-close" aria-label="Close">✕</button>
+    </div>
+    <div class="peak-banner" id="banner-stacks" role="region" aria-label="Stacks">
+      <div><div class="out"><div class="stacks_in text_stack"><p id="banner-stacks-p">In a Text stack.</p></div></div></div>
+      <button class="peak-banner-close" aria-label="Close">✕</button>
     </div>
     </div>
     <main class="container" id="main">

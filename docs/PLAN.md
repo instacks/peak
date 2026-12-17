@@ -619,6 +619,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B45 | Medium | A `.peak-counter` on a `.peak-icon` didn't show: the icon is a mask over its own box, and the mask clipped the counter with everything else outside the shape (the docs' bell had no counter). | Building the Stacks theme's Counter on the Icon stack (Wave 5.8, 15 Dec 2026) | **Fixed** in 1.9.0-beta.6: an icon with a counter draws its shape in `::before`; `test/content.test.mjs` |
 | B46 | Low | A counter dot with a visually hidden label (as the docs showed it) wasn't `:empty`, so it was a full-size circle, not the small dot. | The same | **Fixed** in 1.9.0-beta.6: `.peak-counter.dot`; the docs' example uses it |
 | B47 | Medium | `.peak-clamp` and `.peak-truncate` on an element around a Stacks 6 built-in Text stack did nothing: `.stacks_in`'s `overflow: hidden` made it a formatting context the line clamp doesn't reach into, and `text-overflow` applies only to a box's own lines. | The same (the Element stack's clamp option) | **Fixed** in 1.9.0-beta.6: `src/stacks.css`; `test/content.test.mjs` |
+| B48 | Low | A banner's content in a block of its own (a `<div>` around the text, or Stacks' `.out > .stacks_in` wrappers around a Text stack) kept its last paragraph's margin, which pushed the text above the bar's middle and made the bar taller. | Building the Stacks theme's Banner stack (Wave 5.9, 16 Dec 2026) | **Fixed** in 1.9.0-beta.7: `banner.css` and `src/stacks.css`; `test/components19.test.mjs` |
 
 ---
 
@@ -730,7 +731,8 @@ site and tested in both builds):
   `.peak-counter` (from beta.6 `.dot`, and on an icon: B45, B46); `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. From beta.6 the empty
   state is `.peak-empty` (the hero-based example needed an inline padding).
 - **5.9** `.peak-banner` (+ `.peak-banner-close`; `--peak-dismiss` in `peak-commands.js`,
-  `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`.
+  `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`. From
+  beta.7 a banner's content block drops its last margin (B48).
 - **5.10** `data-peak-menu-kind` (`drawer`, `drawer-start`, `fullscreen`, `sheet-top`,
   `sheet-bottom`) with `.site-menu-close`; `.site-mega` (`--peak-mega-offset` without anchor
   positioning); `.peak-with-sidebar.shell`; `data-collapsed` on `.site-sidebar`

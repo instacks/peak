@@ -51,7 +51,9 @@ description: Tinted notes inside the content, and short messages in the corner o
   <code>.peak-banner</code> is an announcement bar across the whole width, above the header or at
   the top of the content. Like a band it sits in the page's container and its background reaches
   past it to the edges of the viewport. Colors: primary (default), <code>.contrast</code>,
-  <code>.accent</code>, <code>.surface</code>; text and links take the bar's text color.
+  <code>.accent</code>, <code>.surface</code>; text and links take the bar's text color. Each
+  child but the close button fills the row: put more than one paragraph (or a page builder's
+  wrapper) in one <code>&lt;div&gt;</code>, whose last margin goes, so the text stays in the middle.
 </p>
 <peak-example>
   <div class="peak-banner" id="banner-sale" role="region" aria-label="Announcement">

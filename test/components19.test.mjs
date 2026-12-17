@@ -39,6 +39,14 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.ok(close.width >= 44 && close.height >= 44, "a 2.75rem target");
     assert.ok(close.right <= banner.right + 0.5 && close.right > banner.right - 2, "at the end");
     assert.equal(await style(page, "banner-close", "backgroundColor"), "rgba(0, 0, 0, 0)");
+    // Content in a block, or in Stacks' wrappers: the text centered in the bar like a bare <p> (B48)
+    for (const id of ["banner", "banner-div", "banner-stacks"]) {
+      const bar = await rect(page, id);
+      const text = await rect(page, `${id}-p`);
+      const above = text.top - bar.top;
+      const below = bar.bottom - text.bottom;
+      assert.ok(Math.abs(above - below) < 1, `${id}: as much space above the text as below (${above}, ${below})`);
+    }
     await page.evaluate(() => (document.getElementById("banner").hidden = true));
     assert.equal(await style(page, "banner", "display"), "none", "[hidden] hides it");
     assert.equal(await overflow(page), 0);

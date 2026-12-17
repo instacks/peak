@@ -31,6 +31,12 @@
   margin: 0;
 }
 
+/* Content in a block of its own (several paragraphs, a page builder's wrapper): its last margin
+   would push the text off the bar's middle (B48) */
+.peak-banner > :not(.peak-banner-close) > :last-child {
+  margin-block-end: 0;
+}
+
 .peak-banner.contrast {
   --_peak-band-bg: var(--peak-contrast);
   --_peak-band-fg: var(--peak-on-contrast);
