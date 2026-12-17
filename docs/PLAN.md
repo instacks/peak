@@ -623,6 +623,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B49 | Low | The current step's description was bold with its title: `li[aria-current="step"]` set the weight on the whole item, and the description inherited it (the docs' `<small>` too). | Checking the Stacks theme's horizontal Steps in an export (Wave 5.9, 17 Dec 2026) | **Fixed** in 1.9.0-beta.8: the item's children other than `strong`/`b` take `--peak-font-weight`; `test/patterns.test.mjs` |
 | B50 | Low | An `<i>` icon in a link of a popover menu (`ul[popover]`) or a mega menu (`.site-mega`) in the site nav had no space before the text: Pico makes those links `display: block`, which drops Blades' gap and floats the `<i>`; only `details` dropdowns had the margin. | Building the Stacks theme's mega menu (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.9: `src/site.css`; `test/navshell.test.mjs` |
 | B51 | Medium | The sidebar toggle (`.site-sidebar-toggle`) and the menu's close button (`.site-menu-close`) turned white while hovered or focused: Peak gave them `color: var(--pico-color)`, which Pico sets to the primary inverse on every button, so the glyph vanished; a mouse click also left Pico's focus ring on the toggle. | Checking the Stacks theme's collapsible sidebar in an export (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.10: `--peak-text`, no ring outside `:focus-visible`; `test/navshell.test.mjs` |
+| B52 | Medium | In the open mobile menu, an open `details` dropdown (opened in place) kept Pico's click-outside layer (`summary::before`, fixed over the screen), so the next tap on the menu's close button or on another link only closed the dropdown. In every mobile menu since 1.x, not only the menu kinds. | Checking the Stacks theme's drawer menu in an export (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.11: no layer inside the open menu; `test/navshell.test.mjs` |
 
 ---
 
@@ -742,7 +743,7 @@ site and tested in both builds):
   (`--peak-sidebar-collapsed-width`, `.site-sidebar-toggle`, `--peak-collapse` in
   `peak-commands.js`, `data-peak-collapse="remember"`) and `.peak-sidebar-nav.icons`. No font token
   was missing [56]: body, heading and monospace stacks are inputs already; font files,
-  `font-display` and preloading stay in the theme. From beta.9 an icon in a popover or mega menu link keeps its space (B50). From beta.10 the sidebar toggle and the menu's close button keep the text color when hovered or clicked (B51).
+  `font-display` and preloading stay in the theme. From beta.9 an icon in a popover or mega menu link keeps its space (B50). From beta.10 the sidebar toggle and the menu's close button keep the text color when hovered or clicked (B51). From beta.11 an open dropdown in the mobile menu no longer takes the next tap (B52).
 
 **Layout**
 

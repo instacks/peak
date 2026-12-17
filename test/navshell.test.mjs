@@ -83,6 +83,34 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  // B52: in the open mobile menu an open details dropdown kept Pico's click-outside layer over the
+  // whole screen, so the next tap on the close button or another link only closed the dropdown
+  test(`${file}: an open dropdown in the mobile menu doesn't take the next tap on the menu's other links`, async () => {
+    const page = await openFixture(browser, "navshell.html", file, { width: W, height: H, reducedMotion: "reduce" });
+    await page.evaluate(() => {
+      document.getElementById("nav").setAttribute("data-peak-menu-kind", "drawer");
+      document.getElementById("mega-toggle").closest("li").insertAdjacentHTML("afterend", '<li><details class="dropdown" id="sub"><summary>More</summary><ul><li><a href="#x">One</a></li></ul></details></li>');
+    });
+    await page.click("#toggle");
+    await page.click("#sub summary");
+    const hit = await page.evaluate(() => {
+      const r = document.getElementById("close").getBoundingClientRect();
+      return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.id;
+    });
+    assert.equal(hit, "close", "the close button gets the tap");
+    await page.click("#close");
+    assert.equal(await page.evaluate(() => document.getElementById("menu").matches(":popover-open")), false, "one tap closes the menu");
+    await page.close();
+
+    // Above the breakpoint the same details is a dropdown, and a click outside still closes it
+    const wide = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
+    await wide.evaluate(() => document.getElementById("mega-toggle").closest("li").insertAdjacentHTML("afterend", '<li><details class="dropdown" id="sub"><summary>More</summary><ul><li><a href="#x">One</a></li></ul></details></li>'));
+    await wide.click("#sub summary");
+    await wide.mouse.click(640, 600);
+    assert.equal(await wide.evaluate(() => document.getElementById("sub").open), false, "desktop: a click outside closes it");
+    await wide.close();
+  });
+
   // B51: hovered or clicked, the sidebar toggle and the menu's close button turned white (Pico's
   // --pico-color on a button is the primary inverse) and a click left Pico's focus ring
   test(`${file}: the sidebar toggle and the menu's close button keep the text color when hovered or clicked`, async () => {

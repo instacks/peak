@@ -126,6 +126,15 @@
 }
 
 /*
+ * Opened in place, the dropdown needs no click-outside layer: Pico's summary::before covers the
+ * screen while it's open, so the next tap on the close button or another link of the menu only
+ * closed the dropdown (B52). The summary closes it, as any details.
+ */
+.site-nav .site-menu-popover:popover-open details.dropdown[open] > summary::before {
+  display: none;
+}
+
+/*
  * Sidebar navigation: a vertical list of links, the current page marked by a colored start edge.
  * Nested lists are open only on the branch that holds the current page (:has()), so a long site
  * stays short. Blades' `aside nav` is already vertical; this undoes Pico's nav item spacing.
