@@ -621,6 +621,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B47 | Medium | `.peak-clamp` and `.peak-truncate` on an element around a Stacks 6 built-in Text stack did nothing: `.stacks_in`'s `overflow: hidden` made it a formatting context the line clamp doesn't reach into, and `text-overflow` applies only to a box's own lines. | The same (the Element stack's clamp option) | **Fixed** in 1.9.0-beta.6: `src/stacks.css`; `test/content.test.mjs` |
 | B48 | Low | A banner's content in a block of its own (a `<div>` around the text, or Stacks' `.out > .stacks_in` wrappers around a Text stack) kept its last paragraph's margin, which pushed the text above the bar's middle and made the bar taller. | Building the Stacks theme's Banner stack (Wave 5.9, 16 Dec 2026) | **Fixed** in 1.9.0-beta.7: `banner.css` and `src/stacks.css`; `test/components19.test.mjs` |
 | B49 | Low | The current step's description was bold with its title: `li[aria-current="step"]` set the weight on the whole item, and the description inherited it (the docs' `<small>` too). | Checking the Stacks theme's horizontal Steps in an export (Wave 5.9, 17 Dec 2026) | **Fixed** in 1.9.0-beta.8: the item's children other than `strong`/`b` take `--peak-font-weight`; `test/patterns.test.mjs` |
+| B50 | Low | An `<i>` icon in a link of a popover menu (`ul[popover]`) or a mega menu (`.site-mega`) in the site nav had no space before the text: Pico makes those links `display: block`, which drops Blades' gap and floats the `<i>`; only `details` dropdowns had the margin. | Building the Stacks theme's mega menu (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.9: `src/site.css`; `test/navshell.test.mjs` |
 
 ---
 
@@ -740,7 +741,7 @@ site and tested in both builds):
   (`--peak-sidebar-collapsed-width`, `.site-sidebar-toggle`, `--peak-collapse` in
   `peak-commands.js`, `data-peak-collapse="remember"`) and `.peak-sidebar-nav.icons`. No font token
   was missing [56]: body, heading and monospace stacks are inputs already; font files,
-  `font-display` and preloading stay in the theme.
+  `font-display` and preloading stay in the theme. From beta.9 an icon in a popover or mega menu link keeps its space (B50).
 
 **Layout**
 

@@ -83,6 +83,29 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  // B50: an icon in a mega menu's or a popover menu's link kept no space before the text
+  test(`${file}: an <i> icon in a mega menu or popover menu link keeps its space before the text`, async () => {
+    const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
+    await page.evaluate(() => {
+      document.getElementById("mega-list").insertAdjacentHTML("beforeend", '<li><a href="#x" id="mega-icon"><i>★</i> Favorites</a></li>');
+      document.getElementById("mega-toggle").closest("li").insertAdjacentHTML("afterend", '<li><button type="button" class="site-dropdown-toggle" popovertarget="sub" id="sub-toggle">More</button><ul id="sub" popover><li><a href="#x" id="sub-icon"><i>★</i> Favorites</a></li></ul></li>');
+    });
+    const gap = (id) =>
+      page.evaluate((id) => {
+        const a = document.getElementById(id);
+        const range = document.createRange();
+        range.setStart(a.lastChild, a.lastChild.textContent.indexOf("F"));
+        range.setEnd(a.lastChild, a.lastChild.textContent.length);
+        return range.getBoundingClientRect().left - a.firstElementChild.getBoundingClientRect().right;
+      }, id);
+    await page.click("#mega-toggle");
+    assert.ok((await gap("mega-icon")) >= 3, `mega menu: ${await gap("mega-icon")}px`);
+    await page.keyboard.press("Escape");
+    await page.click("#sub-toggle");
+    assert.ok((await gap("sub-icon")) >= 3, `popover menu: ${await gap("sub-icon")}px`);
+    await page.close();
+  });
+
   test(`${file}: collapsible sidebar: data-collapsed narrows it to icons, the text kept for screen readers`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H });
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));

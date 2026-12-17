@@ -43,10 +43,11 @@
  * HTML in titles: an <i> before the text, holding an emoji, an image, an SVG or an icon-font
  * glyph. Blades lays out links that contain an <i> (inline-flex with a gap) and sizes images in
  * it, but not dropdown labels (summary) or SVGs. Pico makes dropdown menu links display: block,
- * which drops Blades' gap (its <i> floats), so those get a margin instead.
+ * which drops Blades' gap (its <i> floats), so those get a margin instead: in a details dropdown,
+ * a popover menu (ul[popover]) and a mega menu (B50).
  */
 .site-nav summary > i,
-.site-nav details li a > i {
+.site-nav :is(details, ul[popover], .site-mega) li a > i {
   margin-inline-end: 0.375ch;
   font-style: normal;
 }
