@@ -250,8 +250,9 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const show = (id) => page.evaluate((id) => document.getElementById(id).showModal(), id);
     const hide = (id) => page.evaluate((id) => document.getElementById(id).close(), id);
     // Wait for the entry transitions to end, not a fixed time: a busy CI runner can still be
-    // scaling the dialog in after 400ms
-    const settle = () => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)));
+    // scaling the dialog in after 400ms. A transition cancelled meanwhile (the last dialog's exit,
+    // cut short when it closes) rejects its finished promise with an AbortError: it is over too
+    const settle = () => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => {}))));
     await show("drawer");
     await page.waitForTimeout(30);
     const early = await rect(page, "drawer-panel");
