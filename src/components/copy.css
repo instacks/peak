@@ -1,0 +1,76 @@
+/*
+ * Copy button (peak-copy.js; docs: site/pages/typography.html#copy). The script puts
+ *   <span class="peak-copy"><button type="button">Copy</button></span>
+ * first in a <pre> with data-peak-copy (or in every <pre> inside an element with it). The span is a
+ * float of no size at the block's inline end, sticky: the button stays in the top corner while the
+ * code scrolls either way, the lines keep their full width, and it hides with the <pre> (a
+ * visibility class on it). A sticky percentage is of the scrollport, so 100% holds the span at its
+ * end. Positioned, so it paints over the code (a float alone sits under the text).
+ */
+pre > .peak-copy {
+  float: inline-end;
+  position: sticky;
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+  z-index: 1;
+  inline-size: 0;
+  block-size: 0;
+  user-select: none;
+}
+
+/* Room for the button: a <pre> without a <code> (no padding) of one line was shorter, and clipped it */
+pre:has(> .peak-copy) {
+  min-block-size: 2.5rem;
+}
+
+/* Over the code, so it has the code's background: the first line showed through a transparent one */
+pre > .peak-copy > button {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  inline-size: auto;
+  margin: 0;
+  padding: 0.125rem 0.5rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background-color: var(--pico-code-background-color);
+  box-shadow: none;
+  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family);
+  font-size: 0.75rem;
+  font-weight: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+pre > .peak-copy > button:is(:hover, :focus-visible, [data-copied]) {
+  border-color: currentcolor;
+  background-color: var(--pico-code-background-color);
+  color: var(--pico-color);
+}
+
+/* With a mouse it shows on hover and focus, out of the code's way. Without hover (phones) always,
+   and the code starts below it rather than under it */
+@media (hover: none) {
+  pre:has(> .peak-copy) > code {
+    padding-block-start: 2.5rem;
+  }
+}
+
+@media (hover: hover) {
+  pre > .peak-copy > button {
+    opacity: 0;
+    transition: opacity var(--pico-transition);
+  }
+
+  pre:is(:hover, :focus-within) > .peak-copy > button,
+  pre > .peak-copy > button[data-copied] {
+    opacity: 1;
+  }
+}
+
+@media print {
+  pre > .peak-copy {
+    display: none;
+  }
+}

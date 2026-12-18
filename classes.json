@@ -397,6 +397,12 @@
           "on": "a",
           "docs": "typography.html#heading-anchors"
         },
+        "peak-copy": {
+          "summary": "The copy button's holder that peak-copy.js puts first in a `<pre>` with `data-peak-copy`: kept in the block's top corner while the code scrolls.",
+          "on": "span",
+          "docs": "typography.html#copy",
+          "script": "peak-copy.js"
+        },
         "peak-tabular": {
           "summary": "Tabular (equal-width) figures.",
           "docs": "typography.html#numbers"
@@ -974,6 +980,36 @@
       "docs": "elements.html#load-on-request",
       "script": "peak-commands.js"
     },
+    "data-peak-copy": {
+      "summary": "On a `<pre>`, or an element with code blocks inside: peak-copy.js adds a copy button to each (\"off\" on a `<pre>` leaves it out).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-label": {
+      "summary": "On any element: the copy buttons' word inside it (\"Copy\"); with data-peak-copy-done (\"Copied\") and data-peak-copy-failed (\"Press Ctrl+C\").",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-done": {
+      "summary": "On any element: the copy buttons' word after a copy inside it (\"Copied\").",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-failed": {
+      "summary": "On any element: the copy buttons' word when the browser refuses inside it (\"Press Ctrl+C\"); the text is selected.",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-copied": {
+      "summary": "Set by peak-copy.js on a copy button for two seconds after a copy (\"failed\" when the browser refused).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-scrollspy": {
+      "summary": "On a table of contents or any nav of links to the page's sections: peak-scrollspy.js marks the section being read with aria-current=\"true\".",
+      "docs": "navigation.html#scrollspy",
+      "script": "peak-scrollspy.js"
+    },
     "data-peak-csv": {
       "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",
       "docs": "elements.html#csv",
@@ -1005,6 +1041,11 @@
       "summary": "Collapses or opens the `.site-sidebar` named by `commandfor` and keeps `aria-expanded` in step.",
       "docs": "navigation.html#collapsible-sidebar",
       "script": "peak-commands.js"
+    },
+    "--peak-copy": {
+      "summary": "Copies the button's `value`, or else the text of the element named by `commandfor` (an input's or textarea's value).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
     },
     "--peak-load": {
       "summary": "Loads the frame of the `.peak-embed` named by `commandfor`.",

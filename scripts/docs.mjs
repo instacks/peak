@@ -179,8 +179,8 @@ function codeBlock(text, lang = "html") {
   const highlighted = (highlighters[lang] ?? esc)(text);
   return (
     `<div class="docs-code" data-lang="${lang}">` +
-    `<button type="button" class="docs-copy secondary outline" aria-label="Copy code">Copy</button>` +
-    `<pre><code class="language-${lang}">${highlighted}</code></pre></div>`
+    // Peak's peak-copy.js adds the copy button
+    `<pre data-peak-copy><code class="language-${lang}">${highlighted}</code></pre></div>`
   );
 }
 
@@ -559,7 +559,7 @@ function layout(page, pages, { body, toc }) {
     next ? `<article class="docs-pager-next"><small>Next</small><a class="peak-card-link" href="${next.file}">${esc(next.title)}</a></article>` : "",
   ].join("");
   const tocHtml = toc.length && page.toc !== "false"
-    ? `<nav class="docs-toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul>${toc
+    ? `<nav class="docs-toc" aria-labelledby="toc-title" data-peak-scrollspy><p id="toc-title">On this page</p><ul>${toc
         .map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`)
         .join("")}</ul></nav>`
     : "";

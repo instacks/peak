@@ -143,7 +143,7 @@ test("on a phone: the page list button centers its icon; the Copy button covers 
     const button = box(document.querySelector(".docs-menu-button"));
     const icon = box(document.querySelector(".docs-menu-button .peak-icon.menu"));
     const code = document.querySelector(".docs-code");
-    const copy = code.querySelector(".docs-copy");
+    const copy = code.querySelector(".peak-copy > button");
     const line = code.querySelector("pre code");
     const range = document.createRange();
     range.selectNodeContents(line);

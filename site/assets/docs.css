@@ -256,7 +256,7 @@ body.docs {
 }
 
 .docs-toc a:hover,
-.docs-toc a[aria-current="location"] {
+.docs-toc a[aria-current="true"] {
   color: var(--peak-primary);
 }
 
@@ -315,10 +315,6 @@ body.docs {
   border-start-end-radius: 0;
 }
 
-.docs-code {
-  position: relative;
-}
-
 .docs-main > .docs-code {
   margin-block-end: 1.5rem;
 }
@@ -326,38 +322,6 @@ body.docs {
 .docs-code pre {
   max-block-size: 32rem;
   font-size: 0.8125rem;
-}
-
-/* Over the code, so it needs the code's background: an outline button is transparent, and the
-   first line showed through it */
-.docs-copy {
-  position: absolute;
-  inset-block-start: 0.5rem;
-  inset-inline-end: 0.5rem;
-  z-index: 1;
-  margin: 0;
-  padding: 0.125rem 0.5rem;
-  background-color: var(--pico-code-background-color);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  opacity: 0;
-  transition: opacity var(--pico-transition);
-}
-
-.docs-code:is(:hover, :focus-within) .docs-copy,
-.docs-copy[data-copied] {
-  opacity: 1;
-}
-
-/* Without hover (phones) the button always shows: the code starts below it rather than under it */
-@media (hover: none) {
-  .docs-copy {
-    opacity: 1;
-  }
-
-  .docs-code pre {
-    padding-block-start: 2.25rem;
-  }
 }
 
 /* Syntax colors from Peak's text tokens, so they keep contrast in both schemes */

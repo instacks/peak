@@ -297,9 +297,9 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <h3 id="toc">Table of contents</h3>
 <p>
   <code>.peak-toc</code> on a <code>&lt;nav&gt;</code> lists the sections of the page: nested
-  lists of links, small, every level open and indented. Mark the section in view with
-  <code>aria-current="true"</code> (a script that watches the headings sets it; Peak's scripts
-  don't include one); a heading or paragraph first labels the list.
+  lists of links, small, every level open and indented. The section being read is marked with
+  <code>aria-current="true"</code>: <a href="#scrollspy"><code>peak-scrollspy.js</code></a> sets
+  it, or a script of your own. A heading or paragraph first labels the list.
 </p>
 <peak-example>
   <nav class="peak-toc" aria-label="On this page" style="max-inline-size: 16rem">
@@ -314,6 +314,50 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
       <li><a href="#toc">Theming</a></li>
     </ul>
   </nav>
+</peak-example>
+
+<h3 id="scrollspy">Scrollspy</h3>
+<p>
+  <code>peak-scrollspy.js</code> (<code>@instacks/peak/scrollspy</code>, also in
+  <code>peak.js</code>) marks the section being read. Put <code>data-peak-scrollspy</code> on a
+  table of contents, a <a href="#sidebar-navigation">sidebar nav</a>, the <a href="#site-header">site nav</a> of a
+  one-page site or a <a href="accordion.html#tab-navigation">tab nav</a>: every link in it to an element of
+  this page (<code>href="#id"</code>) gets <code>aria-current="true"</code> while its section is
+  being read, and Peak styles that in each of them (the sidebar nav marks the section like a table
+  of contents, and keeps the page in bold). Links to other pages and
+  <code>aria-current="page"</code> are left alone.
+</p>
+<ul>
+  <li>A section counts once its heading passes a line a quarter of the way down the window,
+    below a sticky header: the heading's <code>scroll-margin</code> (the theme's sticky header sets
+    one) and the page's <code>scroll-padding</code>.</li>
+  <li>At the end of the page the last section counts, as it may be too short to reach the line;
+    above the first, none.</li>
+  <li>A link clicked, or a <code>#hash</code> opened, stays marked while its section is in view,
+    until the visitor scrolls.</li>
+  <li>A table of contents that scrolls on its own (a long one in a sticky sidebar) keeps the marked
+    link in view, without moving the page.</li>
+  <li>Content that scrolls in a box of its own, such as an <a href="grids.html#app-shell">app
+    shell</a>, is followed too. This page's "On this page" list uses it.</li>
+</ul>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; align-items: start">
+    <div id="spy-box" style="block-size: 12rem; overflow: auto">
+      <h4 id="spy-install">Install</h4>
+      <p style="min-block-size: 9rem">Scroll this box: the list marks the section being read.</p>
+      <h4 id="spy-configure">Configure</h4>
+      <p style="min-block-size: 9rem">The line sits a quarter of the way down the box.</p>
+      <h4 id="spy-deploy">Deploy</h4>
+      <p>At the end the last section counts.</p>
+    </div>
+    <nav class="peak-toc" aria-label="In the box" data-peak-scrollspy>
+      <ul>
+        <li><a href="#spy-install">Install</a></li>
+        <li><a href="#spy-configure">Configure</a></li>
+        <li><a href="#spy-deploy">Deploy</a></li>
+      </ul>
+    </nav>
+  </div>
 </peak-example>
 
 <h2>Breadcrumb</h2>

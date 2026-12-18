@@ -296,7 +296,10 @@ the current page without it. `@instacks/peak/commands` (`peak-commands.js`) make
 (they arrived in 2025); where the browser has them it does nothing. It also runs Peak's own
 commands, such as `--peak-load` for an embed that loads only when asked (privacy).
 `@instacks/peak/csv` (`peak-csv.js`) turns CSV, pasted or a file, into a table inside
-`.peak-table`. `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
+`.peak-table`. `@instacks/peak/copy` (`peak-copy.js`) puts a copy button in code blocks
+(`data-peak-copy`) and runs `--peak-copy` buttons. `@instacks/peak/scrollspy`
+(`peak-scrollspy.js`) marks the section being read in a table of contents or any nav of the page's
+sections (`data-peak-scrollspy`). `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
 lightbox's optional script: buttons and dots in every browser, autoplay, dragging, commands and
 events, and galleries built from one list of images; the slider and the lightbox work with CSS
 only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.

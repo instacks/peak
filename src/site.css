@@ -16,7 +16,9 @@
   flex-wrap: wrap;
 }
 
-.site-nav :is(a, summary)[aria-current="page"] {
+/* The current page, or a section of this page in view (peak-scrollspy.js on a one-page site) */
+.site-nav :is(a, summary)[aria-current="page"],
+.site-nav a:is([aria-current="true"], [aria-current="location"]) {
   font-weight: bold;
 }
 

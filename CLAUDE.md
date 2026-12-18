@@ -26,12 +26,14 @@ src/layout.css          peak.layout: section/band/hero, .peak-grid-auto/.peak-gr
 src/stacks.css          peak.layout: Peak classes on Stacks 6 wrappers (.stacks_in.peak-*, !important)
 src/components/*.css    peak.components: card, badge, table, accordion, tabs, chip, callout,
                         pagination, dialog (drawer), toast, stats, steps, avatar, rating, icon,
-                        slider (and the lightbox)
+                        slider (and the lightbox), copy (peak-copy.js's button)
 src/js/peak-scheme.js   remembers the light/dark switch
 src/js/peak-commands.js command/commandfor and closedby="any" where the browser lacks them
 src/js/peak-csv.js      tables from CSV
+src/js/peak-copy.js     copy buttons (code blocks, --peak-copy)
+src/js/peak-scrollspy.js  marks the section being read in a nav of the page's sections
 src/js/peak-slider.js   the slider's and the lightbox's optional script (exports PeakSlider)
-src/js/peak.js          all of them in one file (imports the four, exports the slider)
+src/js/peak.js          all of them in one file (imports the others, exports the slider)
                         rollup.config.mjs builds each script the same way: dist/<name>.js,
                         .min.js (banner only), .mjs, with maps; IIFE without exports, UMD with
                         (PLAN §8.9); src/js/*.d.ts are copied. A new script goes into its list.

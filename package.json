@@ -53,6 +53,14 @@
       "import": "./dist/peak-csv.mjs",
       "default": "./dist/peak-csv.js"
     },
+    "./copy": {
+      "import": "./dist/peak-copy.mjs",
+      "default": "./dist/peak-copy.js"
+    },
+    "./scrollspy": {
+      "import": "./dist/peak-scrollspy.mjs",
+      "default": "./dist/peak-scrollspy.js"
+    },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",
       "import": "./dist/peak-slider.mjs",

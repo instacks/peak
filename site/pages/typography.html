@@ -212,6 +212,37 @@ description: A fluid base size, a modular heading scale, and a few text patterns
 }</code></pre>
 </peak-example>
 
+<h3 id="copy">Copy button</h3>
+<p>
+  <code>peak-copy.js</code> (<code>@instacks/peak/copy</code>, also in <code>peak.js</code>)
+  puts a copy button in a <code>pre</code> with <code>data-peak-copy</code>, or in every
+  <code>pre</code> inside an element with it: text from a CMS needs the attribute only once, on the
+  article. The button stays in the block's top corner while the code scrolls either way, shows on
+  hover and focus with a mouse and always on a phone (the code then starts below it), and is left
+  out of print. It copies the block's <code>code</code>, reads "Copied" for two seconds and tells
+  screen readers. Where the browser refuses, the code is selected and the button says to press
+  <kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>. <code>data-peak-copy="off"</code> leaves a block out.
+  This page's code blocks use it.
+</p>
+<peak-example>
+  <pre data-peak-copy><code>npm install @instacks/peak</code></pre>
+</peak-example>
+<p>
+  The words come from the nearest element with <code>data-peak-copy-label</code> ("Copy"),
+  <code>data-peak-copy-done</code> ("Copied") and <code>data-peak-copy-failed</code> ("Press
+  Ctrl+C"), so a site in another language sets them once on <code>&lt;html&gt;</code>. A button of
+  your own copies with the command <code>--peak-copy</code>: its target's text (an input's or a
+  textarea's value), or its own <code>value</code>. A button holding only text reads "Copied" too;
+  one with an icon keeps it, and has <code>data-copied</code> for two seconds.
+</p>
+<peak-example>
+  <p>
+    Write to <code id="copy-mail">hello@example.com</code>
+    <button type="button" class="secondary outline" command="--peak-copy" commandfor="copy-mail">Copy address</button>
+  </p>
+  <p><button type="button" command="--peak-copy" value="SPRING24">Copy the code SPRING24</button></p>
+</peak-example>
+
 <h2>Syntax highlighting</h2>
 <p>
   Peak doesn't highlight code, but it colors what a highlighter writes: the <code>hljs-*</code>

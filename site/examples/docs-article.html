@@ -1,6 +1,6 @@
 ---
 title: Docs article
-description: An article of the same documentation, in three columns: a sidebar tree whose sections open and close (a drawer on phones, collapsible on a desktop), the article in prose with heading anchors, code blocks with a filename and highlighting, keyboard combinations, note, tip and warning callouts, a table of options and a figure, an "On this page" table of contents that stays in view, previous and next links, "Was this helpful?" buttons and the last-updated meta line.
+description: An article of the same documentation, in three columns: a sidebar tree whose sections open and close (a drawer on phones, collapsible on a desktop), the article in prose with heading anchors, code blocks with a filename, highlighting and a copy button, keyboard combinations, note, tip and warning callouts, a table of options and a figure, an "On this page" table of contents that stays in view and marks the section being read, previous and next links, "Was this helpful?" buttons and the last-updated meta line.
 order: 11
 uses: typography.html navigation.html grids.html callouts.html elements.html cards.html badges.html utilities.html
 ---
@@ -149,7 +149,7 @@ uses: typography.html navigation.html grids.html callouts.html elements.html car
       </nav>
     </aside>
 
-    <main id="content" class="site-main" tabindex="-1">
+    <main id="content" class="site-main" tabindex="-1" data-peak-copy>
       <div class="peak-cluster justify-between">
         <nav aria-label="breadcrumb" class="site-breadcrumb">
           <ul>
@@ -163,7 +163,7 @@ uses: typography.html navigation.html grids.html callouts.html elements.html car
 
       <div class="peak-with-sidebar sticky end" style="--peak-sidebar-width: 13rem; --peak-sticky-offset: 5.5rem">
         <aside class="peak-hide-below-xl">
-          <nav class="peak-toc" aria-labelledby="on-this-page">
+          <nav class="peak-toc" aria-labelledby="on-this-page" data-peak-scrollspy>
           <p id="on-this-page">On this page</p>
           <ul>
             <li><a href="#before-you-start">Before you start</a></li>

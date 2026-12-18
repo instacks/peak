@@ -23,7 +23,7 @@ after(async () => {
 });
 
 test("every script in src/js is built the same way: .js, .min.js and .mjs, each with a source map", () => {
-  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-csv", "peak-scheme", "peak-slider"]);
+  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-csv", "peak-scheme", "peak-scrollspy", "peak-slider"]);
   for (const name of sources) {
     for (const f of [`${name}.js`, `${name}.min.js`, `${name}.mjs`]) {
       assert.ok(existsSync(dist(f)), `dist/${f}`);
@@ -40,7 +40,7 @@ test("every script in src/js is built the same way: .js, .min.js and .mjs, each 
 });
 
 test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow them); the slider and peak.js are UMD", () => {
-  for (const name of ["peak-scheme", "peak-commands", "peak-csv"]) {
+  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy"]) {
     for (const f of [`${name}.js`, `${name}.min.js`]) assert.doesNotMatch(readFileSync(dist(f), "utf8"), /define\.amd/, f);
     assert.doesNotMatch(readFileSync(dist(`${name}.mjs`), "utf8"), /^export /m, `${name}.mjs has no exports`);
   }
@@ -53,7 +53,7 @@ test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow 
 test("package exports: every script and peak.js resolve to built files; the types are there", () => {
   const files = [];
   const walk = (v) => (typeof v === "string" ? files.push(v) : Object.values(v).forEach(walk));
-  for (const key of ["./js", "./scheme", "./commands", "./csv", "./slider"]) {
+  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./slider"]) {
     assert.ok(pkg.exports[key], key);
     walk(pkg.exports[key]);
   }
@@ -75,12 +75,15 @@ ${scripts}
 <script>window.early = { theme: document.documentElement.getAttribute("data-theme") };</script>
 </head>
 <body>
+<h1 id="top">Scripts</h1>
 <div class="peak-banner" id="news" data-peak-dismiss="remember"><p>News</p><button class="peak-banner-close" command="--peak-dismiss" commandfor="news" aria-label="Close">×</button></div>
 <script>window.early.banner = getComputedStyle(document.getElementById("news")).display;</script>
 <select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
 <aside id="side"><button id="side-toggle" command="--peak-collapse" commandfor="side" aria-controls="side" aria-expanded="true" aria-label="Collapse">‹</button></aside>
 <div class="peak-table" id="csv" data-peak-csv><pre>Plan,Price
 Basic,9.00</pre></div>
+<pre id="code" data-peak-copy><code>npm i @instacks/peak</code></pre>
+<nav class="peak-toc" id="spy" data-peak-scrollspy aria-label="On this page"><ul><li><a href="#top">Scripts</a></li></ul></nav>
 <div class="peak-slider" id="slider" data-peak-slider aria-label="Slides"><div class="peak-slider-track"><div>1</div><div>2</div><div>3</div></div></div>
 </body>
 </html>`;
@@ -108,9 +111,11 @@ const state = (p) =>
     next: document.querySelectorAll("#slider > .peak-slider-next").length,
     dots: document.querySelectorAll("#slider .peak-slider-dots button, #slider [role='tablist'] button").length,
     global: typeof window.PeakSlider === "function" && typeof window.PeakSlider.Gallery === "function",
+    copy: document.querySelectorAll("#code > .peak-copy > button").length,
+    spy: document.querySelector("#spy a").getAttribute("aria-current"),
   }));
 
-const all = { early: { theme: "dark", banner: "none" }, select: "dark", banner: true, table: ["Basic", "9.00"], next: 1, global: true };
+const all = { early: { theme: "dark", banner: "none" }, select: "dark", banner: true, table: ["Basic", "9.00"], next: 1, global: true, copy: 1, spy: "true" };
 
 for (const file of ["peak.js", "peak.min.js"]) {
   test(`${file} in <head> without defer: every script runs, the scheme and a closed banner before the first paint`, async () => {
@@ -140,9 +145,11 @@ test("each script on its own, minified, still works; with an AMD loader on the p
   const p = await open(`<script>window.define = function () {}; window.define.amd = {};</script>
 <script src="/dist/peak-scheme.min.js"></script>
 <script src="/dist/peak-commands.min.js"></script>
-<script src="/dist/peak-csv.min.js" defer></script>`);
+<script src="/dist/peak-csv.min.js" defer></script>
+<script src="/dist/peak-copy.min.js" defer></script>
+<script src="/dist/peak-scrollspy.min.js" defer></script>`);
   const s = await state(p);
-  assert.deepEqual([s.early, s.select, s.banner, s.table], [all.early, "dark", true, ["Basic", "9.00"]]);
+  assert.deepEqual([s.early, s.select, s.banner, s.table, s.copy, s.spy], [all.early, "dark", true, ["Basic", "9.00"], 1, "true"]);
   await p.click("#side-toggle");
   assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
   await p.close();
@@ -153,9 +160,13 @@ test("a script that comes twice (on its own and in peak.js) runs once: one toggl
 <script src="/dist/peak-commands.js" defer></script>
 <script src="/dist/peak-slider.min.js" defer></script>
 <script src="/dist/peak-csv.js" defer></script>
-<script src="/dist/peak-scheme.js"></script>`);
+<script src="/dist/peak-scheme.js"></script>
+<script src="/dist/peak-copy.js" defer></script>
+<script src="/dist/peak-scrollspy.min.js" defer></script>`);
   const s = await state(p);
   assert.equal(s.next, 1, "one next button");
+  assert.equal(s.copy, 1, "one copy button");
+  assert.equal(s.spy, "true");
   assert.deepEqual(s.table, ["Basic", "9.00"], "one table");
   assert.equal(await p.evaluate(() => document.querySelectorAll("#csv table").length), 1);
   await p.click("#side-toggle");

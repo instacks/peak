@@ -177,6 +177,12 @@
   font-weight: 600;
 }
 
+/* A section of this page in view (peak-scrollspy.js): marked as in a table of contents, not bold */
+.peak-sidebar-nav a:is([aria-current="true"], [aria-current="location"]) {
+  border-inline-start-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
 /* An icon before a link's text (Blades floats it in a block link, which drops its gap) */
 .peak-sidebar-nav a > i {
   margin-inline-end: 0.5ch;
@@ -252,7 +258,8 @@
 /*
  * Table of contents: <nav class="peak-toc" aria-label="On this page"> with nested lists of links to
  * the page's headings, small, every level open and indented. The current section (set by a
- * script, aria-current="true" or "location") is marked as in the sidebar nav.
+ * script such as peak-scrollspy.js, aria-current="true" or "location") is marked as in the
+ * sidebar nav.
  */
 /* Space below, as any block: a callout or a button after it in an aside touched its last link (B62) */
 .peak-toc {

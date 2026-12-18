@@ -1,6 +1,6 @@
 ---
 title: Docs changelog
-description: Release notes of the same app as a timeline: versions with dates and anchors, badges for new, changed and fixed, short lists, a filter by kind as chips and a subscribe callout.
+description: Release notes of the same app as a timeline: versions with dates and anchors, badges for new, changed and fixed, short lists, a list of versions that marks the one being read, a filter by kind as chips and a subscribe callout.
 order: 12
 uses: elements.html badges.html callouts.html navigation.html typography.html
 ---
@@ -79,7 +79,7 @@ uses: elements.html badges.html callouts.html navigation.html typography.html
 
   <div class="peak-with-sidebar end sticky" style="--peak-sidebar-width: 14rem; --peak-sticky-offset: 5.5rem">
     <aside>
-      <nav class="peak-toc" aria-labelledby="versions">
+      <nav class="peak-toc" aria-labelledby="versions" data-peak-scrollspy>
         <p id="versions">Versions</p>
         <ul>
           <li><a href="#v3-4-0">3.4.0</a></li>

@@ -1,5 +1,5 @@
-// Documentation helpers: copy buttons, the customizer and the table of contents highlight
-// (command/commandfor in older browsers: Peak's peak-commands.js). Nothing here is part of Peak.
+// Documentation helpers: the customizer and the custom-theme badge (copy buttons, the table of
+// contents and command/commandfor in older browsers: Peak's scripts). Nothing here is part of Peak.
 (() => {
   const KEY = "peak-docs-theme";
   const root = document.documentElement;
@@ -20,27 +20,6 @@
       // Storage blocked: the theme still applies to this page
     }
   };
-
-  // ---------------------------------------------------------------------------------------------
-  // Copy buttons
-  // ---------------------------------------------------------------------------------------------
-  document.addEventListener("click", async (event) => {
-    const button = event.target.closest(".docs-copy");
-    if (!button) return;
-    const code = button.parentElement.querySelector("code");
-    try {
-      await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ""));
-      button.textContent = "Copied";
-    } catch {
-      button.textContent = "Press Ctrl+C";
-      getSelection().selectAllChildren(code);
-    }
-    button.dataset.copied = "";
-    setTimeout(() => {
-      button.textContent = "Copy";
-      delete button.dataset.copied;
-    }, 1600);
-  });
 
   // ---------------------------------------------------------------------------------------------
   // A theme made in the customizer applies to every page (it's saved in this browser only)
@@ -143,24 +122,5 @@
     }
 
     render();
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Table of contents: mark the section being read
-  // ---------------------------------------------------------------------------------------------
-  const tocLinks = [...document.querySelectorAll(".docs-toc a")];
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    const headings = tocLinks.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
-    const mark = () => {
-      const offset = 120;
-      let current = headings[0];
-      for (const h of headings) if (h.getBoundingClientRect().top - offset <= 0) current = h;
-      for (const a of tocLinks) {
-        if (a.hash === `#${current.id}`) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      }
-    };
-    addEventListener("scroll", mark, { passive: true });
-    mark();
   }
 })();
