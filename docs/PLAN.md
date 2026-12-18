@@ -676,12 +676,16 @@ Priority: **P1** = needed before a public 1.0, **P2** = strong value,
 **Next: Peak 1.9.0, for the Stacks theme's Wave 5** (decided 10 Dec 2026; the stacks side is
 jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers are in brackets)
 
+**Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
+`beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
+Nothing was renamed after beta.1, so the names below are the released ones.
+
 All of it is built first, then the stacks, and 1.9.0 is released only after the stacks have
 been checked in Stacks 6. Building stacks is what finds Peak's Stacks bugs (B38–B42), and a
 released class or input can't be renamed without a major release; a beta can.
 
 - **One branch** for 1.9.0. Each item gets its tests and its docs page there, as always
-  (`test/docs.test.mjs`). `main` and the docs site stay on 1.8.x until 1.9.0 is merged.
+  (`test/docs.test.mjs`). `main` and the docs site stayed on 1.8.x until 1.9.0 was merged.
 - **Betas:** `1.9.0-beta.N`, published from the branch on npm's `next` tag, never `latest`
   (`npm publish --tag next` while the publish job in `release.yml` is off). The Stacks theme
   installs `@instacks/peak@next`.
