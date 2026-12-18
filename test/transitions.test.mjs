@@ -64,11 +64,12 @@ for (const id of ["classic", "closedby"]) {
     if (id === "closedby") assert.equal(during.bg, "rgba(0, 0, 0, 0)", "no classic overlay during exit");
 
     // Wait for the exit transitions themselves rather than a fixed time: a slow frame under load
-    // made a 400ms wait for a 200ms fade flaky
+    // made a 400ms wait for a 200ms fade flaky. A cancelled transition rejects with an AbortError:
+    // over as well
     await page.evaluate(
       (id) =>
         Promise.race([
-          Promise.all(document.getAnimations().filter((a) => a.effect.target === document.getElementById(id)).map((a) => a.finished)),
+          Promise.all(document.getAnimations().filter((a) => a.effect.target === document.getElementById(id)).map((a) => a.finished.catch(() => {}))),
           new Promise((resolve) => setTimeout(resolve, 2000)),
         ]),
       id,
