@@ -228,6 +228,39 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   </div>
 </peak-code>
 
+<h3 id="sidebar-sections">Sections that open</h3>
+<p>
+  For a long tree, as in documentation, put a section's links in a <code>&lt;details&gt;</code>
+  with a <code>&lt;summary&gt;</code> as its title, between the lists or inside an item. The title
+  lines up with the links and keeps the line along the edge; the section's links are indented a
+  level. Give the section that holds the current page the <code>open</code> attribute: CSS can't
+  open a <code>details</code>. In a collapsed sidebar the titles are hidden like group labels, and
+  the links of open sections stay as icons.
+</p>
+<peak-example>
+  <aside style="max-inline-size: 16rem">
+    <nav class="peak-sidebar-nav" aria-label="Documentation">
+      <ul>
+        <li><a href="#sidebar-sections">Overview</a></li>
+      </ul>
+      <details>
+        <summary>Getting started</summary>
+        <ul>
+          <li><a href="#sidebar-sections">Install</a></li>
+          <li><a href="#sidebar-sections">First steps</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Plugins</summary>
+        <ul>
+          <li><a href="#sidebar-sections">How plugins work</a></li>
+          <li><a href="#sidebar-sections" aria-current="page">Writing a plugin</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+</peak-example>
+
 <h3 id="collapsible-sidebar">Collapsible sidebar</h3>
 <p>
   <code>data-collapsed</code> on a <code>.site-sidebar</code> narrows it to
@@ -265,8 +298,8 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <p>
   <code>.peak-toc</code> on a <code>&lt;nav&gt;</code> lists the sections of the page: nested
   lists of links, small, every level open and indented. Mark the section in view with
-  <code>aria-current="true"</code> (a script that watches the headings sets it); a heading or
-  paragraph first labels the list.
+  <code>aria-current="true"</code> (a script that watches the headings sets it; Peak's scripts
+  don't include one); a heading or paragraph first labels the list.
 </p>
 <peak-example>
   <nav class="peak-toc" aria-label="On this page" style="max-inline-size: 16rem">

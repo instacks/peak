@@ -1,0 +1,259 @@
+---
+title: Docs API reference
+description: A reference page of the same documentation: resources in a sticky sidebar, an endpoint table whose header row stays in view, method badges, parameter tables that scroll on phones, request examples in two languages as tabs, and a response with its status.
+order: 13
+uses: elements.html badges.html accordion.html navigation.html grids.html typography.html callouts.html
+---
+<!doctype html>
+<html lang="en" class="peak-smooth-scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>API reference · Tallyfox Docs</title>
+<meta name="description" content="An example documentation site built with Peak.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 228;
+    --peak-chroma: 0.1;
+    --peak-neutral-hue: 240;
+    --peak-neutral-chroma: 0.006;
+    --peak-accent-hue: 160;
+    --peak-accent-chroma: 0.12;
+    --peak-font-family-mono: "Cascadia Code", "Source Code Pro", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --peak-font-size-max: 1.0625rem;
+    --peak-density: 0.8;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.01em;
+    --peak-radius: 0.375rem;
+    --peak-section-spacing: 2.5rem;
+    --peak-code-max-height: 28rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container-fluid" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li>
+        <a class="site-title contrast" href="docs-home.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Tallyfox</a>
+        <small class="site-subtitle">Docs</small>
+      </li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="docs-home.html" class="secondary">Home</a></li>
+          <li><a href="docs-article.html" class="secondary">Guides</a></li>
+          <li><a href="docs-api.html" class="secondary" aria-current="page">API</a></li>
+          <li><a href="docs-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li class="peak-hide-below-md">
+        <form role="search" action="#" aria-label="Search the docs">
+          <div class="peak-input"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><input type="search" name="q" placeholder="Search" aria-label="Search the docs"><span class="peak-hide-below-lg"><kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd></span></div>
+        </form>
+      </li>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container-fluid">
+  <div class="peak-with-sidebar sticky" style="--peak-sidebar-width: 14rem; --peak-sticky-offset: 5.5rem">
+    <aside class="site-sidebar peak-hide-below-lg">
+      <nav class="peak-sidebar-nav" aria-label="API reference">
+        <p>Basics</p>
+        <ul>
+          <li><a href="#authentication">Authentication</a></li>
+          <li><a href="#endpoints">Endpoints</a></li>
+          <li><a href="#">Errors</a></li>
+          <li><a href="#">Rate limits</a></li>
+        </ul>
+        <p>Entries</p>
+        <ul>
+          <li><a href="#list-entries">List entries</a></li>
+          <li><a href="#create-an-entry" aria-current="page">Create an entry</a></li>
+          <li><a href="#">Change an entry</a></li>
+        </ul>
+        <p>More</p>
+        <ul>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Clients</a></li>
+          <li><a href="#">Invoices</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="content" class="site-main" tabindex="-1">
+      <nav aria-label="breadcrumb" class="site-breadcrumb">
+        <ul>
+          <li><a href="docs-home.html">Docs</a></li>
+          <li><span aria-current="page">API reference</span></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <p>REST API · version 3</p>
+        <h1>API reference</h1>
+      </hgroup>
+      <p class="peak-lead">Read and write entries, projects, clients and invoices over HTTPS. Requests and responses are JSON; times are in UTC.</p>
+      <p class="peak-meta"><span>Base URL <code>https://api.tallyfox.example</code></span><span>Updated <time datetime="2026-12-09">9 December 2026</time></span></p>
+
+      <h2 id="authentication">Authentication <a class="peak-anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
+      <p>Send an API key in the <code>Authorization</code> header. Create keys under <em>Settings → API</em>; a key has the permissions of the person who made it.</p>
+      <pre><code data-caption="HTTP">Authorization: Bearer tfx_live_3b9…</code></pre>
+      <div class="peak-callout warning" role="note">
+        <strong>Keep keys secret</strong>
+        <p>Never put a key in code that runs in a browser. Rotate it under <em>Settings → API</em> if it leaks.</p>
+      </div>
+
+      <h2 id="endpoints">Endpoints <a class="peak-anchor" href="#endpoints" aria-label="Link to this section">#</a></h2>
+      <div class="peak-table compact striped sticky-header" style="--peak-table-max-height: 24rem">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/entries</code></td><td><a href="#list-entries">List time entries</a></td></tr>
+              <tr><td><span class="peak-badge info solid">POST</span></td><td><code>/v3/entries</code></td><td><a href="#create-an-entry">Create a time entry</a></td></tr>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/entries/{id}</code></td><td><a href="#">Get one entry</a></td></tr>
+              <tr><td><span class="peak-badge warning solid">PATCH</span></td><td><code>/v3/entries/{id}</code></td><td><a href="#">Change an entry</a></td></tr>
+              <tr><td><span class="peak-badge danger solid">DELETE</span></td><td><code>/v3/entries/{id}</code></td><td><a href="#">Delete an entry</a></td></tr>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/projects</code></td><td><a href="#">List projects</a></td></tr>
+              <tr><td><span class="peak-badge info solid">POST</span></td><td><code>/v3/projects</code></td><td><a href="#">Create a project</a></td></tr>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/clients</code></td><td><a href="#">List clients</a></td></tr>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/invoices</code></td><td><a href="#">List invoices</a></td></tr>
+              <tr><td><span class="peak-badge info solid">POST</span></td><td><code>/v3/invoices</code></td><td><a href="#">Create an invoice</a></td></tr>
+              <tr><td><span class="peak-badge info solid">POST</span></td><td><code>/v3/invoices/{id}/send</code></td><td><a href="#">Send an invoice by e-mail</a></td></tr>
+              <tr><td><span class="peak-badge success solid">GET</span></td><td><code>/v3/me</code></td><td><a href="#">The current user and workspace</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="list-entries"><span class="peak-badge success solid">GET</span> List entries <a class="peak-anchor" href="#list-entries" aria-label="Link to this section">#</a></h2>
+      <p><code>GET /v3/entries</code> returns the entries of the workspace, newest first, 100 per page.</p>
+      <h3 class="peak-h5">Query parameters</h3>
+      <div class="peak-table compact">
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+              <tr><td><code>since</code></td><td><code>date</code></td><td>The first day to include (<code>YYYY-MM-DD</code>).</td></tr>
+              <tr><td><code>until</code></td><td><code>date</code></td><td>The last day to include.</td></tr>
+              <tr><td><code>project</code></td><td><code>string</code></td><td>Only entries of this project id.</td></tr>
+              <tr><td><code>cursor</code></td><td><code>string</code></td><td>The <code>next</code> cursor of the previous page.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+      <h2 id="create-an-entry"><span class="peak-badge info solid">POST</span> Create an entry <a class="peak-anchor" href="#create-an-entry" aria-label="Link to this section">#</a></h2>
+      <p><code>POST /v3/entries</code> adds a finished entry. To start a running timer, leave out <code>minutes</code>.</p>
+      <h3 class="peak-h5">Body</h3>
+      <div class="peak-table compact">
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+              <tr><td><code>project</code> <span class="peak-badge danger">required</span></td><td><code>string</code></td><td>The project id, e.g. <code>prj_8f2k</code>.</td></tr>
+              <tr><td><code>start</code> <span class="peak-badge danger">required</span></td><td><code>datetime</code></td><td>When the work started, ISO 8601 in UTC.</td></tr>
+              <tr><td><code>minutes</code></td><td><code>integer</code></td><td>How long it took. Without it, the entry is a running timer.</td></tr>
+              <tr><td><code>billable</code></td><td><code>boolean</code></td><td>Defaults to the project's setting.</td></tr>
+              <tr><td><code>note</code></td><td><code>string</code></td><td>Up to 2,000 characters; Markdown is kept as text.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+      <h3 class="peak-h5">Example request</h3>
+      <div class="peak-tabs">
+        <details name="lang" open>
+          <summary>JavaScript</summary>
+          <pre><code data-caption="create-entry.js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">"https://api.tallyfox.example/v3/entries"</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">"POST"</span>,
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">"Authorization"</span>: <span class="hljs-string">`Bearer ${{process.env.TALLYFOX_KEY}}`</span>,
+    <span class="hljs-string">"Content-Type"</span>: <span class="hljs-string">"application/json"</span>,
+  },
+  <span class="hljs-attr">body</span>: <span class="hljs-built_in">JSON</span>.<span class="hljs-title function_">stringify</span>({
+    <span class="hljs-attr">project</span>: <span class="hljs-string">"prj_8f2k"</span>,
+    <span class="hljs-attr">start</span>: <span class="hljs-string">"2026-12-18T09:00:00Z"</span>,
+    <span class="hljs-attr">minutes</span>: <span class="hljs-number">45</span>,
+    <span class="hljs-attr">note</span>: <span class="hljs-string">"Sprint planning"</span>,
+  }),
+});
+<span class="hljs-keyword">const</span> entry = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();</code></pre>
+        </details>
+        <details name="lang">
+          <summary>Python</summary>
+          <pre><code data-caption="create_entry.py"><span class="hljs-keyword">import</span> os, requests
+
+response = requests.<span class="hljs-title function_">post</span>(
+    <span class="hljs-string">"https://api.tallyfox.example/v3/entries"</span>,
+    headers={<span class="hljs-string">"Authorization"</span>: <span class="hljs-string">f"Bearer {{os.environ['TALLYFOX_KEY']}}"</span>},
+    json={
+        <span class="hljs-string">"project"</span>: <span class="hljs-string">"prj_8f2k"</span>,
+        <span class="hljs-string">"start"</span>: <span class="hljs-string">"2026-12-18T09:00:00Z"</span>,
+        <span class="hljs-string">"minutes"</span>: <span class="hljs-number">45</span>,
+        <span class="hljs-string">"note"</span>: <span class="hljs-string">"Sprint planning"</span>,
+    },
+)
+entry = response.<span class="hljs-title function_">json</span>()</code></pre>
+        </details>
+      </div>
+
+      <h3 class="peak-h5">Response <span class="peak-badge success">201 Created</span></h3>
+      <pre><code data-caption="JSON">{
+  <span class="hljs-attr">"id"</span>: <span class="hljs-string">"ent_3qv9x"</span>,
+  <span class="hljs-attr">"project"</span>: <span class="hljs-string">"prj_8f2k"</span>,
+  <span class="hljs-attr">"start"</span>: <span class="hljs-string">"2026-12-18T09:00:00Z"</span>,
+  <span class="hljs-attr">"minutes"</span>: <span class="hljs-number">45</span>,
+  <span class="hljs-attr">"billable"</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">"note"</span>: <span class="hljs-string">"Sprint planning"</span>
+}</code></pre>
+
+      <nav class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem" aria-label="Previous and next page">
+        <article>
+          <small class="peak-text-muted">Previous</small>
+          <p class="peak-mb-0"><a class="peak-card-link" href="#authentication" rel="prev">Authentication</a></p>
+        </article>
+        <article class="peak-text-end">
+          <small class="peak-text-muted">Next</small>
+          <p class="peak-mb-0"><a class="peak-card-link" href="#" rel="next">Change an entry</a></p>
+        </article>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer container-fluid">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p><strong>Tallyfox</strong></p>
+      <p><small class="peak-text-muted">Time tracking that stays out of the way. An invented product by Brightmoss Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-docs">
+      <p id="footer-docs"><strong>Docs</strong></p>
+      <ul>
+        <li><a href="docs-article.html">Guides</a></li>
+        <li><a href="docs-api.html">API reference</a></li>
+        <li><a href="docs-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-help">
+      <p id="footer-help"><strong>Help</strong></p>
+      <ul>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contact support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Brightmoss Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+</footer>
+</body>
+</html>

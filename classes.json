@@ -142,7 +142,7 @@
       "doc": "Lists of links beyond the header.",
       "classes": {
         "peak-sidebar-nav": {
-          "summary": "A vertical list of links, the current page marked by a colored edge; nested lists open on the current branch.",
+          "summary": "A vertical list of links, the current page marked by a colored edge; nested lists open on the current branch, and a `details` holds a section that opens and closes.",
           "on": "nav",
           "modifiers": {
             "icons": "only the icons (the `<i>` before each link's text), always"

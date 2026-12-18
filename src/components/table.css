@@ -20,6 +20,15 @@ tbody th[scope="rowgroup"] {
 }
 
 /*
+ * In the .peak-table wrapper, which scrolls sideways, a value keeps its words whole: wrapping
+ * anywhere let a column shrink below its words, so short names broke mid-word ("billabl|e") while
+ * a description beside them had room (B60). A long value still wraps at the end of the cell.
+ */
+.peak-table :is(td, th) code {
+  overflow-wrap: break-word;
+}
+
+/*
  * Table wrapper: <div class="peak-table"><table>…</table></div>. It scrolls sideways when the
  * table is wider than its column, and carries the options, so a table that can't take classes
  * (written in Markdown) gets them too:

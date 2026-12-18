@@ -209,12 +209,55 @@
 }
 
 /*
+ * Sections that open and close: a <details> between the lists (or inside an item) with a
+ * <summary> as the section's title and a list of links. The summary lines up with the links and
+ * keeps the line along the edge; the section's links are indented a level. Give the section that
+ * holds the current page the open attribute: CSS can't open a details.
+ */
+.peak-sidebar-nav details {
+  margin: 0;
+}
+
+.peak-sidebar-nav details > summary {
+  padding: calc(var(--pico-nav-link-spacing-vertical) * 0.75) var(--pico-nav-link-spacing-horizontal);
+  border-inline-start: calc(var(--pico-border-width) * 2) solid var(--pico-muted-border-color);
+  color: var(--pico-color);
+  font-weight: 600;
+  line-height: inherit;
+}
+
+.peak-sidebar-nav details[open] > summary {
+  margin-block-end: 0;
+}
+
+/* Pico's chevron is 1rem tall at the top of a 1rem line: centered on this line instead */
+.peak-sidebar-nav details > summary::after {
+  block-size: 1lh;
+  background-position: center;
+}
+
+/* Pico's focus ring sits 0.5rem outside the summary, past the sidebar's edge */
+.peak-sidebar-nav details > summary:focus-visible {
+  outline-offset: calc(var(--pico-outline-width) * -1);
+}
+
+.peak-sidebar-nav details > ul a {
+  padding-inline-start: calc(var(--pico-nav-link-spacing-horizontal) * 2.5);
+}
+
+.peak-sidebar-nav details > ul ul a {
+  padding-inline-start: calc(var(--pico-nav-link-spacing-horizontal) * 4.5);
+}
+
+/*
  * Table of contents: <nav class="peak-toc" aria-label="On this page"> with nested lists of links to
  * the page's headings, small, every level open and indented. The current section (set by a
  * script, aria-current="true" or "location") is marked as in the sidebar nav.
  */
+/* Space below, as any block: a callout or a button after it in an aside touched its last link (B62) */
 .peak-toc {
   display: block;
+  margin-block-end: var(--pico-spacing);
   font-size: 0.875em;
 }
 
@@ -546,10 +589,14 @@
   display: none;
 }
 
+/* A section's title is hidden like a group label; the links of an open section stay, as icons */
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) details > summary,
 :is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;

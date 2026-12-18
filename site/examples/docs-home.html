@@ -1,0 +1,182 @@
+---
+title: Docs home
+description: The home page of an invented app's documentation, dense and neutral: a hero with a search field and a keyboard hint, cards to the main sections, popular articles, a short "what's new" list with badges, and help links. With an article page, release notes and an API reference.
+order: 10
+uses: forms.html cards.html badges.html navigation.html grids.html typography.html icons.html layout.html data.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Documentation · Tallyfox Docs</title>
+<meta name="description" content="An example documentation site built with Peak.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 228;
+    --peak-chroma: 0.1;
+    --peak-neutral-hue: 240;
+    --peak-neutral-chroma: 0.006;
+    --peak-accent-hue: 160;
+    --peak-accent-chroma: 0.12;
+    --peak-font-family-mono: "Cascadia Code", "Source Code Pro", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --peak-font-size-max: 1.0625rem;
+    --peak-density: 0.8;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.01em;
+    --peak-radius: 0.375rem;
+    --peak-section-spacing: 2.5rem;
+    --peak-code-max-height: 28rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li>
+        <a class="site-title contrast" href="docs-home.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Tallyfox</a>
+        <small class="site-subtitle">Docs</small>
+      </li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="docs-home.html" class="secondary" aria-current="page">Home</a></li>
+          <li><a href="docs-article.html" class="secondary">Guides</a></li>
+          <li><a href="docs-api.html" class="secondary">API</a></li>
+          <li><a href="docs-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" class="container site-main" tabindex="-1">
+  <section class="peak-band surface" aria-labelledby="docs-title">
+    <div class="peak-hero center">
+      <hgroup>
+        <p>Tallyfox 3.4</p>
+        <h1 id="docs-title">How can we help?</h1>
+      </hgroup>
+      <p class="peak-lead">Guides, the plugin API and release notes for Tallyfox, the time tracker that stays out of the way.</p>
+      <form role="search" action="#" aria-label="Search the docs">
+        <div class="peak-input"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><input type="search" name="q" placeholder="Search the docs, e.g. “export to CSV”" aria-label="Search the docs"><span class="peak-hide-below-md"><kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd></span></div>
+      </form>
+      <p class="peak-cluster justify-center"><small class="peak-text-muted">Popular:</small> <a class="peak-chip" href="docs-article.html">Writing a plugin</a> <a class="peak-chip" href="#">Timesheets</a> <a class="peak-chip" href="docs-api.html">API keys</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sections">
+    <h2 id="sections" class="peak-visually-hidden">Sections</h2>
+    <div class="peak-grid" style="--peak-cols: 4; --peak-cols-md: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+      <article class="peak-lift">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/%3E%3Cpath d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <h3 class="peak-h5"><a class="peak-card-link contrast" href="docs-article.html">Getting started</a></h3>
+        <p class="peak-mb-0 peak-text-muted">Install Tallyfox, track your first hour and learn the shortcuts.</p>
+      </article>
+      <article class="peak-lift">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <h3 class="peak-h5"><a class="peak-card-link contrast" href="docs-article.html">Guides</a></h3>
+        <p class="peak-mb-0 peak-text-muted">Projects, timesheets, invoices and reports, step by step.</p>
+      </article>
+      <article class="peak-lift">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E%3Cpath d='M9 8V2'/%3E%3Cpath d='M15 8V2'/%3E%3Cpath d='M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <h3 class="peak-h5"><a class="peak-card-link contrast" href="docs-article.html">Plugins</a></h3>
+        <p class="peak-mb-0 peak-text-muted">Add commands, reports and exports with a few lines of JavaScript.</p>
+      </article>
+      <article class="peak-lift">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 18 6-6-6-6'/%3E%3Cpath d='m8 6-6 6 6 6'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <h3 class="peak-h5"><a class="peak-card-link contrast" href="docs-api.html">API reference</a></h3>
+        <p class="peak-mb-0 peak-text-muted">Every endpoint of the REST API, with examples in two languages.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 2.5rem">
+    <section aria-labelledby="popular">
+      <h2 id="popular" class="peak-h4">Popular articles</h2>
+      <nav class="peak-sidebar-nav" aria-labelledby="popular">
+        <ul>
+          <li><a href="docs-article.html">Writing a plugin</a></li>
+          <li><a href="#">Track time with the keyboard only</a></li>
+          <li><a href="#">Import entries from a spreadsheet</a></li>
+          <li><a href="#">Round entries to quarter hours</a></li>
+          <li><a href="docs-api.html">Create an API key</a></li>
+          <li><a href="#">Share a timesheet with a client</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section aria-labelledby="whats-new">
+      <div class="peak-cluster justify-between align-baseline">
+        <h2 id="whats-new" class="peak-h4">What's new</h2>
+        <a href="docs-changelog.html">All release notes →</a>
+      </div>
+      <dl class="peak-leaders" style="--peak-leader-style: none">
+        <div><dt><span class="peak-badge success">New</span> Plugins can add report columns</dt><dd><a href="docs-changelog.html#v3-4-0">3.4.0</a></dd></div>
+        <div><dt><span class="peak-badge info">Changed</span> Faster search across a year of entries</dt><dd><a href="docs-changelog.html#v3-4-0">3.4.0</a></dd></div>
+        <div><dt><span class="peak-badge warning">Fixed</span> Week totals on daylight saving days</dt><dd><a href="docs-changelog.html#v3-3-2">3.3.2</a></dd></div>
+        <div><dt><span class="peak-badge success">New</span> An API for invoices</dt><dd><a href="docs-changelog.html#v3-3-0">3.3.0</a></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="peak-band surface" aria-labelledby="help">
+    <h2 id="help" class="peak-h4">Still stuck?</h2>
+    <div class="peak-grid-auto" style="--peak-grid-min: 14rem; --peak-gap: 1rem">
+      <div class="peak-media center" style="--peak-media-min: 8rem">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <p class="peak-mb-0"><a href="#"><strong>Ask the forum</strong></a><br><small class="peak-text-muted">Most questions get an answer within a day.</small></p>
+      </div>
+      <div class="peak-media center" style="--peak-media-min: 8rem">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='m4.93 4.93 4.24 4.24'/%3E%3Cpath d='m14.83 9.17 4.24-4.24'/%3E%3Cpath d='m14.83 14.83 4.24 4.24'/%3E%3Cpath d='m9.17 14.83-4.24 4.24'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <p class="peak-mb-0"><a href="#"><strong>Contact support</strong></a><br><small class="peak-text-muted">For billing and account questions.</small></p>
+      </div>
+      <div class="peak-media center" style="--peak-media-min: 8rem">
+        <span class="peak-icon lg peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span>
+        <p class="peak-mb-0"><a href="#"><strong>Status page</strong></a><br><small class="peak-text-muted">Sync and API: all systems normal.</small></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p><strong>Tallyfox</strong></p>
+      <p><small class="peak-text-muted">Time tracking that stays out of the way. An invented product by Brightmoss Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-docs">
+      <p id="footer-docs"><strong>Docs</strong></p>
+      <ul>
+        <li><a href="docs-article.html">Guides</a></li>
+        <li><a href="docs-api.html">API reference</a></li>
+        <li><a href="docs-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-help">
+      <p id="footer-help"><strong>Help</strong></p>
+      <ul>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contact support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Brightmoss Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+</footer>
+</body>
+</html>

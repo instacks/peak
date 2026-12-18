@@ -96,6 +96,12 @@ a[aria-disabled="true"] {
   box-shadow: none;
 }
 
+/* Pico draws a magnifier into a search field, under the text here (the input has no padding):
+   the wrapper's prefix is the place for an icon (B59) */
+.peak-input > input[type="search"] {
+  background-image: none;
+}
+
 .peak-input > :not(input, select) {
   flex: none;
   margin: 0;

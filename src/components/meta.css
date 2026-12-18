@@ -4,23 +4,37 @@
  * first gets no dot after it, and <strong> (the author) is in the text color.
  *   <p class="peak-meta"><span class="peak-avatar">…</span><strong>Ada</strong><time>12 Dec</time><span>4 min</span></p>
  */
+/*
+ * The dot sits in the gap before an item, outside it, and the line clips its inline edges: an
+ * item that wraps to the start of a line takes no dot with it. It led the line before (B61).
+ */
 .peak-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25em 0.5em;
+  gap: 0.25em 1em;
+  overflow-x: clip;
   color: var(--peak-muted);
   font-size: 0.875em;
+}
+
+.peak-meta > * {
+  position: relative;
 }
 
 .peak-meta > :not(:first-child, .peak-avatar + *)::before {
   content: "·";
   content: "·" / "";
-  margin-inline-end: 0.5em;
+  position: absolute;
+  inset-inline-end: 100%;
+  inline-size: 1em;
+  text-align: center;
 }
 
 .peak-meta > .peak-avatar {
   --peak-avatar-size: 2em;
+  /* No dot after an avatar: half the gap, as before */
+  margin-inline-end: -0.5em;
 }
 
 .peak-meta strong {

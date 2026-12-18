@@ -1,0 +1,344 @@
+---
+title: Docs article
+description: An article of the same documentation, in three columns: a sidebar tree whose sections open and close (a drawer on phones, collapsible on a desktop), the article in prose with heading anchors, code blocks with a filename and highlighting, keyboard combinations, note, tip and warning callouts, a table of options and a figure, an "On this page" table of contents that stays in view, previous and next links, "Was this helpful?" buttons and the last-updated meta line.
+order: 11
+uses: typography.html navigation.html grids.html callouts.html elements.html cards.html badges.html utilities.html
+---
+<!doctype html>
+<html lang="en" class="peak-smooth-scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Writing a plugin · Tallyfox Docs</title>
+<meta name="description" content="An example documentation site built with Peak.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 228;
+    --peak-chroma: 0.1;
+    --peak-neutral-hue: 240;
+    --peak-neutral-chroma: 0.006;
+    --peak-accent-hue: 160;
+    --peak-accent-chroma: 0.12;
+    --peak-font-family-mono: "Cascadia Code", "Source Code Pro", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --peak-font-size-max: 1.0625rem;
+    --peak-density: 0.8;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.01em;
+    --peak-radius: 0.375rem;
+    --peak-section-spacing: 2.5rem;
+    --peak-code-max-height: 28rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container-fluid" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li>
+        <a class="site-title contrast" href="docs-home.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Tallyfox</a>
+        <small class="site-subtitle">Docs</small>
+      </li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="docs-home.html" class="secondary">Home</a></li>
+          <li><a href="docs-article.html" class="secondary" aria-current="page">Guides</a></li>
+          <li><a href="docs-api.html" class="secondary">API</a></li>
+          <li><a href="docs-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li class="peak-hide-below-md">
+        <form role="search" action="#" aria-label="Search the docs">
+          <div class="peak-input"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><input type="search" name="q" placeholder="Search" aria-label="Search the docs"><span class="peak-hide-below-lg"><kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd></span></div>
+        </form>
+      </li>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+
+<dialog class="peak-drawer start" id="docs-drawer" closedby="any" aria-label="Documentation">
+  <article>
+    <header><button aria-label="Close" rel="prev" command="close" commandfor="docs-drawer"></button><strong>Tallyfox Docs</strong></header>
+    <nav class="peak-sidebar-nav" aria-label="Documentation">
+        <ul>
+          <li><a href="docs-home.html">Overview</a></li>
+        </ul>
+        <details>
+          <summary>Getting started</summary>
+          <ul>
+            <li><a href="#">Install Tallyfox</a></li>
+            <li><a href="#">Your first project</a></li>
+            <li><a href="#">Keyboard shortcuts</a></li>
+          </ul>
+        </details>
+        <details open>
+          <summary>Plugins</summary>
+          <ul>
+            <li><a href="#">How plugins work</a></li>
+            <li><a href="docs-article.html" aria-current="page">Writing a plugin</a></li>
+            <li><a href="#">The manifest</a></li>
+            <li><a href="#">Hooks</a></li>
+            <li><a href="#">Publishing</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Reference</summary>
+          <ul>
+            <li><a href="docs-api.html">REST API</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Settings file</a></li>
+          </ul>
+        </details>
+        <ul>
+          <li><a href="docs-changelog.html">Changelog <span class="peak-badge accent">3.4</span></a></li>
+        </ul>
+      </nav>
+  </article>
+</dialog>
+
+<div class="container-fluid">
+  <div class="peak-with-sidebar shell" style="--peak-sticky-offset: 4.5rem">
+    <aside class="site-sidebar peak-hide-below-lg" id="docs-sidebar" data-peak-collapse="remember">
+      <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="docs-sidebar" aria-label="Collapse the sidebar"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span></button>
+      <nav class="peak-sidebar-nav" aria-label="Documentation">
+        <ul>
+          <li><a href="docs-home.html">Overview</a></li>
+        </ul>
+        <details>
+          <summary>Getting started</summary>
+          <ul>
+            <li><a href="#">Install Tallyfox</a></li>
+            <li><a href="#">Your first project</a></li>
+            <li><a href="#">Keyboard shortcuts</a></li>
+          </ul>
+        </details>
+        <details open>
+          <summary>Plugins</summary>
+          <ul>
+            <li><a href="#">How plugins work</a></li>
+            <li><a href="docs-article.html" aria-current="page">Writing a plugin</a></li>
+            <li><a href="#">The manifest</a></li>
+            <li><a href="#">Hooks</a></li>
+            <li><a href="#">Publishing</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Reference</summary>
+          <ul>
+            <li><a href="docs-api.html">REST API</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Settings file</a></li>
+          </ul>
+        </details>
+        <ul>
+          <li><a href="docs-changelog.html">Changelog <span class="peak-badge accent">3.4</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="content" class="site-main" tabindex="-1">
+      <div class="peak-cluster justify-between">
+        <nav aria-label="breadcrumb" class="site-breadcrumb">
+          <ul>
+            <li><a href="docs-home.html">Docs</a></li>
+            <li><a href="#">Plugins</a></li>
+            <li><span aria-current="page">Writing a plugin</span></li>
+          </ul>
+        </nav>
+        <button type="button" class="secondary outline peak-hide-from-lg" command="show-modal" commandfor="docs-drawer"><span class="peak-icon menu" aria-hidden="true"></span> Contents</button>
+      </div>
+
+      <div class="peak-with-sidebar sticky end" style="--peak-sidebar-width: 13rem; --peak-sticky-offset: 5.5rem">
+        <aside class="peak-hide-below-xl">
+          <nav class="peak-toc" aria-labelledby="on-this-page">
+          <p id="on-this-page">On this page</p>
+          <ul>
+            <li><a href="#before-you-start">Before you start</a></li>
+            <li><a href="#create-the-plugin">Create the plugin</a>
+              <ul>
+                <li><a href="#the-manifest">The manifest</a></li>
+                <li><a href="#the-entry-file">The entry file</a></li>
+              </ul>
+            </li>
+            <li><a href="#options">Options</a></li>
+            <li><a href="#try-it">Try it</a></li>
+            <li><a href="#common-problems">Common problems</a></li>
+          </ul>
+        </nav>
+        </aside>
+
+        <div>
+          <article class="peak-prose">
+            <header>
+              <hgroup>
+                <p>Plugins</p>
+                <h1>Writing a plugin</h1>
+              </hgroup>
+              <p class="peak-lead">A plugin adds a command, a report or an export to Tallyfox. This guide builds a small one, a daily summary, in about fifteen minutes.</p>
+              <p class="peak-meta"><span>Updated <time datetime="2026-12-12">12 December 2026</time></span><span>For Tallyfox 3.2 and later</span><span>6 min read</span></p>
+            </header>
+
+            <details class="peak-hide-from-xl">
+              <summary>On this page</summary>
+              <nav class="peak-toc" aria-labelledby="on-this-page-mobile">
+          <p id="on-this-page-mobile">On this page</p>
+          <ul>
+            <li><a href="#before-you-start">Before you start</a></li>
+            <li><a href="#create-the-plugin">Create the plugin</a>
+              <ul>
+                <li><a href="#the-manifest">The manifest</a></li>
+                <li><a href="#the-entry-file">The entry file</a></li>
+              </ul>
+            </li>
+            <li><a href="#options">Options</a></li>
+            <li><a href="#try-it">Try it</a></li>
+            <li><a href="#common-problems">Common problems</a></li>
+          </ul>
+        </nav>
+            </details>
+
+            <h2 id="before-you-start">Before you start <a class="peak-anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+            <p>
+              You need Tallyfox 3.2 or later and Node.js 20. Plugins are plain JavaScript modules; no build
+              step is needed for a small one. Open the developer console with
+              <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></kbd> (<kbd><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>D</kbd></kbd> on a Mac)
+              to see what your plugin logs.
+            </p>
+            <div class="peak-callout info" role="note">
+              <strong>Note</strong>
+              <p>Plugins run in their own sandbox. They can read the projects you give them access to, never the whole database.</p>
+            </div>
+
+            <h2 id="create-the-plugin">Create the plugin <a class="peak-anchor" href="#create-the-plugin" aria-label="Link to this section">#</a></h2>
+            <p>Every plugin is a folder with two files: a manifest that describes it and an entry file that runs it. Create the folder in your plugins directory:</p>
+            <pre><code data-caption="Terminal">tallyfox plugin new daily-summary
+cd ~/.tallyfox/plugins/daily-summary</code></pre>
+
+            <h3 id="the-manifest">The manifest <a class="peak-anchor" href="#the-manifest" aria-label="Link to this section">#</a></h3>
+            <p>The manifest names the plugin, its version and what it may access. Tallyfox reads it before it loads any code:</p>
+            <pre><code data-caption="plugin.json">{
+  <span class="hljs-attr">"name"</span>: <span class="hljs-string">"daily-summary"</span>,
+  <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
+  <span class="hljs-attr">"entry"</span>: <span class="hljs-string">"index.js"</span>,
+  <span class="hljs-attr">"permissions"</span>: [<span class="hljs-string">"entries:read"</span>],
+  <span class="hljs-attr">"minVersion"</span>: <span class="hljs-string">"3.2"</span>
+}</code></pre>
+
+            <h3 id="the-entry-file">The entry file <a class="peak-anchor" href="#the-entry-file" aria-label="Link to this section">#</a></h3>
+            <p>The entry file exports one function, <code>activate</code>, which receives the plugin context. Register a command with <code>context.commands.add()</code>:</p>
+            <pre><code data-caption="index.js"><span class="hljs-comment">// Adds "Daily summary" to the command palette</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">activate</span>(<span class="hljs-params">context</span>) {
+  context.<span class="hljs-property">commands</span>.<span class="hljs-title function_">add</span>({
+    <span class="hljs-attr">id</span>: <span class="hljs-string">"daily-summary.show"</span>,
+    <span class="hljs-attr">title</span>: <span class="hljs-string">"Daily summary"</span>,
+    <span class="hljs-keyword">async</span> <span class="hljs-title function_">run</span>() {
+      <span class="hljs-keyword">const</span> entries = <span class="hljs-keyword">await</span> context.<span class="hljs-property">entries</span>.<span class="hljs-title function_">list</span>({ <span class="hljs-attr">since</span>: <span class="hljs-string">"today"</span> });
+      <span class="hljs-keyword">const</span> minutes = entries.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, e</span>) =&gt;</span> sum + e.<span class="hljs-property">minutes</span>, <span class="hljs-number">0</span>);
+      context.<span class="hljs-property">ui</span>.<span class="hljs-title function_">notify</span>(<span class="hljs-string">`Today: <span class="hljs-subst">${minutes}</span> minutes`</span>);
+    },
+  });
+}</code></pre>
+            <div class="peak-callout success" role="note">
+              <strong>Tip</strong>
+              <p>Reload plugins without restarting the app: open the command palette with <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd> and run <em>Reload plugins</em>.</p>
+            </div>
+
+            <h2 id="options">Options <a class="peak-anchor" href="#options" aria-label="Link to this section">#</a></h2>
+            <p>Pass options as the second argument of <code>context.entries.list()</code>. All of them are optional.</p>
+            <div class="peak-table compact">
+              <table>
+                <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>since</code></td><td><code>string | Date</code></td><td><code>"today"</code></td><td>The first day to include: a date, or <code>"today"</code>, <code>"week"</code>, <code>"month"</code>.</td></tr>
+                  <tr><td><code>until</code></td><td><code>string | Date</code></td><td><code>now</code></td><td>The last moment to include.</td></tr>
+                  <tr><td><code>project</code></td><td><code>string</code></td><td>all</td><td>Only entries of this project id.</td></tr>
+                  <tr><td><code>billable</code></td><td><code>boolean</code></td><td>—</td><td>Only billable (<code>true</code>) or unbillable (<code>false</code>) entries.</td></tr>
+                  <tr><td><code>limit</code></td><td><code>number</code></td><td><code>500</code></td><td>The most entries to return; the rest come with <code>next()</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="try-it">Try it <a class="peak-anchor" href="#try-it" aria-label="Link to this section">#</a></h2>
+            <p>Open the command palette and run <em>Daily summary</em>. The notification shows today's total:</p>
+            <figure>
+              <img src="../assets/app.svg" alt="The Tallyfox window with the plugin's notification at the bottom" width="640" height="400">
+              <figcaption>The summary appears at the bottom of the window for five seconds.</figcaption>
+            </figure>
+
+            <h2 id="common-problems">Common problems <a class="peak-anchor" href="#common-problems" aria-label="Link to this section">#</a></h2>
+            <div class="peak-callout warning" role="note">
+              <strong>Warning</strong>
+              <p>A plugin that asks for <code>entries:write</code> can change and delete entries. Ask only for the permissions it needs; users see them before they install it.</p>
+            </div>
+            <ul>
+              <li><strong>The command doesn't appear.</strong> Check the console for a manifest error; the <code>entry</code> path is relative to the plugin folder.</li>
+              <li><strong>“Permission denied”.</strong> Add the permission to <code>plugin.json</code> and reload.</li>
+            </ul>
+          </article>
+
+          <hr>
+          <div class="peak-cluster justify-between">
+            <div class="peak-cluster align-baseline">
+              <span>Was this page helpful?</span>
+              <button type="button" class="secondary outline" aria-pressed="false">Yes</button>
+              <button type="button" class="secondary outline" aria-pressed="false">No</button>
+            </div>
+            <a href="#">Edit this page</a>
+          </div>
+
+          <nav class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem" aria-label="Previous and next page">
+            <article>
+              <small class="peak-text-muted">Previous</small>
+              <p class="peak-mb-0"><a class="peak-card-link" href="#" rel="prev">How plugins work</a></p>
+            </article>
+            <article class="peak-text-end">
+              <small class="peak-text-muted">Next</small>
+              <p class="peak-mb-0"><a class="peak-card-link" href="#" rel="next">The manifest</a></p>
+            </article>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer container-fluid">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p><strong>Tallyfox</strong></p>
+      <p><small class="peak-text-muted">Time tracking that stays out of the way. An invented product by Brightmoss Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-docs">
+      <p id="footer-docs"><strong>Docs</strong></p>
+      <ul>
+        <li><a href="docs-article.html">Guides</a></li>
+        <li><a href="docs-api.html">API reference</a></li>
+        <li><a href="docs-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-help">
+      <p id="footer-help"><strong>Help</strong></p>
+      <ul>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contact support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Brightmoss Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+</footer>
+</body>
+</html>

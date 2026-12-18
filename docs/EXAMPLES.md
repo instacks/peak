@@ -28,6 +28,18 @@ print) and `restaurant-booking.html` (a booking form with two fields per row, ti
 hours and a callout, a confirmation dialog). A warm, editorial theme: a serif heading font, warm
 hues, a softer radius. It added `.peak-leaders` (§7.3) and found B56 and B57.
 
+Documentation site (18 Dec 2026): the docs of an invented app with plugins on four pages,
+`docs-home.html` (a hero with a search field and a keyboard hint, section cards, popular
+articles, what's new, help links), `docs-article.html` (three columns: a collapsible sidebar tree
+with sections that open and a drawer on phones, the article in prose with heading anchors,
+highlighted code with a filename, key combinations, callouts, an options table and a figure, an
+"On this page" list that stays in view, previous and next, "Was this helpful?"),
+`docs-changelog.html` (a timeline of versions with kind badges) and `docs-api.html` (an endpoint
+table with a sticky header row, method badges, parameter tables, request examples in two
+languages as tabs). Neutral and dense: the density input at 0.8, low chroma, a code font. It added
+sections that open in `.peak-sidebar-nav` and colors for highlighted code (§7.3), and found
+B58–B62. The table of contents doesn't mark the section in view: that needs a script.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -48,6 +60,7 @@ not single components:
 | 3 | Blog | `blog.html` (index), `blog-post.html` (article) |
 | 4 | Shop | `shop.html` (listing), `product.html` (product detail) |
 | 5 | Restaurant | `restaurant.html` (home), `restaurant-menu.html` (menu), `restaurant-booking.html` (booking) |
+| 6 | Documentation | `docs-home.html`, `docs-article.html`, `docs-changelog.html`, `docs-api.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages

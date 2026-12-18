@@ -114,6 +114,23 @@ section {
   margin-block-end: var(--peak-section-spacing, var(--pico-block-spacing-vertical));
 }
 
+/*
+ * A key combination, written as HTML specifies it: <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>. The
+ * outer kbd is the combination, not a key: it drew a box of its own around the keys (B58). The
+ * keys keep the size the combination already set (not 0.875 of 0.875em).
+ */
+kbd:has(> kbd) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
+
+kbd > kbd {
+  margin-inline: 0.125em;
+  font-size: 1em;
+}
+
 /* Blades already scrolls pre; this caps its height when the input is set */
 pre {
   max-block-size: var(--peak-code-max-height, none);
