@@ -179,6 +179,9 @@ highlighted source; `<peak-inputs>` and the customizer are generated from `token
 `<peak-classes>` (the class reference) from `classes.json`). The build also writes `llms.txt`,
 `llms-full.txt` (every page as Markdown), copies of `tokens.json` and `classes.json`, and JSON-LD
 (SoftwareSourceCode) on the home page.
+The home page (`site/pages/index.html`, front matter `layout: home`) is a landing page of
+full-width Peak sections with no page list or table of contents; `<peak-facts>` and
+`<peak-showcase>` fill in numbers and example thumbnails at build time.
 
 - **A new class, modifier, data attribute or command goes into `classes.json` too:**
   `test/classes.test.mjs` compares it with `src/` both ways. Code in its texts is in backticks.

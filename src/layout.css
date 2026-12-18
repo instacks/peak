@@ -72,6 +72,22 @@
 }
 
 /*
+ * Outline buttons draw text and border in their own color: a .secondary one was dim on the fill
+ * and a .contrast one vanished on a contrast band (B55). On a fill all of them take the band's
+ * text color, and a tint of it on hover.
+ */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
+  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]).outline {
+  --pico-color: var(--_peak-band-fg);
+  --pico-border-color: var(--_peak-band-fg);
+}
+
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
+  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]).outline:is(:hover, :active, :focus-visible) {
+  --pico-background-color: color-mix(in srgb, var(--_peak-band-fg) 14%, transparent);
+}
+
+/*
  * Cover: at least as tall as the screen (svh: the height with the browser's bars shown, so it
  * doesn't jump), less --peak-cover-offset for a sticky header; the content centered in it, or at
  * .align-start/.align-end.

@@ -171,8 +171,11 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       const page = await open(file, { colorScheme });
       await page.evaluate(colorHelpers);
       const result = await page.evaluate(() => {
+        // Text, and for outline buttons (B55) the border too: it must be the same color
         const color = (id) => {
-          const c = getComputedStyle(document.getElementById(id)).color;
+          const el = document.getElementById(id);
+          const c = getComputedStyle(el).color;
+          if (el.classList.contains("outline") && getComputedStyle(el).borderTopColor !== c) return { css: `border ${getComputedStyle(el).borderTopColor}`, r: -1, g: -1, b: -1 };
           return resolveColor(c);
         };
         const bg = (id, token) => resolveColor(`var(${token})`, document.getElementById(id));
@@ -180,12 +183,12 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
           primary: {
             bg: bg("band-primary", "--peak-primary-fill"),
             fg: bg("band-primary", "--peak-on-primary"),
-            items: Object.fromEntries(["band-eyebrow", "band-h2", "band-h3", "band-lead", "band-link", "band-muted", "band-text-primary"].map((id) => [id, color(id)])),
+            items: Object.fromEntries(["band-eyebrow", "band-h2", "band-h3", "band-lead", "band-link", "band-muted", "band-text-primary", "band-outline-secondary", "band-outline-contrast"].map((id) => [id, color(id)])),
           },
           contrast: {
             bg: bg("band-contrast", "--peak-contrast"),
             fg: bg("band-contrast", "--peak-on-contrast"),
-            items: Object.fromEntries(["band-contrast-h3", "band-contrast-lead"].map((id) => [id, color(id)])),
+            items: Object.fromEntries(["band-contrast-h3", "band-contrast-lead", "band-contrast-outline", "band-contrast-outline-secondary", "band-contrast-outline-contrast"].map((id) => [id, color(id)])),
           },
         };
       });

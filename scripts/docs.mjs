@@ -5,8 +5,9 @@
 //   node scripts/docs.mjs [--out <dir>]
 //
 // Custom elements in the page sources, expanded at build time:
-//   <peak-example [preview-class="…"] [preview-style="…"] [code="hidden"]>HTML</peak-example>
-//       a live preview of the HTML plus its source, highlighted, with a copy button
+//   <peak-example [preview-class="…"] [preview-style="…"] [code="hidden"] [layout="split"]>HTML</peak-example>
+//       a live preview of the HTML plus its source, highlighted, with a copy button (split: side
+//       by side on wide screens)
 //   <peak-code lang="html|css|js|bash">text</peak-code>
 //       a code block; the text is escaped here, so it's written as is
 //   <peak-inputs [group="Color"]></peak-inputs>
@@ -22,6 +23,12 @@
 //       the gallery of site/examples/*.html: per example an h2, its description, a live preview in
 //       an iframe, links to the full page and its source, the docs pages it uses (front matter
 //       `uses`) and its theme (the contents of its <style data-peak-theme>)
+//   <peak-facts></peak-facts>
+//       Peak in numbers (inputs, classes, gzipped size, dependencies), counted at build time
+//   <peak-showcase></peak-showcase>
+//       a card per example: a live thumbnail, its title and the start of its description
+// Front matter `layout: home` gives a page the home layout: full width, no page list, table of
+// contents, page header or pager (its body brings its own h1), and a footer with link columns.
 // h2 and h3 outside examples get an id (from their text) and a .peak-anchor link; the h2s make
 // the page's table of contents.
 //
@@ -34,6 +41,7 @@
 // by Peak alone: they're copied to _site/examples/ with the front matter stripped and the
 // customizer's theme script added to <head>, and never get docs.css or docs.js.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -418,6 +426,45 @@ function gallery(examples, pages, hold) {
     .join("\n");
 }
 
+// Peak in numbers, counted from the package so the home page never goes stale
+function facts() {
+  const inputs = tokens.groups.reduce((n, g) => n + Object.keys(g.tokens).length, 0);
+  const classCount = classes.groups.reduce((n, g) => n + Object.keys(g.classes).length, 0);
+  const kb = (file) => Math.round(gzipSync(readFileSync(path.join(root, "dist", file))).length / 1024);
+  return [
+    ["Inputs", String(inputs)],
+    ["Classes", String(classCount)],
+    ["Gzipped", `${kb("peak.min.css")} kB`],
+    ["Dependencies", "0"],
+  ];
+}
+
+const factsHtml = () =>
+  `<dl class="peak-stats docs-facts">${facts()
+    .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
+    .join("")}</dl>`;
+
+// The start of an example's description: "A marketing page for an invented note-taking product"
+const shortDescription = (x) => x.description.split(/[:.]/)[0];
+
+// Thumbnails are the real pages in iframes, drawn at desktop width and scaled down (docs.css);
+// the card's link is the only way in, so the frame is out of the tab order and the a11y tree
+function showcase(examples) {
+  return (
+    `<div class="peak-grid-auto docs-showcase" style="--peak-grid-min: 18rem">` +
+    examples
+      .map(
+        (x) =>
+          `<article class="peak-lift">` +
+          `<div class="docs-thumb" aria-hidden="true"><iframe src="examples/${x.file}" loading="lazy" tabindex="-1" title="${esc(x.title)} (preview)"></iframe></div>` +
+          `<h3><a class="peak-card-link contrast" href="examples/${x.file}">${esc(x.title)}</a></h3>` +
+          `<p>${esc(shortDescription(x))}.</p></article>`,
+      )
+      .join("") +
+    `</div>`
+  );
+}
+
 function renderBody(page, pages, examples) {
   // Examples and code first, kept out of the heading pass by placeholders
   const held = [];
@@ -430,7 +477,7 @@ function renderBody(page, pages, examples) {
       const preview =
         `<div class="docs-preview${a["preview-class"] ? ` ${a["preview-class"]}` : ""}"` +
         `${a["preview-style"] ? ` style="${a["preview-style"]}"` : ""}>\n${code}\n</div>`;
-      return hold(`<div class="docs-example">${preview}${a.code === "hidden" ? "" : codeBlock(code, "html")}</div>`);
+      return hold(`<div class="docs-example${a.layout === "split" ? " split" : ""}">${preview}${a.code === "hidden" ? "" : codeBlock(code, "html")}</div>`);
     })
     .replace(/<peak-code(?:\s+lang="(\w+)")?>([\s\S]*?)<\/peak-code>/g, (all, lang, inner) =>
       hold(codeBlock(dedent(inner), lang ?? "html")),
@@ -439,7 +486,9 @@ function renderBody(page, pages, examples) {
     .replace(/<peak-swatches names="([^"]*)"><\/peak-swatches>/g, (all, names) => hold(swatches(names)))
     .replace(/<peak-customizer><\/peak-customizer>/g, () => hold(customizer()))
     .replace(/<peak-classes><\/peak-classes>/g, () => classReference(pages, hold))
-    .replace(/<peak-examples><\/peak-examples>/g, () => gallery(examples, pages, hold));
+    .replace(/<peak-examples><\/peak-examples>/g, () => gallery(examples, pages, hold))
+    .replace(/<peak-facts><\/peak-facts>/g, () => hold(factsHtml()))
+    .replace(/<peak-showcase><\/peak-showcase>/g, () => hold(showcase(examples)));
 
   // Headings: ids, anchor links, table of contents
   const toc = [];
@@ -453,6 +502,8 @@ function renderBody(page, pages, examples) {
     if (seen.has(id)) throw new Error(`${page.file}: duplicate heading id "${id}"`);
     seen.add(id);
     if (level === "h2") toc.push({ id, text: text.replace(/<[^>]*>/g, "") });
+    // The home page is a landing page: ids, but no # links
+    if (page.layout === "home") return `<${level}${attrSource}>${text}</${level}>`;
     return `<${level}${attrSource}>${text} <a class="peak-anchor" href="#${id}" aria-label="Link to this section">#</a></${level}>`;
   });
 
@@ -474,6 +525,30 @@ function sidebarNav(pages, current) {
   }).join("\n");
 }
 
+// The home layout: the body is a run of full-width sections; a footer with link columns
+function homeMain(body) {
+  const column = (id, title, links) =>
+    `<nav class="site-footer-nav stacked" aria-labelledby="footer-${id}"><p id="footer-${id}"><strong>${title}</strong></p><ul>` +
+    links.map(([href, text]) => `<li><a href="${href}">${text}</a></li>`).join("") +
+    `</ul></nav>`;
+  return `<main id="content" class="docs-home container" tabindex="-1" style="--peak-section-spacing: clamp(3rem, 7vw, 5rem)">
+${body}
+</main>
+<footer class="site-footer docs-home-footer">
+<div class="container">
+<div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+<div class="docs-home-brand"><p><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a></p><p><small class="peak-text-muted">Modern CSS for semantic HTML. Version ${esc(pkg.version)}, MIT licensed.</small></p></div>
+${column("docs", "Docs", [["getting-started.html", "Getting started"], ["theming.html", "Theming"], ["cards.html", "Components"], ["customize.html", "Customizer"]])}
+${column("reference", "Reference", [["tokens.html", "Tokens"], ["classes.html", "Class reference"], ["examples.html", "Examples"], ["accessibility.html", "Accessibility"]])}
+${column("project", "Project", [[repoUrl, "GitHub"], [`https://www.npmjs.com/package/${pkg.name}`, "npm"], [`${repoUrl}/releases`, "Releases"], [`${repoUrl}/issues`, "Issues"]])}
+${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llms-full.txt"], ["tokens.json", "tokens.json"], ["classes.json", "classes.json"]])}
+</div>
+<p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself.</p>
+</div>
+</footer>
+`;
+}
+
 function layout(page, pages, { body, toc }) {
   const index = pages.indexOf(page);
   const prev = pages[index - 1];
@@ -488,7 +563,8 @@ function layout(page, pages, { body, toc }) {
         .map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`)
         .join("")}</ul></nav>`
     : "";
-  const title = page.file === "index.html" ? `Peak · ${page.title}` : `${page.title} · Peak`;
+  const home = page.layout === "home";
+  const title = home ? `Peak · ${page.tagline ?? page.title}` : `${page.title} · Peak`;
 
   return `<!doctype html>
 <html lang="en">
@@ -533,7 +609,7 @@ ${searchBox("drawer")}
 </nav>
 </article>
 </dialog>
-<div class="docs-layout container-fluid${page.wide === "true" ? " is-wide" : ""}">
+${home ? homeMain(body) : `<div class="docs-layout container-fluid${page.wide === "true" ? " is-wide" : ""}">
 <aside class="docs-sidebar">
 <nav class="peak-sidebar-nav docs-nav" aria-label="Pages">${nav}</nav>
 </aside>
@@ -551,7 +627,7 @@ ${body}
 </main>
 ${tocHtml ? `<aside class="docs-aside">${tocHtml}</aside>` : ""}
 </div>
-</body>
+`}</body>
 </html>
 `;
 }
@@ -662,6 +738,11 @@ function pageMarkdown(page, examples) {
     .replace(/<peak-examples><\/peak-examples>/g, () =>
       hold(examples.map((x) => `\n\n## ${x.title}\n\n${x.description}\n\n${siteUrl}examples/${x.file}`).join("") + "\n\n"),
     )
+    .replace(/<peak-facts><\/peak-facts>/g, () => hold(`\n\n${facts().map(([label, value]) => `- ${label}: ${value}`).join("\n")}\n\n`))
+    .replace(/<peak-showcase><\/peak-showcase>/g, () =>
+      hold(`\n\n${examples.map((x) => `- [${x.title}](${siteUrl}examples/${x.file}): ${shortDescription(x)}`).join("\n")}\n\n`),
+    )
+    .replace(/<svg[\s\S]*?<\/svg>/g, "")
     .replace(/<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/g, (all, code) => hold(fence(decode(code), "")))
     .replace(/<table[\s\S]*?<\/table>/g, (table) => {
       const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) =>
@@ -670,7 +751,7 @@ function pageMarkdown(page, examples) {
       return rows.length ? mdTable(rows[0], rows.slice(1)) : "";
     });
   md = md
-    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, "\n\n## $1\n\n")
+    .replace(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g, "\n\n## $1\n\n")
     .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/g, "\n\n### $1\n\n")
     .replace(/<h4[^>]*>([\s\S]*?)<\/h4>/g, "\n\n#### $1\n\n")
     .replace(/<li[^>]*>/g, "\n- ")
