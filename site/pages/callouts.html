@@ -58,7 +58,7 @@ description: Tinted notes inside the content, and short messages in the corner o
 <peak-example>
   <div class="peak-banner" id="banner-sale" role="region" aria-label="Announcement">
     <p>Winter sale: 20% off every add-on. <a href="#banner">Shop now</a></p>
-    <button class="peak-banner-close" command="--peak-dismiss" commandfor="banner-sale" aria-label="Close">✕</button>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="banner-sale" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
   </div>
   <div class="peak-banner surface" role="region" aria-label="Notice">
     <p>Stacks 6 is out. <a href="#banner">What's new</a></p>
@@ -67,8 +67,8 @@ description: Tinted notes inside the content, and short messages in the corner o
 <p>
   <code>.peak-banner-close</code> is its close button, a 2.75rem target at the end.
   <code>command="--peak-dismiss"</code> hides the element named by <code>commandfor</code> (it sets
-  <code>hidden</code>); this needs <code>peak-commands.js</code>, see
-  <a href="dialogs.html">Dialogs</a>. With <code>data-peak-dismiss="remember"</code> on the banner
+  <code>hidden</code>); this needs <code>peak-commands.js</code> or <code>peak.js</code>
+  (<a href="getting-started.html#scripts">Scripts</a>). With <code>data-peak-dismiss="remember"</code> on the banner
   (and an <code>id</code>) it stays closed on every page of the site in that browser: the id is
   kept in <code>localStorage</code> under <code>peak-dismissed</code>. Give a new announcement a new
   id. Load the script without <code>defer</code> (in the head) to hide a closed banner before the
@@ -77,7 +77,7 @@ description: Tinted notes inside the content, and short messages in the corner o
 <peak-code lang="html">
   <div class="peak-banner accent" id="sale-2026" data-peak-dismiss="remember" role="region" aria-label="Announcement">
     <p>Winter sale: 20% off. <a href="/sale/">Shop now</a></p>
-    <button class="peak-banner-close" command="--peak-dismiss" commandfor="sale-2026" aria-label="Close">✕</button>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="sale-2026" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
   </div>
 </peak-code>
 

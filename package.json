@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -60,12 +60,14 @@
       "default": "./dist/peak-slider.js"
     },
     "./tokens.json": "./tokens.json",
+    "./classes.json": "./classes.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "tokens.json"
+    "tokens.json",
+    "classes.json"
   ],
   "sideEffects": [
     "*.css",

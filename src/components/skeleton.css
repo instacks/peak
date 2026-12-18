@@ -27,6 +27,11 @@
   visibility: hidden;
 }
 
+/* The skeletons show that the region is loading: no spinner from Pico's aria-busy as well (B53) */
+[aria-busy="true"]:has(.peak-skeleton)::before {
+  display: none;
+}
+
 /* Lines of text: --peak-lines bars a line apart, the last at 60% */
 .peak-skeleton.text {
   block-size: calc(var(--peak-lines, 3) * 1lh);

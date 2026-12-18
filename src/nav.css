@@ -524,6 +524,19 @@
   line-height: var(--pico-line-height);
 }
 
+/* A badge after the text (a count) is read with it, not shown: at font-size 0 its padding was
+   left as a sliver beside the icon (B54) */
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a > .peak-badge {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 :is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
   font-size: 1rem;
   font-weight: 600;

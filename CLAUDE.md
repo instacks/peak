@@ -14,6 +14,8 @@ PLAN Appendix A.
 src/peak.css            entry, global build: layer order + imports (no rules here)
 src/peak.scoped.css     entry, scoped build (see below)
 tokens.json             single source for the --peak-* inputs (ranges, labels, editor hints); in the npm package
+classes.json            every peak-/site- class: summary, modifiers, attributes, knobs, docs anchor;
+                        in the npm package; test/classes.test.mjs checks it against src/
 src/inputs.css          GENERATED from tokens.json: @property + :root defaults (never scoped)
 src/tokens.css          semantic --peak-* tokens and the --pico-* bridge
 src/typography.css      peak.base: headings, eyebrow, .peak-display/-lead/-prose, .peak-anchor, section, pre, img
@@ -173,7 +175,16 @@ Add a fixture and a test with each change. To verify a change:
 `site/` is the public documentation (GitHub Pages), scoped to the CSS framework: no paid theme
 settings or Stacks add-on internals. `scripts/docs.mjs` has no dependencies; its header lists the
 custom elements a page can use (`<peak-example>` renders a live preview plus the escaped,
-highlighted source; `<peak-inputs>` and the customizer are generated from `tokens.json`).
+highlighted source; `<peak-inputs>` and the customizer are generated from `tokens.json`,
+`<peak-classes>` (the class reference) from `classes.json`). The build also writes `llms.txt`,
+`llms-full.txt` (every page as Markdown), copies of `tokens.json` and `classes.json`, and JSON-LD
+(SoftwareSourceCode) on the home page.
+The home page (`site/pages/index.html`, front matter `layout: home`) is a landing page of
+full-width Peak sections with no page list or table of contents; `<peak-facts>` and
+`<peak-showcase>` fill in numbers and example thumbnails at build time.
+
+- **A new class, modifier, data attribute or command goes into `classes.json` too:**
+  `test/classes.test.mjs` compares it with `src/` both ways. Code in its texts is in backticks.
 
 - **Document every new class, input and component knob** (a `var(--peak-x, …)` read with a
   fallback) in a page: `test/docs.test.mjs` fails otherwise. It also checks internal links and
@@ -199,7 +210,7 @@ highlighted source; `<peak-inputs>` and the customizer are generated from `token
   step doesn't work yet; a tag only runs the tests until it's fixed and uncommented.
 - To release: bump `version` in `package.json` and `package-lock.json` (`npm version x.y.z
   --no-git-tag-version`), commit, then tag `vx.y.z` on main and push the tag.
-- `npm pack --dry-run` lists what ships: `dist/` and `tokens.json` (plus README, LICENSE).
+- `npm pack --dry-run` lists what ships: `dist/`, `tokens.json` and `classes.json` (plus README, LICENSE).
   Blades is a dev dependency: the dist files bundle it, with its license headers.
 - Never publish from a dirty tree or without `npm test`.
 
