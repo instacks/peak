@@ -123,8 +123,8 @@ the contrast guarantee:
 | `--peak-display-weight` | unset | 300–900 | H1 weight. Weight of `h1` and `.peak-display`; unset follows `--peak-heading-font-weight` |
 | `--peak-subheading-font-weight` | unset | 300–900 | H4–h6 weight. Weight of `h4`–`h6`; unset follows `--peak-heading-font-weight` |
 | `--peak-heading-tracking` | `0em` | -0.05–0.05em | Heading letter-spacing. Letter-spacing of `h2`–`h4` and the site title; `h1` gets 4/3 of it and `.peak-display` 5/3, `h5`/`h6` none |
-| `--peak-display-size-min` | `2.25rem` | 1.5–3rem | Display size, small screens. Lower bound of `.peak-display`'s fluid size `1rem + 4vw` |
-| `--peak-display-size-max` | `3.5rem` | 2.5–5rem | Display size, large screens. Upper bound of `.peak-display`'s fluid size |
+| `--peak-display-size-min` | `2.25rem` | 1.5–3rem | Display size, small screens. Lower bound of `.peak-display`'s fluid size, on narrow screens (up to about 515px) |
+| `--peak-display-size-max` | `3.5rem` | 2.5–8rem | Display size, large screens. Upper bound of `.peak-display`'s fluid size, on wide screens (from about 1270px) |
 | `--peak-button-font-weight` | unset | 300–800 | Button weight. Weight of buttons; unset follows the body weight |
 | `--peak-font-smoothing` | `auto` | System default, Antialiased | Font smoothing. `antialiased` renders lighter, thinner text on macOS (WebKit and Chromium) |
 | `--peak-code-max-height` | unset | 10–50rem | Code block height. Maximum height of `pre`; taller blocks scroll. Unset: no limit |

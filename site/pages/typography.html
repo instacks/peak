@@ -67,6 +67,13 @@ description: A fluid base size, a modular heading scale, and a few text patterns
   and <code>--peak-display-size-max</code>. <code>.peak-lead</code> is an introduction paragraph: a
   step up the scale, muted, at a readable width.
 </p>
+<p>
+  For large display type, such as a studio's or a magazine's first screen, raise
+  <code>--peak-display-size-max</code> (up to 8rem). The size grows from the minimum on phones to
+  the maximum on wide screens (from about 1270px), whatever the two inputs are, where the browser
+  supports <code>progress()</code>; elsewhere it grows by <code>1rem + 4vw</code> between them. The
+  minimum (up to 3rem) is what a phone shows: keep it small enough for your longest word.
+</p>
 <peak-example>
   <h1 class="peak-display">Stacks that <span class="peak-text-primary">just work</span></h1>
   <p class="peak-lead">One step of the type scale up, muted, and never wider than the measure, so it reads well at any width.</p>
@@ -117,6 +124,31 @@ description: A fluid base size, a modular heading scale, and a few text patterns
   </article>
 </peak-example>
 <p>When printed, links in prose show their address after the text.</p>
+
+<h3 id="breakout">Breakout</h3>
+<p>
+  <code>.peak-breakout</code> on a child of <code>.peak-prose</code> (a figure, an image, a grid of
+  images) makes it wider than the text column: as wide as the prose's parent, such as the page's
+  container. In centered prose it reaches out on both sides, in start-aligned prose toward the end.
+  An image in a breakout figure fills it. It needs no <code>100vw</code>, so nothing scrolls
+  sideways, and on a phone, where the column is already full width, it changes nothing.
+</p>
+<peak-example>
+  <article class="peak-prose center" style="--peak-measure: 40ch">
+    <p>A case study in a narrow column. The figure below breaks out of it to the full width of the example.</p>
+    <figure class="peak-breakout">
+      <img src="assets/landscape.svg" alt="Hills under a pale sky" width="640" height="400">
+      <figcaption>A breakout figure: as wide as the prose's parent.</figcaption>
+    </figure>
+    <p>The text continues in its column.</p>
+  </article>
+</peak-example>
+<p>
+  The prose's parent becomes a size container to measure that width, so it has to get its width
+  from its own parent (a block, a grid column, the page), not from its content. A breakout is a
+  direct child of the prose. For an image that runs to the window's edges, use a
+  <a href="layout.html#backdrop">band with a backdrop</a> between two blocks of prose instead.
+</p>
 
 <h2 id="meta">Meta line</h2>
 <p>

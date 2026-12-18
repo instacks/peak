@@ -4,6 +4,8 @@
  *     <div><dt>Downloads</dt><dd>1,284</dd></div>
  *   </dl>
  * The label comes first in the markup (dt before dd), the number first on screen.
+ * .facts: short facts instead of numbers (client, year, role; a spec sheet): the label above, the
+ * value in the body text's size and weight.
  */
 .peak-stats {
   display: grid;
@@ -34,4 +36,18 @@
   font-weight: var(--peak-heading-font-weight);
   line-height: 1.15;
   letter-spacing: var(--peak-heading-tracking);
+}
+
+.peak-stats.facts dt {
+  order: 0;
+}
+
+.peak-stats.facts dd {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }

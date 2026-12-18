@@ -40,6 +40,19 @@ languages as tabs). Neutral and dense: the density input at 0.8, low chroma, a c
 sections that open in `.peak-sidebar-nav` and colors for highlighted code (§7.3), and found
 B58–B62. The table of contents doesn't mark the section in view: that needs a script.
 
+Design studio (18 Dec 2026): an invented studio on four pages, `studio.html` (a full-height hero
+in display type with a slanted seam, selected work as a masonry grid of cards with discipline
+badges, services in three columns, numbers on a band, client logos, a team teaser with avatars,
+a call to action on a contrast band), `studio-work.html` (a slider of featured projects, filter
+chips as links, every project in masonry), `studio-case.html` (a cover image under the title,
+the project facts, the case in prose with images that break out of the column, a before/after
+pair, a gallery with a lightbox, the client's quote, the next project) and `studio-contact.html`
+(details beside a project form, a map that loads on request, the team). High contrast and
+distinctive through inputs only: exact page colors for both schemes, a heavy grotesque with tight
+tracking, display type up to 7rem, a small radius, no shadows, a strong red that turns coral in
+dark mode. It added `.peak-breakout` and `.peak-stats.facts` (§7.3), and found B63–B65. Not
+built: scroll-in animations, filtering by the chips, a before/after slider.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -61,6 +74,7 @@ not single components:
 | 4 | Shop | `shop.html` (listing), `product.html` (product detail) |
 | 5 | Restaurant | `restaurant.html` (home), `restaurant-menu.html` (menu), `restaurant-booking.html` (booking) |
 | 6 | Documentation | `docs-home.html`, `docs-article.html`, `docs-changelog.html`, `docs-api.html` |
+| 7 | Design studio | `studio.html`, `studio-work.html`, `studio-case.html`, `studio-contact.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages

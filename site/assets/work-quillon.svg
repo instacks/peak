@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+<rect width="480" height="480" fill="#111"/>
+<text x="40" y="300" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="300" fill="#ff5a1f">Q</text>
+<text x="250" y="300" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="300" fill="#f4f4f4">r</text>
+<rect x="40" y="380" width="400" height="4" fill="#f4f4f4"/>
+<rect x="40" y="400" width="240" height="12" fill="#f4f4f4" opacity=".6"/>
+</svg>

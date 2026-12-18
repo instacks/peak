@@ -1,0 +1,219 @@
+---
+title: Design studio: contact
+description: The contact page of the invented design studio: contact details beside a project form with chips for the services, a map that loads on request, and the team as cards with avatars, roles and links.
+order: 17
+uses: forms.html grids.html elements.html badges.html cards.html layout.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Contact · Design studio example</title>
+<meta name="description" content="The contact page of a small design studio.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 32;
+    --peak-chroma: 0.21;
+    --peak-neutral-chroma: 0;
+    --peak-accent-hue: 100;
+    --peak-accent-chroma: 0.2;
+    --peak-bg-light: #f7f6f2;
+    --peak-bg-dark: #0c0c0c;
+    --peak-surface-dark: #171717;
+    --peak-heading-light: #0c0c0c;
+    --peak-font-family: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-font-family-heading: "Helvetica Neue", "Arial Nova", Arial, "Nimbus Sans", sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-subheading-font-weight: 700;
+    --peak-heading-tracking: -0.035em;
+    --peak-heading-line-height: 1.05;
+    --peak-type-ratio: 1.3;
+    --peak-display-size-min: 3rem;
+    --peak-display-size-max: 7rem;
+    --peak-radius: 0.125rem;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 6rem;
+    --peak-measure: 62ch;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="studio.html">Lathe<span class="peak-text-primary">.</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="studio.html" class="secondary">Studio</a></li>
+          <li><a href="studio-work.html" class="secondary">Work</a></li>
+          <li><a href="studio-case.html" class="secondary">Case study</a></li>
+          <li><a href="studio-contact.html" class="secondary" aria-current="page">Contact</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-hero" aria-labelledby="contact-title">
+    <p class="peak-eyebrow">Contact</p>
+    <h1 id="contact-title" class="peak-display">Say hello.</h1>
+    <p class="peak-lead">Tell us what you're making and when it should be ready. We answer within two working days, usually with a few questions and an invitation to the studio.</p>
+  </section>
+
+  <section aria-label="Contact details and form">
+    <div class="peak-with-sidebar" style="--peak-sidebar-width: 18rem; --peak-gap: 3rem">
+      <aside>
+        <h2 class="peak-h4">The studio</h2>
+        <address>Lathe Design Studio<br>Quay Street 18, second floor<br>Harbourside 40112</address>
+        <p><a href="mailto:hello@example.com">hello@example.com</a><br><a href="tel:+10000000000">+1 000 000 0000</a></p>
+        <h2 class="peak-h4">Opening hours</h2>
+        <p>Monday to Thursday, 9:00 to 18:00.<br>Fridays we draw, and answer on Monday.</p>
+        <h2 class="peak-h4">Elsewhere</h2>
+        <p class="peak-cluster" style="--peak-gap: 0.5rem"><a class="peak-chip" href="#">Newsletter</a> <a class="peak-chip" href="#">Instagram</a> <a class="peak-chip" href="#">Jobs</a></p>
+      </aside>
+      <form aria-labelledby="form-title">
+        <h2 id="form-title">Start a project</h2>
+        <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+          <label>Your name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>E-mail
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Company <span class="peak-text-muted">(optional)</span>
+            <input type="text" name="company" autocomplete="organization">
+          </label>
+          <label>Budget
+            <select name="budget">
+              <option value="">Not sure yet</option>
+              <option>Up to 15,000</option>
+              <option>15,000 to 40,000</option>
+              <option>More than 40,000</option>
+            </select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="peak-cluster" style="--peak-gap: 0.5rem">
+            <label class="peak-chip"><input type="checkbox" name="need" value="identity" checked> Identity</label>
+            <label class="peak-chip"><input type="checkbox" name="need" value="website"> Website</label>
+            <label class="peak-chip"><input type="checkbox" name="need" value="wayfinding"> Wayfinding</label>
+            <label class="peak-chip"><input type="checkbox" name="need" value="packaging"> Packaging</label>
+            <label class="peak-chip"><input type="checkbox" name="need" value="type"> Typeface</label>
+          </div>
+        </fieldset>
+        <label>About the project
+          <textarea name="message" rows="5" placeholder="What are you making, for whom, and by when?" required></textarea>
+        </label>
+        <label><input type="checkbox" name="privacy" required> I agree that you keep my message to answer it.</label>
+        <button type="submit">Send the message</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="visit">
+    <h2 id="visit" class="peak-h1">Find the studio</h2>
+    <div class="peak-embed" id="map" data-peak-load style="--peak-ratio: 21 / 9">
+      <template><iframe src="../assets/map.svg" title="Map of Quay Street, Harbourside"></iframe></template>
+      <div class="peak-embed-cover peak-backdrop light" style="background-image: url(../assets/map.svg)">
+        <p>The map loads from an outside service, whose privacy policy applies.</p>
+        <button type="button" command="--peak-load" commandfor="map">Show the map</button>
+      </div>
+    </div>
+    <p>Five minutes from the ferry terminal; the entrance is the green door beside the bakery.</p>
+  </section>
+
+  <section id="team" aria-labelledby="team-title">
+    <hgroup>
+      <p>The team</p>
+      <h2 id="team-title" class="peak-h1">The people you'll meet</h2>
+    </hgroup>
+    <div class="peak-grid-auto" style="--peak-grid-min: 15rem">
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Ines Varga" style="--peak-avatar-size: 4.5rem">IV</span>
+        <h3 class="peak-h4">Ines Varga</h3>
+        <p class="peak-eyebrow">Creative director, founder</p>
+        <p>Runs the studio and every first meeting.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Tomás Reyes" style="--peak-avatar-size: 4.5rem">TR</span>
+        <h3 class="peak-h4">Tomás Reyes</h3>
+        <p class="peak-eyebrow">Design lead, digital</p>
+        <p>Websites, shops and the design systems behind them.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Priya Nandakumar" style="--peak-avatar-size: 4.5rem">PN</span>
+        <h3 class="peak-h4">Priya Nandakumar</h3>
+        <p class="peak-eyebrow">Developer</p>
+        <p>Builds what we design, and says so when it won't work.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Jonah Ebbe" style="--peak-avatar-size: 4.5rem">JE</span>
+        <h3 class="peak-h4">Jonah Ebbe</h3>
+        <p class="peak-eyebrow">Designer, wayfinding</p>
+        <p>Signs, maps and a tape measure in every pocket.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Mei Lund" style="--peak-avatar-size: 4.5rem">ML</span>
+        <h3 class="peak-h4">Mei Lund</h3>
+        <p class="peak-eyebrow">Type designer</p>
+        <p>Draws the letters, from logos to whole typefaces.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+      <article>
+        <span class="peak-avatar" role="img" aria-label="Sol Amari" style="--peak-avatar-size: 4.5rem">SA</span>
+        <h3 class="peak-h4">Sol Amari</h3>
+        <p class="peak-eyebrow">Writer</p>
+        <p>Names, taglines and the words on the signs.</p>
+        <footer class="peak-cluster" style="--peak-gap: 0.75rem"><a href="mailto:hello@example.com">E-mail</a> <a href="#">Portfolio</a></footer>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h3 peak-mb-0">Lathe<span class="peak-text-primary">.</span></p>
+      <p><small class="peak-text-muted">Brand, digital and wayfinding design.<br>Quay Street 18, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-studio">
+      <p id="footer-studio"><strong>Studio</strong></p>
+      <ul>
+        <li><a href="studio-work.html">Work</a></li>
+        <li><a href="studio.html#services">Services</a></li>
+        <li><a href="studio-contact.html#team">Team</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-contact">
+      <p id="footer-contact"><strong>Talk to us</strong></p>
+      <ul>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li><a href="studio-contact.html">Start a project</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Lathe, an invented design studio. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

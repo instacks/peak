@@ -132,6 +132,12 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <code>.justify-end</code>, <code>.justify-between</code>, <code>.align-start</code>,
   <code>.align-end</code>, <code>.align-baseline</code>.
 </p>
+<p>
+  A row of logos or tags is often a list: on a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>,
+  the cluster (and the grids, the switcher and masonry) drops the list's markers and indent. Add
+  <code>role="list"</code>, so Safari still announces it as a list. On a <code>&lt;nav&gt;</code>
+  the items start at the start, like anywhere else.
+</p>
 <peak-example>
   <div class="peak-cluster">
     <button>Save</button>

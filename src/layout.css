@@ -192,9 +192,11 @@
 }
 
 /* Cluster: a wrapping row (buttons, badges, chips, icons, logos) */
+/* justify-content: on a <nav> Blades spreads the items across the row (space-between, B65) */
 .peak-cluster {
   display: flex;
   flex-wrap: wrap;
+  justify-content: start;
   align-items: center;
   gap: var(--peak-gap, var(--pico-spacing));
 }
@@ -239,6 +241,19 @@
  */
 :where(.peak-grid-auto, .peak-grid, .peak-switcher):where(:not(:last-child)) {
   margin-block-end: var(--pico-block-spacing-vertical);
+}
+
+/*
+ * A layout on a list (logos or tags in a <ul class="peak-cluster">, cards in a grid) is a list
+ * of items, not bullets: Blades' markers and indent would push every item sideways (B63). Add
+ * role="list" to keep the list's semantics in Safari, which drops them without markers.
+ */
+:is(ul, ol):is(.peak-cluster, .peak-grid, .peak-grid-auto, .peak-switcher, .peak-masonry) {
+  padding-inline-start: 0;
+}
+
+:is(ul, ol):is(.peak-cluster, .peak-grid, .peak-grid-auto, .peak-switcher, .peak-masonry) > li {
+  list-style: none;
 }
 
 /* Buttons and figures bring their own block margins; in a row they would only misalign it */

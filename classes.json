@@ -296,7 +296,7 @@
           "docs": "grids.html#masonry"
         },
         "peak-cluster": {
-          "summary": "A wrapping row with even gaps: buttons, badges, chips, logos.",
+          "summary": "A wrapping row with even gaps: buttons, badges, chips, logos (also on a list, without markers).",
           "modifiers": {
             "justify-center": "centered",
             "justify-end": "at the end",
@@ -382,6 +382,10 @@
             "center": "the column centered"
           },
           "docs": "typography.html#prose"
+        },
+        "peak-breakout": {
+          "summary": "A child of `.peak-prose` wider than the text column: as wide as the prose's parent.",
+          "docs": "typography.html#breakout"
         },
         "peak-meta": {
           "summary": "A row of small muted details (author, date, reading time) separated by middle dots.",
@@ -656,6 +660,9 @@
         "peak-stats": {
           "summary": "Big numbers with labels, in as many columns as fit.",
           "on": "dl",
+          "modifiers": {
+            "facts": "short facts instead of numbers: the label above, the value in body text"
+          },
           "docs": "data.html#stats"
         },
         "peak-leaders": {
