@@ -441,10 +441,7 @@ function layout(page, pages, { body, toc }) {
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/peak.min.css">
 <link rel="stylesheet" href="assets/docs.css">
-<script src="assets/peak-scheme.js"></script>
-<script src="assets/peak-commands.js" defer></script>
-<script src="assets/peak-csv.js" defer></script>
-<script src="assets/peak-slider.min.js" defer></script>
+<script src="assets/peak.min.js"></script>
 ${THEME_SCRIPT}
 <script src="assets/docs.js" defer></script>
 ${SEARCH_SCRIPT}
@@ -527,9 +524,10 @@ for (const page of pages) writeFileSync(path.join(out, page.file), layout(page, 
 for (const example of examples) writeFileSync(path.join(out, "examples", example.file), renderExample(example));
 
 copyFileSync(css, path.join(out, "assets", "peak.min.css"));
-for (const js of ["peak-scheme.js", "peak-commands.js", "peak-csv.js"]) copyFileSync(path.join(root, "src", "js", js), path.join(out, "assets", js));
-// The slider's script is built (rollup), so it comes from dist/ like the CSS
-for (const js of ["peak-slider.min.js", "peak-slider.min.js.map"]) copyFileSync(path.join(root, "dist", js), path.join(out, "assets", js));
+// The scripts are built (rollup), so they come from dist/ like the CSS: the pages load all of them
+// in one file, in <head> without defer (the scheme before the first paint); the examples only
+// peak-scheme.js
+for (const js of ["peak.min.js", "peak.min.js.map", "peak-scheme.js", "peak-scheme.js.map"]) copyFileSync(path.join(root, "dist", js), path.join(out, "assets", js));
 for (const f of readdirSync(path.join(root, "site", "assets"))) {
   copyFileSync(path.join(root, "site", "assets", f), path.join(out, "assets", f));
 }

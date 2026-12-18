@@ -676,6 +676,8 @@ Priority: **P1** = needed before a public 1.0, **P2** = strong value,
 **Next: Peak 1.9.0, for the Stacks theme's Wave 5** (decided 10 Dec 2026; the stacks side is
 jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers are in brackets)
 
+**1.9.1 (18 Dec 2026):** every script built the same way and all of them in one file, `peak.js` (§8.9).
+
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
 Nothing was renamed after beta.1, so the names below are the released ones.
@@ -1014,10 +1016,40 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
   `<script>` tag and an ES module (`.mjs`, the `./slider` export, types in
   `dist/peak-slider.d.ts`), each with a source map. The docs load it on every page; it starts only
   `[data-peak-slider]` and `[data-peak-gallery]`, so the slider page's CSS-only examples (no
-  attribute, thumbnails without `data-peak-slide`) stay CSS only next to the script's.
+  attribute, thumbnails without `data-peak-slide`) stay CSS only next to the script's. From
+  1.9.1 every script is built that way (§8.9).
 - **Lightbox backdrop.** `starting-style.css`'s `dialog[closedby]::backdrop` comes later in the
   layer, so the lightbox's backdrop rule repeats with `[closedby]` to be a step more specific. The
   backdrop, not the dialog, is dark, because a closing `[closedby]` dialog loses its background.
+
+### 8.9 Scripts (1.9.1)
+
+Until 1.9.0 the scripts were built two ways: `peak-scheme.js`, `peak-commands.js` and
+`peak-csv.js` were copied from `src/js/` as they were (no minified file), and only
+`peak-slider.js` went through rollup. From 1.9.1, `rollup.config.mjs` builds every script in
+`src/js/` the same way:
+
+- **Three files and their source maps** in `dist/`: `<name>.js` (readable, with the script's
+  header comment), `<name>.min.js` (minified; only a one-line banner survives: package, version,
+  license, docs address) and `<name>.mjs` (an ES module, the `import` condition of each export).
+  All three start with the banner. The paths of 1.9.0 are unchanged, so `<script>` tags, the
+  `default`/`require` conditions and the Stacks theme's copies keep working.
+- **IIFE or UMD.** A script without exports (scheme, commands, CSV) is an IIFE: rollup's UMD hands
+  such a script to an AMD loader's `define()` (RequireJS on the page) and it would never run. A
+  script with an export (the slider, and `peak.js`, which carries it) stays UMD and sets
+  `window.PeakSlider`.
+- **`peak.js`: all of them in one file** (`@instacks/peak/js`, `dist/peak.min.js`, types
+  `dist/peak.d.ts`), in the order scheme, commands, CSV, slider. In `<head>` without `defer` it
+  keeps the scheme's and the remembered banner's before-the-first-paint promise; the rest waits for
+  the document. The docs site loads it on every page in place of the four tags.
+- **Once per page.** With a combined file, a page can get a script twice (the Stacks theme links
+  `peak-commands.js`; a user adds `peak.js`). Two copies of the commands script toggled a
+  collapsible sidebar open and shut again on one click; two slider scripts drew every slider's
+  buttons twice. Each script now sets a flag (`Symbol.for("@instacks/peak/<name>")` on
+  `globalThis`) and a second copy does nothing; a second slider class still works when called.
+- Tests: `test/scripts.test.mjs` (the files and banners, IIFE vs UMD, the exports, `peak.js` and
+  `peak.min.js` in `<head>`, `peak.mjs` as a module, the minified scripts with an AMD loader on the
+  page, and a script loaded twice: that test fails without the flags).
 
 ---
 

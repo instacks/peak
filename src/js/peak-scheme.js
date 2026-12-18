@@ -7,6 +7,11 @@
  * switch still works for the current page: Peak's CSS reads the select with :has().
  */
 (() => {
+  // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
+  // would run twice (a sidebar toggled open and shut again by one click)
+  const once = Symbol.for("@instacks/peak/scheme");
+  if (globalThis[once]) return;
+  globalThis[once] = true;
   const KEY = "peak-scheme";
   const valid = (value) => value === "light" || value === "dark";
   let saved = null;
