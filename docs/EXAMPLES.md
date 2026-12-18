@@ -11,10 +11,19 @@ fields in clusters, `.peak-card.featured` and `.peak-rating` were built and the 
 them; an icon button and a scroll-snap row are deferred, charts and a +/− stepper won't be
 built (PLAN §7.3).
 
+Revisited for 1.9 (18 Dec 2026, Peak 1.9.2): every example loads `peak.min.js` and uses the 1.9
+features where a real page would: the landing page a remembered banner, a drawer menu, a wavy
+hero, lifting cards, horizontal steps and a masonry wall; the blog a backdrop hero, tab
+navigation, meta lines and clamped teasers (drawer-start menu); the post a table of contents, a
+timeline, a numeric table, a short divider and smooth scrolling (full-screen menu); the dashboard
+an app shell with a collapsible sidebar, a counter, grouped menus, a skeleton card and an empty
+state; the shop a banner, a mega menu, a counter and price fields with a currency; the product
+page a gallery lightbox and a bottom sheet menu. They found B53 and B54 (PLAN §5).
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
-builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`),
-and fails on any other CSS, on `docs.css`/`docs.js`, and on a `uses` entry that is no docs page.
+builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
+and, since 1.9.2, a `background-image` (the picture of a `.peak-backdrop` is content), and fails on any other CSS, on `docs.css`/`docs.js`, and on a `uses` entry that is no docs page.
 
 This file was the handoff for the session that built it. Read `CLAUDE.md` and the "Documentation site" part of it first; this plan follows its
 rules.
@@ -61,7 +70,7 @@ _site/examples/*.html         build output, next to _site/assets/
   an example needs no edit to `examples.html` beyond what the builder generates.
 - **Build** (`scripts/docs.mjs`): read `site/examples/*.html`, strip the front matter, write to
   `_site/examples/`. The source references the stylesheet as `../assets/peak.min.css` and the
-  script as `../assets/peak-scheme.js` directly (no rewriting: the relative paths are right in
+  script as `../assets/peak-scheme.js` (since 1.9.2 `../assets/peak.min.js`) directly (no rewriting: the relative paths are right in
   `_site/examples/`). Inject the same one-line inline script the docs pages have in `<head>` (the
   `peak-docs-theme` localStorage reader in `layout()`), so a theme saved in the customizer applies
   to the examples too. Pull that script out into a constant shared by both. Do **not** load
@@ -105,9 +114,11 @@ contents), the description, a live preview, and actions:
   CSS, that is a gap or a bug in Peak: fix it in `src/` (with a fixture and a test) or record it
   in `docs/PLAN.md` (§5 as B22… for bugs, §7.3 for missing features). This is how B17–B19 were
   found while building the docs.
-- **No JavaScript** beyond `peak-scheme.js` (the light/dark `<select class="peak-scheme">` in the
-  header). Use `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and `closedby`,
-  `<details name>` for accordions and tabs. A toast is shown by a button with
+- **No JavaScript of their own**: only Peak's scripts, all in `peak.min.js` (loaded in `<head>`
+  without `defer`, since 1.9.2; before, `peak-scheme.js` alone). They switch the scheme, close a
+  banner (`--peak-dismiss`), collapse a sidebar (`--peak-collapse`) and open a gallery's lightbox;
+  anything else stays CSS: `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and
+  `closedby`, `<details name>` for accordions and tabs. A toast is shown by a button with
   `popovertarget` (toasts are `popover="manual"`, see `src/components/toast.css`).
 - Every page: `lang`, `<meta name="viewport">`, `<meta name="color-scheme" content="light dark">`,
   a `.peak-skip-link` to `#content`, a `.site-header` with `.site-nav`, the mobile menu

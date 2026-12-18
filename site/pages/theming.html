@@ -91,11 +91,12 @@ description: Peak's look comes from a small set of inputs. Set them for the page
   </select>
 </peak-example>
 <p>
-  CSS can't remember the choice on the next page. That's the one job of Peak's only script,
-  <code>peak-scheme.js</code> (<code>@instacks/peak/scheme</code>): it saves the choice in
-  <code>localStorage</code>, sets <code>data-theme</code> on <code>&lt;html&gt;</code> before the
-  first paint, and keeps every switch on the page in sync. Load it in the <code>&lt;head&gt;</code>,
-  without <code>defer</code>:
+  CSS can't remember the choice on the next page. That's the job of
+  <code>peak-scheme.js</code> (<code>@instacks/peak/scheme</code>, one of Peak's
+  <a href="getting-started.html#scripts">optional scripts</a>, also in <code>peak.js</code>): it
+  saves the choice in <code>localStorage</code>, sets <code>data-theme</code> on
+  <code>&lt;html&gt;</code> before the first paint, and keeps every switch on the page in sync. Load
+  it in the <code>&lt;head&gt;</code>, without <code>defer</code>:
 </p>
 <peak-code lang="html">
   <script src="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak-scheme.js"></script>

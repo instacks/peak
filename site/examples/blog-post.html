@@ -1,11 +1,11 @@
 ---
 title: Blog post
-description: An article from the same blog: breadcrumb, an article header with author and reading time, prose with heading anchors, a figure, a quote, code, a table and a callout, an "On this page" sidebar, tags, an author card, previous and next links and related posts.
+description: An article from the same blog: breadcrumb, an article header with a meta line, prose with heading anchors, a figure, a quote, a timeline, code, a numeric table and a callout, a table of contents beside it that scrolls smoothly, a short divider, tags, an author card, previous and next links and related posts; the menu opens full screen on phones.
 order: 4
-uses: typography.html grids.html navigation.html elements.html callouts.html badges.html cards.html
+uses: typography.html grids.html navigation.html elements.html callouts.html badges.html cards.html utilities.html
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="peak-smooth-scroll">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
 <meta name="description" content="An example blog post built with Peak.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/peak.min.css">
-<script src="../assets/peak-scheme.js"></script>
+<script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
   :root {
     --peak-hue: 35;
@@ -32,13 +32,14 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
 <a class="peak-skip-link" href="#content">Skip to content</a>
 
 <header class="site-header nav-sticky" data-nav-style="bordered">
-  <nav class="site-nav container" data-peak-menu="576" aria-label="Site">
+  <nav class="site-nav container" data-peak-menu="576" data-peak-menu-kind="fullscreen" aria-label="Site">
     <ul>
       <li><a class="site-title contrast" href="blog.html">Field Notes</a></li>
     </ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
           <li><a href="blog.html" class="secondary" aria-current="page">Articles</a></li>
           <li><a href="#" class="secondary">About</a></li>
@@ -64,11 +65,16 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
 
   <div class="peak-with-sidebar sticky" style="--peak-sticky-offset: 5rem">
     <aside>
-      <nav class="peak-sidebar-nav" aria-labelledby="on-this-page">
+      <nav class="peak-toc" aria-labelledby="on-this-page">
         <p id="on-this-page">On this page</p>
         <ul>
           <li><a href="#the-rule">The rule</a></li>
-          <li><a href="#what-the-plans-got-wrong">What the plans got wrong</a></li>
+          <li><a href="#the-year">The year</a></li>
+          <li><a href="#what-the-plans-got-wrong">What the plans got wrong</a>
+            <ul>
+              <li><a href="#estimates">Estimates</a></li>
+            </ul>
+          </li>
           <li><a href="#the-margins">The margins</a></li>
           <li><a href="#numbers">Numbers</a></li>
           <li><a href="#try-it">Try it</a></li>
@@ -83,10 +89,12 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
           <h1>What a year of sketchbooks taught us about planning</h1>
         </hgroup>
         <p class="peak-lead">We kept one sketchbook per project for twelve months. The plans were wrong; the margins were where the useful ideas lived.</p>
-        <div class="peak-media center" style="--peak-media-min: 8rem">
-          <span class="peak-avatar" role="img" aria-label="Noor Haddad" style="--peak-avatar-size: 3rem">NH</span>
-          <div><strong>Noor Haddad</strong><br><small class="peak-text-muted"><time datetime="2026-11-18">18 November 2026</time> · 9 min read</small></div>
-        </div>
+        <p class="peak-meta">
+          <span class="peak-avatar" role="img" aria-label="Noor Haddad">NH</span>
+          <strong>Noor Haddad</strong>
+          <time datetime="2026-11-18">18 November 2026</time>
+          <span>9 min read</span>
+        </p>
       </header>
       <p>
         At the start of the year we made one rule for the studio: every project gets its own
@@ -109,6 +117,18 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
         <img src="../assets/shapes.svg" alt="Paper shapes arranged on a table" width="640" height="400">
         <figcaption>Page one of the shelf project: a plan we answered eleven times.</figcaption>
       </figure>
+
+      <h2 id="the-year">The year <a class="peak-anchor" href="#the-year" aria-label="Link to this section">#</a></h2>
+      <dl class="timeline">
+        <dt>January</dt>
+        <dd>The rule, and the first four books: a shelf, a lamp, two commissions.</dd>
+        <dt>March</dt>
+        <dd>The first star in a margin, in the shelf book.</dd>
+        <dt>June</dt>
+        <dd>The starred notes go into <code>margins.txt</code>, once a week.</dd>
+        <dt>December</dt>
+        <dd>Nineteen books on the shelf, three plans on time.</dd>
+      </dl>
 
       <h2 id="what-the-plans-got-wrong">What the plans got wrong <a class="peak-anchor" href="#what-the-plans-got-wrong" aria-label="Link to this section">#</a></h2>
       <p>
@@ -145,16 +165,18 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
       </aside>
 
       <h2 id="numbers">Numbers <a class="peak-anchor" href="#numbers" aria-label="Link to this section">#</a></h2>
-      <table class="striped">
-        <thead>
-          <tr><th scope="col">Project type</th><th scope="col" class="peak-text-end">Books</th><th scope="col" class="peak-text-end">On time</th><th scope="col" class="peak-text-end">Starred notes</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Furniture</td><td class="peak-text-end peak-tabular">8</td><td class="peak-text-end peak-tabular">1</td><td class="peak-text-end peak-tabular">142</td></tr>
-          <tr><td>Lighting</td><td class="peak-text-end peak-tabular">5</td><td class="peak-text-end peak-tabular">1</td><td class="peak-text-end peak-tabular">87</td></tr>
-          <tr><td>Commissions</td><td class="peak-text-end peak-tabular">6</td><td class="peak-text-end peak-tabular">1</td><td class="peak-text-end peak-tabular">53</td></tr>
-        </tbody>
-      </table>
+      <div class="peak-table striped numeric">
+        <table>
+          <thead>
+            <tr><th scope="col">Project type</th><th scope="col">Books</th><th scope="col">On time</th><th scope="col">Starred notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Furniture</td><td>8</td><td>1</td><td>142</td></tr>
+            <tr><td>Lighting</td><td>5</td><td>1</td><td>87</td></tr>
+            <tr><td>Commissions</td><td>6</td><td>1</td><td>53</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="try-it">Try it <a class="peak-anchor" href="#try-it" aria-label="Link to this section">#</a></h2>
       <ol>
@@ -162,6 +184,8 @@ uses: typography.html grids.html navigation.html elements.html callouts.html bad
         <li>Write the plan on page one, with a date.</li>
         <li>Star what surprises you, and read the stars once a week.</li>
       </ol>
+
+      <hr class="peak-divider short">
 
       <footer>
         <nav aria-label="Tags">

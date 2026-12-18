@@ -49,6 +49,8 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       assert.equal(await style(page, "sk-circle", "borderRadius"), "50%");
       assert.equal(await style(page, "sk-h", "visibility"), "hidden", "content inside isn't shown");
       assert.ok((await rect(page, "sk-content")).height >= (await rect(page, "sk-h")).height, "but keeps its size");
+      assert.equal(await style(page, "loading", "display", "::before"), "none", "no spinner over the skeletons (B53)");
+      assert.notEqual(await style(page, "busy-plain", "display", "::before"), "none", "a busy region without them keeps Pico's");
       const animation = await style(page, "sk-box", "animationName");
       assert.equal(animation, reducedMotion === "reduce" ? "none" : "peak-skeleton");
       await page.close();
@@ -103,6 +105,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
 
   test(`${file}: a counter on an icon shows (the icon's mask moves to ::before), and the icon still does`, async () => {
     const page = await openFixture(browser, "content.html", file);
+    await page.locator("#icon-counter").scrollIntoViewIfNeeded();
     const [icon, c] = [await rect(page, "icon-counter"), await rect(page, "icon-count")];
     assert.ok(c.right > icon.right + 4 && c.top < icon.top, "on the top end corner, partly outside the icon's box");
     // Pixels: the counter's red at its center, the icon's blue inside the square glyph
@@ -112,6 +115,23 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const blue = { r: r2, g: g2, b: b2 };
     assert.ok(red.r > 120 && red.g < 100 && red.b < 100, `the counter shows: ${JSON.stringify(red)}`);
     assert.ok(blue.b > 200 && blue.r < 60, `the icon shows: ${JSON.stringify(blue)}`);
+    await page.close();
+  });
+
+  test(`${file}: .peak-icon.menu and .close: built-in shapes, 1.25em, centered on the label; an own --peak-icon wins`, async () => {
+    const page = await openFixture(browser, "content.html", file);
+    const mask = (id) => style(page, id, "maskImage");
+    assert.match(await mask("icon-menu"), /M4 6h16M4 12h16M4 18h16/);
+    assert.match(await mask("icon-close"), /M18 6 6 18M6 6l12 12/);
+    assert.match(await mask("icon-own"), /rect/, "an inline --peak-icon replaces the shape");
+    await page.locator("#menu-button").scrollIntoViewIfNeeded();
+    const [icon, button] = [await rect(page, "icon-menu"), await rect(page, "menu-button")];
+    const em = parseFloat(await style(page, "menu-button", "fontSize"));
+    assert.ok(Math.abs(icon.width - 1.25 * em) < 0.5 && Math.abs(icon.height - 1.25 * em) < 0.5, `1.25em: ${icon.width}`);
+    assert.ok(Math.abs(icon.top + icon.height / 2 - (button.top + button.height / 2)) < 2, "centered in the button");
+    // Pixels: the middle bar in the text color, the gap between the bars empty
+    const [r, g, b] = await pixel(page, Math.round(icon.left + icon.width / 2), Math.round(icon.top + icon.height / 2));
+    assert.ok(b > r + 40, `the middle bar shows in the text color: ${[r, g, b]}`);
     await page.close();
   });
 

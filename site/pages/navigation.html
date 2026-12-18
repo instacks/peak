@@ -67,7 +67,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <nav class="site-nav" data-peak-menu="1024">
     <ul><li><a href="#mobile-menu" class="site-title contrast">Brand</a></li></ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="demo-menu" popover>
         <ul>
           <li><a href="#mobile-menu" aria-current="page">Home</a></li>
@@ -98,9 +98,9 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <nav class="site-nav" data-peak-menu="1024" data-peak-menu-kind="drawer">
     <ul><li><a href="#menu-kinds" class="site-title contrast">Brand</a></li></ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-drawer-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-drawer-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="demo-drawer-menu" popover>
-        <button type="button" class="site-menu-close" popovertarget="demo-drawer-menu" popovertargetaction="hide" aria-label="Close the menu">✕</button>
+        <button type="button" class="site-menu-close" popovertarget="demo-drawer-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
           <li><a href="#menu-kinds" aria-current="page">Home</a></li>
           <li><a href="#menu-kinds">Products</a></li>
@@ -156,17 +156,27 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   per line. Where anchor positioning is missing (older browsers) the panel sits
   <code>--peak-mega-offset</code> from the top of the screen: set it to the header's height.
 </p>
-<peak-code lang="html">
-  <li>
-    <button type="button" class="site-dropdown-toggle" data-link-style="secondary" popovertarget="mega-products">Products</button>
-    <div class="site-mega" id="mega-products" popover>
-      <div class="container peak-grid">
-        <div><h3>Stacks</h3><ul><li><a href="/poster/">Poster</a></li>…</ul></div>
-        <div><h3>Themes</h3><ul><li><a href="/peak/">Peak</a></li>…</ul></div>
-      </div>
-    </div>
-  </li>
-</peak-code>
+<peak-example preview-class="visible">
+  <header class="site-header">
+    <nav class="site-nav">
+      <ul><li><strong>Brand</strong></li></ul>
+      <ul>
+        <li>
+          <button type="button" class="site-dropdown-toggle" data-link-style="secondary" popovertarget="demo-mega">Products</button>
+          <div class="site-mega" id="demo-mega" popover>
+            <div class="container peak-grid">
+              <div><h3>Stacks</h3><ul><li><a href="#mega-menu">Poster CMS</a></li><li><a href="#mega-menu">Gallery</a></li><li><a href="#mega-menu">Peak</a></li></ul></div>
+              <div><h3>Themes</h3><ul><li><a href="#mega-menu">Summit</a></li><li><a href="#mega-menu">Basecamp</a></li></ul></div>
+              <div><h3>Help</h3><ul><li><a href="#mega-menu">Guides</a></li><li><a href="#mega-menu">Support</a></li></ul></div>
+            </div>
+          </div>
+        </li>
+        <li><a href="#mega-menu" class="secondary">Pricing</a></li>
+      </ul>
+    </nav>
+  </header>
+</peak-example>
+<p>Open Products: the panel spans the window under this example's header.</p>
 <p>
   A popover floats over the links of an open mobile menu instead of opening in place: in a header
   that folds, use a <code>&lt;details&gt;</code> dropdown for the folded menu, or show the mega menu
@@ -225,7 +235,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <code>&lt;i&gt;</code> before each link's text, or the first letter of a link without one. The
   text stays for screen readers; nested lists and group labels are hidden. A
   <code>.site-sidebar-toggle</code> button with <code>command="--peak-collapse"</code> toggles it
-  (<code>peak-commands.js</code>, see <a href="dialogs.html">Dialogs</a>) and keeps its
+  (<code>peak-commands.js</code> or <code>peak.js</code>, see <a href="getting-started.html#scripts">Scripts</a>) and keeps its
   <code>aria-expanded</code> in step; an <code>aria-hidden</code> glyph in it turns around while
   collapsed. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
   the next pages. <code>.peak-sidebar-nav.icons</code> shows the icons only, always.

@@ -3,7 +3,7 @@
  * band, that the visitor can close.
  *   <div class="peak-banner" id="winter-sale" role="region" aria-label="Announcement">
  *     <p>Winter sale: 20% off. <a href="/sale/">Shop now</a></p>
- *     <button class="peak-banner-close" command="--peak-dismiss" commandfor="winter-sale" aria-label="Close">✕</button>
+ *     <button class="peak-banner-close" command="--peak-dismiss" commandfor="winter-sale" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
  *   </div>
  * peak-commands.js hides it (and with data-peak-dismiss="remember", keeps it hidden on the next
  * pages); without the script the button does nothing. Colors: primary (default), .contrast,

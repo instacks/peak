@@ -1,8 +1,8 @@
 ---
 title: Shop
-description: The product listing of an invented shop: a cart button with a count, breadcrumb, sort, filters in a sidebar (accordions, checkboxes, a range, color chips), removable filter chips, a grid of product cards with sale prices, pagination and a cart drawer. The product page is the next example.
+description: The product listing of an invented shop: a shipping banner, a mega menu for the departments (a dropdown in the phone menu), a cart button with a counter, breadcrumb, sort, filters in a sidebar (accordions, checkboxes, price fields with a currency, color chips), removable filter chips, a grid of product cards that lift, pagination and a cart drawer. The product page is the next example.
 order: 5
-uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html data.html navigation.html typography.html
+uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html data.html navigation.html typography.html callouts.html utilities.html
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +14,7 @@ uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html d
 <meta name="description" content="An example shop listing built with Peak.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/peak.min.css">
-<script src="../assets/peak-scheme.js"></script>
+<script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
   :root {
     --peak-hue: 20;
@@ -31,25 +31,52 @@ uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html d
 <body id="top">
 <a class="peak-skip-link" href="#content">Skip to content</a>
 
+<div class="container">
+  <div class="peak-banner surface peak-mb-0" role="region" aria-label="Shipping">
+    <p class="peak-text-center">Free shipping from € 100, returns within 30 days. <a href="#">Details</a></p>
+  </div>
+</div>
+
 <header class="site-header" data-nav-style="surface">
   <nav class="site-nav container" data-peak-menu="768" aria-label="Site">
     <ul>
       <li><a class="site-title contrast" href="shop.html">Hearth &amp; Grain</a></li>
     </ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="site-menu" popover>
         <ul>
-          <li><a href="shop.html" class="secondary" aria-current="page">Lamps</a></li>
-          <li><a href="#" class="secondary">Furniture</a></li>
-          <li><a href="#" class="secondary">Textiles</a></li>
+          <li class="peak-hide-below-md">
+            <button type="button" class="site-dropdown-toggle" data-link-style="secondary" popovertarget="departments">Departments</button>
+            <div class="site-mega" id="departments" popover>
+              <div class="container peak-grid" style="--peak-cols: 4">
+                <div><h3>Lamps</h3><ul><li><a href="shop.html" aria-current="page">All lamps</a></li><li><a href="#">Table lamps</a></li><li><a href="#">Floor lamps</a></li><li><a href="#">Pendants</a></li><li><a href="#">Wall lights</a></li></ul></div>
+                <div><h3>Furniture</h3><ul><li><a href="#">Chairs</a></li><li><a href="#">Side tables</a></li><li><a href="#">Shelves</a></li></ul></div>
+                <div><h3>Textiles</h3><ul><li><a href="#">Throws</a></li><li><a href="#">Cushions</a></li><li><a href="#">Rugs</a></li></ul></div>
+                <div><h3>Ideas</h3><ul><li><a href="#">Light for a reading corner</a></li><li><a href="#">A desk that works</a></li><li><a href="#">Gift guide</a></li></ul></div>
+              </div>
+            </div>
+          </li>
+          <li class="peak-hide-from-md">
+            <details class="dropdown">
+              <summary class="secondary">Departments</summary>
+              <ul>
+                <li><a href="shop.html" aria-current="page">Lamps</a></li>
+                <li><a href="#">Furniture</a></li>
+                <li><a href="#">Textiles</a></li>
+                <li><a href="#">Ideas</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="#" class="secondary">New in</a></li>
+          <li><a href="#" class="secondary">Sale</a></li>
           <li><a href="../examples.html" class="secondary">All examples</a></li>
           <li class="peak-hide-from-md"><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
         </ul>
       </div>
     </div>
     <ul>
-      <li><button type="button" class="secondary outline" command="show-modal" commandfor="cart">Cart <span class="peak-badge solid" aria-label="2 items">2</span></button></li>
+      <li><button type="button" class="secondary outline" command="show-modal" commandfor="cart">Cart <span class="peak-counter">2<span class="peak-visually-hidden"> items</span></span></button></li>
       <li class="peak-hide-below-md"><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
     </ul>
   </nav>
@@ -92,9 +119,18 @@ uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html d
               <label><input type="checkbox" name="cat" value="wall"> Wall lights</label>
             </fieldset>
           </details>
-          <details>
+          <details open>
             <summary>Price</summary>
-            <label>Up to € 300 <input type="range" name="max-price" min="20" max="500" step="10" value="300"></label>
+            <div class="grid">
+              <div>
+                <label for="min-price">From</label>
+                <div class="peak-input"><span>€</span><input type="number" id="min-price" name="min-price" min="0" step="10" value="20"></div>
+              </div>
+              <div>
+                <label for="max-price">To</label>
+                <div class="peak-input"><span>€</span><input type="number" id="max-price" name="max-price" min="0" step="10" value="300"></div>
+              </div>
+            </div>
           </details>
           <details>
             <summary>Color</summary>
@@ -122,35 +158,35 @@ uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html d
       </p>
 
       <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
-        <article>
+        <article class="peak-lift">
           <img src="../assets/product.svg" alt="Arc table lamp in brass" width="640" height="400">
           <p class="peak-mb-0"><span class="peak-badge danger">Sale</span></p>
           <h3 class="peak-h5 peak-mt-0"><a class="peak-card-link contrast" href="product.html">Arc table lamp</a></h3>
           <p class="peak-tabular"><strong>€ 89</strong> <s class="peak-text-muted">€ 119</s><br><small><span class="peak-rating" style="--peak-rating: 4.7" role="img" aria-label="Rated 4.7 out of 5"></span> 38</small></p>
         </article>
-        <article>
+        <article class="peak-lift">
           <img src="../assets/shapes.svg" alt="Globe pendant in white glass" width="640" height="400">
           <p class="peak-mb-0"><span class="peak-badge accent">New</span></p>
           <h3 class="peak-h5 peak-mt-0"><a class="peak-card-link contrast" href="product.html">Globe pendant</a></h3>
           <p class="peak-tabular"><strong>€ 145</strong></p>
         </article>
-        <article>
+        <article class="peak-lift">
           <img src="../assets/landscape.svg" alt="Dune table lamp with a linen shade" width="640" height="400">
           <h3 class="peak-h5"><a class="peak-card-link contrast" href="product.html">Dune table lamp</a></h3>
           <p class="peak-tabular"><strong>€ 120</strong><br><small><span class="peak-rating" style="--peak-rating: 4.2" role="img" aria-label="Rated 4.2 out of 5"></span> 12</small></p>
         </article>
-        <article>
+        <article class="peak-lift">
           <img src="../assets/product.svg" alt="Cone pendant in black steel" width="640" height="400">
           <h3 class="peak-h5"><a class="peak-card-link contrast" href="product.html">Cone pendant</a></h3>
           <p class="peak-tabular"><strong>€ 98</strong></p>
         </article>
-        <article>
+        <article class="peak-lift">
           <img src="../assets/shapes.svg" alt="Pebble table lamp in oak" width="640" height="400">
           <p class="peak-mb-0"><span class="peak-badge danger">Sale</span></p>
           <h3 class="peak-h5 peak-mt-0"><a class="peak-card-link contrast" href="product.html">Pebble table lamp</a></h3>
           <p class="peak-tabular"><strong>€ 64</strong> <s class="peak-text-muted">€ 79</s></p>
         </article>
-        <article>
+        <article class="peak-lift">
           <img src="../assets/landscape.svg" alt="Halo pendant, a ring of light" width="640" height="400">
           <h3 class="peak-h5"><a class="peak-card-link contrast" href="product.html">Halo pendant</a></h3>
           <p class="peak-tabular"><strong>€ 260</strong></p>
@@ -197,11 +233,11 @@ uses: grids.html cards.html badges.html forms.html accordion.html dialogs.html d
     </div>
     <table>
       <tbody>
-        <tr><th scope="row">Subtotal</th><td class="peak-text-end peak-tabular">€ 234.00</td></tr>
-        <tr><th scope="row">Shipping</th><td class="peak-text-end peak-tabular">€ 0.00</td></tr>
+        <tr><th scope="row">Subtotal</th><td class="peak-numeric">€ 234.00</td></tr>
+        <tr><th scope="row">Shipping</th><td class="peak-numeric">€ 0.00</td></tr>
       </tbody>
       <tfoot>
-        <tr><th scope="row">Total</th><td class="peak-text-end peak-tabular">€ 234.00</td></tr>
+        <tr><th scope="row">Total</th><td class="peak-numeric">€ 234.00</td></tr>
       </tfoot>
     </table>
     <footer>

@@ -315,10 +315,11 @@ function parseExample(file) {
   if (/docs\.(css|js)/.test(example.body)) throw new Error(`${name}: examples are styled by Peak alone, no docs.css or docs.js`);
   const themes = [...example.body.matchAll(/<style data-peak-theme>([\s\S]*?)<\/style>/g)];
   if (themes.length !== 1) throw new Error(`${name}: needs exactly one <style data-peak-theme>`);
-  // Inline styles may only set Peak's knobs (--peak-grid-min…), as a user would
+  // Inline styles may only set Peak's knobs (--peak-grid-min…), as a user would, and a
+  // background image (.peak-backdrop's picture is content, set where the element is)
   const custom = [...example.body.matchAll(/\sstyle="([^"]*)"/g)]
-    .flatMap((m) => m[1].split(";"))
-    .filter((d) => d.trim() && !/^\s*--peak-[\w-]+\s*:/.test(d));
+    .flatMap((m) => m[1].replaceAll("&quot;", '"').split(";"))
+    .filter((d) => d.trim() && !/^\s*(--peak-[\w-]+|background-image)\s*:/.test(d));
   if ((example.body.match(/<style\b/g) ?? []).length !== 1 || custom.length) {
     throw new Error(`${name}: no CSS besides <style data-peak-theme> and --peak-* knobs (a gap in Peak goes in docs/PLAN.md)`);
   }
@@ -451,7 +452,7 @@ ${SEARCH_SCRIPT}
 <header class="site-header docs-header" data-nav-style="bordered">
 <nav class="site-nav container-fluid" aria-label="Site">
 <ul>
-<li><button type="button" class="docs-menu-button secondary outline" command="show-modal" commandfor="docs-drawer" aria-label="Open the page list">☰</button></li>
+<li><button type="button" class="docs-menu-button secondary outline" command="show-modal" commandfor="docs-drawer" aria-label="Open the page list"><span class="peak-icon menu" aria-hidden="true"></span></button></li>
 <li><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a><small class="docs-version">v${esc(pkg.version)}</small></li>
 </ul>
 <ul>
@@ -524,10 +525,10 @@ for (const page of pages) writeFileSync(path.join(out, page.file), layout(page, 
 for (const example of examples) writeFileSync(path.join(out, "examples", example.file), renderExample(example));
 
 copyFileSync(css, path.join(out, "assets", "peak.min.css"));
-// The scripts are built (rollup), so they come from dist/ like the CSS: the pages load all of them
-// in one file, in <head> without defer (the scheme before the first paint); the examples only
-// peak-scheme.js
-for (const js of ["peak.min.js", "peak.min.js.map", "peak-scheme.js", "peak-scheme.js.map"]) copyFileSync(path.join(root, "dist", js), path.join(out, "assets", js));
+// The scripts are built (rollup), so they come from dist/ like the CSS: the pages and the examples
+// load all of them in one file, in <head> without defer (the scheme and a closed banner before the
+// first paint)
+for (const js of ["peak.min.js", "peak.min.js.map"]) copyFileSync(path.join(root, "dist", js), path.join(out, "assets", js));
 for (const f of readdirSync(path.join(root, "site", "assets"))) {
   copyFileSync(path.join(root, "site", "assets", f), path.join(out, "assets", f));
 }

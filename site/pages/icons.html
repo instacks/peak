@@ -78,6 +78,23 @@ description: Any single-color SVG, drawn in the text color. One file per icon fo
     <button class="secondary outline" aria-label="Search"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span></button>
   </div>
 </peak-example>
+<h3 id="menu-and-close">Menu and close</h3>
+<p>
+  Two shapes come with Peak, for the buttons its own components need: <code>.menu</code> (three
+  bars, for a <a href="navigation.html#mobile-menu">menu</a> or <a href="dialogs.html">drawer</a>
+  button) and <code>.close</code> (an x, for a <a href="navigation.html#menu-kinds">menu's close
+  button</a> or a <a href="callouts.html#banner">banner</a>). Use them rather than a character such
+  as &#9776; or &#10005;: a character takes its shape, size and position from whatever font has it,
+  and on iPhones a fallback font drew it small and below the middle of the button.
+  <code>--peak-icon</code> on the element still sets a shape of your own.
+</p>
+<peak-example>
+  <div class="peak-cluster">
+    <button class="secondary outline"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+    <button class="secondary outline" aria-label="Open the navigation"><span class="peak-icon menu" aria-hidden="true"></span></button>
+    <button class="secondary outline" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
+  </div>
+</peak-example>
 <p>
   A link to another site can say so with an icon after its text. A row of icon-only links, such as
   contact links in a footer, gets a label on each link:
@@ -228,6 +245,7 @@ description: Any single-color SVG, drawn in the text color. One file per icon fo
       <tr><td><code>--peak-icon</code></td><td>The SVG: <code>url()</code> with a data URI, a root-relative or an absolute URL</td></tr>
       <tr><td><code>.sm</code>, <code>.lg</code>, <code>.xl</code></td><td>1em, 1.75em and 2.5em instead of 1.25em</td></tr>
       <tr><td><code>--peak-icon-size</code></td><td>Any width and height (default 1.25em)</td></tr>
+      <tr><td><code>.menu</code>, <code>.close</code></td><td>Built-in shapes: three bars, an x (<a href="#menu-and-close">Menu and close</a>)</td></tr>
     </tbody>
   </table>
 </div>

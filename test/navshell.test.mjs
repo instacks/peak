@@ -192,6 +192,9 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(await style(page, "nested", "display"), "none", "nested lists hidden");
     assert.equal((await rect(page, "group-label")).width, 1, "group label visually hidden");
     assert.equal(await page.evaluate(() => document.getElementById("side-icon").textContent.trim()), "🏠 Dashboard");
+    const badge = await rect(page, "side-badge");
+    assert.ok(badge.width <= 1 && badge.height <= 1, `a badge in a link isn't shown (B54): ${badge.width}x${badge.height}`);
+    assert.equal(await page.evaluate(() => document.getElementById("side-badged").textContent.trim()), "✉️ Inbox 12", "but read");
     assert.ok((await rect(page, "main")).width > 1000, "the content gets the room");
     // .icons: the same, always
     assert.equal(await style(page, "icons-a", "fontSize"), "0px");

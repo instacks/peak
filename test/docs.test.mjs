@@ -131,6 +131,34 @@ test("page list: a sidebar on wide screens, a drawer on phones; the current page
   await phone.close();
 });
 
+test("on a phone: the page list button centers its icon; the Copy button covers no code", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const phone = await context.newPage();
+  await phone.route(SEARCH_WIDGET, (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+  await phone.goto(url("index.html"));
+  assert.equal(await phone.evaluate(() => matchMedia("(hover: none)").matches), true);
+  const r = await phone.evaluate(() => {
+    const box = (el) => el.getBoundingClientRect();
+    const button = box(document.querySelector(".docs-menu-button"));
+    const icon = box(document.querySelector(".docs-menu-button .peak-icon.menu"));
+    const code = document.querySelector(".docs-code");
+    const copy = code.querySelector(".docs-copy");
+    const line = code.querySelector("pre code");
+    const range = document.createRange();
+    range.selectNodeContents(line);
+    return {
+      icon: Math.abs(icon.top + icon.height / 2 - (button.top + button.height / 2)) + Math.abs(icon.left + icon.width / 2 - (button.left + button.width / 2)),
+      copyBottom: box(copy).bottom,
+      firstLine: range.getClientRects()[0].top,
+      background: getComputedStyle(copy).backgroundColor,
+    };
+  });
+  assert.ok(r.icon < 1, `the icon is centered: off by ${r.icon}px`);
+  assert.ok(r.firstLine >= r.copyBottom, `the code starts below the button: ${r.firstLine} < ${r.copyBottom}`);
+  assert.notEqual(r.background, "rgba(0, 0, 0, 0)", "the button has a background");
+  await context.close();
+});
+
 test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
   for (const file of docs) {
     assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
@@ -255,6 +283,7 @@ test("examples are styled by Peak alone", () => {
     assert.match(html[file], /<a class="peak-skip-link" href="#content">/, file);
     assert.match(html[file], /<meta name="color-scheme" content="light dark">/, file);
     assert.match(html[file], /peak-docs-theme/, `${file}: the customizer's theme script`);
+    assert.match(html[file], /<script src="\.\.\/assets\/peak\.min\.js"><\/script>/, `${file}: Peak's scripts, in one file`);
     assert.doesNotMatch(html[file], /^---/, `${file}: front matter stripped`);
   }
 });

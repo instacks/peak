@@ -163,7 +163,7 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
 
 <h3 id="csv">Tables from CSV</h3>
 <p>
-  <code>peak-csv.js</code> builds a table from CSV, for a page builder without a table editor or
+  <code>peak-csv.js</code> (or <code>peak.js</code>, see <a href="getting-started.html#scripts">Scripts</a>) builds a table from CSV, for a page builder without a table editor or
   data kept in a spreadsheet: paste it into a <code>&lt;pre&gt;</code>, or link a file, inside a
   <code>.peak-table</code> with <code>data-peak-csv</code> (a file's address as its value). The
   table takes the place of the text or the link, which stay where the script doesn't run. The
@@ -272,7 +272,7 @@ Team,"1,290.00",100</pre></div>
   A video platform or a map learns about every visitor of a page that embeds it. Where privacy
   rules such as the GDPR ask for consent first, put the frame in a <code>&lt;template&gt;</code>
   (nothing in it loads) and a <code>.peak-embed-cover</code> with a button over it. The button's
-  <code>--peak-load</code> command (<code>peak-commands.js</code>) swaps the cover for the frame,
+  <code>--peak-load</code> command (<code>peak-commands.js</code> or <code>peak.js</code>, see <a href="getting-started.html#scripts">Scripts</a>) swaps the cover for the frame,
   runs any script a pasted embed code has, and moves the focus to the frame. The whole cover
   is the button's, so a click on the preview image loads too.
 </p>

@@ -1,8 +1,8 @@
 ---
 title: Landing page
-description: A marketing page for an invented note-taking product: a header with a dropdown and a mobile menu, a hero, features, numbers, steps, pricing, testimonials, FAQ and a sign-up band.
+description: A marketing page for an invented note-taking product: an announcement banner that remembers being closed, a header with a dropdown and a drawer menu on phones, a hero with a wavy edge, cards that lift, numbers, steps, pricing, a masonry wall of testimonials, FAQ and a sign-up band.
 order: 1
-uses: layout.html grids.html navigation.html typography.html cards.html badges.html data.html accordion.html forms.html overlays.html
+uses: layout.html grids.html navigation.html typography.html cards.html badges.html data.html accordion.html forms.html overlays.html callouts.html utilities.html icons.html
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +14,7 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
 <meta name="description" content="An example landing page built with Peak.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/peak.min.css">
-<script src="../assets/peak-scheme.js"></script>
+<script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
   :root {
     --peak-hue: 255;
@@ -29,14 +29,22 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
 <body id="top">
 <a class="peak-skip-link" href="#content">Skip to content</a>
 
+<div class="container">
+  <div class="peak-banner accent" id="notewell-retro-templates" data-peak-dismiss="remember" role="region" aria-label="Announcement">
+    <p>New: templates for retrospectives. <a href="#features">See what's new</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="notewell-retro-templates" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
+  </div>
+</div>
+
 <header class="site-header nav-sticky" data-nav-style="bordered">
-  <nav class="site-nav container" data-peak-menu="768" aria-label="Site">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="drawer" aria-label="Site">
     <ul>
       <li><a class="site-title contrast" href="#top"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Notewell</a></li>
     </ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span aria-hidden="true">☰</span> Menu</button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
           <li><a href="#features" class="secondary">Features</a></li>
           <li>
@@ -63,7 +71,7 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
 </header>
 
 <main id="content" class="container" tabindex="-1">
-  <section class="peak-band">
+  <section class="peak-band surface peak-seam-wave">
     <div class="peak-switcher">
       <div class="peak-hero">
         <hgroup>
@@ -101,22 +109,22 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
     </hgroup>
     <p class="peak-lead">And nothing that makes writing feel like filing a ticket.</p>
     <div class="peak-grid-auto" style="--peak-grid-min: 13rem">
-      <article>
+      <article class="peak-lift">
         <svg class="peak-text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <h3>Search that finds it</h3>
         <p>Every note, comment and attachment is searchable, typos included.</p>
       </article>
-      <article>
+      <article class="peak-lift">
         <svg class="peak-text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
         <h3>Templates</h3>
         <p>Meeting notes, decisions and how-tos start from a shape your team agreed on.</p>
       </article>
-      <article>
+      <article class="peak-lift">
         <svg class="peak-text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
         <h3>Works offline</h3>
         <p>Write on the train; your notes sync when you're back online.</p>
       </article>
-      <article>
+      <article class="peak-lift">
         <svg class="peak-text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <h3>Private by default</h3>
         <p>Share a note with a link, a group or nobody. You decide per page.</p>
@@ -135,12 +143,12 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
     </dl>
   </section>
 
-  <section class="peak-band surface">
+  <section>
     <hgroup>
       <p>How it works</p>
       <h2>Up and running in an afternoon</h2>
     </hgroup>
-    <ol class="peak-steps">
+    <ol class="peak-steps horizontal">
       <li><strong>Create a space</strong><br><small class="peak-text-muted">One per team or project.</small></li>
       <li><strong>Import your notes</strong><br><small class="peak-text-muted">From text files, a wiki export or another notes app.</small></li>
       <li><strong>Invite the team</strong><br><small class="peak-text-muted">By link or by email; guests are free.</small></li>
@@ -191,7 +199,7 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
       <p>What teams say</p>
       <h2 id="testimonials">From people who write things down</h2>
     </hgroup>
-    <div class="peak-grid-auto">
+    <div class="peak-masonry" style="--peak-grid-min: 16rem">
       <article>
         <blockquote>
           <p>We stopped answering the same questions in chat. The answer is a link now.</p>
@@ -205,7 +213,7 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
       </article>
       <article>
         <blockquote>
-          <p>Onboarding a new developer went from two weeks of shadowing to a reading list.</p>
+          <p>Onboarding a new developer went from two weeks of shadowing to a reading list. The first week is now spent shipping, and the questions that are left are the interesting ones.</p>
         </blockquote>
         <footer>
           <div class="peak-media center" style="--peak-media-min: 8rem">
@@ -216,12 +224,45 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
       </article>
       <article>
         <blockquote>
-          <p>The templates alone made our meetings shorter. Everyone knows where the decisions go.</p>
+          <p>The templates alone made our meetings shorter.</p>
         </blockquote>
         <footer>
           <div class="peak-media center" style="--peak-media-min: 8rem">
             <span class="peak-avatar" role="img" aria-label="Lea Moreau">LM</span>
             <div><strong>Lea Moreau</strong><br><small class="peak-text-muted">Head of programs, a school</small></div>
+          </div>
+        </footer>
+      </article>
+      <article>
+        <blockquote>
+          <p>Our handbook used to be a folder nobody opened. Now it's the first thing new people bookmark, and they fix typos in it on day one.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center" style="--peak-media-min: 8rem">
+            <span class="peak-avatar" role="img" aria-label="Sam Achterberg">SA</span>
+            <div><strong>Sam Achterberg</strong><br><small class="peak-text-muted">Founder, a coffee roastery</small></div>
+          </div>
+        </footer>
+      </article>
+      <article>
+        <blockquote>
+          <p>Search finds the note I half remember, typo and all.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center" style="--peak-media-min: 8rem">
+            <span class="peak-avatar" role="img" aria-label="Priya Nair">PN</span>
+            <div><strong>Priya Nair</strong><br><small class="peak-text-muted">Researcher, a nonprofit</small></div>
+          </div>
+        </footer>
+      </article>
+      <article>
+        <blockquote>
+          <p>Offline mode is why we switched. Half our team writes on trains between client sites.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center" style="--peak-media-min: 8rem">
+            <span class="peak-avatar" role="img" aria-label="Tomás Ruiz">TR</span>
+            <div><strong>Tomás Ruiz</strong><br><small class="peak-text-muted">Partner, an architecture office</small></div>
           </div>
         </footer>
       </article>

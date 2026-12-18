@@ -278,6 +278,8 @@ All of these work without JavaScript.
 
 <!-- An icon: any single-color SVG as a mask, drawn in the text color (.sm, .lg, .xl) -->
 <span class="peak-icon" style="--peak-icon: url(/icons/mail.svg)" aria-hidden="true"></span>
+<!-- Two shapes ship with Peak: the menu's three bars and a close x -->
+<button popovertarget="menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
 
 <!-- Stats, steps, avatars, pagination, sidebar navigation -->
 <dl class="peak-stats"><div><dt>Downloads</dt><dd>1,284</dd></div></dl>
