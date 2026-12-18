@@ -596,3 +596,43 @@ body.docs {
 .docs-customize-actions > * {
   margin: 0;
 }
+
+/* The class reference: the class name at the top of its row, the modifiers as a compact list, the
+   row a link points to marked; on phones each row is a block (two columns left too little room) */
+.docs-classes :is(th, td) {
+  vertical-align: top;
+}
+
+.docs-classes ul {
+  margin-block: 0.25rem 0.5rem;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.docs-classes li {
+  margin-block: 0.125rem;
+  list-style: none;
+}
+
+.docs-classes tr:target > * {
+  background-color: var(--peak-primary-tint);
+}
+
+.docs-classes tr[id] {
+  scroll-margin-block-start: 5rem;
+}
+
+@media (width < 576px) {
+  .docs-classes :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .docs-classes thead {
+    display: none;
+  }
+
+  .docs-classes th {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+}

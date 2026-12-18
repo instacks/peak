@@ -79,9 +79,9 @@ test("the builds contain no `:(` (a Stacks template token)", () => {
 });
 
 // What the npm package ships, and what consumers (themes, bundlers) import
-test("package: exports point at files that exist, and only dist/ and tokens.json ship", () => {
+test("package: exports point at files that exist, and only dist/, tokens.json and classes.json ship", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  assert.deepEqual(pkg.files, ["dist", "tokens.json"]);
+  assert.deepEqual(pkg.files, ["dist", "tokens.json", "classes.json"]);
   // An export is a path, or conditions (./slider: types, import, require, default)
   for (const [key, value] of Object.entries(pkg.exports)) {
     for (const target of typeof value === "string" ? [value] : Object.values(value)) {

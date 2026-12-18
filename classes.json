@@ -1,0 +1,1000 @@
+{
+  "$comment": "Every class Peak defines (peak-*, site-*), with its modifiers, attributes and knobs, plus Peak's data attributes and commands: the source of the docs' class reference (site/pages/classes.html) and llms.txt. Ships in the npm package next to tokens.json. `docs` is a page of the documentation site (https://instacks.github.io/peak/). A modifier only means something together with its class. Code is in backticks, as in tokens.json. `script`: needs that script (or peak.js, which has them all). test/docs.test.mjs checks it against src/.",
+  "groups": [
+    {
+      "title": "Page chrome",
+      "doc": "The parts around a page's content: header, navigation, main, sidebar, footer.",
+      "classes": {
+        "site-header": {
+          "summary": "The site's header around the nav; a scope root of its own in the scoped build.",
+          "on": "header",
+          "attributes": {
+            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges"
+          },
+          "docs": "navigation.html#site-header"
+        },
+        "site-nav": {
+          "summary": "The site navigation: wrapping lists, the current page in bold.",
+          "on": "nav",
+          "attributes": {
+            "data-nav-align": "\"start\": the links right after the title",
+            "data-peak-menu": "\"576\", \"768\" or \"1024\": fold the links into `.site-menu-toggle` below that viewport width",
+            "data-peak-menu-kind": "\"drawer\", \"drawer-start\", \"fullscreen\", \"sheet-top\" or \"sheet-bottom\": open the folded menu as an overlay"
+          },
+          "docs": "navigation.html#site-header"
+        },
+        "site-title": {
+          "summary": "The brand link, with an optional logo image or SVG (`--peak-logo-size` tall).",
+          "on": "a",
+          "docs": "navigation.html#site-header"
+        },
+        "site-subtitle": {
+          "summary": "A short line after the site title.",
+          "docs": "navigation.html#site-header"
+        },
+        "site-menu": {
+          "summary": "The wrapper of the mobile menu's button and popover; disappears from the layout above the fold width.",
+          "on": "div",
+          "docs": "navigation.html#mobile-menu"
+        },
+        "site-menu-toggle": {
+          "summary": "The button that opens the folded menu (`popovertarget`).",
+          "on": "button",
+          "docs": "navigation.html#mobile-menu"
+        },
+        "site-menu-popover": {
+          "summary": "The folded menu's popover, holding the nav's lists; a plain row above the fold width.",
+          "on": "div[popover]",
+          "docs": "navigation.html#mobile-menu"
+        },
+        "site-menu-close": {
+          "summary": "A close button first in the menu popover; shows only in the overlay menu kinds.",
+          "on": "button",
+          "docs": "navigation.html#menu-kinds"
+        },
+        "site-dropdown-toggle": {
+          "summary": "A button drawn as a nav link with a chevron that opens a `ul[popover]` or a `.site-mega`.",
+          "on": "button",
+          "attributes": {
+            "data-link-style": "\"secondary\" or \"contrast\": the link color it follows"
+          },
+          "docs": "navigation.html#dropdowns-in-the-bar"
+        },
+        "site-mega": {
+          "summary": "A mega menu: a popover panel across the whole width under the `.site-header`, for sections in columns.",
+          "on": "div[popover]",
+          "knobs": [
+            "--peak-mega-offset"
+          ],
+          "docs": "navigation.html#mega-menu"
+        },
+        "site-scheme": {
+          "summary": "The list item that holds the light/dark select in the nav (drawn compact).",
+          "on": "li",
+          "docs": "navigation.html#light-dark-switch"
+        },
+        "site-main": {
+          "summary": "The main content area; gives it its block padding.",
+          "on": "main",
+          "docs": "layout.html#page-chrome"
+        },
+        "site-breadcrumb": {
+          "summary": "A smaller breadcrumb with space below; on `nav[aria-label=breadcrumb]`.",
+          "on": "nav",
+          "docs": "navigation.html#breadcrumb"
+        },
+        "site-sidebar": {
+          "summary": "The page's aside, lined up with `.site-main`; collapsible to icons.",
+          "on": "aside",
+          "attributes": {
+            "data-collapsed": "narrows it to `--peak-sidebar-collapsed-width`, its navigation to icons",
+            "data-peak-collapse": "\"remember\": keeps it collapsed or open on the next pages (peak-commands.js)"
+          },
+          "knobs": [
+            "--peak-sidebar-collapsed-width"
+          ],
+          "docs": "navigation.html#sidebar-navigation"
+        },
+        "site-sidebar-toggle": {
+          "summary": "The button that collapses the sidebar: `command=\"--peak-collapse\"` `commandfor=\"<sidebar id>\"`.",
+          "on": "button",
+          "script": "peak-commands.js",
+          "docs": "navigation.html#collapsible-sidebar"
+        },
+        "site-footer": {
+          "summary": "The site's footer; a scope root of its own in the scoped build.",
+          "on": "footer",
+          "docs": "navigation.html#footer"
+        },
+        "site-footer-nav": {
+          "summary": "A row of footer links.",
+          "on": "nav",
+          "modifiers": {
+            "stacked": "one link per line, under a heading (a column of a footer grid)"
+          },
+          "docs": "navigation.html#footer"
+        },
+        "site-footer-text": {
+          "summary": "The copyright line.",
+          "on": "p",
+          "docs": "navigation.html#footer"
+        },
+        "site-back-to-top": {
+          "summary": "A link back to the top of the page.",
+          "on": "p",
+          "docs": "navigation.html#footer"
+        },
+        "peak-skip-link": {
+          "summary": "A skip link, hidden until it has keyboard focus; first in the body.",
+          "on": "a",
+          "docs": "navigation.html#skip-link"
+        },
+        "peak-scheme": {
+          "summary": "The light/dark select: peak-scheme.js applies and remembers its value.",
+          "on": "select",
+          "script": "peak-scheme.js",
+          "docs": "navigation.html#light-dark-switch"
+        }
+      }
+    },
+    {
+      "title": "Navigation",
+      "doc": "Lists of links beyond the header.",
+      "classes": {
+        "peak-sidebar-nav": {
+          "summary": "A vertical list of links, the current page marked by a colored edge; nested lists open on the current branch.",
+          "on": "nav",
+          "modifiers": {
+            "icons": "only the icons (the `<i>` before each link's text), always"
+          },
+          "docs": "navigation.html#sidebar-navigation"
+        },
+        "peak-toc": {
+          "summary": "A table of contents: small nested lists, every level open; mark the section in view with `aria-current=\"true\"`.",
+          "on": "nav",
+          "docs": "navigation.html#toc"
+        },
+        "peak-pagination": {
+          "summary": "Page links in a row of equal boxes; `aria-current=\"page\"` on the current one.",
+          "on": "nav",
+          "docs": "navigation.html#pagination"
+        },
+        "peak-tab-nav": {
+          "summary": "A row of links that looks like tabs, one page per tab; scrolls sideways when it doesn't fit.",
+          "on": "nav",
+          "docs": "accordion.html#tab-navigation"
+        }
+      }
+    },
+    {
+      "title": "Layout",
+      "doc": "Sections, bands and heroes: the building blocks of a page.",
+      "classes": {
+        "peak-section": {
+          "summary": "Space below, as every `<section>` gets (`--peak-section-spacing`), for elements that can't be a section.",
+          "docs": "layout.html#sections"
+        },
+        "peak-band": {
+          "summary": "A section whose background runs to the viewport edges while its content stays in the container.",
+          "on": "section",
+          "modifiers": {
+            "surface": "the surface color",
+            "primary": "the primary fill",
+            "contrast": "the contrast fill"
+          },
+          "docs": "layout.html#band"
+        },
+        "peak-backdrop": {
+          "summary": "Covers a section, band or card with its background-image (set in a style attribute) under a scrim; text turns white.",
+          "modifiers": {
+            "light": "a white scrim under dark text"
+          },
+          "knobs": [
+            "--peak-backdrop-overlay"
+          ],
+          "docs": "layout.html#backdrop"
+        },
+        "peak-cover": {
+          "summary": "At least as tall as the screen, its content centered: a first screen.",
+          "modifiers": {
+            "align-start": "content at the top",
+            "align-end": "content at the bottom"
+          },
+          "knobs": [
+            "--peak-cover-offset"
+          ],
+          "docs": "layout.html#cover"
+        },
+        "peak-seam-slant": {
+          "summary": "A slanted bottom edge, `--peak-seam-size` deep.",
+          "knobs": [
+            "--peak-seam-size"
+          ],
+          "docs": "layout.html#seams"
+        },
+        "peak-seam-curve": {
+          "summary": "A curved bottom edge, `--peak-seam-size` deep.",
+          "knobs": [
+            "--peak-seam-size"
+          ],
+          "docs": "layout.html#seams"
+        },
+        "peak-seam-wave": {
+          "summary": "A wavy bottom edge, `--peak-seam-size` deep.",
+          "knobs": [
+            "--peak-seam-size"
+          ],
+          "docs": "layout.html#seams"
+        },
+        "peak-hero": {
+          "summary": "Generous space above and below, at most about two lines of h1 wide.",
+          "modifiers": {
+            "center": "centered, with its lead and button cluster"
+          },
+          "docs": "layout.html#hero"
+        }
+      }
+    },
+    {
+      "title": "Grids and patterns",
+      "doc": "Layouts that adapt to the space they get, without breakpoints.",
+      "classes": {
+        "peak-grid": {
+          "summary": "At most `--peak-cols` equal columns, none narrower than `--peak-grid-min`.",
+          "modifiers": {
+            "align-start": "items at the top of their row",
+            "align-center": "items centered in their row",
+            "align-end": "items at the bottom of their row",
+            "reverse-stacked": "the order reversed once it is one column (up to 12 items)"
+          },
+          "knobs": [
+            "--peak-cols",
+            "--peak-cols-md",
+            "--peak-cols-sm",
+            "--peak-grid-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#column-grid"
+        },
+        "peak-grid-auto": {
+          "summary": "As many columns of at least `--peak-grid-min` as fit; cards line up.",
+          "modifiers": {
+            "fill": "keep empty tracks, so a short last row doesn't stretch",
+            "align-start": "items at the top of their row",
+            "align-center": "items centered in their row",
+            "align-end": "items at the bottom of their row"
+          },
+          "knobs": [
+            "--peak-grid-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#auto-grid"
+        },
+        "peak-span-2": {
+          "summary": "A grid item two columns wide, once the grid has two.",
+          "docs": "grids.html#column-grid"
+        },
+        "peak-span-3": {
+          "summary": "A grid item three columns wide, once the grid has three.",
+          "docs": "grids.html#column-grid"
+        },
+        "peak-span-full": {
+          "summary": "A grid item across every column.",
+          "docs": "grids.html#column-grid"
+        },
+        "peak-row-span-2": {
+          "summary": "A grid item two rows tall, once the grid has two columns.",
+          "docs": "grids.html#grid-alignment"
+        },
+        "peak-masonry": {
+          "summary": "Items of different heights packed into columns (CSS grid lanes, or columns as the fallback).",
+          "knobs": [
+            "--peak-cols",
+            "--peak-grid-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#masonry"
+        },
+        "peak-cluster": {
+          "summary": "A wrapping row with even gaps: buttons, badges, chips, logos.",
+          "modifiers": {
+            "justify-center": "centered",
+            "justify-end": "at the end",
+            "justify-between": "spread out",
+            "align-start": "aligned at the top",
+            "align-end": "aligned at the bottom",
+            "align-baseline": "aligned on the text baseline",
+            "reverse-stacked": "the order reversed once it wraps into a column"
+          },
+          "knobs": [
+            "--peak-gap"
+          ],
+          "docs": "grids.html#cluster"
+        },
+        "peak-switcher": {
+          "summary": "Its items in one row while it is at least `--peak-switch-at` wide, all stacked below.",
+          "knobs": [
+            "--peak-switch-at",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#switcher"
+        },
+        "peak-with-sidebar": {
+          "summary": "An aside (or `.peak-sidebar`) next to the content; wraps when the content would get narrower than 60%.",
+          "modifiers": {
+            "sticky": "the aside stays in view while the content scrolls",
+            "shell": "sticky, at most as tall as the screen, scrolling on its own: an app shell",
+            "end": "the aside after the content, while the markup keeps it first",
+            "reverse-stacked": "the order reversed once it wraps"
+          },
+          "knobs": [
+            "--peak-sidebar-width",
+            "--peak-sticky-offset",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#sidebar-layout"
+        },
+        "peak-sidebar": {
+          "summary": "The aside of `.peak-with-sidebar` when it isn't an `<aside>`.",
+          "docs": "grids.html#sidebar-layout"
+        },
+        "peak-media": {
+          "summary": "An image or avatar beside text; the text wraps below it under `--peak-media-min`.",
+          "modifiers": {
+            "center": "the text centered on the image",
+            "end": "the image after the text",
+            "reverse-stacked": "the order reversed once it wraps"
+          },
+          "knobs": [
+            "--peak-media-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#media-object"
+        }
+      }
+    },
+    {
+      "title": "Typography",
+      "doc": "Text patterns for marketing pages and long reads.",
+      "classes": {
+        "peak-display": {
+          "summary": "A headline above h1, fluid between `--peak-display-size-min` and -max.",
+          "docs": "typography.html#display-and-lead"
+        },
+        "peak-lead": {
+          "summary": "An introduction paragraph: one step larger, muted, at most `--peak-measure` wide.",
+          "on": "p",
+          "docs": "typography.html#display-and-lead"
+        },
+        "peak-eyebrow": {
+          "summary": "A small uppercase label above a heading.",
+          "on": "p",
+          "modifiers": {
+            "secondary": "secondary color",
+            "contrast": "contrast color"
+          },
+          "docs": "typography.html#eyebrow"
+        },
+        "peak-prose": {
+          "summary": "Running text (CMS output, an article): `--peak-measure` wide, fitting media, scrolling tables.",
+          "on": "article",
+          "modifiers": {
+            "center": "the column centered"
+          },
+          "docs": "typography.html#prose"
+        },
+        "peak-meta": {
+          "summary": "A row of small muted details (author, date, reading time) separated by middle dots.",
+          "on": "p",
+          "docs": "typography.html#meta"
+        },
+        "peak-anchor": {
+          "summary": "A link inside a heading that appears on hover and keyboard focus.",
+          "on": "a",
+          "docs": "typography.html#heading-anchors"
+        },
+        "peak-tabular": {
+          "summary": "Tabular (equal-width) figures.",
+          "docs": "typography.html#numbers"
+        }
+      }
+    },
+    {
+      "title": "Content elements",
+      "doc": "Tables, dividers, embeds and figures.",
+      "classes": {
+        "peak-table": {
+          "summary": "A wrapper that lets a table scroll sideways on small screens.",
+          "on": "div",
+          "modifiers": {
+            "compact": "half the padding in the cells",
+            "striped": "stripes",
+            "numeric": "every column after the first aligned to the end, in tabular figures",
+            "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)"
+          },
+          "attributes": {
+            "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table"
+          },
+          "knobs": [
+            "--peak-table-max-height"
+          ],
+          "docs": "elements.html#tables"
+        },
+        "peak-numeric": {
+          "summary": "A single table cell aligned to the end, in tabular figures.",
+          "on": "td, th",
+          "docs": "elements.html#table-options"
+        },
+        "peak-divider": {
+          "summary": "A styled rule, or a separator with text (`role=\"separator\"`).",
+          "on": "hr",
+          "modifiers": {
+            "short": "a short line, centered",
+            "start": "at the start (a short line, or the text)",
+            "end": "at the end",
+            "vertical": "a vertical line in a row",
+            "thick": "thicker",
+            "dashed": "dashed",
+            "dotted": "dotted",
+            "strong": "the strong border color",
+            "primary": "primary color",
+            "secondary": "secondary color",
+            "accent": "accent color",
+            "contrast": "contrast color"
+          },
+          "knobs": [
+            "--peak-divider-color",
+            "--peak-divider-thickness",
+            "--peak-divider-style",
+            "--peak-divider-size"
+          ],
+          "docs": "elements.html#dividers"
+        },
+        "peak-embed": {
+          "summary": "A video, iframe or pasted embed code as wide as its column and `--peak-ratio` tall.",
+          "attributes": {
+            "data-peak-load": "load the frame on request: a `<template>` holds it, a `.peak-embed-cover` button loads it (peak-commands.js)"
+          },
+          "knobs": [
+            "--peak-ratio"
+          ],
+          "docs": "elements.html#embeds"
+        },
+        "peak-embed-cover": {
+          "summary": "The cover of an embed that loads on request, with a button `command=\"--peak-load\"`.",
+          "script": "peak-commands.js",
+          "docs": "elements.html#load-on-request"
+        },
+        "peak-only-light": {
+          "summary": "Shows only in the light scheme (a figure's light image).",
+          "docs": "elements.html#figure-schemes"
+        },
+        "peak-only-dark": {
+          "summary": "Shows only in the dark scheme.",
+          "docs": "elements.html#figure-schemes"
+        }
+      }
+    },
+    {
+      "title": "Forms",
+      "doc": "Additions to Blades' form controls.",
+      "classes": {
+        "peak-input": {
+          "summary": "A text or icon prefix and suffix inside a field: a currency, a unit, an @.",
+          "on": "div",
+          "docs": "forms.html#adornments"
+        }
+      }
+    },
+    {
+      "title": "Components",
+      "doc": "Cards, labels, notes, overlays and data displays.",
+      "classes": {
+        "peak-card": {
+          "summary": "A card's look on any element (an `<article>` is a card already).",
+          "modifiers": {
+            "outline": "a border instead of the shadow",
+            "flat": "the sunken surface, no shadow",
+            "featured": "ringed in the primary color",
+            "horizontal": "the image beside the content"
+          },
+          "docs": "cards.html#basic-card"
+        },
+        "peak-card-link": {
+          "summary": "Stretches one link over the whole card: one click target that lifts on hover.",
+          "on": "a",
+          "docs": "cards.html#linked-card"
+        },
+        "peak-badge": {
+          "summary": "A small pill label.",
+          "on": "span",
+          "modifiers": {
+            "secondary": "secondary color",
+            "contrast": "contrast color",
+            "accent": "accent color",
+            "success": "success color",
+            "warning": "warning color",
+            "danger": "danger color",
+            "info": "info color",
+            "solid": "filled",
+            "outline": "outlined",
+            "dot": "a dot before the label"
+          },
+          "docs": "badges.html#badges"
+        },
+        "peak-chip": {
+          "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio) or removable (with a button).",
+          "docs": "badges.html#chips"
+        },
+        "peak-counter": {
+          "summary": "A number on the top end corner of a button, link or icon; empty, a dot.",
+          "on": "span",
+          "modifiers": {
+            "dot": "a dot, though it holds a visually hidden label"
+          },
+          "docs": "badges.html#counters"
+        },
+        "peak-avatar": {
+          "summary": "A round picture or initials (`role=\"img\"` and a label).",
+          "knobs": [
+            "--peak-avatar-size"
+          ],
+          "docs": "badges.html#avatars"
+        },
+        "peak-avatar-group": {
+          "summary": "A row of overlapping avatars.",
+          "docs": "badges.html#avatars"
+        },
+        "peak-rating": {
+          "summary": "Five stars filled up to `--peak-rating` (`role=\"img\"` and a label).",
+          "on": "span",
+          "knobs": [
+            "--peak-rating"
+          ],
+          "docs": "badges.html#ratings"
+        },
+        "peak-skeleton": {
+          "summary": "A placeholder for content that is still loading, with a shimmer; `aria-busy` on the region.",
+          "modifiers": {
+            "text": "`--peak-lines` lines of text",
+            "circle": "an avatar (`--peak-avatar-size`)"
+          },
+          "knobs": [
+            "--peak-ratio",
+            "--peak-lines"
+          ],
+          "docs": "badges.html#skeletons"
+        },
+        "peak-empty": {
+          "summary": "An empty state: a centered column of icon, heading, text and buttons.",
+          "docs": "badges.html#empty-state"
+        },
+        "peak-callout": {
+          "summary": "A tinted note with a colored edge; a first `<strong>` or heading is its title.",
+          "on": "aside",
+          "modifiers": {
+            "secondary": "Secondary color",
+            "accent": "Accent color",
+            "success": "Success color",
+            "warning": "Warning color",
+            "danger": "Danger color",
+            "info": "Info color"
+          },
+          "docs": "callouts.html#callouts"
+        },
+        "peak-banner": {
+          "summary": "An announcement bar across the whole width.",
+          "on": "div",
+          "modifiers": {
+            "contrast": "contrast fill",
+            "accent": "accent fill",
+            "surface": "surface color"
+          },
+          "attributes": {
+            "data-peak-dismiss": "\"remember\" (with an id): stays closed on every page in that browser"
+          },
+          "docs": "callouts.html#banner"
+        },
+        "peak-banner-close": {
+          "summary": "The banner's close button: `command=\"--peak-dismiss\"` `commandfor=\"<banner id>\"`.",
+          "on": "button",
+          "script": "peak-commands.js",
+          "docs": "callouts.html#banner"
+        },
+        "peak-toast": {
+          "summary": "A popover message in the bottom corner (`popover=\"manual\"` stays until closed).",
+          "on": "div[popover]",
+          "modifiers": {
+            "secondary": "Secondary color",
+            "accent": "Accent color",
+            "success": "Success color",
+            "warning": "Warning color",
+            "danger": "Danger color",
+            "info": "Info color"
+          },
+          "docs": "callouts.html#toasts"
+        },
+        "peak-accordion": {
+          "summary": "Groups `<details>` into one box, separated by rules.",
+          "on": "div",
+          "modifiers": {
+            "flush": "no box"
+          },
+          "docs": "accordion.html#grouped"
+        },
+        "peak-tabs": {
+          "summary": "Exclusive `<details name>` as tabs: the summaries are the tab row.",
+          "on": "div",
+          "docs": "accordion.html#tabs"
+        },
+        "peak-menu-label": {
+          "summary": "A small heading for a group of menu items (li `role=\"separator\"` divides the groups).",
+          "on": "li",
+          "docs": "overlays.html#menu-groups"
+        },
+        "peak-drawer": {
+          "summary": "A dialog as a full-height panel from the inline end.",
+          "on": "dialog",
+          "modifiers": {
+            "start": "from the inline start"
+          },
+          "knobs": [
+            "--peak-drawer-width"
+          ],
+          "docs": "dialogs.html#drawer"
+        },
+        "peak-wide": {
+          "summary": "A dialog up to 64rem wide.",
+          "on": "dialog",
+          "docs": "dialogs.html#sizes"
+        },
+        "peak-full": {
+          "summary": "A dialog that fills the viewport.",
+          "on": "dialog",
+          "docs": "dialogs.html#sizes"
+        },
+        "peak-stats": {
+          "summary": "Big numbers with labels, in as many columns as fit.",
+          "on": "dl",
+          "docs": "data.html#stats"
+        },
+        "peak-steps": {
+          "summary": "Numbered steps joined by a line; `aria-current=\"step\"` marks the current one.",
+          "on": "ol",
+          "modifiers": {
+            "horizontal": "side by side, as a progress bar (stacks below 30rem)"
+          },
+          "docs": "data.html#steps"
+        },
+        "peak-icon": {
+          "summary": "Any single-color SVG (`--peak-icon`) drawn in the text color.",
+          "on": "span",
+          "modifiers": {
+            "sm": "small",
+            "lg": "large",
+            "xl": "extra large",
+            "menu": "the built-in menu shape (three bars)",
+            "close": "the built-in close shape (an x)"
+          },
+          "knobs": [
+            "--peak-icon",
+            "--peak-icon-size"
+          ],
+          "docs": "icons.html#icons"
+        }
+      }
+    },
+    {
+      "title": "Slider and lightbox",
+      "doc": "A scroll-snap slider; peak-slider.js adds buttons, dots, autoplay, lightboxes and galleries.",
+      "classes": {
+        "peak-slider": {
+          "summary": "A slider: a track of slides with optional buttons and dots.",
+          "modifiers": {
+            "below": "the buttons and dots below the slides"
+          },
+          "attributes": {
+            "data-peak-slider": "start it with the script (options: `data-loop`, `data-autoplay`, `data-interval`, `data-label-*`)"
+          },
+          "docs": "slider.html#slider"
+        },
+        "peak-slider-track": {
+          "summary": "The scrolling row; each child is a slide.",
+          "docs": "slider.html#slider"
+        },
+        "peak-slider-prev": {
+          "summary": "The previous button; empty, it gets a chevron.",
+          "on": "button",
+          "docs": "slider.html#the-script-s-parts"
+        },
+        "peak-slider-next": {
+          "summary": "The next button; empty, it gets a chevron.",
+          "on": "button",
+          "docs": "slider.html#the-script-s-parts"
+        },
+        "peak-slider-play": {
+          "summary": "The play/pause button (`data-playing` while playing).",
+          "on": "button",
+          "docs": "slider.html#the-script-s-parts"
+        },
+        "peak-slider-dots": {
+          "summary": "A button per slide; the current one has `aria-current=\"true\"`.",
+          "docs": "slider.html#the-script-s-parts"
+        },
+        "peak-slider-caption": {
+          "summary": "The current slide's caption, above the dots.",
+          "docs": "slider.html#the-script-s-parts"
+        },
+        "peak-lightbox": {
+          "summary": "A slider in a modal dialog over a dark backdrop.",
+          "on": "dialog",
+          "docs": "slider.html#lightbox"
+        },
+        "peak-lightbox-thumb": {
+          "summary": "A thumbnail button that opens a lightbox.",
+          "on": "button",
+          "docs": "slider.html#lightbox"
+        }
+      }
+    },
+    {
+      "title": "Utilities",
+      "doc": "Single-purpose classes in the last layer: they win over components.",
+      "classes": {
+        "peak-text-primary": {
+          "summary": "Text in the primary color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-secondary": {
+          "summary": "Text in the secondary color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-contrast": {
+          "summary": "Text in the contrast color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-accent": {
+          "summary": "Text in the accent color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-muted": {
+          "summary": "Muted text.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-success": {
+          "summary": "Text in the success color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-danger": {
+          "summary": "Text in the danger color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-text-info": {
+          "summary": "Text in the info color.",
+          "docs": "utilities.html#text-colors"
+        },
+        "peak-h1": {
+          "summary": "The size of an h1 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-h2": {
+          "summary": "The size of an h2 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-h3": {
+          "summary": "The size of an h3 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-h4": {
+          "summary": "The size of an h4 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-h5": {
+          "summary": "The size of an h5 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-h6": {
+          "summary": "The size of an h6 on any element.",
+          "docs": "utilities.html#heading-sizes"
+        },
+        "peak-text-start": {
+          "summary": "Text aligned to the start (by writing direction).",
+          "docs": "utilities.html#text-alignment"
+        },
+        "peak-text-center": {
+          "summary": "Text centered.",
+          "docs": "utilities.html#text-alignment"
+        },
+        "peak-text-end": {
+          "summary": "Text aligned to the end (by writing direction).",
+          "docs": "utilities.html#text-alignment"
+        },
+        "peak-mt-0": {
+          "summary": "No space before.",
+          "docs": "utilities.html#margin-resets"
+        },
+        "peak-mb-0": {
+          "summary": "No space after.",
+          "docs": "utilities.html#margin-resets"
+        },
+        "peak-truncate": {
+          "summary": "One line, cut with an ellipsis.",
+          "docs": "utilities.html#truncate"
+        },
+        "peak-clamp": {
+          "summary": "At most `--peak-lines` lines, the last cut.",
+          "knobs": [
+            "--peak-lines"
+          ],
+          "docs": "utilities.html#truncate"
+        },
+        "peak-shadow-none": {
+          "summary": "No shadow.",
+          "docs": "utilities.html#shadows"
+        },
+        "peak-shadow-sm": {
+          "summary": "A small shadow.",
+          "docs": "utilities.html#shadows"
+        },
+        "peak-shadow-md": {
+          "summary": "A medium shadow.",
+          "docs": "utilities.html#shadows"
+        },
+        "peak-shadow-lg": {
+          "summary": "A large shadow.",
+          "docs": "utilities.html#shadows"
+        },
+        "peak-lift": {
+          "summary": "Rises with the large shadow on hover or focus within.",
+          "docs": "utilities.html#lift"
+        },
+        "peak-smooth-scroll": {
+          "summary": "Smooth scrolling to in-page targets, never under reduced motion.",
+          "on": "html",
+          "docs": "utilities.html#smooth-scrolling"
+        },
+        "peak-visually-hidden": {
+          "summary": "Hidden on screen, kept for screen readers.",
+          "docs": "utilities.html#visually-hidden"
+        },
+        "peak-fit-cover": {
+          "summary": "An image that covers its `--peak-ratio` box.",
+          "knobs": [
+            "--peak-ratio"
+          ],
+          "docs": "utilities.html#image-fit"
+        },
+        "peak-fit-contain": {
+          "summary": "An image contained in its `--peak-ratio` box.",
+          "knobs": [
+            "--peak-ratio"
+          ],
+          "docs": "utilities.html#image-fit"
+        },
+        "peak-hide-below-sm": {
+          "summary": "Hidden below the sm breakpoint (576px).",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-below-md": {
+          "summary": "Hidden below the md breakpoint (768px).",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-below-lg": {
+          "summary": "Hidden below the lg breakpoint (1024px).",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-below-xl": {
+          "summary": "Hidden below the xl breakpoint (1280px).",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-from-sm": {
+          "summary": "Hidden from the sm breakpoint (576px) up.",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-from-md": {
+          "summary": "Hidden from the md breakpoint (768px) up.",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-from-lg": {
+          "summary": "Hidden from the lg breakpoint (1024px) up.",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-from-xl": {
+          "summary": "Hidden from the xl breakpoint (1280px) up.",
+          "docs": "utilities.html#show-and-hide-by-width"
+        },
+        "peak-hide-print": {
+          "summary": "Left out when printed.",
+          "docs": "utilities.html#print"
+        },
+        "peak-hide-screen": {
+          "summary": "Shown only when printed.",
+          "docs": "utilities.html#print"
+        }
+      }
+    }
+  ],
+  "attributes": {
+    "data-theme": {
+      "summary": "\"light\" or \"dark\" on any element: that scheme for it and its content.",
+      "docs": "theming.html#light-and-dark"
+    },
+    "data-peak-scope": {
+      "summary": "Starts a new set of inputs: --peak-* set on it recompute the palette inside.",
+      "docs": "theming.html#one-section"
+    },
+    "data-peak-anchor": {
+      "summary": "Anchors a popover or dropdown inside it to its trigger (CSS anchor positioning).",
+      "docs": "overlays.html#how-they-re-placed"
+    },
+    "data-tooltip": {
+      "summary": "A tooltip (Blades), placed with `data-placement`.",
+      "docs": "overlays.html#tooltips"
+    },
+    "data-compact": {
+      "summary": "Compact mode: less space on the element and its content.",
+      "docs": "theming.html#compact-mode"
+    },
+    "data-peak-dismiss": {
+      "summary": "\"remember\" on an element with an id: once closed by `--peak-dismiss`, it stays closed in that browser.",
+      "docs": "callouts.html#banner",
+      "script": "peak-commands.js"
+    },
+    "data-peak-collapse": {
+      "summary": "\"remember\" on a `.site-sidebar`: it stays collapsed or open on the next pages.",
+      "docs": "navigation.html#collapsible-sidebar",
+      "script": "peak-commands.js"
+    },
+    "data-collapsed": {
+      "summary": "On a `.site-sidebar`: collapsed to icons (set by `--peak-collapse`).",
+      "docs": "navigation.html#collapsible-sidebar"
+    },
+    "data-peak-load": {
+      "summary": "On a `.peak-embed`: its frame loads on request.",
+      "docs": "elements.html#load-on-request",
+      "script": "peak-commands.js"
+    },
+    "data-peak-remember": {
+      "summary": "On a checkbox in an embed cover: remembers the frame's host, so its embeds load at once.",
+      "docs": "elements.html#load-on-request",
+      "script": "peak-commands.js"
+    },
+    "data-peak-csv": {
+      "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",
+      "docs": "elements.html#csv",
+      "script": "peak-csv.js"
+    },
+    "data-peak-slider": {
+      "summary": "On a `.peak-slider`: started by the script (buttons, dots, autoplay, dragging).",
+      "docs": "slider.html#the-script",
+      "script": "peak-slider.js"
+    },
+    "data-peak-gallery": {
+      "summary": "On a list of images: each becomes a lightbox thumbnail, and the script builds the lightbox.",
+      "docs": "slider.html#gallery",
+      "script": "peak-slider.js"
+    },
+    "data-peak-lightbox": {
+      "summary": "On a link or button: opens the lightbox of that gallery or dialog id (`data-peak-slide`: at that slide).",
+      "docs": "slider.html#gallery",
+      "script": "peak-slider.js"
+    }
+  },
+  "commands": {
+    "--peak-dismiss": {
+      "summary": "Hides the element named by `commandfor` (sets hidden).",
+      "docs": "callouts.html#banner",
+      "script": "peak-commands.js"
+    },
+    "--peak-collapse": {
+      "summary": "Collapses or opens the `.site-sidebar` named by `commandfor` and keeps `aria-expanded` in step.",
+      "docs": "navigation.html#collapsible-sidebar",
+      "script": "peak-commands.js"
+    },
+    "--peak-load": {
+      "summary": "Loads the frame of the `.peak-embed` named by `commandfor`.",
+      "docs": "elements.html#load-on-request",
+      "script": "peak-commands.js"
+    }
+  }
+}

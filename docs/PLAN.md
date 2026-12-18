@@ -680,7 +680,7 @@ jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers ar
 
 **1.9.1 (18 Dec 2026):** every script built the same way and all of them in one file, `peak.js` (§8.9).
 
-**1.9.2 (18 Dec 2026):** the docs and examples revisited for 1.9: two built-in icon shapes, `.peak-icon.menu` and `.close` (a ☰ or ✕ character took its size and position from a fallback font: small and low on iOS); B53 and B54, found by the examples; the docs' phone header and Copy button fixed (docs only).
+**1.9.2 (18 Dec 2026):** the docs and examples revisited for 1.9: two built-in icon shapes, `.peak-icon.menu` and `.close` (a ☰ or ✕ character took its size and position from a fallback font: small and low on iOS); B53 and B54, found by the examples; the docs' phone header and Copy button fixed (docs only). For tools and AI assistants: `classes.json` (every class, modifier, data attribute and command; in the npm package, checked against `src/` by `test/classes.test.mjs`) and the class reference page built from it; the docs site serves `llms.txt`, `llms-full.txt` (every page as Markdown), `tokens.json` and `classes.json`, and the home page carries JSON-LD (SoftwareSourceCode).
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.

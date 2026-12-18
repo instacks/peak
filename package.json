@@ -60,12 +60,14 @@
       "default": "./dist/peak-slider.js"
     },
     "./tokens.json": "./tokens.json",
+    "./classes.json": "./classes.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "tokens.json"
+    "tokens.json",
+    "classes.json"
   ],
   "sideEffects": [
     "*.css",

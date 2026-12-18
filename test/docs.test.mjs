@@ -19,8 +19,9 @@ const examples = readdirSync(path.join(out, "examples"))
 const pages = [...docs, ...examples];
 const html = Object.fromEntries(pages.map((f) => [f, readFileSync(path.join(out, f), "utf8")]));
 // What counts as documentation: the docs pages, not the examples (a class shown only in an
-// example isn't documented)
-const all = docs.map((f) => html[f]).join("\n");
+// example isn't documented) and not the class reference, which lists every class from
+// classes.json: each must still be explained on a topic page
+const all = docs.filter((f) => f !== "classes.html").map((f) => html[f]).join("\n");
 const url = (file) => pathToFileURL(path.join(out, file)).href;
 
 let browser;
@@ -318,4 +319,56 @@ test("slider page: the CSS-only examples stay CSS only, the script starts the ot
   await page.waitForFunction(() => document.getElementById("lightbox-docs").open);
   assert.equal(await page.evaluate(() => !!PeakSlider.get(document.querySelector("#lightbox-docs .peak-slider"))), false);
   await page.close();
+});
+
+test("class reference: a row per class, attribute and command, each linking to its explanation", () => {
+  const data = JSON.parse(readFileSync(path.join(root, "classes.json"), "utf8"));
+  const page = html["classes.html"];
+  const ids = [
+    ...data.groups.flatMap((g) => Object.keys(g.classes)),
+    ...Object.keys(data.attributes),
+    ...Object.keys(data.commands).map((c) => `command${c}`),
+  ];
+  for (const id of ids) assert.match(page, new RegExp(`<tr id="${id}">`), id);
+  for (const g of data.groups) assert.match(page, new RegExp(`<h2[^>]*>${g.title}`), g.title);
+  // The links themselves are checked with every other internal link
+  assert.equal(new Set(ids).size, ids.length, "row ids are unique");
+});
+
+test("for tools and language models: tokens.json, classes.json, llms.txt, llms-full.txt", () => {
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  const site = pkg.homepage.replace(/\/?$/, "/");
+  for (const f of ["tokens.json", "classes.json"]) {
+    assert.equal(readFileSync(path.join(out, f), "utf8"), readFileSync(path.join(root, f), "utf8"), `${f}: the package's copy`);
+    assert.ok(pkg.files.includes(f) && pkg.exports[`./${f}`] === `./${f}`, `${f} ships in the package`);
+  }
+  const llms = readFileSync(path.join(out, "llms.txt"), "utf8");
+  assert.match(llms, /^# Peak\n\n> .+\n/, "llmstxt.org: a title and a summary first");
+  for (const f of docs) assert.ok(llms.includes(`](${site}${f})`), `llms.txt links ${f}`);
+  for (const f of examples) assert.ok(llms.includes(`](${site}${f})`), `llms.txt links ${f}`);
+  for (const f of ["llms-full.txt", "classes.json", "tokens.json"]) assert.ok(llms.includes(`${site}${f}`), `llms.txt links ${f}`);
+  const full = readFileSync(path.join(out, "llms-full.txt"), "utf8");
+  for (const f of docs) assert.ok(full.includes(`Source: ${site}${f}\n`), `llms-full.txt has ${f}`);
+  const prose = full.replace(/^```[\s\S]*?^```$/gm, "").replace(/`[^`\n]*`/g, "");
+  assert.doesNotMatch(prose, /<peak-|\u0000|<\/?[a-z][a-z0-9-]*[\s>]/, "Markdown, no HTML outside code");
+  // Every fence closes, and examples come as HTML code
+  assert.equal((full.match(/^```/gm) ?? []).length % 2, 0, "fences are balanced");
+  assert.match(full, /```html\n<nav class="site-nav" data-peak-menu="1024">/);
+  assert.match(full, /\| `\.peak-card` \| A card's look/, "the class reference as a table");
+  assert.match(full, /\| `--peak-hue` \| `250` \|/, "the inputs as a table");
+});
+
+test("JSON-LD: the introduction describes Peak as SoftwareSourceCode", () => {
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  const blocks = docs.filter((f) => html[f].includes("application/ld+json"));
+  assert.deepEqual(blocks, ["index.html"]);
+  const json = JSON.parse(html["index.html"].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(json["@context"], "https://schema.org");
+  assert.equal(json["@type"], "SoftwareSourceCode");
+  assert.equal(json.version, pkg.version);
+  assert.equal(json.alternateName, pkg.name);
+  assert.equal(json.codeRepository, "https://github.com/instacks/peak");
+  assert.equal(json.license, `https://spdx.org/licenses/${pkg.license}.html`);
+  assert.deepEqual(json.programmingLanguage.map((l) => l.name), ["CSS", "JavaScript"]);
+  assert.ok(json.hasPart.some((p) => p.url.endsWith("/classes.json")) && json.hasPart.some((p) => p.url.endsWith("/tokens.json")));
 });
