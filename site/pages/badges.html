@@ -109,6 +109,50 @@ description: Small labels for status and counts, interactive chips for tags and 
 </peak-example>
 <p>The remove button is a 24px target (WCAG 2.5.8). Removing the chip needs your own script.</p>
 
+<h3 id="filter">Filtering</h3>
+<p>
+  <code>peak-filter.js</code> (<code>@instacks/peak/filter</code>, also in <code>peak.js</code>)
+  makes chips filter a list, a grid or a masonry. <code>data-peak-filter</code> on the chips names
+  the element to filter (its id); its items are the elements inside with
+  <code>data-peak-tags</code>, tags separated by commas (a tag may have spaces; case doesn't
+  matter). An item shows when it has one of the chosen tags, and all show when none is chosen.
+  Button chips with <code>data-peak-filter-value</code> choose one at a time
+  (<code>aria-pressed</code>, styled like a checked chip); the value <code>""</code> is "All", and a
+  chosen chip clicked again goes back to all.
+</p>
+<peak-example>
+  <p class="peak-cluster" role="group" aria-label="Filter projects" data-peak-filter="filter-work" style="--peak-gap: 0.5rem">
+    <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Identity" aria-pressed="false">Identity</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Web" aria-pressed="false">Web</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Wayfinding" aria-pressed="false">Wayfinding</button>
+  </p>
+  <div class="peak-grid-auto" id="filter-work" style="--peak-grid-min: 10rem">
+    <article class="peak-mb-0" data-peak-tags="Identity, Wayfinding">Northgate Library</article>
+    <article class="peak-mb-0" data-peak-tags="Identity">Marrow Coffee</article>
+    <article class="peak-mb-0" data-peak-tags="Web">Oriel Health</article>
+    <article class="peak-mb-0" data-peak-tags="Wayfinding">Pilot Bay Ferries</article>
+  </div>
+  <p data-peak-filter-empty="filter-work" hidden>No projects of this kind yet.</p>
+</peak-example>
+<ul>
+  <li>Checkbox chips choose several at once, radio chips one; an input's tag is its
+    <code>value</code> (or <code>data-peak-filter-value</code>), and <code>""</code> is "All".</li>
+  <li>Hidden items get the <code>hidden</code> attribute; an item its author hid stays hidden and
+    isn't counted. Items without tags aren't filtered.</li>
+  <li>An element with <code>data-peak-filter-empty</code> inside the list (or
+    <code>data-peak-filter-empty="id"</code> anywhere) shows when no item matches: write it with
+    <code>hidden</code>.</li>
+  <li>After each change a status message tells screen readers how many show:
+    <code>data-peak-filter-status="{shown} of {total} projects"</code> on the chips sets the words
+    ("{shown} of {total} shown").</li>
+  <li><code>data-peak-filter-url</code> keeps the choice in the address (<code>?filter-work=Identity</code>),
+    so a link opens with it.</li>
+  <li>Without the script every item shows and the chips do nothing. Give the group a name
+    (<code>role="group"</code> and <code>aria-label</code>, or a <code>&lt;fieldset&gt;</code> with a
+    legend).</li>
+</ul>
+
 <h2>Avatars</h2>
 <p>
   <code>.peak-avatar</code> is a round picture or initials. Give initials <code>role="img"</code> and a

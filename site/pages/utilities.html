@@ -109,6 +109,34 @@ description: A deliberately small set of single-purpose classes. They live in th
   </div>
 </peak-example>
 
+<h2 id="reveal">Reveal on scroll</h2>
+<p>
+  <code>.peak-reveal</code> fades an element in and lets it rise as it scrolls into view, with CSS
+  only (a scroll-driven animation): no script, and nothing waits for one. It's done once the element
+  is fully in view, or once 8rem of a tall one is, so a long section isn't faded while it's read and
+  the last item on a page always finishes. Something already in view when the page opens is shown.
+  <code>.items</code> does it to each child instead: cards in a grid come in row by row.
+</p>
+<peak-example>
+  <div class="peak-grid peak-reveal items" style="--peak-cols: 3; --peak-cols-sm: 1">
+    <article class="peak-card peak-mb-0">Scroll this page</article>
+    <article class="peak-card peak-mb-0">and the cards</article>
+    <article class="peak-card peak-mb-0">come in</article>
+  </div>
+</peak-example>
+<ul>
+  <li><code>.fade</code> doesn't move, <code>.scale</code> grows, <code>.start</code> and
+    <code>.end</code> come in from that side (flipped in right-to-left text).
+    <code>--peak-reveal-distance</code> is how far (1.5rem).</li>
+  <li>Only on screen, where the browser has scroll-driven animations (Chrome and Edge, Safari 26)
+    and the visitor allows motion. Anywhere else (reduced motion, print, an older browser) the
+    content simply shows.</li>
+  <li>It uses <code>translate</code> and <code>scale</code>, not <code>transform</code>, so
+    <a href="#lift"><code>.peak-lift</code></a> on the same card still works.</li>
+  <li>Use it for a few things that deserve attention: a page where everything moves is tiring to
+    read.</li>
+</ul>
+
 <h2 id="smooth-scrolling">Smooth scrolling</h2>
 <p>
   <code>.peak-smooth-scroll</code> on <code>&lt;html&gt;</code> scrolls smoothly to the target of

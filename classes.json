@@ -533,7 +533,7 @@
           "docs": "badges.html#badges"
         },
         "peak-chip": {
-          "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio) or removable (with a button).",
+          "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio, or a button with aria-pressed) or removable (with a button inside).",
           "docs": "badges.html#chips"
         },
         "peak-counter": {
@@ -869,6 +869,20 @@
           "summary": "Rises with the large shadow on hover or focus within.",
           "docs": "utilities.html#lift"
         },
+        "peak-reveal": {
+          "summary": "Fades in and rises as it scrolls into view (CSS only; shown as it is with reduced motion, in print and in older browsers).",
+          "modifiers": {
+            "items": "each child instead of the element (cards in a grid, row by row)",
+            "fade": "no movement",
+            "scale": "grows a little",
+            "start": "comes in from the inline start",
+            "end": "comes in from the inline end"
+          },
+          "knobs": [
+            "--peak-reveal-distance"
+          ],
+          "docs": "utilities.html#reveal"
+        },
         "peak-smooth-scroll": {
           "summary": "Smooth scrolling to in-page targets, never under reduced motion.",
           "on": "html",
@@ -1009,6 +1023,41 @@
       "summary": "On a table of contents or any nav of links to the page's sections: peak-scrollspy.js marks the section being read with aria-current=\"true\".",
       "docs": "navigation.html#scrollspy",
       "script": "peak-scrollspy.js"
+    },
+    "data-peak-filter": {
+      "summary": "On a group of chips: the id of the list, grid or masonry they filter (peak-filter.js).",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-value": {
+      "summary": "On a button chip (one at a time, aria-pressed) or a checkbox or radio chip: the tag it chooses; \"\" is All.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-tags": {
+      "summary": "On an item of a filtered list: its tags, separated by commas.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-empty": {
+      "summary": "Shown when no item matches: inside the filtered list, or anywhere with the list's id; write it with hidden.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-status": {
+      "summary": "On a group of chips: the status message after a change, with {shown} and {total} (\"{shown} of {total} shown\").",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-url": {
+      "summary": "On a group of chips: keeps the choice in the address (?id=tag), and a link opens with it.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filtered": {
+      "summary": "Set by peak-filter.js on an item it hid (with hidden).",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
     },
     "data-peak-csv": {
       "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",

@@ -23,7 +23,7 @@ after(async () => {
 });
 
 test("every script in src/js is built the same way: .js, .min.js and .mjs, each with a source map", () => {
-  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-csv", "peak-scheme", "peak-scrollspy", "peak-slider"]);
+  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-csv", "peak-filter", "peak-scheme", "peak-scrollspy", "peak-slider"]);
   for (const name of sources) {
     for (const f of [`${name}.js`, `${name}.min.js`, `${name}.mjs`]) {
       assert.ok(existsSync(dist(f)), `dist/${f}`);
@@ -40,7 +40,7 @@ test("every script in src/js is built the same way: .js, .min.js and .mjs, each 
 });
 
 test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow them); the slider and peak.js are UMD", () => {
-  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy"]) {
+  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy", "peak-filter"]) {
     for (const f of [`${name}.js`, `${name}.min.js`]) assert.doesNotMatch(readFileSync(dist(f), "utf8"), /define\.amd/, f);
     assert.doesNotMatch(readFileSync(dist(`${name}.mjs`), "utf8"), /^export /m, `${name}.mjs has no exports`);
   }
@@ -53,7 +53,7 @@ test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow 
 test("package exports: every script and peak.js resolve to built files; the types are there", () => {
   const files = [];
   const walk = (v) => (typeof v === "string" ? files.push(v) : Object.values(v).forEach(walk));
-  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./slider"]) {
+  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./filter", "./slider"]) {
     assert.ok(pkg.exports[key], key);
     walk(pkg.exports[key]);
   }
@@ -84,6 +84,8 @@ ${scripts}
 Basic,9.00</pre></div>
 <pre id="code" data-peak-copy><code>npm i @instacks/peak</code></pre>
 <nav class="peak-toc" id="spy" data-peak-scrollspy aria-label="On this page"><ul><li><a href="#top">Scripts</a></li></ul></nav>
+<p id="chips" data-peak-filter="items"><button type="button" id="chip-a" data-peak-filter-value="a" aria-pressed="false">A</button></p>
+<ul id="items"><li id="item-a" data-peak-tags="a">A</li><li id="item-b" data-peak-tags="b">B</li></ul>
 <div class="peak-slider" id="slider" data-peak-slider aria-label="Slides"><div class="peak-slider-track"><div>1</div><div>2</div><div>3</div></div></div>
 </body>
 </html>`;
@@ -114,6 +116,11 @@ const state = (p) =>
     copy: document.querySelectorAll("#code > .peak-copy > button").length,
     spy: document.querySelector("#spy a").getAttribute("aria-current"),
   }));
+// One click on a filter chip filters once (twice would choose and unchoose it)
+const filterOnce = async (p) => {
+  await p.click("#chip-a");
+  return p.evaluate(() => [document.getElementById("chip-a").getAttribute("aria-pressed"), document.getElementById("item-b").hidden].join());
+};
 
 const all = { early: { theme: "dark", banner: "none" }, select: "dark", banner: true, table: ["Basic", "9.00"], next: 1, global: true, copy: 1, spy: "true" };
 
@@ -127,6 +134,7 @@ for (const file of ["peak.js", "peak.min.js"]) {
     // One click toggles the sidebar once
     await p.click("#side-toggle");
     assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
+    assert.equal(await filterOnce(p), "true,true");
     await p.close();
   });
 }
@@ -147,9 +155,11 @@ test("each script on its own, minified, still works; with an AMD loader on the p
 <script src="/dist/peak-commands.min.js"></script>
 <script src="/dist/peak-csv.min.js" defer></script>
 <script src="/dist/peak-copy.min.js" defer></script>
-<script src="/dist/peak-scrollspy.min.js" defer></script>`);
+<script src="/dist/peak-scrollspy.min.js" defer></script>
+<script src="/dist/peak-filter.min.js" defer></script>`);
   const s = await state(p);
   assert.deepEqual([s.early, s.select, s.banner, s.table, s.copy, s.spy], [all.early, "dark", true, ["Basic", "9.00"], 1, "true"]);
+  assert.equal(await filterOnce(p), "true,true");
   await p.click("#side-toggle");
   assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
   await p.close();
@@ -162,9 +172,11 @@ test("a script that comes twice (on its own and in peak.js) runs once: one toggl
 <script src="/dist/peak-csv.js" defer></script>
 <script src="/dist/peak-scheme.js"></script>
 <script src="/dist/peak-copy.js" defer></script>
-<script src="/dist/peak-scrollspy.min.js" defer></script>`);
+<script src="/dist/peak-scrollspy.min.js" defer></script>
+<script src="/dist/peak-filter.js" defer></script>`);
   const s = await state(p);
   assert.equal(s.next, 1, "one next button");
+  assert.equal(await filterOnce(p), "true,true", "one click chooses the chip once");
   assert.equal(s.copy, 1, "one copy button");
   assert.equal(s.spy, "true");
   assert.deepEqual(s.table, ["Basic", "9.00"], "one table");

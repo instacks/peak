@@ -1,6 +1,6 @@
 ---
 title: Design studio
-description: The home page of an invented design studio: a full-height hero with display type and a slanted seam, selected work in a masonry grid of cards with discipline badges, services in three columns, numbers on a band, client logos, a team teaser with avatars and a call to action on a contrast band. High contrast, a small radius and a strong accent, set only through inputs.
+description: The home page of an invented design studio: a full-height hero with display type and a slanted seam, selected work in a masonry grid of cards with discipline badges that come in as they scroll into view, services in three columns, numbers on a band, client logos, a team teaser with avatars and a call to action on a contrast band. High contrast, a small radius and a strong accent, set only through inputs.
 order: 14
 uses: layout.html grids.html typography.html cards.html badges.html data.html navigation.html utilities.html
 ---
@@ -88,7 +88,7 @@ uses: layout.html grids.html typography.html cards.html badges.html data.html na
       </hgroup>
       <a href="studio-work.html">All projects →</a>
     </div>
-    <div class="peak-masonry" style="--peak-cols: 3; --peak-grid-min: 16rem">
+    <div class="peak-masonry peak-reveal items" style="--peak-cols: 3; --peak-grid-min: 16rem">
       <article class="peak-lift">
         <img src="../assets/work-northgate.svg" alt="Black signs with yellow arrows and a large floor number" width="640" height="400">
         <p class="peak-eyebrow">Northgate Library</p>
@@ -133,7 +133,7 @@ uses: layout.html grids.html typography.html cards.html badges.html data.html na
       <p>Services</p>
       <h2 id="services-title" class="peak-h1">What we do</h2>
     </hgroup>
-    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 2.5rem">
+    <div class="peak-grid peak-reveal items" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 2.5rem">
       <div>
         <p class="peak-display peak-text-primary">01</p>
         <h3>Identity</h3>
@@ -157,7 +157,7 @@ uses: layout.html grids.html typography.html cards.html badges.html data.html na
 
   <section class="peak-band surface" aria-labelledby="numbers">
     <h2 id="numbers" class="peak-visually-hidden">The studio in numbers</h2>
-    <dl class="peak-stats">
+    <dl class="peak-stats peak-reveal scale">
       <div><dt>Projects since 2015</dt><dd>140</dd></div>
       <div><dt>People at the table</dt><dd>11</dd></div>
       <div><dt>Clients who came back</dt><dd>72%</dd></div>

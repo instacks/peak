@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak filter</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-filter.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p class="peak-cluster" role="group" aria-label="Filter projects" id="chips" data-peak-filter="work" data-peak-filter-status="{shown} of {total} projects">
+        <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+        <button type="button" class="peak-chip" data-peak-filter-value="Identity" aria-pressed="false">Identity</button>
+        <button type="button" class="peak-chip" data-peak-filter-value="Wayfinding & signage" aria-pressed="false">Wayfinding &amp; signage</button>
+        <button type="button" class="peak-chip" data-peak-filter-value="Print" aria-pressed="false">Print</button>
+      </p>
+      <div class="peak-masonry" id="work" style="--peak-cols: 3">
+        <article id="w1" data-peak-tags="Identity, Wayfinding &amp; signage">Northgate Library</article>
+        <article id="w2" data-peak-tags="identity">Marrow Coffee</article>
+        <article id="w3" data-peak-tags="Web">Oriel Health</article>
+        <article id="w4" data-peak-tags="Wayfinding &amp; signage">Pilot Bay</article>
+        <article id="w5" data-peak-tags="Web" hidden>Hidden by its author</article>
+        <article id="w6">No tags: always shown</article>
+      </div>
+      <p id="none" data-peak-filter-empty="work" hidden>No projects of this kind yet.</p>
+
+      <fieldset id="kinds" data-peak-filter="posts">
+        <legend>Kinds</legend>
+        <label class="peak-chip"><input type="checkbox" name="kinds" value="New"> New</label>
+        <label class="peak-chip"><input type="checkbox" name="kinds" value="Fixed" checked> Fixed</label>
+        <label class="peak-chip"><input type="checkbox" name="kinds" value="Changed"> Changed</label>
+      </fieldset>
+      <ul id="posts">
+        <li id="p1" data-peak-tags="New">A</li>
+        <li id="p2" data-peak-tags="Fixed">B</li>
+        <li id="p3" data-peak-tags="Changed, Fixed">C</li>
+        <li id="p4" data-peak-tags="New">D</li>
+      </ul>
+
+      <div id="radios" data-peak-filter="menu" data-peak-filter-url>
+        <label class="peak-chip"><input type="radio" name="menu" value="" checked> All</label>
+        <label class="peak-chip"><input type="radio" name="menu" value="Vegan"> Vegan</label>
+        <label class="peak-chip"><input type="radio" name="menu" value="Fish"> Fish</label>
+      </div>
+      <dl id="menu">
+        <div id="m1" data-peak-tags="Vegan"><dt>Lentils</dt><dd>12</dd></div>
+        <div id="m2" data-peak-tags="Fish"><dt>Trout</dt><dd>19</dd></div>
+        <p data-peak-filter-empty hidden>Nothing.</p>
+      </dl>
+    </main>
+  </body>
+</html>

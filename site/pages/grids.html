@@ -136,7 +136,9 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   A row of logos or tags is often a list: on a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>,
   the cluster (and the grids, the switcher and masonry) drops the list's markers and indent. Add
   <code>role="list"</code>, so Safari still announces it as a list. On a <code>&lt;nav&gt;</code>
-  the items start at the start, like anywhere else.
+  the items start at the start, like anywhere else. <code>role="group"</code> with an
+  <code>aria-label</code> names a row of chips or buttons (the <a href="badges.html#filter">filter
+  chips</a>); the items stay separate, where Pico would join them into one field group.
 </p>
 <peak-example>
   <div class="peak-cluster">

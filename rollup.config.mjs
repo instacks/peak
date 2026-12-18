@@ -17,6 +17,7 @@ const scripts = [
   { name: "peak-csv" },
   { name: "peak-copy" },
   { name: "peak-scrollspy" },
+  { name: "peak-filter" },
   { name: "peak-slider", global: "PeakSlider" },
   { name: "peak", global: "PeakSlider" },
 ];

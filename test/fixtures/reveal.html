@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak reveal</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <style>
+      .gap { block-size: 1200px; }
+      .box { block-size: 4rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p id="top" class="peak-reveal">At the top: already in view.</p>
+      <div class="gap"></div>
+      <div id="plain" class="peak-reveal box">Rises</div>
+      <div id="fade" class="peak-reveal fade box">Fades</div>
+      <div id="scale" class="peak-reveal scale box">Grows</div>
+      <div id="start" class="peak-reveal start box">From the start</div>
+      <div id="end" class="peak-reveal end box" style="--peak-reveal-distance: 3rem">From the end</div>
+      <div dir="rtl"><div id="rtl-start" class="peak-reveal start box">من البداية</div></div>
+      <div class="gap"></div>
+      <article id="lift" class="peak-reveal peak-lift box">Card</article>
+      <div class="gap"></div>
+      <div id="tall" class="peak-reveal" style="block-size: 2000px">A long section</div>
+      <div class="gap"></div>
+      <div id="grid" class="peak-grid peak-reveal items" style="--peak-cols: 1">
+        <div id="g1" class="box">One</div>
+        <div id="g2" class="box" style="margin-block-start: 900px">Two</div>
+      </div>
+      <div class="gap"></div>
+      <div id="last" class="peak-reveal box">Last on the page</div>
+    </main>
+  </body>
+</html>

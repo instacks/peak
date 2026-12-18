@@ -61,6 +61,10 @@
       "import": "./dist/peak-scrollspy.mjs",
       "default": "./dist/peak-scrollspy.js"
     },
+    "./filter": {
+      "import": "./dist/peak-filter.mjs",
+      "default": "./dist/peak-filter.js"
+    },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",
       "import": "./dist/peak-slider.mjs",

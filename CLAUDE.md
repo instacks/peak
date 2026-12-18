@@ -32,6 +32,7 @@ src/js/peak-commands.js command/commandfor and closedby="any" where the browser 
 src/js/peak-csv.js      tables from CSV
 src/js/peak-copy.js     copy buttons (code blocks, --peak-copy)
 src/js/peak-scrollspy.js  marks the section being read in a nav of the page's sections
+src/js/peak-filter.js   chips that filter a list, a grid or a masonry by tags
 src/js/peak-slider.js   the slider's and the lightbox's optional script (exports PeakSlider)
 src/js/peak.js          all of them in one file (imports the others, exports the slider)
                         rollup.config.mjs builds each script the same way: dist/<name>.js,

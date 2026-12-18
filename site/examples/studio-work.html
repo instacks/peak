@@ -1,6 +1,6 @@
 ---
 title: Design studio: work
-description: The work index of the invented design studio: a slider of featured projects with captions, filter chips by discipline as links (no script, every project shown) and the projects in a masonry grid of cards.
+description: The work index of the invented design studio: a slider of featured projects with captions, chips that filter the projects by discipline (kept in the address for a link to share) and the projects in a masonry grid of cards.
 order: 15
 uses: grids.html cards.html badges.html slider.html layout.html navigation.html typography.html
 ---
@@ -100,67 +100,67 @@ uses: grids.html cards.html badges.html slider.html layout.html navigation.html 
 
   <section aria-labelledby="all">
     <h2 id="all" class="peak-h1">All projects</h2>
-    <nav class="peak-cluster" style="--peak-gap: 0.5rem" aria-label="Filter by discipline">
-      <a class="peak-chip" href="studio-work.html" aria-current="page">All</a>
-      <a class="peak-chip" href="#">Identity</a>
-      <a class="peak-chip" href="#">Branding</a>
-      <a class="peak-chip" href="#">Digital</a>
-      <a class="peak-chip" href="#">Wayfinding</a>
-      <a class="peak-chip" href="#">Motion</a>
-      <a class="peak-chip" href="#">Print</a>
-      <a class="peak-chip" href="#">Type</a>
-      <a class="peak-chip" href="#">Packaging</a>
-    </nav>
-    <div class="peak-masonry" style="--peak-cols: 3; --peak-grid-min: 16rem">
-      <article class="peak-lift">
+    <p class="peak-cluster" style="--peak-gap: 0.5rem" role="group" aria-label="Filter by discipline" data-peak-filter="projects" data-peak-filter-url data-peak-filter-status="{shown} of {total} projects">
+      <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Identity" aria-pressed="false">Identity</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Branding" aria-pressed="false">Branding</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Digital" aria-pressed="false">Digital</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Wayfinding" aria-pressed="false">Wayfinding</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Motion" aria-pressed="false">Motion</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Print" aria-pressed="false">Print</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Type" aria-pressed="false">Type</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Packaging" aria-pressed="false">Packaging</button>
+    </p>
+    <div class="peak-masonry" id="projects" style="--peak-cols: 3; --peak-grid-min: 16rem">
+      <article class="peak-lift" data-peak-tags="Wayfinding, Identity">
         <img src="../assets/work-northgate.svg" alt="Black signs with yellow arrows and a large floor number" width="640" height="400">
         <p class="peak-eyebrow">Northgate Library</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="studio-case.html">Signs that read like a book</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Wayfinding</span> <span class="peak-badge secondary">Identity</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Branding, Packaging">
         <img src="../assets/work-marrow.svg" alt="A coffee bag with a black band and an orange ring on a dark ground" width="480" height="600">
         <p class="peak-eyebrow">Marrow Coffee</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">A cup with a point of view</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Branding</span> <span class="peak-badge secondary">Packaging</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Identity, Digital">
         <img src="../assets/work-oriel.svg" alt="A blue circle split in two shades around a light center" width="480" height="480">
         <p class="peak-eyebrow">Oriel Health</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">Calm, in two blues</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Identity</span> <span class="peak-badge secondary">Digital</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Motion, Print">
         <img src="../assets/work-pilot.svg" alt="A poster of a ferry over three bands of blue waves under a yellow sun" width="480" height="640">
         <p class="peak-eyebrow">Pilot Bay Ferries</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">Timetables you can feel</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Motion</span> <span class="peak-badge secondary">Print</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Digital">
         <img src="../assets/work-fennick.svg" alt="A browser window with a bicycle wheel and an orange button" width="640" height="480">
         <p class="peak-eyebrow">Fennick Bikes</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">A shop that shifts gears</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Digital</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Type, Print">
         <img src="../assets/work-quillon.svg" alt="A large orange italic Q beside a white bold r on black" width="480" height="480">
         <p class="peak-eyebrow">Quillon Records</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">Q, in italics</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Type</span> <span class="peak-badge secondary">Print</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Wayfinding, Print">
         <img src="../assets/landscape.svg" alt="Green hills under a pale sky" width="640" height="400">
         <p class="peak-eyebrow">Harrow Valley Trust</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">A park that explains itself</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Wayfinding</span> <span class="peak-badge secondary">Print</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Identity">
         <img src="../assets/shapes.svg" alt="Overlapping colored shapes" width="640" height="400">
         <p class="peak-eyebrow">Tessel Architects</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">Shapes for a practice</a></h3>
         <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Identity</span></p>
       </article>
-      <article class="peak-lift">
+      <article class="peak-lift" data-peak-tags="Packaging, Print">
         <img src="../assets/product.svg" alt="A product on a table" width="640" height="400">
         <p class="peak-eyebrow">Brisk Kitchen</p>
         <h3 class="peak-h4"><a class="peak-card-link" href="#">Packaging for a pantry</a></h3>

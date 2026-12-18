@@ -262,6 +262,25 @@
 }
 
 /*
+ * role="group" names a cluster (a group of filter chips or buttons), but Pico makes any
+ * [role="group"] a joined field group: its items stretched to fill the row, buttons with wider
+ * padding pulled together, and a focus ring around the whole row (B66). A cluster stays a row of
+ * separate items; a joined group is role="group" without .peak-cluster.
+ */
+.peak-cluster[role="group"] {
+  box-shadow: none;
+}
+
+.peak-cluster[role="group"] > * {
+  flex: initial;
+  margin-inline-start: 0;
+}
+
+.peak-cluster[role="group"] :is(button, [type="submit"], [type="button"], [type="reset"], [role="button"]) {
+  --pico-form-element-spacing-horizontal: inherit;
+}
+
+/*
  * Fields in a row keep their own width instead of Pico's 100%: a quantity, a sort order, a short
  * filter. Sized to their content where field-sizing is supported (Chromium), with a floor so an
  * empty or one-digit field stays a usable target; elsewhere the browser's default width.
