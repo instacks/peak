@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak extras: dividers, lift, smooth scrolling</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p><a href="#end" id="to-end">To the end</a></p>
+      <hr id="hr-plain" />
+      <hr class="peak-divider" id="hr-full" />
+      <hr class="peak-divider short" id="hr-short" />
+      <hr class="peak-divider short start" id="hr-short-start" />
+      <hr class="peak-divider short end" id="hr-short-end" />
+      <hr class="peak-divider thick dashed primary" id="hr-styled" />
+      <hr class="peak-divider accent" id="hr-accent" style="--peak-divider-color: rgb(1, 2, 3); --peak-divider-size: 10rem" />
+      <div class="peak-divider" role="separator" id="text-center">or</div>
+      <div class="peak-divider start" role="separator" id="text-start">Start</div>
+      <div class="peak-divider end dotted" role="separator" id="text-end">End</div>
+      <div class="peak-cluster" id="row">
+        <span>One</span>
+        <hr class="peak-divider vertical" id="hr-vertical" />
+        <span>Two<br />lines</span>
+      </div>
+      <div class="peak-grid">
+        <article class="peak-card peak-lift" id="lift">
+          <h3>Lifts</h3>
+          <a href="#x" id="lift-link">A link</a>
+        </article>
+        <article class="peak-card" id="still">Doesn't</article>
+      </div>
+      <div style="block-size: 300vh"></div>
+      <p id="end">The end</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak embeds and figures for each scheme</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- Embed codes carry fixed sizes; the ratio wins -->
+      <iframe class="peak-embed" id="iframe" width="560" height="315" title="Player" srcdoc="<p>Player</p>"></iframe>
+      <video class="peak-embed" id="video" style="--peak-ratio: 4 / 3" width="640" height="200"></video>
+      <div class="peak-embed" id="wrapper" style="--peak-ratio: 1"><iframe id="wrapped" width="300" height="150" title="Map" srcdoc="<p>Map</p>"></iframe></div>
+      <figure id="figure-embed"><iframe class="peak-embed" id="fig-iframe" title="Clip" srcdoc="<p>Clip</p>"></iframe><figcaption>Caption</figcaption></figure>
+      <audio class="peak-embed" id="audio" controls></audio>
+      <p id="after">After</p>
+
+      <!-- An image for each scheme in a figure, and first in a card -->
+      <figure id="fig">
+        <img class="peak-only-light" id="fig-light" alt="Chart" width="400" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E" />
+        <img class="peak-only-dark" id="fig-dark" alt="Chart" width="400" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E" />
+        <figcaption id="fig-caption">One caption for both</figcaption>
+      </figure>
+      <article class="peak-card" id="card">
+        <figure id="card-fig">
+          <img class="peak-only-light" id="card-light" alt="Photo" width="400" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E" />
+          <img class="peak-only-dark" id="card-dark" alt="Photo" width="400" height="200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E" />
+        </figure>
+        <p>Card text</p>
+      </article>
+    </main>
+  </body>
+</html>

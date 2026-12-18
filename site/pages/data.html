@@ -49,5 +49,20 @@ description: Big numbers with labels, and a numbered sequence of steps with the 
 </peak-example>
 <p>Without <code>aria-current</code>, all steps look alike: a plain numbered sequence.</p>
 
+<h3 id="horizontal-steps">Horizontal steps</h3>
+<p>
+  <code>.peak-steps.horizontal</code> sets the steps side by side, the numbers above the labels and
+  the line between them, as a progress bar for a checkout. Where the list is narrower than 30rem
+  (it measures itself, not the screen) the steps stack as above. Keep the labels short.
+</p>
+<peak-example>
+  <ol class="peak-steps horizontal">
+    <li>Cart</li>
+    <li>Address</li>
+    <li aria-current="step">Payment</li>
+    <li>Done</li>
+  </ol>
+</peak-example>
+
 <h2>Tables</h2>
 <p>Table refinements (group rows, code in cells) are on <a href="elements.html#tables">Content elements</a>.</p>

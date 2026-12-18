@@ -1,0 +1,78 @@
+/*
+ * Backdrop (docs: site/pages/layout.html#backdrop), in peak.components after the card, so a card
+ * can take one too. The text color on it comes from layout.css, with the filled bands.
+ *
+ * An image behind a section, set as its own background-image (a style attribute, or a class of
+ * your own), with a scrim over it. Not a custom property: a relative url() in one resolves against
+ * Peak's stylesheet where var() reads it, even when registered (Chromium), so a page's relative
+ * image path would break. The scrim is an inset shadow (painted over the background, under the
+ * content), near-black at --peak-backdrop-overlay (0.6): white text over the worst case, a white
+ * image, still has 5.7:1 (4.5:1 down to 0.55). .light makes it a white scrim under dark text.
+ */
+.peak-backdrop {
+  --_peak-band-fg: oklch(0.99 0 0);
+  --_peak-scrim: oklch(0.12 0 0 / var(--peak-backdrop-overlay, 0.6));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 100vmax var(--_peak-scrim);
+  isolation: isolate;
+}
+
+.peak-backdrop.light {
+  --_peak-band-fg: oklch(0.15 0 0);
+  --_peak-scrim: oklch(1 0 0 / var(--peak-backdrop-overlay, 0.6));
+}
+
+.peak-card.peak-backdrop,
+article.peak-backdrop:not(.peak-prose) {
+  box-shadow:
+    inset 0 0 0 100vmax var(--_peak-scrim),
+    var(--pico-card-box-shadow);
+}
+
+/*
+ * As a band the image runs to the viewport edges too. Where anchor positioning is supported, a
+ * layer behind the content inherits the image, spans the initial containing block (the viewport
+ * without its scrollbar: no horizontal scroll) and takes its top and bottom from the band. That
+ * needs no positioned ancestor between the band and the page. Elsewhere the image fills the
+ * band's own box and the scrim's color runs out to the edges (the band's border image, with its
+ * middle left open).
+ */
+.peak-band.peak-backdrop {
+  --_peak-band-bg: oklch(0.12 0 0);
+  border-image: linear-gradient(
+      to right,
+      var(--_peak-band-bg) 100vmax,
+      transparent 100vmax calc(100% - 100vmax),
+      var(--_peak-band-bg) calc(100% - 100vmax)
+    )
+    fill 0 / 0 / 0 100vmax;
+}
+
+.peak-band.peak-backdrop.light {
+  --_peak-band-bg: oklch(1 0 0);
+}
+
+@supports (anchor-scope: all) and (top: anchor(top)) {
+  .peak-band.peak-backdrop {
+    anchor-name: --peak-backdrop;
+    anchor-scope: --peak-backdrop;
+    border-image: none;
+  }
+
+  .peak-band.peak-backdrop::before {
+    content: "";
+    position: absolute;
+    position-anchor: --peak-backdrop;
+    inset-inline: 0;
+    inset-block: anchor(top) anchor(bottom);
+    z-index: -1;
+    background-color: var(--_peak-band-bg);
+    background-image: inherit;
+    background-position: inherit;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 100vmax var(--_peak-scrim);
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak menu kinds, mega menu, app shell and collapsible sidebar</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <header class="site-header" data-nav-style="bordered" id="header">
+      <nav class="site-nav container" data-peak-menu="1024" id="nav">
+        <ul><li><a href="#x" class="site-title contrast">Brand</a></li></ul>
+        <div class="site-menu" data-peak-anchor>
+          <button type="button" class="site-menu-toggle outline secondary" popovertarget="menu" id="toggle"><span aria-hidden="true">☰</span> Menu</button>
+          <div class="site-menu-popover" id="menu" popover>
+            <button type="button" class="site-menu-close" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu" id="close">✕</button>
+            <ul>
+              <li><a href="#x" aria-current="page" id="first-link">Home</a></li>
+              <li>
+                <button type="button" class="site-dropdown-toggle" data-link-style="secondary" popovertarget="mega" id="mega-toggle">Products</button>
+                <div class="site-mega" id="mega" popover>
+                  <div class="container peak-grid">
+                    <div><h3>Stacks</h3><ul id="mega-list"><li><a href="#x" id="mega-a">Poster</a></li><li><a href="#x" id="mega-b">Gallery</a></li></ul></div>
+                    <div><h3>Themes</h3><ul><li><a href="#x">Peak</a></li><li><a href="#x">Foundry</a></li></ul></div>
+                  </div>
+                </div>
+              </li>
+              <li><a href="#x">Support</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div class="container peak-with-sidebar shell" id="shell">
+      <aside class="site-sidebar" id="side">
+        <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="side" aria-label="Collapse the sidebar" id="side-toggle"><span aria-hidden="true">‹</span></button>
+        <nav class="peak-sidebar-nav" aria-label="Section" id="side-nav">
+          <p id="group-label">Workspace</p>
+          <ul>
+            <li><a href="#x" id="side-icon"><i>🏠</i> Dashboard</a></li>
+            <li><a href="#x" aria-current="page" id="side-current"><i>📦</i> Products</a>
+              <ul id="nested"><li><a href="#x">Stacks</a></li></ul>
+            </li>
+            <li><a href="#x" id="side-plain">Settings</a></li>
+          </ul>
+          <ul id="long"></ul>
+        </nav>
+      </aside>
+      <main id="main"><p id="content">Content</p><div style="block-size: 300vh"></div></main>
+    </div>
+    <nav class="peak-sidebar-nav icons" aria-label="Icons" id="icons-nav" style="inline-size: 4rem">
+      <ul><li><a href="#x" id="icons-a"><i>⚙️</i> Settings</a></li></ul>
+    </nav>
+    <script>
+      // A long nav, so the shell's sidebar has to scroll
+      document.getElementById("long").innerHTML = Array.from({ length: 40 }, (_, i) => `<li><a href="#x"><i>•</i> Page ${i + 1}</a></li>`).join("");
+    </script>
+  </body>
+</html>

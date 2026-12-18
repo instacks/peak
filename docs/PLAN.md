@@ -614,6 +614,16 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B40 | Medium | An avatar group with `role="group"` (the docs' own example) was as wide as its container, which put the text beside it in a row onto the next line: Pico styles every `[role="group"]` as a field group (`width: 100%`, a margin). | Building the Stacks theme's M3 gate page (1 Dec 2026) | **Fixed:** `.peak-avatar-group` sets `inline-size: auto` and no margin; `test/patterns.test.mjs` |
 | B41 | Low | 1.6.1's space below a `<div>` avatar group stayed inside a row: the margin had zero specificity to lose to the row's reset on its items, but that reset is in `peak.layout`, an earlier layer than the group's `peak.components`, and a later layer wins whatever the specificity. | Same | **Fixed:** the group's own rule resets the margin inside Peak's layouts; `test/patterns.test.mjs` |
 | B42 | Low | In a grid row with a `figure` that has a caption (as peak-slider's gallery writes it), the other `.peak-lightbox-thumb` buttons were stretched to the row's height, and a button centres its content, so their images sat lower than the captioned one. | Building the Stacks theme's Gallery stack (9 Dec 2026) | **Fixed** in 1.8.1: `.peak-lightbox-thumb` has `align-self: start`; `test/slider.test.mjs` |
+| B43 | Low | `.peak-visually-hidden` on an element with padding, a border or a margin (a button, card or band) left a visible, clickable box around its 1px: the class set the size but kept the box model. | Building the Stacks theme's *Show* select (Wave 5.2, 11 Dec 2026), which offers "Only for screen readers" on every stack | **Fixed** in 1.9.0-beta.2: no padding, border or margin; `test/visibility.test.mjs` |
+| B44 | Medium | A table in a Stacks built-in stack (Markdown, HTML) inside `.peak-table` didn't scroll sideways and its `.sticky-header` didn't stick: Stacks' `.stacks_in` between them has `overflow: hidden`, which clipped the table and became the scroller the header stuck to. The table's margin also stayed inside the wrapper. | Building the Stacks theme's Table stack (Wave 5.7, 14 Dec 2026), which wraps a Markdown or HTML stack | **Fixed** in 1.9.0-beta.3: `src/stacks.css` lets that wrapper overflow and removes the table's margin; `test/tables.test.mjs` |
+| B45 | Medium | A `.peak-counter` on a `.peak-icon` didn't show: the icon is a mask over its own box, and the mask clipped the counter with everything else outside the shape (the docs' bell had no counter). | Building the Stacks theme's Counter on the Icon stack (Wave 5.8, 15 Dec 2026) | **Fixed** in 1.9.0-beta.6: an icon with a counter draws its shape in `::before`; `test/content.test.mjs` |
+| B46 | Low | A counter dot with a visually hidden label (as the docs showed it) wasn't `:empty`, so it was a full-size circle, not the small dot. | The same | **Fixed** in 1.9.0-beta.6: `.peak-counter.dot`; the docs' example uses it |
+| B47 | Medium | `.peak-clamp` and `.peak-truncate` on an element around a Stacks 6 built-in Text stack did nothing: `.stacks_in`'s `overflow: hidden` made it a formatting context the line clamp doesn't reach into, and `text-overflow` applies only to a box's own lines. | The same (the Element stack's clamp option) | **Fixed** in 1.9.0-beta.6: `src/stacks.css`; `test/content.test.mjs` |
+| B48 | Low | A banner's content in a block of its own (a `<div>` around the text, or Stacks' `.out > .stacks_in` wrappers around a Text stack) kept its last paragraph's margin, which pushed the text above the bar's middle and made the bar taller. | Building the Stacks theme's Banner stack (Wave 5.9, 16 Dec 2026) | **Fixed** in 1.9.0-beta.7: `banner.css` and `src/stacks.css`; `test/components19.test.mjs` |
+| B49 | Low | The current step's description was bold with its title: `li[aria-current="step"]` set the weight on the whole item, and the description inherited it (the docs' `<small>` too). | Checking the Stacks theme's horizontal Steps in an export (Wave 5.9, 17 Dec 2026) | **Fixed** in 1.9.0-beta.8: the item's children other than `strong`/`b` take `--peak-font-weight`; `test/patterns.test.mjs` |
+| B50 | Low | An `<i>` icon in a link of a popover menu (`ul[popover]`) or a mega menu (`.site-mega`) in the site nav had no space before the text: Pico makes those links `display: block`, which drops Blades' gap and floats the `<i>`; only `details` dropdowns had the margin. | Building the Stacks theme's mega menu (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.9: `src/site.css`; `test/navshell.test.mjs` |
+| B51 | Medium | The sidebar toggle (`.site-sidebar-toggle`) and the menu's close button (`.site-menu-close`) turned white while hovered or focused: Peak gave them `color: var(--pico-color)`, which Pico sets to the primary inverse on every button, so the glyph vanished; a mouse click also left Pico's focus ring on the toggle. | Checking the Stacks theme's collapsible sidebar in an export (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.10: `--peak-text`, no ring outside `:focus-visible`; `test/navshell.test.mjs` |
+| B52 | Medium | In the open mobile menu, an open `details` dropdown (opened in place) kept Pico's click-outside layer (`summary::before`, fixed over the screen), so the next tap on the menu's close button or on another link only closed the dropdown. In every mobile menu since 1.x, not only the menu kinds. | Checking the Stacks theme's drawer menu in an export (Wave 5.10, 17 Dec 2026) | **Fixed** in 1.9.0-beta.11: no layer inside the open menu; `test/navshell.test.mjs` |
 
 ---
 
@@ -666,12 +676,16 @@ Priority: **P1** = needed before a public 1.0, **P2** = strong value,
 **Next: Peak 1.9.0, for the Stacks theme's Wave 5** (decided 10 Dec 2026; the stacks side is
 jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers are in brackets)
 
+**Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
+`beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
+Nothing was renamed after beta.1, so the names below are the released ones.
+
 All of it is built first, then the stacks, and 1.9.0 is released only after the stacks have
 been checked in Stacks 6. Building stacks is what finds Peak's Stacks bugs (B38–B42), and a
 released class or input can't be renamed without a major release; a beta can.
 
 - **One branch** for 1.9.0. Each item gets its tests and its docs page there, as always
-  (`test/docs.test.mjs`). `main` and the docs site stay on 1.8.x until 1.9.0 is merged.
+  (`test/docs.test.mjs`). `main` and the docs site stayed on 1.8.x until 1.9.0 was merged.
 - **Betas:** `1.9.0-beta.N`, published from the branch on npm's `next` tag, never `latest`
   (`npm publish --tag next` while the publish job in `release.yml` is off). The Stacks theme
   installs `@instacks/peak@next`.
@@ -692,6 +706,48 @@ released class or input can't be renamed without a major release; a beta can.
 | 5.8 Text and states | Truncate and line clamp [31]; skeletons for text, card, avatar (no animation under reduced motion) [32]; a notification counter on buttons and icons [34]; an author/article meta pattern [35]; a table-of-contents list style [38]; a timeline from Blades' `dl.timeline` [40] | An empty state [33] is built from existing classes unless a gap shows |
 | 5.9 Components | A banner: a site-wide announcement bar that can be closed [44]; horizontal steps [45]; tab navigation, links styled as tabs with `aria-current` [46]; input prefix, suffix and icon [48] | Closing the banner: `peak-commands.js` or a small opt-in script, CSS works without it |
 | 5.10 Theme | Overlay navigation: drawer, full screen, top/bottom sheet, an optional mega menu [54]; a collapsible sidebar and app shell, a sidebar nav that collapses to icons [18, 55]; a font token if the theme's custom fonts need one [56] | `site-*` classes for the theme |
+
+**As built in 1.9.0-beta.1** (the names the theme's stacks use; each is documented on the docs
+site and tested in both builds):
+
+- **5.1** Inputs `--peak-shadow-strength`; tokens `--peak-shadow-sm/-md/-lg` and
+  `--peak-z-raised/-sticky/-dropdown/-skip-link/-drawer/-dialog/-toast`; `.peak-shadow-none/-sm/-md/-lg`;
+  `[aria-disabled="true"]` and `[aria-pressed="true"]` on buttons. The focus-ring audit found no gaps.
+- **5.2** `.peak-only-light`, `.peak-only-dark` (nearest `data-theme` up to four levels, the
+  `select.peak-scheme`, then the system); `.peak-hide-print`, `.peak-hide-screen`.
+- **5.3** `hr.peak-divider` (`.short`, `.start`, `.end`, `.thick`, `.dashed`, `.dotted`, colors,
+  `.vertical`) and a text divider on other elements; `html.peak-smooth-scroll`; `.peak-lift`.
+- **5.4** `--peak-cols-md`, `--peak-cols-sm` (0 = unset); `.align-start/-center/-end`;
+  `.peak-row-span-2`; `.reverse-stacked`; `.peak-masonry` (columns, `grid-lanes` where supported).
+- **5.5** `.peak-backdrop` (the element's own `background-image`, an inset-shadow scrim,
+  `--peak-backdrop-overlay`, `.light`); `.peak-cover` (`--peak-cover-offset`);
+  `.peak-seam-slant/-curve/-wave` (`--peak-seam-size`). A custom property can't carry the image:
+  Chromium resolves a relative `url()` in it against the stylesheet.
+- **5.6** `.peak-embed` (`--peak-ratio`, iframe, video, audio); the dark-mode figure is 5.2's classes
+  or `<picture>`, documented, no new CSS.
+- **5.7** `li[role="separator"]` and `li.peak-menu-label` in menus; `.peak-table` (`.compact`,
+  `.striped`, `.numeric`, `.sticky-header` with `--peak-table-max-height`; `.peak-numeric` cells).
+  From beta.4, `peak-csv.js` (new): a table from CSV pasted in a `<pre>` or a file
+  (`data-peak-csv`, `-delimiter`, `-header`, `-row-headers`).
+- **5.6, from beta.4**: embeds that load on request (privacy, GDPR): `data-peak-load`, the frame in
+  a `<template>`, `.peak-embed-cover` with a `--peak-load` button (`peak-commands.js`), and
+  `data-peak-remember` (`localStorage` `peak-loaded-hosts`).
+- **From beta.5**: the slider's script is part of Peak (§8.8), `@instacks/peak/slider`;
+  `@instacks/peak-slider` is retired. The docs' slider page shows each part with CSS only and with
+  the script.
+- **5.8** `.peak-truncate`, `.peak-clamp` (`--peak-lines`); `.peak-skeleton` (`.text`, `.circle`);
+  `.peak-counter` (from beta.6 `.dot`, and on an icon: B45, B46); `.peak-meta`; `.peak-toc`; the `dl.timeline` dots and line. From beta.6 the empty
+  state is `.peak-empty` (the hero-based example needed an inline padding).
+- **5.9** `.peak-banner` (+ `.peak-banner-close`; `--peak-dismiss` in `peak-commands.js`,
+  `data-peak-dismiss="remember"`); `.peak-steps.horizontal`; `.peak-tab-nav`; `.peak-input`. From
+  beta.7 a banner's content block drops its last margin (B48). From beta.8 a current step's description isn't bold (B49).
+- **5.10** `data-peak-menu-kind` (`drawer`, `drawer-start`, `fullscreen`, `sheet-top`,
+  `sheet-bottom`) with `.site-menu-close`; `.site-mega` (`--peak-mega-offset` without anchor
+  positioning); `.peak-with-sidebar.shell`; `data-collapsed` on `.site-sidebar`
+  (`--peak-sidebar-collapsed-width`, `.site-sidebar-toggle`, `--peak-collapse` in
+  `peak-commands.js`, `data-peak-collapse="remember"`) and `.peak-sidebar-nav.icons`. No font token
+  was missing [56]: body, heading and monospace stacks are inputs already; font files,
+  `font-display` and preloading stay in the theme. From beta.9 an icon in a popover or mega menu link keeps its space (B50). From beta.10 the sidebar toggle and the menu's close button keep the text color when hovered or clicked (B51). From beta.11 an open dropdown in the mobile menu no longer takes the next tap (B52).
 
 **Layout**
 
@@ -931,7 +987,7 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
 
 - **Scroll-snap, not transforms.** The track is the scroll container, so swiping, trackpads, Shift
   + wheel and the arrow keys work without script, and the optional script
-  (`@instacks/peak-slider`, a separate package) only scrolls it. Names: `.peak-slider`,
+  (`peak-slider.js`; the separate package `@instacks/peak-slider` until 1.9) only scrolls it. Names: `.peak-slider`,
   `.peak-slider-track`, and the script's parts `.peak-slider-prev/-next/-play/-caption/-dots`;
   `dialog.peak-lightbox` and `.peak-lightbox-thumb`.
 - **CSS carousels are progressive.** `::scroll-button()` and `::scroll-marker` (Chromium 135+) give
@@ -952,6 +1008,13 @@ B17, B18 and B19 (found while building the documentation site), B20 (found on th
   (from Pico) styles every `[role="group"]` as an input group: `inline-flex`, no card shadow, no
   bottom margin on its children, and group styling on any button, input or select inside. The
   script leaves slides without a role and makes off-screen ones `inert`.
+- **The script joined Peak in 1.9.0-beta.5** (`src/js/peak-slider.js`, from `instacks/peak-slider`
+  1.2.0, unchanged but for its header; its tests are `test/slider-script.test.mjs`). It is Peak's
+  only script built by rollup (`rollup.config.mjs`): UMD (`dist/peak-slider.js`, `.min.js`) for a
+  `<script>` tag and an ES module (`.mjs`, the `./slider` export, types in
+  `dist/peak-slider.d.ts`), each with a source map. The docs load it on every page; it starts only
+  `[data-peak-slider]` and `[data-peak-gallery]`, so the slider page's CSS-only examples (no
+  attribute, thumbnails without `data-peak-slide`) stay CSS only next to the script's.
 - **Lightbox backdrop.** `starting-style.css`'s `dialog[closedby]::backdrop` comes later in the
   layer, so the lightbox's backdrop rule repeats with `[closedby]` to be a step more specific. The
   backdrop, not the dialog, is dark, because a closing `[closedby]` dialog loses its background.

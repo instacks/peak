@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak tables from CSV</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+    <script src="../../dist/peak-csv.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <div class="peak-table numeric" id="pasted" data-peak-csv><pre>Plan, Price ,Note
+Basic,9.00,"Small, simple"
+Pro,129.00,"Says ""hi"""
+"Team",1290.00,"Two
+lines"
+</pre></div>
+      <div class="peak-table" id="semicolon" data-peak-csv data-peak-csv-header="none" data-peak-csv-row-headers><pre>Äpfel;1,50
+Birnen;2,25</pre></div>
+      <div class="peak-table" id="tab" data-peak-csv data-peak-csv-delimiter="tab"><pre>A,1	B
+x	y</pre></div>
+      <div class="peak-table" id="html" data-peak-csv><pre>Name
+&lt;b&gt;bold&lt;/b&gt;</pre></div>
+      <div class="peak-table" id="file" data-peak-csv="https://data.example/prices.csv"><a href="https://data.example/prices.csv">Prices (CSV)</a></div>
+      <div class="peak-table" id="missing" data-peak-csv="https://data.example/missing.csv"><a id="missing-link" href="https://data.example/missing.csv">Missing (CSV)</a></div>
+      <p id="after">After</p>
+    </main>
+  </body>
+</html>

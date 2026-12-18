@@ -1,0 +1,35 @@
+/*
+ * Empty state (docs: site/pages/badges.html#empty-state): when a list or a search has nothing to
+ * show, say so and offer the next step. A centered column, spaced for a card or a section: a large
+ * muted icon, a heading, a line of muted text and a row of buttons.
+ *   <div class="peak-empty"><span class="peak-icon" …></span><h3>No results</h3><p>…</p>
+ *     <div class="peak-cluster"><button>…</button></div></div>
+ * The icon's size is a default: .sm/.lg/.xl or --peak-icon-size on the icon still apply.
+ */
+.peak-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding-block: calc(var(--peak-spacing) * 2);
+  text-align: center;
+}
+
+.peak-empty > :where(.peak-icon) {
+  --peak-icon-size: 2.5em;
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  color: var(--peak-muted);
+}
+
+.peak-empty > p {
+  color: var(--peak-muted);
+}
+
+.peak-empty > .peak-cluster {
+  justify-content: center;
+}
+
+.peak-empty > :last-child {
+  margin-block-end: 0;
+}

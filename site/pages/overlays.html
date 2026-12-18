@@ -39,6 +39,25 @@ description: Built on the native popover attribute and CSS anchor positioning. T
     </span>
   </div>
 </peak-example>
+<p id="menu-groups">
+  Group the items with <code>&lt;li role="separator"&gt;&lt;/li&gt;</code>, a thin rule, and give a
+  group a small heading with <code>&lt;li class="peak-menu-label"&gt;</code>. Both work in a
+  <code>details.dropdown</code> too.
+</p>
+<peak-example preview-class="tall">
+  <span data-peak-anchor>
+    <button popovertarget="menu-groups-demo" class="secondary">File</button>
+    <ul id="menu-groups-demo" popover>
+      <li class="peak-menu-label">Document</li>
+      <li><a href="#menu-groups">New</a></li>
+      <li><a href="#menu-groups">Open…</a></li>
+      <li role="separator"></li>
+      <li class="peak-menu-label">Share</li>
+      <li><a href="#menu-groups">Export as PDF</a></li>
+      <li><a href="#menu-groups">Print</a></li>
+    </ul>
+  </span>
+</peak-example>
 <p>In a <code>&lt;nav&gt;</code> the list items are the anchors already:</p>
 <peak-code lang="html">
   <nav>

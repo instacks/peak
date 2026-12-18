@@ -10,12 +10,16 @@
 @import "./stacks.css" layer(peak.layout);
 @import "./popover-anchor.css" layer(peak.components);
 @import "./components/card.css" layer(peak.components);
+@import "./components/backdrop.css" layer(peak.components);
 @import "./components/badge.css" layer(peak.components);
 @import "./components/table.css" layer(peak.components);
 @import "./components/accordion.css" layer(peak.components);
 @import "./components/tabs.css" layer(peak.components);
 @import "./components/chip.css" layer(peak.components);
 @import "./components/callout.css" layer(peak.components);
+@import "./components/banner.css" layer(peak.components);
+@import "./components/divider.css" layer(peak.components);
+@import "./components/embed.css" layer(peak.components);
 @import "./components/pagination.css" layer(peak.components);
 @import "./components/dialog.css" layer(peak.components);
 @import "./components/slider.css" layer(peak.components);
@@ -23,6 +27,9 @@
 @import "./components/stats.css" layer(peak.components);
 @import "./components/steps.css" layer(peak.components);
 @import "./components/avatar.css" layer(peak.components);
+@import "./components/skeleton.css" layer(peak.components);
+@import "./components/meta.css" layer(peak.components);
+@import "./components/empty.css" layer(peak.components);
 @import "./components/rating.css" layer(peak.components);
 @import "./components/icon.css" layer(peak.components);
 @import "./nav.css" layer(peak.components);

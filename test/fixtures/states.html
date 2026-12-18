@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak states, shadows and layers</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- Interactive elements: each must show a focus ring from the keyboard -->
+      <div id="focusables">
+        <button id="f-button">Button</button>
+        <button class="secondary" id="f-secondary">Secondary</button>
+        <button class="outline" id="f-outline">Outline</button>
+        <a href="#x" role="button" id="f-link-button">Link button</a>
+        <a href="#x" id="f-link">Link</a>
+        <input id="f-input" aria-label="Input" />
+        <select id="f-select" aria-label="Select"><option>One</option></select>
+        <textarea id="f-textarea" aria-label="Text"></textarea>
+        <input type="checkbox" id="f-checkbox" aria-label="Check" />
+        <input type="checkbox" role="switch" id="f-switch" aria-label="Switch" />
+        <details><summary id="f-summary">Details</summary><p>Body</p></details>
+        <div class="peak-tabs"><details name="t" open><summary id="f-tab">Tab</summary><p>Panel</p></details><details name="t"><summary>Other</summary><p>Panel</p></details></div>
+        <a class="peak-chip" href="#x" id="f-chip">Chip</a>
+        <label class="peak-chip"><input type="checkbox" id="f-chip-input" /> Filter</label>
+        <nav class="peak-pagination" aria-label="Pages"><ul><li><a href="#x" id="f-page">1</a></li></ul></nav>
+        <button class="peak-lightbox-thumb" id="f-thumb" aria-label="Open"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'/%3E" width="80" height="80" /></button>
+        <article class="peak-card"><h3>Card</h3><a class="peak-card-link" href="#x" id="f-card-link">More</a></article>
+        <details class="dropdown"><summary id="f-dropdown">Menu</summary><ul><li><a href="#x">Item</a></li></ul></details>
+      </div>
+
+      <!-- Disabled and other states -->
+      <div class="peak-cluster">
+        <button id="s-enabled">Enabled</button>
+        <button disabled id="s-disabled">Disabled</button>
+        <button aria-disabled="true" id="s-aria-disabled">ARIA disabled</button>
+        <a href="#x" role="button" aria-disabled="true" id="s-link-disabled">Link disabled</a>
+        <a href="#x" role="button" class="secondary outline" aria-disabled="true" id="s-link-disabled-outline">Outline</a>
+        <button class="peak-chip" disabled id="s-chip-disabled">Chip</button>
+        <button aria-pressed="false" class="secondary outline" id="s-unpressed">Bold</button>
+        <button aria-pressed="true" class="secondary outline" id="s-pressed">Italic</button>
+        <button aria-pressed="true" id="s-pressed-primary">Primary</button>
+        <button aria-busy="true" id="s-busy">Saving</button>
+      </div>
+
+      <!-- Shadows and layers -->
+      <div class="peak-grid" style="--peak-cols: 4">
+        <div class="peak-shadow-none" id="sh-none">None</div>
+        <div class="peak-shadow-sm" id="sh-sm">Small</div>
+        <div class="peak-shadow-md" id="sh-md">Medium</div>
+        <div class="peak-shadow-lg" id="sh-lg">Large</div>
+      </div>
+      <article class="peak-card peak-shadow-lg" id="card-lg">A card with a large shadow</article>
+      <div id="z" style="position: relative">z</div>
+    </main>
+  </body>
+</html>

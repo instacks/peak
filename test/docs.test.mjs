@@ -258,3 +258,35 @@ test("examples are styled by Peak alone", () => {
     assert.doesNotMatch(html[file], /^---/, `${file}: front matter stripped`);
   }
 });
+
+test("slider page: the CSS-only examples stay CSS only, the script starts the others", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  await page.goto(url("slider.html"));
+  await page.waitForFunction(() => window.PeakSlider && document.querySelector("[data-peak-gallery] .peak-lightbox-thumb"));
+  const r = await page.evaluate(() => {
+    const sliders = [...document.querySelectorAll(".docs-example-preview .peak-slider, .peak-example-preview .peak-slider, .peak-slider")];
+    const started = (el) => !!PeakSlider.get(el);
+    return {
+      css: sliders.filter((el) => !el.hasAttribute("data-peak-slider") && !el.closest("[data-peak-gallery] + dialog")).map((el) => [started(el), el.querySelectorAll(":scope > button").length]),
+      script: sliders.filter((el) => el.hasAttribute("data-peak-slider")).map((el) => [started(el), el.querySelectorAll(":scope > .peak-slider-next").length]),
+      galleries: [...document.querySelectorAll("[data-peak-gallery]")].map((g) => [g.querySelectorAll(".peak-lightbox-thumb:not([hidden])").length, g.nextElementSibling?.id]),
+    };
+  });
+  assert.deepEqual(r.css, [[false, 0], [false, 0], [false, 0], [false, 0]], "four CSS-only sliders (three and the lightbox's), not started");
+  assert.ok(r.script.length >= 4 && r.script.every(([s, n]) => s && n === 1), `every [data-peak-slider] started: ${JSON.stringify(r.script)}`);
+  assert.deepEqual(r.galleries, [[3, "peak-gallery-1-lightbox"], [1, "peak-gallery-2-lightbox"], [0, "gallery-hidden-lightbox"]]);
+
+  // The script's lightbox opens at the thumbnail's image; the button opens the hidden gallery at its third
+  await page.click('[commandfor="lightbox-script"][data-peak-slide="2"]');
+  await page.waitForFunction(() => document.getElementById("lightbox-script").open && PeakSlider.get(document.querySelector("#lightbox-script .peak-slider")).index === 2);
+  await page.keyboard.press("Escape");
+  await page.click('button[data-peak-lightbox="gallery-hidden"]');
+  await page.waitForFunction(() => PeakSlider.Gallery.get(document.getElementById("gallery-hidden")).slider.index === 2);
+  await page.keyboard.press("Escape");
+
+  // The CSS-only lightbox opens with its command and the script leaves it alone
+  await page.click('[commandfor="lightbox-docs"]');
+  await page.waitForFunction(() => document.getElementById("lightbox-docs").open);
+  assert.equal(await page.evaluate(() => !!PeakSlider.get(document.querySelector("#lightbox-docs .peak-slider"))), false);
+  await page.close();
+});

@@ -48,3 +48,47 @@ for (const native of [false, true]) {
     await page.close();
   });
 }
+
+for (const native of [false, true]) {
+  test(`--peak-dismiss hides a banner; data-peak-dismiss="remember" keeps it hidden (${native ? "native" : "the script stands in"})`, async () => {
+    const page = await open({ native });
+    const shown = (id) => page.evaluate((id) => getComputedStyle(document.getElementById(id)).display !== "none", id);
+    await page.evaluate(() => localStorage.clear());
+    assert.equal(await shown("banner"), true);
+    await page.click("#banner-close");
+    assert.equal(await shown("banner"), false, "closed");
+    await page.click("#kept-close");
+    assert.equal(await shown("kept"), false, "closed");
+    await page.reload();
+    await page.waitForLoadState("load");
+    assert.equal(await shown("banner"), true, "a plain one is back on the next page");
+    assert.equal(await shown("kept"), false, "a remembered one stays hidden");
+    assert.equal(await page.evaluate(() => document.getElementById("kept").hidden), true);
+    await page.evaluate(() => localStorage.clear());
+    await page.close();
+  });
+}
+
+for (const native of [false, true]) {
+  test(`--peak-collapse toggles data-collapsed and aria-expanded; data-peak-collapse="remember" keeps it (${native ? "native" : "the script stands in"})`, async () => {
+    const page = await open({ native });
+    await page.evaluate(() => localStorage.clear());
+    const state = (id) => page.evaluate((id) => [document.getElementById(id).hasAttribute("data-collapsed"), document.getElementById(`${id}-toggle`).getAttribute("aria-expanded")], id);
+    assert.deepEqual(await state("side"), [false, "true"], "aria-expanded set from the start");
+    await page.click("#side-toggle");
+    await page.click("#side2-toggle");
+    assert.deepEqual(await state("side"), [true, "false"]);
+    assert.deepEqual(await state("side2"), [true, "false"]);
+    await page.reload();
+    await page.waitForLoadState("load");
+    assert.deepEqual(await state("side"), [true, "false"], "remembered");
+    assert.deepEqual(await state("side2"), [false, "true"], "not remembered");
+    await page.click("#side-toggle");
+    assert.deepEqual(await state("side"), [false, "true"]);
+    await page.reload();
+    await page.waitForLoadState("load");
+    assert.deepEqual(await state("side"), [false, "true"], "expanded is remembered too");
+    await page.evaluate(() => localStorage.clear());
+    await page.close();
+  });
+}

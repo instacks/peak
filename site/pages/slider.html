@@ -5,6 +5,15 @@ order: 10
 description: A row of slides that scrolls and snaps, with buttons and dots from CSS where the browser can draw them, and a full-screen lightbox in a dialog.
 ---
 
+<p>
+  The slider and the lightbox work with <strong>CSS only</strong>: the track scrolls and snaps, and
+  where the browser can, CSS draws the buttons and dots. <strong>With the script</strong>,
+  <code>peak-slider.js</code> (part of Peak since 1.9), they get buttons and dots in every browser,
+  autoplay, dragging, commands and events, a lightbox that opens at the clicked image, and galleries
+  built from one list of images. The script only starts sliders and galleries that ask for it with a
+  data attribute, so both kinds can share a page, as here.
+</p>
+
 <h2>Slider</h2>
 <p>
   <code>.peak-slider</code> holds a <code>.peak-slider-track</code>, and every child of the track is a
@@ -27,15 +36,10 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   Chromium 135 and later), the slider also gets previous and next buttons and a dot per slide, with
   CSS alone. Elsewhere a thin scrollbar stays visible instead, so a mouse can move it too.
 </p>
-<aside class="peak-callout info">
-  <strong>The script</strong>
-  <p>
-    The optional <a href="https://github.com/instacks/peak-slider">peak-slider</a> script
-    (<code>@instacks/peak-slider</code>) adds buttons and dots in every browser, captions from
-    <code>data-caption</code>, autoplay with a pause button, dragging with a mouse and the lightbox's
-    "open at this image". Peak styles its parts, below.
-  </p>
-</aside>
+<p>
+  This is CSS only. To have buttons and dots in every browser too, add <code>data-peak-slider</code>
+  and load <a href="#the-script">the script</a>.
+</p>
 
 <h2>Captions</h2>
 <p>
@@ -99,7 +103,229 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   schemes' page backgrounds.
 </p>
 
-<h2>The script's parts</h2>
+<h2>Lightbox</h2>
+<p>
+  <code>dialog.peak-lightbox</code> is a slider in a modal dialog that fills the viewport over a dark
+  backdrop. Its slides show the whole image (<code>--peak-slider-fit: contain</code>), and a close
+  button (<code>rel="prev"</code> or <code>.close</code>) sits in the top corner.
+  <code>.peak-lightbox-thumb</code> makes a button just its image, square by default
+  (<code>--peak-lightbox-thumb-ratio</code>), which zooms in a little on hover and focus. In a
+  grid it keeps its own height, so thumbnails line up at the top of a row, also next to a
+  <code>figure</code> with a caption.
+  Thumbnails open the dialog with <code>command="show-modal"</code>, as any
+  <a href="dialogs.html">dialog</a>.
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 8rem">
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" aria-label="Open: hills">
+      <img src="assets/landscape.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" aria-label="Open: shapes">
+      <img src="assets/shapes.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" aria-label="Open: product">
+      <img src="assets/product.svg" alt="">
+    </button>
+  </div>
+  <dialog id="lightbox-docs" class="peak-lightbox" closedby="any" aria-label="Photos">
+    <button rel="prev" aria-label="Close" command="close" commandfor="lightbox-docs"></button>
+    <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Photos">
+      <div class="peak-slider-track" tabindex="0">
+        <img src="assets/landscape.svg" alt="Hills under a pale sky" loading="lazy">
+        <img src="assets/shapes.svg" alt="Overlapping shapes" loading="lazy">
+        <img src="assets/product.svg" alt="A product on a table" loading="lazy">
+      </div>
+    </div>
+  </dialog>
+</peak-example>
+<p>
+  With CSS only the lightbox opens at the slide it was last on; with
+  <a href="#lightbox-with-the-script">the script</a> a thumbnail opens it at its own image. Esc and a
+  click on the backdrop close it (<code>closedby="any"</code>). <code>command</code> and
+  <code>closedby</code> need no script in current browsers; elsewhere
+  <a href="dialogs.html">peak-commands.js</a> adds them.
+</p>
+
+<h2>The script</h2>
+<p>
+  <code>peak-slider.js</code> scrolls the same track as the CSS, so swiping, the keyboard, CSS dots
+  and its buttons always agree. It adds:
+</p>
+<ul>
+  <li>previous and next buttons and dots in every browser, and captions from <code>data-caption</code></li>
+  <li>autoplay with a pause button; it also pauses on hover, on focus and in a hidden tab, and starts paused under reduced motion</li>
+  <li>dragging with a mouse or pen (touch scrolls natively)</li>
+  <li><a href="#commands-and-events">commands and events</a>, and setup from <a href="#options">data attributes</a></li>
+  <li>lazy loading: images after the first view load lazily, the next one ahead of time</li>
+  <li>a <a href="#lightbox-with-the-script">lightbox</a> that opens at the clicked thumbnail, and <a href="#gallery">galleries</a> built from one list of images</li>
+</ul>
+<p>Load it once per page, after or with Peak's stylesheet. It starts every <code>[data-peak-slider]</code> and <code>[data-peak-gallery]</code> when the page is parsed.</p>
+<peak-code lang="html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@1.9/dist/peak.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@instacks/peak@1.9/dist/peak-slider.min.js" defer></script>
+</peak-code>
+<p>
+  or, through a bundler, <code>import PeakSlider from "@instacks/peak/slider"</code> (an ES module,
+  with types). <code>dist/peak-slider.js</code> is the same script unminified; for a
+  <code>&lt;script&gt;</code> tag both set <code>window.PeakSlider</code>. Until Peak 1.9 the script
+  was the separate package <code>@instacks/peak-slider</code>.
+</p>
+
+<h3>Autoplay</h3>
+<p>
+  <code>data-peak-slider data-autoplay data-interval="4000"</code>: the slides change every four
+  seconds. It pauses while the mouse is over it or the focus is in it, and while the tab is hidden;
+  the button in the corner stops it. Drag it with the mouse, or focus it and use the arrow keys,
+  Home and End.
+</p>
+<peak-example>
+  <div class="peak-slider" data-peak-slider data-autoplay data-interval="4000" aria-label="Autoplay">
+    <div class="peak-slider-track">
+      <img src="assets/landscape.svg" alt="Hills under a pale sky" data-caption="Morning in the hills">
+      <img src="assets/shapes.svg" alt="Overlapping shapes" data-caption="Shapes">
+      <img src="assets/product.svg" alt="A product on a table" data-caption="The new model">
+    </div>
+  </div>
+</peak-example>
+
+<h3>A card row</h3>
+<p>The knobs are the same; the script adds its buttons and dots under the track (<code>.below</code>).</p>
+<peak-example>
+  <div class="peak-slider below" data-peak-slider aria-label="Plans with the script" style="--peak-slider-per-view: 3; --peak-slider-gap: 1rem; --peak-slider-min: 14rem; --peak-slider-ratio: auto">
+    <div class="peak-slider-track">
+      <article><h4>Starter</h4><p>One site, every component.</p></article>
+      <article><h4>Studio</h4><p>Ten sites and the customizer.</p></article>
+      <article><h4>Agency</h4><p>Unlimited sites and priority help.</p></article>
+      <article><h4>Enterprise</h4><p>A contract and an invoice.</p></article>
+      <article><h4>Education</h4><p>Free for schools.</p></article>
+    </div>
+  </div>
+</peak-example>
+
+<h3>Commands and events</h3>
+<p>
+  Any button drives a slider with <code>commandfor</code> (the slider's <code>id</code>) and a
+  custom <code>command</code>: <code>--prev</code>, <code>--next</code>, <code>--first</code>,
+  <code>--last</code>, <code>--go-to</code> (the button's <code>value</code>, from 0),
+  <code>--play</code>, <code>--pause</code> and <code>--toggle</code>. In browsers without Invoker
+  Commands the script handles the clicks itself. This slider has no dots
+  (<code>data-indicators="false"</code>) and stops at the ends (<code>data-loop="false"</code>).
+</p>
+<peak-example>
+  <div class="peak-slider" id="slider-steps" data-peak-slider data-indicators="false" data-loop="false" aria-label="Steps" style="--peak-slider-ratio: 3 / 1">
+    <div class="peak-slider-track">
+      <figure><img src="assets/landscape.svg" alt="Step 1"><figcaption>Unpack</figcaption></figure>
+      <figure><img src="assets/shapes.svg" alt="Step 2"><figcaption>Assemble</figcaption></figure>
+      <figure><img src="assets/product.svg" alt="Step 3"><figcaption>Enjoy</figcaption></figure>
+    </div>
+  </div>
+  <div class="peak-cluster">
+    <button class="secondary" commandfor="slider-steps" command="--first">First</button>
+    <button class="secondary" commandfor="slider-steps" command="--go-to" value="1">Step 2</button>
+    <button class="secondary" commandfor="slider-steps" command="--last">Last</button>
+  </div>
+</peak-example>
+<p>
+  <code>peak-slider:change</code> fires once per settled change, also for a swipe or a CSS dot (not
+  on start); <code>peak-slider:play</code> and <code>peak-slider:pause</code> when autoplay starts
+  and stops.
+</p>
+<peak-code lang="js">
+el.addEventListener("peak-slider:change", (e) => {
+  e.detail.index;     // the new slide, from 0
+  e.detail.previous;  // the old one
+  e.detail.slide;     // the slide element
+});
+</peak-code>
+
+<h3 id="lightbox-with-the-script">The lightbox</h3>
+<p>
+  The same markup as <a href="#lightbox">with CSS only</a>, plus <code>data-peak-slide</code> on
+  each thumbnail (its image, from 0) and <code>data-peak-slider</code> on the dialog's slider: a
+  thumbnail opens the lightbox at its own image, the arrow keys work anywhere in it, and the slides
+  get the script's buttons, dots and captions.
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 8rem">
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-script" data-peak-slide="0" aria-label="Open: hills">
+      <img src="assets/landscape.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-script" data-peak-slide="1" aria-label="Open: shapes">
+      <img src="assets/shapes.svg" alt="">
+    </button>
+    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-script" data-peak-slide="2" aria-label="Open: product">
+      <img src="assets/product.svg" alt="">
+    </button>
+  </div>
+  <dialog id="lightbox-script" class="peak-lightbox" closedby="any" aria-label="Photos with the script">
+    <button rel="prev" aria-label="Close" command="close" commandfor="lightbox-script"></button>
+    <div class="peak-slider" data-peak-slider aria-label="Photos with the script">
+      <div class="peak-slider-track">
+        <img src="assets/landscape.svg" alt="Hills under a pale sky" data-caption="Morning in the hills">
+        <img src="assets/shapes.svg" alt="Overlapping shapes" data-caption="Shapes">
+        <img src="assets/product.svg" alt="A product on a table" data-caption="The new model">
+      </div>
+    </div>
+  </dialog>
+</peak-example>
+
+<h3>Gallery</h3>
+<p>
+  A gallery is one list of images, <code>data-peak-gallery</code>. The script makes each image a
+  lightbox thumbnail (<code>.peak-lightbox-thumb</code>, named "Open: <em>alt</em>") and builds the
+  lightbox from the same images, right after the list, with the id
+  <code><em>gallery id</em>-lightbox</code>; a figure's caption stays under its thumbnail and
+  becomes its slide's caption. The gallery's <code>aria-label</code> names the lightbox. With CSS
+  only it stays what it is: a grid of images.
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 8rem" data-peak-gallery aria-label="Gallery">
+    <img src="assets/landscape.svg" alt="Hills under a pale sky">
+    <figure>
+      <img src="assets/shapes.svg" alt="Overlapping shapes">
+      <figcaption>Shapes</figcaption>
+    </figure>
+    <img src="assets/product.svg" alt="A product on a table">
+  </div>
+</peak-example>
+<p>
+  Items are the gallery's children that are an <code>&lt;img&gt;</code>, a
+  <code>&lt;picture&gt;</code> or hold one (a <code>&lt;figure&gt;</code>); others stay as they are.
+  An image inside a link isn't an item: the thumbnail is a button, and a button can't be in a link.
+  The gallery's data attributes are its lightbox slider's (<code>data-loop="false"</code>…).
+</p>
+<p>
+  <code>data-thumbnails="1"</code> keeps only the first image as a thumbnail; the others are hidden
+  but still in the lightbox. <code>data-thumbnails="0"</code> hides the list: a link or a button
+  anywhere opens the lightbox with <code>data-peak-lightbox</code> (the gallery's id, or a lightbox
+  dialog's) and optionally <code>data-peak-slide</code>. A link's <code>href</code> is what happens
+  without the script; with Ctrl, ⌘, Shift or Alt it still opens as a link.
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 14rem">
+    <div data-peak-gallery data-thumbnails="1" aria-label="One thumbnail">
+      <figure>
+        <img src="assets/landscape.svg" alt="Hills under a pale sky">
+        <figcaption>3 photos</figcaption>
+      </figure>
+      <img src="assets/shapes.svg" alt="Overlapping shapes">
+      <img src="assets/product.svg" alt="A product on a table">
+    </div>
+    <div>
+      <p>
+        <a href="#gallery-hidden" data-peak-lightbox="gallery-hidden">See the photos</a>, or
+        <button type="button" class="secondary" data-peak-lightbox="gallery-hidden" data-peak-slide="2">the third one</button>
+      </p>
+      <div id="gallery-hidden" class="peak-grid-auto" data-peak-gallery data-thumbnails="0" aria-label="Hidden list">
+        <img src="assets/product.svg" alt="A product on a table">
+        <img src="assets/landscape.svg" alt="Hills under a pale sky">
+        <img src="assets/shapes.svg" alt="Overlapping shapes">
+      </div>
+    </div>
+  </div>
+</peak-example>
+
+<h3>The script's parts</h3>
 <p>
   The script creates these when the markup doesn't have them. Write them yourself to place or
   label them. Where a slider has real buttons or dots, the CSS ones are off.
@@ -128,46 +354,67 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   </li>
 </ul>
 
-<h2>Lightbox</h2>
+
+<h3>Options</h3>
 <p>
-  <code>dialog.peak-lightbox</code> is a slider in a modal dialog that fills the viewport over a dark
-  backdrop. Its slides show the whole image (<code>--peak-slider-fit: contain</code>), and a close
-  button (<code>rel="prev"</code> or <code>.close</code>) sits in the top corner.
-  <code>.peak-lightbox-thumb</code> makes a button just its image, square by default
-  (<code>--peak-lightbox-thumb-ratio</code>), which zooms in a little on hover and focus. In a
-  grid it keeps its own height, so thumbnails line up at the top of a row, also next to a
-  <code>figure</code> with a caption.
-  Thumbnails open the dialog with <code>command="show-modal"</code>, as any
-  <a href="dialogs.html">dialog</a>.
+  Every option is a data attribute on the slider (or the gallery): <code>data-autoplay</code>,
+  <code>data-interval="4000"</code>, <code>data-loop="false"</code>… A boolean attribute without a
+  value is true. Options passed to the constructor win over attributes.
 </p>
-<peak-example>
-  <div class="peak-grid-auto" style="--peak-grid-min: 8rem">
-    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="0" aria-label="Open: hills">
-      <img src="assets/landscape.svg" alt="">
-    </button>
-    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="1" aria-label="Open: shapes">
-      <img src="assets/shapes.svg" alt="">
-    </button>
-    <button class="peak-lightbox-thumb" command="show-modal" commandfor="lightbox-docs" data-peak-slide="2" aria-label="Open: product">
-      <img src="assets/product.svg" alt="">
-    </button>
-  </div>
-  <dialog id="lightbox-docs" class="peak-lightbox" closedby="any" aria-label="Photos">
-    <button rel="prev" aria-label="Close" command="close" commandfor="lightbox-docs"></button>
-    <div class="peak-slider" role="region" aria-roledescription="carousel" aria-label="Photos">
-      <div class="peak-slider-track" tabindex="0">
-        <img src="assets/landscape.svg" alt="Hills under a pale sky" loading="lazy">
-        <img src="assets/shapes.svg" alt="Overlapping shapes" loading="lazy">
-        <img src="assets/product.svg" alt="A product on a table" loading="lazy">
-      </div>
-    </div>
-  </dialog>
-</peak-example>
+<table>
+  <thead>
+    <tr><th>Option</th><th>Default</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>autoplay</code></td><td><code>false</code></td><td>Cycle through the slides, with a play/pause button; starts paused with reduced motion</td></tr>
+    <tr><td><code>interval</code></td><td><code>5000</code></td><td>Autoplay interval in ms</td></tr>
+    <tr><td><code>startIndex</code></td><td><code>0</code></td><td>The first slide shown</td></tr>
+    <tr><td><code>loop</code></td><td><code>true</code></td><td>Next on the last slide goes to the first; without it the buttons are disabled at the ends</td></tr>
+    <tr><td><code>pauseOnHover</code></td><td><code>true</code></td><td>Hold autoplay while the mouse is over the slider</td></tr>
+    <tr><td><code>pauseOnFocus</code></td><td><code>true</code></td><td>Hold autoplay while the focus is in it (except on the play button)</td></tr>
+    <tr><td><code>keyboard</code></td><td><code>true</code></td><td>Arrow keys, Home and End; in a lightbox anywhere in the dialog</td></tr>
+    <tr><td><code>indicators</code></td><td><code>true</code></td><td>Dots</td></tr>
+    <tr><td><code>captions</code></td><td><code>true</code></td><td>Show the current slide's <code>data-caption</code></td></tr>
+    <tr><td><code>drag</code></td><td><code>true</code></td><td>Drag with a mouse or pen</td></tr>
+    <tr><td><code>dragThreshold</code></td><td><code>40</code></td><td>Drag distance in px that moves to the next slide</td></tr>
+    <tr><td><code>lazy</code></td><td><code>true</code></td><td><code>loading="lazy"</code> on images after the first view; the neighbors load early</td></tr>
+    <tr><td><code>thumbnails</code></td><td>all</td><td>A gallery's thumbnails: <code>1</code> the first only, <code>0</code> none</td></tr>
+    <tr><td><code>labels</code></td><td>English</td><td>The buttons' names, below</td></tr>
+  </tbody>
+</table>
+
+<h3>Labels</h3>
 <p>
-  Without script the lightbox opens at the slide it was last on. With the script, it opens at the
-  thumbnail's <code>data-peak-slide</code> (counted from 0). Esc and a click on the backdrop close it
-  (<code>closedby="any"</code>).
+  The names of the buttons are English. Change them with data attributes:
+  <code>data-label-prev</code>, <code>data-label-next</code>, <code>data-label-play</code>,
+  <code>data-label-pause</code> and <code>data-label-go-to</code> for the dots (<code>{n}</code> is the
+  slide's number), and on a gallery <code>data-label-open</code> (<code>{n}</code>, and
+  <code>{alt}</code> the image's alt text) and <code>data-label-close</code>.
 </p>
+<peak-code lang="html">
+<div class="peak-slider" data-peak-slider aria-label="Fotos"
+     data-label-prev="Zurück" data-label-next="Weiter" data-label-go-to="Bild {n}">
+</peak-code>
+
+<h3>API</h3>
+<peak-code lang="js">
+const slider = new PeakSlider(el, { autoplay: true }); // or PeakSlider.get(el) for a started one
+slider.next(); slider.prev();
+slider.goTo(2);                          // smooth (instant with reduced motion)
+slider.goTo(2, { behavior: "instant" });
+slider.play(); slider.pause();
+slider.index;                            // the current slide
+slider.playing;                          // autoplay is on
+slider.running;                          // … and nothing holds it
+slider.destroy();                        // removes listeners, created parts and attributes
+PeakSlider.init(root);                   // starts every [data-peak-slider] added later
+
+const gallery = new PeakSlider.Gallery(el); // or PeakSlider.Gallery.get(el)
+gallery.open(2);                         // the lightbox at the third image
+gallery.slider; gallery.dialog;
+gallery.destroy();
+PeakSlider.Gallery.init(root);
+</peak-code>
 
 <h2>Accessibility</h2>
 <ul>
@@ -179,8 +426,12 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   <li>
     Don't put <code>role="group"</code> on the slides, as the WAI-ARIA carousel pattern suggests:
     Pico, and so Peak, styles every <code>[role="group"]</code> as an input group, which lays a
-    card's content out in a row and restyles the buttons and fields in it. The script hides
-    off-screen slides from assistive technology (<code>inert</code>) instead.
+    card's content out in a row and restyles the buttons and fields in it.
+  </li>
+  <li>
+    Instead, the script hides slides that are less than half in view from assistive technology
+    (<code>inert</code>, <code>aria-hidden</code>), and makes the track <code>aria-live="polite"</code>
+    except while autoplay runs, so a new slide is read.
   </li>
   <li>
     The track scrolls smoothly; with reduced motion it jumps. A fast swipe stops at the next slide

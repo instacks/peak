@@ -264,7 +264,9 @@ body.docs {
   border-radius: var(--pico-border-radius);
 }
 
+/* Positioned: a band's backdrop layer spans its containing block, here the preview, not the page */
 .docs-preview {
+  position: relative;
   padding: clamp(1rem, 3vw, 2rem);
   overflow-x: auto;
   border-radius: var(--pico-border-radius) var(--pico-border-radius) 0 0;

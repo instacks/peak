@@ -1,0 +1,99 @@
+/*
+ * Dividers (docs: site/pages/elements.html#dividers), on <hr> or, with text, on any element:
+ *   <hr class="peak-divider short">                     a short line, centered (.start, .end)
+ *   <div class="peak-divider" role="separator">or</div>  a line with text in it (.start, .end)
+ *   <hr class="peak-divider vertical">                  between the items of a row
+ * Knobs: --peak-divider-color, -thickness, -style, -size (the length of an <hr>). The modifiers
+ * set them, so an inline value still wins.
+ */
+.peak-divider {
+  --_peak-divider-line: var(--peak-divider-thickness, 1px) var(--peak-divider-style, solid)
+    var(--peak-divider-color, var(--pico-muted-border-color));
+}
+
+hr.peak-divider {
+  inline-size: min(var(--peak-divider-size, 100%), 100%);
+  margin-inline: auto;
+  border: 0;
+  border-block-start: var(--_peak-divider-line);
+}
+
+hr.peak-divider.short {
+  --peak-divider-size: 4rem;
+}
+
+hr.peak-divider.start {
+  margin-inline-start: 0;
+}
+
+hr.peak-divider.end {
+  margin-inline-end: 0;
+}
+
+/* With text: a line on either side, or on one side with .start/.end */
+.peak-divider:not(hr) {
+  display: flex;
+  align-items: center;
+  gap: var(--peak-space-xs);
+  margin-block: var(--pico-typography-spacing-vertical);
+  color: var(--peak-muted);
+  font-size: 0.875em;
+}
+
+.peak-divider:not(hr)::before,
+.peak-divider:not(hr)::after {
+  content: "";
+  flex: 1;
+  border-block-start: var(--_peak-divider-line);
+}
+
+.peak-divider.start:not(hr)::before,
+.peak-divider.end:not(hr)::after {
+  display: none;
+}
+
+/*
+ * Vertical: as tall as the row it stands in (a flex or grid row), at least a line high. Blades'
+ * height: 0 on <hr> would keep it from stretching.
+ */
+hr.peak-divider.vertical {
+  align-self: stretch;
+  inline-size: 0;
+  block-size: auto;
+  min-block-size: 1lh;
+  margin: 0;
+  border-block-start: 0;
+  border-inline-start: var(--_peak-divider-line);
+}
+
+.peak-divider.thick {
+  --peak-divider-thickness: 0.1875rem;
+}
+
+.peak-divider.dashed {
+  --peak-divider-style: dashed;
+}
+
+.peak-divider.dotted {
+  --peak-divider-style: dotted;
+}
+
+.peak-divider.strong {
+  --peak-divider-color: var(--peak-border-strong);
+}
+
+.peak-divider.primary {
+  --peak-divider-color: var(--peak-primary-fill);
+}
+
+.peak-divider.secondary {
+  --peak-divider-color: var(--peak-secondary-fill);
+}
+
+.peak-divider.accent {
+  --peak-divider-color: var(--peak-accent-fill);
+}
+
+.peak-divider.contrast {
+  --peak-divider-color: var(--peak-contrast);
+}

@@ -134,6 +134,7 @@ the contrast guarantee:
 | `--peak-radius` | `0.375rem` | 0–1.5rem | Corner radius |
 | `--peak-border-width` | `0.0625rem` | 0–0.25rem | Border width |
 | `--peak-outline-width` | `0.125rem` | 0.0625–0.25rem | Focus ring width |
+| `--peak-shadow-strength` | `1` | 0–2 | Shadow strength. Multiplies the opacity of every shadow; 0 turns them off |
 | `--peak-container-sm` | `510px` | 360–544px | Content width ≥ 576px. `.container` width from the 576px breakpoint |
 | `--peak-container-md` | `700px` | 480–736px | Content width ≥ 768px |
 | `--peak-container-lg` | `950px` | 640–992px | Content width ≥ 1024px |
@@ -286,12 +287,18 @@ All of these work without JavaScript.
 <aside><nav class="peak-sidebar-nav"><ul><li><a aria-current="page">…</a></li></ul></nav></aside>
 ```
 
-Two small scripts ship for what CSS can't do. `@instacks/peak/scheme` (`dist/peak-scheme.js`)
+Small scripts ship for what CSS can't do. `@instacks/peak/scheme` (`dist/peak-scheme.js`)
 remembers a `<select class="peak-scheme">` light/dark choice across pages. Load it in `<head>`
 without `defer`; the select works for the current page without it. `@instacks/peak/commands`
 (`dist/peak-commands.js`) makes `command`/`commandfor` buttons and `closedby="any"` work in
 browsers that don't have them yet (they arrived in 2025); where the browser has them it does
-nothing.
+nothing. It also runs Peak's own commands, such as `--peak-load` for an embed that loads only
+when asked (privacy). `@instacks/peak/csv` (`dist/peak-csv.js`) turns CSV, pasted or a file,
+into a table inside `.peak-table`. `@instacks/peak/slider` (`dist/peak-slider.min.js` for a
+`<script defer>`, or an ES module with types through a bundler) is the slider's and the
+lightbox's optional script: buttons and dots in every browser, autoplay, dragging, commands and
+events, and galleries built from one list of images; the slider and the lightbox work with CSS
+only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.
 
 ## Accessibility preferences
 

@@ -130,10 +130,41 @@
  * Components that trim their last child's margin (the box's padding is the space): under Stacks the
  * last child is a stack's .out wrapper, and the margin sits on the last element inside its
  * .stacks_in, whose overflow: hidden keeps it from collapsing through. A Text stack at the end of a
- * callout or an accordion panel had a paragraph's margin added to the padding below it.
+ * callout or an accordion panel had a paragraph's margin added to the padding below it, and one in
+ * a banner's content block sat above the bar's middle (B48).
  */
-:is(.peak-callout, .peak-accordion > details, [popover], .site-footer, :scope.site-footer) > .out:last-child > .stacks_in > :last-child {
+:is(.peak-callout, .peak-accordion > details, [popover], .site-footer, :scope.site-footer, .peak-banner > :not(.peak-banner-close)) > .out:last-child > .stacks_in > :last-child {
   margin-block-end: 0;
+}
+
+/*
+ * A table written in a built-in stack (Markdown or HTML) inside .peak-table, as the Stacks theme's
+ * Table stack has it, since a Markdown table can't take classes: Stacks' wrapper between the two
+ * clipped a wide table instead of letting .peak-table scroll it, and its overflow: hidden made it
+ * the scroller a sticky header row sticks to, which never scrolls. The table's own margin, which
+ * .peak-table > table removes, sat inside the wrapper (B44).
+ */
+.peak-table > .out > .stacks_in {
+  overflow: visible !important;
+}
+
+.peak-table > .out > .stacks_in > table {
+  margin-block-end: 0;
+}
+
+/*
+ * Clamp and truncate on an element around a built-in Text stack (the Stacks theme's Element
+ * stack): Stacks' .stacks_in has overflow: hidden, which makes it a formatting context the line
+ * clamp doesn't reach into, and text-overflow applies only to a box's own lines, so the ellipsis
+ * has to be set on the wrapper that holds the text (B47).
+ */
+.peak-clamp .stacks_in {
+  overflow: visible !important;
+}
+
+.peak-truncate :is(.stacks_in, .stacks_in > p) {
+  overflow: hidden !important;
+  text-overflow: ellipsis;
 }
 
 /* Stacks' display: block would show a hidden stack */

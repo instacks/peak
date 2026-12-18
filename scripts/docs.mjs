@@ -443,6 +443,8 @@ function layout(page, pages, { body, toc }) {
 <link rel="stylesheet" href="assets/docs.css">
 <script src="assets/peak-scheme.js"></script>
 <script src="assets/peak-commands.js" defer></script>
+<script src="assets/peak-csv.js" defer></script>
+<script src="assets/peak-slider.min.js" defer></script>
 ${THEME_SCRIPT}
 <script src="assets/docs.js" defer></script>
 ${SEARCH_SCRIPT}
@@ -525,7 +527,9 @@ for (const page of pages) writeFileSync(path.join(out, page.file), layout(page, 
 for (const example of examples) writeFileSync(path.join(out, "examples", example.file), renderExample(example));
 
 copyFileSync(css, path.join(out, "assets", "peak.min.css"));
-for (const js of ["peak-scheme.js", "peak-commands.js"]) copyFileSync(path.join(root, "src", "js", js), path.join(out, "assets", js));
+for (const js of ["peak-scheme.js", "peak-commands.js", "peak-csv.js"]) copyFileSync(path.join(root, "src", "js", js), path.join(out, "assets", js));
+// The slider's script is built (rollup), so it comes from dist/ like the CSS
+for (const js of ["peak-slider.min.js", "peak-slider.min.js.map"]) copyFileSync(path.join(root, "dist", js), path.join(out, "assets", js));
 for (const f of readdirSync(path.join(root, "site", "assets"))) {
   copyFileSync(path.join(root, "site", "assets", f), path.join(out, "assets", f));
 }

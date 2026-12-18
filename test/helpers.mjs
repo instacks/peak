@@ -1,6 +1,8 @@
 // Shared Playwright helpers. Playwright is not a dependency of this package: the tests use the
 // copy installed in the environment (cloud sessions preinstall it; locally run
 // `npm i -g playwright && npx playwright install chromium`, with NODE_PATH pointing at global modules).
+import { createServer } from "node:http";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { inflateSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,6 +14,31 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 
 export function fixtureUrl(name) {
   return pathToFileURL(path.join(root, "test", "fixtures", name)).href;
+}
+
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".map": "application/json" };
+
+/**
+ * Serves the repository over HTTP, for fixtures that run in both builds: {{PEAK_CSS}} becomes
+ * peak.css, or peak.scoped.css with ?build=scoped, and {{ROOT_CLASS}} "peak" on <html> then.
+ */
+export async function serve() {
+  const server = createServer((req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    const file = path.join(root, decodeURIComponent(url.pathname));
+    if (!file.startsWith(root + path.sep) || !existsSync(file)) return res.writeHead(404).end();
+    let body = readFileSync(file);
+    if (url.pathname.startsWith("/test/fixtures/")) {
+      const scoped = url.searchParams.get("build") === "scoped";
+      body = body
+        .toString()
+        .replaceAll("{{PEAK_CSS}}", scoped ? "peak.scoped.css" : "peak.css")
+        .replaceAll("{{ROOT_CLASS}}", scoped ? "peak" : "");
+    }
+    res.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" }).end(body);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  return { server, url: (p) => `http://127.0.0.1:${server.address().port}${p}` };
 }
 
 export async function launch() {
@@ -112,4 +139,23 @@ export async function pixel(page, x, y) {
     i += 12 + len;
   }
   return [...inflateSync(Buffer.concat(idat)).subarray(1, 1 + channels)].slice(0, 3);
+}
+
+// Opens a fixture in one of the two builds: the scoped build swaps the stylesheet and puts the
+// scope class on <html>, as a page that uses Peak everywhere would.
+export async function openFixture(browser, fixture, file, { width = 1280, height = 900, reducedMotion = "no-preference", colorScheme = "light", media } = {}) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion, colorScheme });
+  page.setDefaultTimeout(5000);
+  if (media) await page.emulateMedia({ media });
+  await page.goto(fixtureUrl(fixture));
+  await page.evaluate(async (file) => {
+    if (file.includes("scoped")) document.documentElement.classList.add("peak");
+    const link = document.querySelector("link[rel=stylesheet]");
+    if (link.getAttribute("href").endsWith(file)) return;
+    await new Promise((resolve) => {
+      link.onload = resolve;
+      link.href = `../../dist/${file}`;
+    });
+  }, file);
+  return page;
 }

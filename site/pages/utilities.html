@@ -61,17 +61,71 @@ description: A deliberately small set of single-purpose classes. They live in th
   <p class="peak-mt-0">The paragraph sits right below it.</p>
 </peak-example>
 
+<h2 id="truncate">Truncate and clamp</h2>
+<p>
+  <code>.peak-truncate</code> keeps text on one line and cuts it with an ellipsis: a file name, a
+  title in a narrow column. <code>.peak-clamp</code> shows at most <code>--peak-lines</code> lines
+  (3), the last one cut: teasers in a grid of cards, so they line up. The full text stays in the
+  page for screen readers and search.
+</p>
+<peak-example>
+  <div style="max-inline-size: 18rem">
+    <p class="peak-truncate">annual-report-2026-final-version-for-the-board.pdf</p>
+    <p class="peak-clamp" style="--peak-lines: 2">Peak is a CSS framework on Blades: a design system in custom properties, layout patterns, components and utilities, for pages built by hand or in a page builder.</p>
+  </div>
+</peak-example>
+
 <h2>Tabular numbers</h2>
 <p><code>.peak-tabular</code>: digits of equal width, for columns of numbers and counters.</p>
 <peak-example>
   <p class="peak-tabular">€ 1,111.11<br>€ 8,888.88</p>
 </peak-example>
 
+<h2 id="shadows">Shadows</h2>
+<p>
+  <code>.peak-shadow-sm</code>, <code>.peak-shadow-md</code> and <code>.peak-shadow-lg</code> give
+  an element a shadow from the <a href="tokens.html#shadows">shadow scale</a>;
+  <code>.peak-shadow-none</code> removes one, a card's for example.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 4">
+    <article class="peak-card peak-shadow-none peak-mb-0">None</article>
+    <article class="peak-card peak-shadow-sm peak-mb-0">Small</article>
+    <article class="peak-card peak-shadow-md peak-mb-0">Medium</article>
+    <article class="peak-card peak-shadow-lg peak-mb-0">Large</article>
+  </div>
+</peak-example>
+
+<h2 id="lift">Lift</h2>
+<p>
+  <code>.peak-lift</code> raises an element and gives it the large shadow when the pointer is over
+  it, or while something in it has keyboard focus: for cards and tiles that are links. With
+  reduced motion only the shadow changes; on touch screens nothing does.
+</p>
+<peak-example>
+  <div class="peak-grid">
+    <article class="peak-card peak-lift peak-mb-0"><a class="peak-card-link" href="#lift">A card that lifts</a></article>
+    <article class="peak-card peak-mb-0">One that doesn't</article>
+  </div>
+</peak-example>
+
+<h2 id="smooth-scrolling">Smooth scrolling</h2>
+<p>
+  <code>.peak-smooth-scroll</code> on <code>&lt;html&gt;</code> scrolls smoothly to the target of
+  an in-page link, and never when the visitor asks for reduced motion. It's off by default: a long
+  smooth scroll can be slower than a jump. In the scoped build it works with only parts of the page
+  in <code>.peak</code> too.
+</p>
+<peak-code lang="html">
+  <html lang="en" class="peak-smooth-scroll">
+</peak-code>
+
 <h2>Visually hidden</h2>
 <p>
   <code>.peak-visually-hidden</code> hides an element on screen but keeps it for screen readers: a
   legend for a row of chips, a label for an icon button. It shows again when something inside it
-  has focus.
+  has focus. It works on any element: a button, card or band keeps no padding, border or margin
+  around it.
 </p>
 <peak-example>
   <button><span aria-hidden="true">🔍</span><span class="peak-visually-hidden">Search</span></button>
@@ -84,7 +138,8 @@ description: A deliberately small set of single-purpose classes. They live in th
   <code>-cover</code> fills the box and crops what doesn't fit, <code>-contain</code> shows the whole
   image with space around it. Either way it's centered and never distorted, even when the
   <code>width</code> and <code>height</code> attributes don't match the image, and the box still
-  shrinks with its column.
+  shrinks with its column. They work on a <code>&lt;video&gt;</code> too; for a video or an iframe
+  as wide as its column, see <a href="elements.html#embeds">embeds</a>.
 </p>
 <peak-example>
   <div class="peak-cluster align-start">
@@ -128,6 +183,48 @@ description: A deliberately small set of single-purpose classes. They live in th
   Hidden is <code>display: none</code>, for everyone, screen readers included. On a Stacks container
   stack they work through the class field too.
 </p>
+
+<h2 id="color-scheme">Show by color scheme</h2>
+<p>
+  <code>.peak-only-light</code> and <code>.peak-only-dark</code> show an element in one scheme only:
+  a logo, a screenshot or a diagram made for a light or a dark background. They follow whatever
+  sets the scheme: the system setting, the <a href="theming.html">light/dark switch</a>, and
+  <code>data-theme</code> on the page or around the element, so a dark band in a light page shows
+  the dark version (nested up to four deep). Printing shows the light version.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 2">
+    <div>
+      <span class="peak-badge peak-only-light">Light version</span>
+      <span class="peak-badge contrast peak-only-dark">Dark version</span>
+    </div>
+    <div class="peak-band" data-theme="dark" style="padding: 1rem">
+      <span class="peak-badge peak-only-light">Light version</span>
+      <span class="peak-badge contrast peak-only-dark">Dark version</span>
+    </div>
+  </div>
+</peak-example>
+<peak-code lang="html">
+  <img class="peak-only-light" src="logo.svg" alt="Peak">
+  <img class="peak-only-dark" src="logo-white.svg" alt="Peak">
+</peak-code>
+<p>
+  They read <code>data-theme</code>, the switch and the system setting, not
+  <code>color-scheme</code> itself: a scheme set only with CSS <code>color-scheme</code> isn't
+  followed.
+</p>
+
+<h2 id="print">Print</h2>
+<p>
+  <code>.peak-hide-print</code> leaves an element out when the page is printed;
+  <code>.peak-hide-screen</code> shows one only in print: a footer with the page's address, a
+  note that replaces an interactive map. Peak already leaves out the site's navigation and
+  sidebar when printing.
+</p>
+<peak-code lang="html">
+  <button class="peak-hide-print" onclick="print()">Print this page</button>
+  <p class="peak-hide-screen">Printed from example.com/prices</p>
+</peak-code>
 
 <h2>Scoping</h2>
 <ul>

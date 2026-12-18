@@ -27,6 +27,9 @@ src/components/*.css    peak.components: card, badge, table, accordion, tabs, ch
                         slider (and the lightbox)
 src/js/peak-scheme.js   remembers the light/dark switch (build:js copies src/js/* to dist/)
 src/js/peak-commands.js command/commandfor and closedby="any" where the browser lacks them
+src/js/peak-csv.js      tables from CSV
+src/js/peak-slider.js   the slider's and the lightbox's optional script (a module: rollup.config.mjs
+                        builds dist/peak-slider.js, .min.js, .mjs; peak-slider.d.ts is copied)
 src/nav.css             peak.components: mobile menu (popover, per-breakpoint blocks), sidebar nav
 src/scoped.css          rules for the scoped build only
 src/popover-anchor.css  popovers, menus, tooltips and CSS anchor positioning
@@ -128,9 +131,9 @@ dist/                   build output (gitignored; published to npm with tokens.j
 ## Commands
 
 ```bash
-npm ci                 # install (Blades + lightningcss-cli)
+npm ci                 # install (Blades, lightningcss-cli, rollup for the slider script)
 npm run tokens         # regenerate src/inputs.css and the README table
-npm run build          # tokens + dist/peak(.min).css + dist/peak.scoped(.min).css + dist/peak-scheme.js + dist/peak-commands.js
+npm run build          # tokens + dist/peak(.min).css + dist/peak.scoped(.min).css + the scripts (dist/peak-*.js)
 npm test               # stale-output check + build + Chromium checks (incl. scoped and docs)
 npm run watch          # rebuild dist/peak.css on change
 npm run serve          # http://localhost:8000/index.html (serves repo root; index links dist/peak.css)

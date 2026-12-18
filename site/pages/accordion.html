@@ -87,3 +87,21 @@ description: Both from the details element, with no JavaScript. Accordions anima
   <kbd>Enter</kbd> or <kbd>Space</kbd> opens one. They are announced as disclosure buttons, not as
   ARIA tabs; for a strict tablist pattern, use a script.
 </p>
+
+<h3 id="tab-navigation">Tabs as links</h3>
+<p>
+  When each tab is a page of its own (an account's Profile, Security and Billing pages), use
+  <code>.peak-tab-nav</code>: a <code>&lt;nav&gt;</code> with a list of links that looks like the tab
+  row. Mark the current page with <code>aria-current="page"</code>. When the links don't fit, the
+  row scrolls sideways instead of widening the page.
+</p>
+<peak-example>
+  <nav class="peak-tab-nav" aria-label="Account">
+    <ul>
+      <li><a href="#tab-navigation">Profile</a></li>
+      <li><a href="#tab-navigation" aria-current="page">Security</a></li>
+      <li><a href="#tab-navigation">Billing</a></li>
+      <li><a href="#tab-navigation">Notifications</a></li>
+    </ul>
+  </nav>
+</peak-example>
