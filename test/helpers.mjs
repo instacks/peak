@@ -16,7 +16,7 @@ export function fixtureUrl(name) {
   return pathToFileURL(path.join(root, "test", "fixtures", name)).href;
 }
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".map": "application/json" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".map": "application/json" };
 
 /**
  * Serves the repository over HTTP, for fixtures that run in both builds: {{PEAK_CSS}} becomes

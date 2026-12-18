@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -35,9 +35,24 @@
     "./unminified": "./dist/peak.css",
     "./scoped": "./dist/peak.scoped.min.css",
     "./scoped/unminified": "./dist/peak.scoped.css",
-    "./scheme": "./dist/peak-scheme.js",
-    "./commands": "./dist/peak-commands.js",
-    "./csv": "./dist/peak-csv.js",
+    "./js": {
+      "types": "./dist/peak.d.ts",
+      "import": "./dist/peak.mjs",
+      "require": "./dist/peak.js",
+      "default": "./dist/peak.js"
+    },
+    "./scheme": {
+      "import": "./dist/peak-scheme.mjs",
+      "default": "./dist/peak-scheme.js"
+    },
+    "./commands": {
+      "import": "./dist/peak-commands.mjs",
+      "default": "./dist/peak-commands.js"
+    },
+    "./csv": {
+      "import": "./dist/peak-csv.mjs",
+      "default": "./dist/peak-csv.js"
+    },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",
       "import": "./dist/peak-slider.mjs",
@@ -54,12 +69,8 @@
   ],
   "sideEffects": [
     "*.css",
-    "./dist/peak-scheme.js",
-    "./dist/peak-commands.js",
-    "./dist/peak-csv.js",
-    "./dist/peak-slider.js",
-    "./dist/peak-slider.min.js",
-    "./dist/peak-slider.mjs"
+    "./dist/*.js",
+    "./dist/*.mjs"
   ],
   "publishConfig": {
     "access": "public"
@@ -69,7 +80,7 @@
     "build:css": "lightningcss --bundle --browserslist src/peak.css -o dist/peak.css",
     "build:min": "lightningcss --bundle --minify --browserslist src/peak.css -o dist/peak.min.css",
     "build:scoped": "node scripts/build-scoped.mjs",
-    "build:js": "node -e \"for (const f of ['peak-scheme.js', 'peak-commands.js', 'peak-csv.js', 'peak-slider.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\" && rollup -c --silent",
+    "build:js": "rollup -c --silent && node -e \"for (const f of ['peak-slider.d.ts', 'peak.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\"",
     "build": "npm run tokens && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js",
     "test": "node scripts/tokens.mjs --check && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js && node --test \"test/*.test.mjs\"",
     "watch": "node --watch-path=src --watch-preserve-output scripts/watch.mjs",

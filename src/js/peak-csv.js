@@ -18,6 +18,11 @@
  * data-peak-csv-error. The cells are text, never HTML.
  */
 (() => {
+  // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
+  // would run twice (a sidebar toggled open and shut again by one click)
+  const once = Symbol.for("@instacks/peak/csv");
+  if (globalThis[once]) return;
+  globalThis[once] = true;
   const guess = (text) => {
     const line = text.slice(0, text.search(/\r|\n/) >>> 0).replace(/"[^"]*"/g, "");
     const count = (c) => line.split(c).length - 1;

@@ -26,6 +26,11 @@
  * Removing that key withdraws the consent.
  */
 (() => {
+  // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
+  // would run twice (a sidebar toggled open and shut again by one click)
+  const once = Symbol.for("@instacks/peak/commands");
+  if (globalThis[once]) return;
+  globalThis[once] = true;
   const KEY = "peak-dismissed";
   const COLLAPSED = "peak-collapsed";
   const LOADED = "peak-loaded-hosts";

@@ -25,11 +25,14 @@ src/stacks.css          peak.layout: Peak classes on Stacks 6 wrappers (.stacks_
 src/components/*.css    peak.components: card, badge, table, accordion, tabs, chip, callout,
                         pagination, dialog (drawer), toast, stats, steps, avatar, rating, icon,
                         slider (and the lightbox)
-src/js/peak-scheme.js   remembers the light/dark switch (build:js copies src/js/* to dist/)
+src/js/peak-scheme.js   remembers the light/dark switch
 src/js/peak-commands.js command/commandfor and closedby="any" where the browser lacks them
 src/js/peak-csv.js      tables from CSV
-src/js/peak-slider.js   the slider's and the lightbox's optional script (a module: rollup.config.mjs
-                        builds dist/peak-slider.js, .min.js, .mjs; peak-slider.d.ts is copied)
+src/js/peak-slider.js   the slider's and the lightbox's optional script (exports PeakSlider)
+src/js/peak.js          all of them in one file (imports the four, exports the slider)
+                        rollup.config.mjs builds each script the same way: dist/<name>.js,
+                        .min.js (banner only), .mjs, with maps; IIFE without exports, UMD with
+                        (PLAN §8.9); src/js/*.d.ts are copied. A new script goes into its list.
 src/nav.css             peak.components: mobile menu (popover, per-breakpoint blocks), sidebar nav
 src/scoped.css          rules for the scoped build only
 src/popover-anchor.css  popovers, menus, tooltips and CSS anchor positioning
@@ -131,9 +134,9 @@ dist/                   build output (gitignored; published to npm with tokens.j
 ## Commands
 
 ```bash
-npm ci                 # install (Blades, lightningcss-cli, rollup for the slider script)
+npm ci                 # install (Blades, lightningcss-cli, rollup for the scripts)
 npm run tokens         # regenerate src/inputs.css and the README table
-npm run build          # tokens + dist/peak(.min).css + dist/peak.scoped(.min).css + the scripts (dist/peak-*.js)
+npm run build          # tokens + dist/peak(.min).css + dist/peak.scoped(.min).css + the scripts (dist/peak*.js, .min.js, .mjs)
 npm test               # stale-output check + build + Chromium checks (incl. scoped and docs)
 npm run watch          # rebuild dist/peak.css on change
 npm run serve          # http://localhost:8000/index.html (serves repo root; index links dist/peak.css)

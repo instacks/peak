@@ -1,0 +1,14 @@
+/*!
+ * peak.js: all of Peak's scripts in one file (docs: site/pages/getting-started.html#scripts):
+ * peak-scheme.js, peak-commands.js, peak-csv.js and peak-slider.js, in that order.
+ *
+ * Load it in <head> as a classic script (no module, no defer): the saved light/dark scheme and
+ * remembered banners are then set before the first paint, and the rest waits for the document.
+ * Like peak-slider.js it sets window.PeakSlider (and is an ES module with the same default export
+ * as peak.mjs). A script that also comes on its own runs once.
+ */
+import "./peak-scheme.js";
+import "./peak-commands.js";
+import "./peak-csv.js";
+
+export { default } from "./peak-slider.js";

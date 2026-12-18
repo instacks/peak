@@ -30,10 +30,41 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
       <tr><td><code>@instacks/peak/unminified</code></td><td><code>dist/peak.css</code></td><td>The same, readable</td></tr>
       <tr><td><code>@instacks/peak/scoped</code></td><td><code>dist/peak.scoped.min.css</code></td><td>Only inside <code>.peak</code> (<a href="scoped.html">Scoped build</a>)</td></tr>
       <tr><td><code>@instacks/peak/scoped/unminified</code></td><td><code>dist/peak.scoped.css</code></td><td>The same, readable</td></tr>
-      <tr><td><code>@instacks/peak/scheme</code></td><td><code>dist/peak-scheme.js</code></td><td>Optional: remembers the light/dark switch (<a href="theming.html#light-and-dark">Light and dark</a>)</td></tr>
     </tbody>
   </table>
 </div>
+
+<h2>Scripts</h2>
+<p>
+  Peak works without JavaScript. A few small scripts add what CSS can't do; each is optional and
+  works on its own, or take all of them in one file:
+</p>
+<div class="overflow-auto docs-table">
+  <table class="striped">
+    <thead><tr><th scope="col">Export</th><th scope="col">Script</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>@instacks/peak/js</code></td><td><code>peak.js</code></td><td>All of the scripts below, in one file</td></tr>
+      <tr><td><code>@instacks/peak/scheme</code></td><td><code>peak-scheme.js</code></td><td>Remembers the light/dark switch (<a href="theming.html#light-and-dark">Light and dark</a>)</td></tr>
+      <tr><td><code>@instacks/peak/commands</code></td><td><code>peak-commands.js</code></td><td>Command buttons and <code>closedby="any"</code> in older browsers (<a href="dialogs.html">Dialogs</a>), and Peak's commands: closing a <a href="callouts.html#banner">banner</a>, a <a href="navigation.html#collapsible-sidebar">collapsible sidebar</a>, an <a href="elements.html#load-on-request">embed that loads on request</a></td></tr>
+      <tr><td><code>@instacks/peak/csv</code></td><td><code>peak-csv.js</code></td><td>A <a href="elements.html#csv">table from CSV</a></td></tr>
+      <tr><td><code>@instacks/peak/slider</code></td><td><code>peak-slider.js</code></td><td>The <a href="slider.html">slider's and the lightbox's</a> buttons, dots, autoplay and galleries (<code>window.PeakSlider</code>, with types)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  Each one is built the same way, in <code>dist/</code>: <code>peak-csv.js</code> (readable),
+  <code>peak-csv.min.js</code> (minified) and <code>peak-csv.mjs</code> (an ES module for a
+  bundler, <code>import "@instacks/peak/csv"</code>), each with a source map. Load the one file,
+  or <code>peak-scheme.js</code>, in the <code>&lt;head&gt;</code> without <code>defer</code>: a
+  saved color scheme and a closed banner then apply before the first paint, and the rest waits
+  for the document. The others can be deferred.
+</p>
+<peak-code lang="html">
+  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.js"></script>
+</peak-code>
+<p>
+  A script that comes twice, on its own and in <code>peak.js</code>, runs once.
+</p>
 
 <h2>Starter page</h2>
 <p>

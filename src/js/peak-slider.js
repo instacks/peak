@@ -781,7 +781,11 @@ PeakSlider.Gallery = PeakGallery;
 // -------------------------------------------------------------------------------------------------
 // Page-wide behavior, set up once
 
-if (typeof document !== "undefined") {
+// Once per page, also when the script comes twice (on its own and in peak.js): every slider would
+// get a second set of buttons and dots. The class of a second copy still works when called.
+const once = Symbol.for("@instacks/peak/slider");
+if (typeof document !== "undefined" && !globalThis[once]) {
+    globalThis[once] = true;
     /*
      * Lightbox thumbnails: <button command="show-modal" commandfor="photos" data-peak-slide="2">.
      * The dialog opens after the click (the command runs then); on the next frame its slider can
