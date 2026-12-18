@@ -382,6 +382,23 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await phone.close();
   });
 
+  test(`${file}: on a phone a long site title wraps instead of running under the menu button (B56)`, async () => {
+    const phone = await open(file, { width: 390 });
+    for (const logo of [true, false]) {
+      const r = await phone.evaluate((logo) => {
+        const title = document.getElementById("menu-title");
+        if (!logo) title.querySelector("img")?.remove();
+        title.lastChild.textContent = " Brasserie Aster and Bakery";
+        const box = (el) => el.getBoundingClientRect();
+        return { title: box(title).right, toggle: box(document.getElementById("menu-toggle")).left, lines: Math.round(box(title).height / parseFloat(getComputedStyle(title).lineHeight)), overflow: document.documentElement.scrollWidth - innerWidth };
+      }, logo);
+      assert.ok(r.title <= r.toggle + 0.5, `${logo ? "with" : "without"} a logo: the title ends before the menu button: ${JSON.stringify(r)}`);
+      assert.ok(r.lines >= 2, `the title wraps: ${JSON.stringify(r)}`);
+      assert.equal(r.overflow, 0, "no sideways scroll");
+    }
+    await phone.close();
+  });
+
   test(`${file}: header styles: background and rule to the viewport edges; a dropdown hangs out of the header`, async () => {
     const page = await open(file);
     await page.evaluate(() => {

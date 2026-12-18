@@ -197,7 +197,8 @@ full-width Peak sections with no page list or table of contents; `<peak-facts>` 
 - `site/examples/*.html` are whole pages (plan and rules: `docs/EXAMPLES.md`). Their only CSS is
   one `<style data-peak-theme>` that sets `--peak-*` inputs on `:root`, plus `style` attributes
   that set `--peak-*` knobs; the builder fails on anything else, and they never load `docs.css`
-  or `docs.js`. If an example needs more, fix Peak or log the gap in PLAN (B24–B36 came from
+  or `docs.js`. Their only JavaScript is Peak's own, `../assets/peak.min.js`, where a component
+  needs it. If an example needs more, fix Peak or log the gap in PLAN (B24–B36 came from
   this). Front matter `uses` lists the docs pages it demonstrates; links between examples are
   relative, back to the docs with `../`.
 

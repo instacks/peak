@@ -1,8 +1,8 @@
 ---
-title: Stats and steps
+title: Stats, leaders and steps
 group: Components
 order: 8
-description: Big numbers with labels, and a numbered sequence of steps with the current one marked.
+description: Big numbers with labels, names and values joined by a dotted line (a menu, opening hours, a price list), and a numbered sequence of steps with the current one marked.
 ---
 
 <h2>Stats</h2>
@@ -33,6 +33,43 @@ description: Big numbers with labels, and a numbered sequence of steps with the 
   <code>currentColor</code> and the <code>--peak-*</code> colors) or use a chart library next to Peak.
   For a single figure against a target, <a href="elements.html#progress-and-meter"><code>&lt;progress&gt;</code>
   and <code>&lt;meter&gt;</code></a> are enough.
+</p>
+
+<h2>Leaders</h2>
+<p>
+  <code>.peak-leaders</code> on a description list: each name and its value on one line, joined by
+  a dotted line, the values lined up at the end, as in a menu, opening hours or a price list. Wrap
+  each entry in a <code>&lt;div&gt;</code>: the <code>&lt;dt&gt;</code> is the name, the first
+  <code>&lt;dd&gt;</code> the value (in tabular figures), and any further <code>&lt;dd&gt;</code> a
+  description on a line of its own below, smaller and muted.
+</p>
+<peak-example>
+  <dl class="peak-leaders">
+    <div><dt>Soup of the day</dt><dd>€7</dd><dd>With bread from our oven.</dd></div>
+    <div><dt>Slow-roasted shoulder of lamb with white beans and rosemary</dt><dd>€24.50</dd></div>
+    <div><dt>Lemon tart</dt><dd>€8</dd></div>
+  </dl>
+</peak-example>
+<p>
+  A long name wraps beside its value instead of pushing it onto a line of its own, so the list
+  works on a phone too; the value and the line sit on the name's last line. In print, an entry
+  isn't split across pages.
+</p>
+<p>
+  <code>--peak-leader-style</code> sets the line: <code>dotted</code> (the default),
+  <code>dashed</code>, <code>solid</code>, or <code>none</code> for just the space. Set it on the
+  list or on one entry. Opening hours:
+</p>
+<peak-example>
+  <dl class="peak-leaders" style="--peak-leader-style: dashed">
+    <div><dt>Monday</dt><dd>Closed</dd></div>
+    <div><dt>Tuesday – Friday</dt><dd><time>12:00</time>–<time>22:00</time></dd></div>
+    <div><dt>Saturday, Sunday</dt><dd><time>10:00</time>–<time>23:00</time></dd><dd>Brunch until 14:00</dd></div>
+  </dl>
+</peak-example>
+<p>
+  Two values per entry (a glass and a bottle) go in one <code>&lt;dd&gt;</code>:
+  <code>&lt;dd&gt;€6 · €29&lt;/dd&gt;</code>.
 </p>
 
 <h2>Steps</h2>

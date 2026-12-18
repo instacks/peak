@@ -8,7 +8,9 @@ description: Layouts that adapt to the space they get, not to the viewport. None
 <h2>Per-element knobs</h2>
 <p>
   The layouts read a few custom properties you can set per element, with a <code>style</code>
-  attribute or a class of your own. They inherit like any custom property.
+  attribute or a class of your own. They inherit like any custom property, so a gap set on a
+  layout also reaches the layouts inside it (a row of chips in a sidebar layout's form): give an
+  inner layout its own value where it should differ.
 </p>
 <ul>
   <li><code>--peak-gap</code>: the gap of grids, clusters, switchers, media objects and sidebar layouts.</li>

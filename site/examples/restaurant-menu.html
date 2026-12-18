@@ -1,0 +1,162 @@
+---
+title: Restaurant menu
+description: The menu of the same restaurant: courses as lists of dishes and prices joined by dot leaders, short descriptions, dietary marks as badges with a legend, links to each course, and a print layout that fits on two pages.
+order: 8
+uses: data.html badges.html navigation.html grids.html callouts.html typography.html utilities.html accessibility.html
+---
+<!doctype html>
+<html lang="en" class="peak-smooth-scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Menu · Brasserie Aster · Restaurant example</title>
+<meta name="description" content="An example restaurant menu built with Peak.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 35;
+    --peak-chroma: 0.13;
+    --peak-accent-hue: 120;
+    --peak-accent-chroma: 0.1;
+    --peak-neutral-hue: 60;
+    --peak-neutral-chroma: 0.018;
+    --peak-font-family-heading: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    --peak-heading-font-weight: 600;
+    --peak-display-weight: 500;
+    --peak-heading-tracking: -0.01em;
+    --peak-radius: 0.75rem;
+    --peak-section-spacing: 3.5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="restaurant.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Brasserie Aster</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="restaurant.html" class="secondary">Home</a></li>
+          <li><a href="restaurant-menu.html" class="secondary" aria-current="page">Our menu</a></li>
+          <li><a href="restaurant.html#visit" class="secondary">Visit</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="restaurant-booking.html" role="button">Book a table</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <header class="peak-text-center">
+    <hgroup>
+      <p>Brasserie Aster</p>
+      <h1>This week's menu</h1>
+    </hgroup>
+    <p class="peak-meta peak-text-center"><span>Updated <time datetime="2026-12-15">15 December 2026</time></span><span>Lunch and dinner</span><span>Prices in euros, service included</span></p>
+    <nav class="peak-cluster justify-center peak-hide-print" aria-label="Courses">
+      <a class="peak-chip" href="#starters">Starters</a>
+      <a class="peak-chip" href="#mains">Mains</a>
+      <a class="peak-chip" href="#desserts">Desserts</a>
+      <a class="peak-chip" href="#drinks">Drinks</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="legend-title">
+    <h2 id="legend-title" class="peak-visually-hidden">Dietary marks</h2>
+    <p class="peak-cluster justify-center">
+      <span><abbr class="peak-badge success" title="Vegetarian">V</abbr> Vegetarian</span>
+      <span><abbr class="peak-badge success solid" title="Vegan">VG</abbr> Vegan</span>
+      <span><abbr class="peak-badge info" title="Gluten-free">GF</abbr> Gluten-free</span>
+    </p>
+  </section>
+
+  <div class="peak-grid" style="--peak-cols: 2; --peak-grid-min: 20rem; --peak-gap: 3rem">
+    <section id="starters" aria-labelledby="starters-title">
+      <h2 id="starters-title">Starters</h2>
+      <dl class="peak-leaders">
+        <div><dt>Bread and butter <abbr class="peak-badge success" title="Vegetarian">V</abbr></dt><dd>€4.50</dd><dd>Today's sourdough, cultured butter, flaky salt.</dd></div>
+        <div><dt>Charred leeks <abbr class="peak-badge success solid" title="Vegan">VG</abbr> <abbr class="peak-badge info" title="Gluten-free">GF</abbr></dt><dd>€9.00</dd><dd>Hazelnut romesco, pickled shallot, chervil.</dd></div>
+        <div><dt>Beetroot tartare with smoked yogurt and rye crumbs <abbr class="peak-badge success" title="Vegetarian">V</abbr></dt><dd>€11.50</dd><dd>Horseradish, dill oil, a quail egg yolk.</dd></div>
+        <div><dt>Cured trout <abbr class="peak-badge info" title="Gluten-free">GF</abbr></dt><dd>€13.00</dd><dd>Fennel, blood orange, buttermilk dressing.</dd></div>
+        <div><dt>Soup of the day</dt><dd>€8.00</dd><dd>Ask us; there is always a vegan one.</dd></div>
+      </dl>
+    </section>
+
+    <section id="mains" aria-labelledby="mains-title">
+      <h2 id="mains-title">Mains</h2>
+      <dl class="peak-leaders">
+        <div><dt>Squash from the grill <abbr class="peak-badge success solid" title="Vegan">VG</abbr> <abbr class="peak-badge info" title="Gluten-free">GF</abbr></dt><dd>€19.00</dd><dd>Roasted tomatoes, lentils, herb salsa.</dd></div>
+        <div><dt>Hand-cut pappardelle <abbr class="peak-badge success" title="Vegetarian">V</abbr></dt><dd>€21.00</dd><dd>Wild mushrooms, brown butter, aged mountain cheese.</dd></div>
+        <div><dt>Catch of the day</dt><dd>€26.00</dd><dd>Whole fish over wood, potatoes, salsa verde.</dd></div>
+        <div><dt>Slow-cooked lamb shoulder</dt><dd>€28.00</dd><dd>White beans, rosemary, preserved lemon. For two: €52.00.</dd></div>
+        <div><dt>Market plate <abbr class="peak-badge success" title="Vegetarian">V</abbr></dt><dd>€18.00</dd><dd>Five small dishes from what came in this morning.</dd></div>
+      </dl>
+    </section>
+
+    <section id="desserts" aria-labelledby="desserts-title">
+      <h2 id="desserts-title">Desserts</h2>
+      <dl class="peak-leaders">
+        <div><dt>Burnt cream <abbr class="peak-badge success" title="Vegetarian">V</abbr> <abbr class="peak-badge info" title="Gluten-free">GF</abbr></dt><dd>€8.00</dd><dd>Vanilla, poached quince.</dd></div>
+        <div><dt>Dark chocolate tart <abbr class="peak-badge success solid" title="Vegan">VG</abbr></dt><dd>€9.00</dd><dd>Olive oil, sea salt, oat cream.</dd></div>
+        <div><dt>Apple cake from the oven <abbr class="peak-badge success" title="Vegetarian">V</abbr></dt><dd>€8.50</dd><dd>Warm, with buttermilk ice cream.</dd></div>
+        <div><dt>Three cheeses</dt><dd>€12.00</dd><dd>From two dairies within forty kilometers, with fruit bread.</dd></div>
+      </dl>
+    </section>
+
+    <section id="drinks" aria-labelledby="drinks-title">
+      <h2 id="drinks-title">Drinks</h2>
+      <h3 class="peak-h5">Wine <small class="peak-text-muted">glass / bottle</small></h3>
+      <dl class="peak-leaders">
+        <div><dt>Sparkling, house</dt><dd>€7.50 / €36.00</dd></div>
+        <div><dt>White, dry and mineral</dt><dd>€7.00 / €32.00</dd></div>
+        <div><dt>Orange, skin-contact</dt><dd>€8.00 / €38.00</dd></div>
+        <div><dt>Red, light and chilled</dt><dd>€7.50 / €34.00</dd></div>
+      </dl>
+      <h3 class="peak-h5">Without alcohol</h3>
+      <dl class="peak-leaders">
+        <div><dt>House lemonade</dt><dd>€4.50</dd><dd>Lemon and thyme, or rhubarb.</dd></div>
+        <div><dt>Juice pairing, three glasses</dt><dd>€16.00</dd></div>
+        <div><dt>Coffee or tea</dt><dd>€3.00</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="peak-callout warning">
+    <strong>Allergies and intolerances</strong>
+    <p>Our kitchen handles nuts, gluten, dairy, eggs, fish and shellfish. Tell us about any allergy when you book or order, and we'll talk you through every dish.</p>
+  </div>
+
+  <section class="peak-band surface peak-text-center peak-hide-print" aria-labelledby="hungry">
+    <h2 id="hungry">Hungry yet?</h2>
+    <p>Book a table online, or walk in for a seat at the bar.</p>
+    <p class="peak-cluster justify-center">
+      <a href="restaurant-booking.html" role="button">Book a table</a>
+      <a href="restaurant.html#visit" role="button" class="secondary outline">How to find us</a>
+    </p>
+  </section>
+</main>
+<footer class="site-footer container">
+  <nav class="site-footer-nav" aria-label="Footer">
+    <ul>
+      <li><a href="restaurant.html">Home</a></li>
+      <li><a href="restaurant-menu.html">Menu</a></li>
+      <li><a href="restaurant-booking.html">Book a table</a></li>
+      <li><a href="../examples.html">All examples</a></li>
+    </ul>
+  </nav>
+  <p class="site-footer-text">© 2026 Brasserie Aster, an invented restaurant · Linden Square 4, 12345 Riverton.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

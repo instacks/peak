@@ -118,3 +118,33 @@ a[aria-disabled="true"] {
 .peak-input:has(> :disabled) {
   opacity: var(--pico-form-element-disabled-opacity);
 }
+
+/*
+ * Blades' classless float label takes any span in a label that holds a field, wherever the span
+ * is. A hint before the field ("Phone <span>(optional)</span>") was lifted onto the field's
+ * corner, over the label's text, and the field's placeholder was hidden (B57). The float label
+ * is the span after the field, as the docs show it; a label whose spans all come first is an
+ * ordinary label with Pico's spacing.
+ */
+label:has(> span):has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):not(
+    .has-float-label,
+    :has(> :is(input, textarea, select) ~ span)
+  ) {
+  > span {
+    position: static;
+    padding: 0;
+    cursor: auto;
+    font-size: inherit;
+    opacity: 1;
+    transition: none;
+  }
+
+  > :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select) {
+    margin-block-start: calc(var(--pico-spacing) * 0.25);
+    padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+  }
+
+  ::placeholder {
+    opacity: 1;
+  }
+}

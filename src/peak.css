@@ -25,6 +25,7 @@
 @import "./components/slider.css" layer(peak.components);
 @import "./components/toast.css" layer(peak.components);
 @import "./components/stats.css" layer(peak.components);
+@import "./components/leaders.css" layer(peak.components);
 @import "./components/steps.css" layer(peak.components);
 @import "./components/avatar.css" layer(peak.components);
 @import "./components/skeleton.css" layer(peak.components);

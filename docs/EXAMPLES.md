@@ -20,6 +20,14 @@ an app shell with a collapsible sidebar, a counter, grouped menus, a skeleton ca
 state; the shop a banner, a mega menu, a counter and price fields with a currency; the product
 page a gallery lightbox and a bottom sheet menu. They found B53 and B54 (PLAN §5).
 
+Restaurant (18 Dec 2026): a café and restaurant on three pages, `restaurant.html` (a full-height
+hero over a backdrop, story, highlights, opening hours, a gallery with a lightbox, guest quotes, a
+map placeholder that loads on request, a call to action), `restaurant-menu.html` (the menu by
+course with prices at the end, dietary badges with a legend, chips as anchors, two A4 pages in
+print) and `restaurant-booking.html` (a booking form with two fields per row, time chips, opening
+hours and a callout, a confirmation dialog). A warm, editorial theme: a serif heading font, warm
+hues, a softer radius. It added `.peak-leaders` (§7.3) and found B56 and B57.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -39,6 +47,7 @@ not single components:
 | 2 | Admin dashboard | `dashboard.html` |
 | 3 | Blog | `blog.html` (index), `blog-post.html` (article) |
 | 4 | Shop | `shop.html` (listing), `product.html` (product detail) |
+| 5 | Restaurant | `restaurant.html` (home), `restaurant-menu.html` (menu), `restaurant-booking.html` (booking) |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages
@@ -114,10 +123,12 @@ contents), the description, a live preview, and actions:
   CSS, that is a gap or a bug in Peak: fix it in `src/` (with a fixture and a test) or record it
   in `docs/PLAN.md` (§5 as B22… for bugs, §7.3 for missing features). This is how B17–B19 were
   found while building the docs.
-- **No JavaScript of their own**: only Peak's scripts, all in `peak.min.js` (loaded in `<head>`
-  without `defer`, since 1.9.2; before, `peak-scheme.js` alone). They switch the scheme, close a
-  banner (`--peak-dismiss`), collapse a sidebar (`--peak-collapse`) and open a gallery's lightbox;
-  anything else stays CSS: `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and
+- **No JavaScript of their own.** Peak's own scripts are allowed wherever a component needs them:
+  the scheme switch, the commands shim (`--peak-dismiss`, `--peak-collapse`, `--peak-load`), the
+  slider and its lightbox, the CSV table. They are loaded the way the docs load them: all in
+  `peak.min.js` (`../assets/peak.min.js`, in `<head>` without `defer`, since 1.9.2; before,
+  `peak-scheme.js` alone), which the builder copies to `_site/assets/` with its map. Anything else
+  stays CSS: `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and
   `closedby`, `<details name>` for accordions and tabs. A toast is shown by a button with
   `popovertarget` (toasts are `popover="manual"`, see `src/components/toast.css`).
 - Every page: `lang`, `<meta name="viewport">`, `<meta name="color-scheme" content="light dark">`,

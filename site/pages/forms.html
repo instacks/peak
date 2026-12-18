@@ -144,11 +144,15 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
 </peak-example>
 
 <h3>Float labels</h3>
-<p>Blades' float labels: a <code>&lt;span&gt;</code> inside the label moves up once the field has a value or focus. The field needs a placeholder.</p>
+<p>Blades' float labels: a <code>&lt;span&gt;</code> after the field, inside the label, moves up once the field has a value or focus. The field needs a placeholder. A span before the field stays part of the label's text, as a hint does:</p>
 <peak-example>
   <label>
     <input type="email" placeholder="ada@example.com">
     <span>Email</span>
+  </label>
+  <label>
+    Phone <span class="peak-text-muted">(optional)</span>
+    <input type="tel" placeholder="+1 555 0100">
   </label>
 </peak-example>
 

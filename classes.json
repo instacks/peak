@@ -658,6 +658,14 @@
           "on": "dl",
           "docs": "data.html#stats"
         },
+        "peak-leaders": {
+          "summary": "Names and values joined by a dotted line, the values lined up at the end: a menu, opening hours, a price list. A further `dd` is a description below.",
+          "on": "dl",
+          "knobs": [
+            "--peak-leader-style"
+          ],
+          "docs": "data.html#leaders"
+        },
         "peak-steps": {
           "summary": "Numbered steps joined by a line; `aria-current=\"step\"` marks the current one.",
           "on": "ol",

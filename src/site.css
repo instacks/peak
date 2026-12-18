@@ -82,6 +82,16 @@
   flex: none;
 }
 
+/*
+ * A long title alone in its item (no subtitle beside it) wraps its words when the bar runs out
+ * of room, as on a phone beside the menu button and the scheme switch. Kept at its full width,
+ * it ran under them (B56).
+ */
+.site-nav li > .site-title:only-child {
+  flex: 0 1 auto;
+  min-inline-size: min-content;
+}
+
 .site-subtitle {
   min-inline-size: 0;
 }

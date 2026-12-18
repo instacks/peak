@@ -80,7 +80,7 @@ test("internal links point to pages and anchors that exist", () => {
     // Relative to the file's folder (examples/ links up with ../)
     const resolve = (target) => path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
     for (const [, href] of html[file].matchAll(/\shref="([^"]+)"/g)) {
-      if (/^(https?:|mailto:)/.test(href)) continue;
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
       const [target, hash] = href.split("#");
       const page = target ? resolve(target) : file;
       if (target && !existsSync(path.join(out, page))) broken.push(`${file}: ${href}`);
