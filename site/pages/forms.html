@@ -193,6 +193,34 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   </fieldset>
 </peak-example>
 
+<h2 id="segmented">Segmented control</h2>
+<p>
+  <code>.peak-segmented</code> on a <code>&lt;fieldset&gt;</code> (or a
+  <code>&lt;div role="radiogroup"&gt;</code> with an <code>aria-label</code>) draws its radio buttons
+  as one row of joined buttons, the chosen one raised on a sunken track: a billing period, a view, a
+  unit. Each radio sits inside its <code>&lt;label&gt;</code>; it is hidden but stays focusable, so
+  the arrow keys move the choice and a form submits it. Keep a legend, visually hidden if the
+  labels say enough.
+</p>
+<p>
+  <code>.peak-choice</code> around a segmented control and the content it switches shows an element
+  with <code>data-peak-choice="2"</code> only while the second label's radio is checked: the
+  yearly prices of every plan, without a script and without repeating the plans. Up to four
+  choices, one segmented control per <code>.peak-choice</code>. Hidden content is hidden from
+  screen readers too, and the change isn't announced, so say near the switch what it changes.
+</p>
+<peak-example>
+  <div class="peak-choice">
+    <fieldset class="peak-segmented">
+      <legend class="peak-visually-hidden">Billing period: changes the prices below</legend>
+      <label><input type="radio" name="period" value="month" checked> Monthly</label>
+      <label><input type="radio" name="period" value="year"> Yearly <span class="peak-badge success">Save 16 %</span></label>
+    </fieldset>
+    <p><span class="peak-h2 peak-tabular" data-peak-choice="1">€49</span><span class="peak-h2 peak-tabular" data-peak-choice="2">€41</span> per month,
+      <span data-peak-choice="1">billed monthly</span><span data-peak-choice="2">€492 billed once a year</span></p>
+  </div>
+</peak-example>
+
 <h2 id="long-forms">Long forms</h2>
 <p>
   A form with many fields reads best in sections: a <code>&lt;fieldset&gt;</code> per section, its

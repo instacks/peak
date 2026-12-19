@@ -64,3 +64,25 @@
 .peak-accordion.flush > details {
   padding-inline: 0;
 }
+
+/*
+ * A question that wraps (a long FAQ entry on a phone): Blades sets the summary's line height to
+ * 1rem, so its lines touched, and its chevron floated after the last line (B76). The summary gets
+ * the text's line height and the chevron stays at the end of its first line, whatever the summary
+ * holds. Dropdowns, tabs and the sidebar's sections have their own summaries.
+ */
+:where(details:not(.dropdown, .peak-tabs > details, .peak-sidebar-nav details)) > summary:not([role]) {
+  position: relative;
+  padding-inline-end: 1.5rem;
+  line-height: var(--pico-line-height);
+}
+
+:where(details:not(.dropdown, .peak-tabs > details, .peak-sidebar-nav details)) > summary:not([role])::after {
+  position: absolute;
+  /* Centered on the first line, and square: Blades turns it a quarter for a closed item, and a
+     box taller than wide would then stick out past the summary's end */
+  inset-block-start: calc((1lh - 1rem) / 2);
+  inset-inline-end: 0;
+  float: none;
+  margin: 0;
+}

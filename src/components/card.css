@@ -173,6 +173,15 @@ article.peak-prose > footer {
 }
 
 /*
+ * Raised: the card stands taller than the cards beside it in a Peak grid (the recommended plan).
+ * The others give up --peak-card-raise (1rem) above and below and stay as tall as each other;
+ * stacked on a phone that is a little more space between them. Usually together with .featured.
+ */
+:is(.peak-grid-auto, .peak-grid, .grid):has(> :is(article.raised, .peak-card.raised)) > :is(article, .peak-card):not(.raised) {
+  margin-block: var(--peak-card-raise, 1rem);
+}
+
+/*
  * Linked card: .peak-card-link on one link in the card stretches it over the whole card, so the
  * card is a single click target. Other links and controls in the card stay on top and clickable.
  * The card lifts on hover and shows the link's focus ring around itself.

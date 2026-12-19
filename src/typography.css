@@ -177,6 +177,25 @@ figure figcaption {
 }
 
 /*
+ * A quote with its source in a figcaption, the markup the HTML spec suggests for an attribution:
+ * the quote's bottom margin put a paragraph of space between them, and the caption started left
+ * of the quote's text, so in a row of quotes it read as belonging to nothing (B78). The caption
+ * follows the quote, lined up with its text (past Blades' 0.25rem border and the padding). The
+ * quote's last paragraph kept its margin inside the padding too, more space below than above.
+ */
+blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+figure > blockquote:has(+ figcaption) {
+  margin-block-end: 0;
+}
+
+figure > blockquote + figcaption {
+  padding-inline-start: calc(var(--pico-spacing) + 0.25rem);
+}
+
+/*
  * Blades makes only images without a height attribute fluid, so an <img width height> (the markup
  * that reserves its space while loading) kept its full width and ran off a phone screen. With
  * both attributes the browser knows the aspect ratio, so the height can follow the width. One

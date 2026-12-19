@@ -6,7 +6,10 @@
  * .files: downloads. Each item starts with a document icon in the primary color, and a <small>
  * after the link (the file type and size) goes on the line below it, muted.
  *   <li><a href="statutes.pdf">Statutes</a> <small>PDF, 180 KB</small></li>
- * --peak-list-icon sets another icon (an SVG url(), drawn as a mask in the link color).
+ * .checks: features. Each item starts with a check mark in the primary color, a little closer
+ * together; an item with .muted (not included) is muted and starts with a dash. Say so in words
+ * too, the marks are decoration (<li class="muted">No phone support</li>).
+ * --peak-list-icon sets another icon for .files and .checks (an SVG url(), drawn as a mask).
  */
 :is(ul, ol).peak-list {
   padding-inline-start: 0;
@@ -22,16 +25,19 @@
   border-block-start: var(--pico-border-width) solid var(--peak-border);
 }
 
-.peak-list.files > li {
+.peak-list.checks > li {
+  padding-block: 0.5rem;
+}
+
+:is(.peak-list.files, .peak-list.checks) > li {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 0.75rem;
   align-items: start;
 }
 
-.peak-list.files > li::before {
+:is(.peak-list.files, .peak-list.checks) > li::before {
   content: "";
-  grid-row: span 2;
   inline-size: 1.25em;
   block-size: 1.25em;
   margin-block-start: calc((1lh - 1.25em) / 2);
@@ -43,7 +49,29 @@
     center / contain no-repeat;
 }
 
-.peak-list.files > li > * {
+.peak-list.files > li::before {
+  grid-row: span 2;
+}
+
+.peak-list.checks > li::before {
+  mask: var(
+      --peak-list-icon,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    )
+    center / contain no-repeat;
+}
+
+.peak-list.checks > li.muted {
+  color: var(--peak-muted);
+}
+
+.peak-list.checks > li.muted::before {
+  background-color: var(--peak-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+:is(.peak-list.files, .peak-list.checks) > li > * {
   grid-column: 2;
 }
 

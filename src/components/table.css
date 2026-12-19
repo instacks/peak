@@ -125,6 +125,16 @@ tbody th[scope="rowgroup"] {
   background-image: linear-gradient(var(--peak-surface-sunken), var(--peak-surface-sunken));
 }
 
+/*
+ * A group label that spans the row can't stay at the start (it is as wide as the table), and the
+ * column's line drew at its far end, a stray stroke at the table's edge (B75). It scrolls with
+ * the table, without the line.
+ */
+.peak-table.sticky-column tr > th[scope="rowgroup"][colspan]:first-child {
+  position: static;
+  box-shadow: none;
+}
+
 /* The corner cell stays above both the sticky header row and the sticky column */
 .peak-table.sticky-column.sticky-header thead tr > :first-child {
   z-index: calc(var(--peak-z-raised) + 1);

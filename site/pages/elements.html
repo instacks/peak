@@ -42,8 +42,11 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
 <p>
   <code>.files</code> makes it a list of downloads: each item starts with a document icon in the
   link color, and a <code>&lt;small&gt;</code> after the link, the file type and size, goes on the
-  line below. <code>--peak-list-icon</code> sets another icon (an SVG <code>url()</code>, drawn as a
-  mask).
+  line below. <code>.checks</code> makes it a list of features: each item starts with a check mark
+  in the link color, a little closer together, and an item with <code>.muted</code> (not included)
+  is muted and starts with a dash. The marks are decoration: say "not included" in words too, for
+  example in a <code>.peak-visually-hidden</code> span. <code>--peak-list-icon</code> sets another
+  icon for both (an SVG <code>url()</code>, drawn as a mask).
 </p>
 <peak-example>
   <div class="grid">
@@ -58,6 +61,14 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
       <li><a href="#list">Gift Aid declaration</a> <small>Word, 38 KB</small></li>
     </ul>
   </div>
+</peak-example>
+<peak-example>
+  <ul class="peak-list checks" role="list">
+    <li>10 seats</li>
+    <li>1 million events a month</li>
+    <li>2 years of history</li>
+    <li class="muted"><span class="peak-visually-hidden">Not included: </span>Experiments</li>
+  </ul>
 </peak-example>
 
 <h2>Timeline</h2>
@@ -76,11 +87,20 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
 </peak-example>
 
 <h2>Blockquote</h2>
+<p>
+  The source goes in the quote's <code>&lt;footer&gt;</code>, or, as the HTML specification
+  suggests, in a <code>&lt;figcaption&gt;</code> of a <code>&lt;figure&gt;</code> around the quote:
+  the caption then follows the quote closely, lined up with its text.
+</p>
 <peak-example>
   <blockquote>
     “Good defaults make well-structured content easier to read.”
     <footer><cite>— A CSS principle</cite></footer>
   </blockquote>
+  <figure>
+    <blockquote><p>Set up before lunch, first insight before the end of the day.</p></blockquote>
+    <figcaption>Aiko Tanaka, product lead</figcaption>
+  </figure>
 </peak-example>
 
 <h2>Horizontal rule</h2>
@@ -204,7 +224,12 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
 <h3 id="comparison">Comparison tables</h3>
 <p>
   With <code>.sticky-column</code>, the names of the rows stay beside their values while a wide
-  comparison scrolls on a phone. Narrow this page, or scroll the table sideways.
+  comparison scrolls on a phone. Narrow this page, or scroll the table sideways. Add
+  <code>.sticky-header</code> and the plan names stay at the top too, while the table scrolls inside
+  its own box (<code>--peak-table-max-height</code>). Group the rows by category with a
+  <code>&lt;th scope="rowgroup" colspan="…"&gt;</code> row in each <code>&lt;tbody&gt;</code>: a
+  label that spans the row scrolls with the table. Mark included and not included with the
+  <a href="icons.html#check-and-minus">check and minus icons</a>.
 </p>
 <peak-example>
   <div class="peak-table sticky-column striped">
@@ -284,7 +309,7 @@ Team,"1,290.00",100</pre></div>
 </peak-code>
 
 <h2>Details</h2>
-<p>Every <code>&lt;details&gt;</code> is an accordion item; see <a href="accordion.html">Accordions and tabs</a>.</p>
+<p>Every <code>&lt;details&gt;</code> is an accordion item; see <a href="accordion.html">Accordions and tabs</a>. A long summary wraps with the text's line height, its chevron at the end of the first line.</p>
 <peak-example>
   <details>
     <summary>What does Peak add to details?</summary>

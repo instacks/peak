@@ -41,8 +41,9 @@
 }
 
 /*
- * Two shapes ship with Peak, for the controls its own components need: .menu (three bars, for a
- * menu or drawer button) and .close (an x). A character such as the trigram or the multiplication
+ * Four shapes ship with Peak: .menu (three bars, for a menu or drawer button) and .close (an x),
+ * for the controls its own components need, and .check and .minus, the marks of a comparison
+ * table or a feature list (included, not included; give them role="img" and an aria-label). A character such as the trigram or the multiplication
  * x takes its shape, size and position from whatever font has it: on iOS a fallback font drew it
  * small and below the middle of its button. A shape from --peak-icon (an inline style) wins.
  */
@@ -52,6 +53,14 @@
 
 .peak-icon.close {
   --peak-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+
+.peak-icon.check {
+  --peak-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.peak-icon.minus {
+  --peak-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
 }
 
 /*

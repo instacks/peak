@@ -39,6 +39,19 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
   clicks, and its badges keep their colors so the reason stands out. Give it a disabled button, or
   none. On an <code>&lt;article&gt;</code>, add <code>.peak-card</code> with the variant.
 </p>
+<p id="raised">
+  <code>.raised</code> makes a card in a Peak grid stand taller than the cards beside it: the
+  recommended plan of three. The others give up <code>--peak-card-raise</code> (1rem) above and
+  below and stay as tall as each other; stacked on a phone, that is a little more space between
+  them. Usually together with <code>.featured</code>.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 3; --peak-cols-sm: 1">
+    <article class="peak-card"><h4>Starter</h4><p>€0</p><footer><a href="#raised" role="button" class="secondary outline">Start</a></footer></article>
+    <article class="peak-card featured raised"><h4>Team <span class="peak-badge accent">Popular</span></h4><p>€49 a month</p><footer><a href="#raised" role="button">Try it</a></footer></article>
+    <article class="peak-card"><h4>Growth</h4><p>€129 a month</p><footer><a href="#raised" role="button" class="secondary outline">Try it</a></footer></article>
+  </div>
+</peak-example>
 <peak-example>
   <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
     <div class="peak-card"><h4>Default</h4><p>Surface and shadow.</p></div>

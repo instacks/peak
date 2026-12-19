@@ -87,6 +87,24 @@ through inputs only: a calm blue, a green accent, a humanist font, a medium radi
 focus ring (`--peak-outline-width`). It added `.peak-date`, `.peak-list` with `.files`, form
 sections (a legend with a heading size) and `data-peak-filter-group` (§7.3), and found B71–B74.
 
+SaaS (19 Dec 2026): the marketing site of an invented product analytics tool on four pages, the
+parts the landing page doesn't cover: `saas-pricing.html` (a monthly and yearly switch without a
+script that changes every price on the page, three plans with the recommended one raised,
+check-mark feature lists, an enterprise card, a full comparison grouped by category whose plan
+header stays at the top and whose first column stays at the start, check and minus marks, a
+money-back callout, FAQ), `saas-features.html` (features as image and text rows that alternate on
+wide screens and always start with the image when stacked, an integrations grid of logo cards
+filtered by category chips, security and compliance badges on a band, a call to action),
+`saas-changelog.html` (releases with version, date, category badges, a screenshot with a caption
+and the changes as a list, a subscribe form and the list of releases beside them that marks the
+one being read, pagination) and `saas-customers.html` (a wall of customer logos in gray that take
+their colors on hover, a featured story with a quote and its results as big numbers on a band,
+the other stories as cards with logos, industry badges and a result each, quotes with
+figcaptions). A crisp product look through inputs only: the default hue, a teal accent, low
+neutral chroma, a medium radius, light shadows, tight heading tracking, antialiased text. It added
+`.peak-segmented` with `.peak-choice`, `.peak-card.raised`, the `.check` and `.minus` icons,
+`.peak-list.checks` and `.peak-logos` (§7.3), and found B75–B78.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -111,6 +129,7 @@ not single components:
 | 7 | Design studio | `studio.html`, `studio-work.html`, `studio-case.html`, `studio-contact.html` |
 | 8 | Conference | `event.html`, `event-schedule.html`, `event-speaker.html`, `event-tickets.html` |
 | 9 | Club | `club.html`, `club-events.html`, `club-team.html`, `club-join.html` |
+| 10 | SaaS | `saas-pricing.html`, `saas-features.html`, `saas-changelog.html`, `saas-customers.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages

@@ -391,30 +391,52 @@
  * an image-and-text pair whose image comes second on wide screens. The flex layouts wrap their
  * lines bottom-up, which reverses them only once they wrap; beside each other nothing changes
  * (align-items uses start/end, which wrap-reverse doesn't flip). The grid has no reversed flow, so
- * its items are ordered from the end, the last twelve of them, in one column at the default
- * minimum (below 31rem).
+ * its items are ordered from the end, the last twelve of them, once it is one column: below 31rem
+ * at the default minimum, and where --peak-cols-md: 1 or --peak-cols-sm: 1 stacks it at that
+ * breakpoint (B77: before, a pair stacked on a tablet kept its wide-screen order). Those two are
+ * read with style queries (the grid's own value, as written: 1); without them only the width counts.
  */
 :is(.peak-cluster, .peak-media, .peak-with-sidebar).reverse-stacked {
   flex-wrap: wrap-reverse;
 }
 
+.peak-grid.reverse-stacked > * {
+  order: calc(var(--_peak-reversed, 0) * 13);
+}
+
+.peak-grid.reverse-stacked > :nth-last-child(1) { order: calc(var(--_peak-reversed, 0) * 1); }
+.peak-grid.reverse-stacked > :nth-last-child(2) { order: calc(var(--_peak-reversed, 0) * 2); }
+.peak-grid.reverse-stacked > :nth-last-child(3) { order: calc(var(--_peak-reversed, 0) * 3); }
+.peak-grid.reverse-stacked > :nth-last-child(4) { order: calc(var(--_peak-reversed, 0) * 4); }
+.peak-grid.reverse-stacked > :nth-last-child(5) { order: calc(var(--_peak-reversed, 0) * 5); }
+.peak-grid.reverse-stacked > :nth-last-child(6) { order: calc(var(--_peak-reversed, 0) * 6); }
+.peak-grid.reverse-stacked > :nth-last-child(7) { order: calc(var(--_peak-reversed, 0) * 7); }
+.peak-grid.reverse-stacked > :nth-last-child(8) { order: calc(var(--_peak-reversed, 0) * 8); }
+.peak-grid.reverse-stacked > :nth-last-child(9) { order: calc(var(--_peak-reversed, 0) * 9); }
+.peak-grid.reverse-stacked > :nth-last-child(10) { order: calc(var(--_peak-reversed, 0) * 10); }
+.peak-grid.reverse-stacked > :nth-last-child(11) { order: calc(var(--_peak-reversed, 0) * 11); }
+.peak-grid.reverse-stacked > :nth-last-child(12) { order: calc(var(--_peak-reversed, 0) * 12); }
+
 @container peak-grid (width < 31rem) {
   .peak-grid.reverse-stacked > * {
-    order: 13;
+    --_peak-reversed: 1;
   }
+}
 
-  .peak-grid.reverse-stacked > :nth-last-child(1) { order: 1; }
-  .peak-grid.reverse-stacked > :nth-last-child(2) { order: 2; }
-  .peak-grid.reverse-stacked > :nth-last-child(3) { order: 3; }
-  .peak-grid.reverse-stacked > :nth-last-child(4) { order: 4; }
-  .peak-grid.reverse-stacked > :nth-last-child(5) { order: 5; }
-  .peak-grid.reverse-stacked > :nth-last-child(6) { order: 6; }
-  .peak-grid.reverse-stacked > :nth-last-child(7) { order: 7; }
-  .peak-grid.reverse-stacked > :nth-last-child(8) { order: 8; }
-  .peak-grid.reverse-stacked > :nth-last-child(9) { order: 9; }
-  .peak-grid.reverse-stacked > :nth-last-child(10) { order: 10; }
-  .peak-grid.reverse-stacked > :nth-last-child(11) { order: 11; }
-  .peak-grid.reverse-stacked > :nth-last-child(12) { order: 12; }
+@media (width < 1024px) {
+  @container style(--peak-cols-md: 1) {
+    .peak-grid.reverse-stacked > * {
+      --_peak-reversed: 1;
+    }
+  }
+}
+
+@media (width < 576px) {
+  @container style(--peak-cols-sm: 1) {
+    .peak-grid.reverse-stacked > * {
+      --_peak-reversed: 1;
+    }
+  }
 }
 
 /*

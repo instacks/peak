@@ -322,6 +322,18 @@ test("examples are styled by Peak alone", () => {
   }
 });
 
+// An example's theme sets Peak's inputs only: a name that isn't one (a typo, a Pico variable,
+// --peak-font-family-sans-serif for --peak-font-family) is ignored without a sign
+test("examples' themes set only inputs from tokens.json", () => {
+  const tokens = JSON.parse(readFileSync(path.join(root, "tokens.json"), "utf8"));
+  const inputs = new Set(tokens.groups.flatMap((g) => Object.keys(g.tokens ?? {})).map((n) => `--peak-${n}`));
+  assert.ok(inputs.has("--peak-hue") && inputs.has("--peak-font-family"));
+  for (const file of examples) {
+    const theme = html[file].match(/<style data-peak-theme>([\s\S]*?)<\/style>/)?.[1] ?? "";
+    for (const [, name] of theme.matchAll(/(--[\w-]+)\s*:/g)) assert.ok(inputs.has(name), `${file}: ${name} is no Peak input`);
+  }
+});
+
 test("slider page: the CSS-only examples stay CSS only, the script starts the others", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
   await page.goto(url("slider.html"));

@@ -298,6 +298,20 @@
           ],
           "docs": "grids.html#masonry"
         },
+        "peak-logos": {
+          "summary": "A logo wall: logos in even cells, each the same height and centered, as many to a row as fit (two on a phone).",
+          "on": "ul, ol",
+          "modifiers": {
+            "muted": "gray and lighter; a linked logo takes its colors back on hover and focus",
+            "boxed": "each logo in a bordered tile"
+          },
+          "knobs": [
+            "--peak-logo-height",
+            "--peak-logos-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#logos"
+        },
         "peak-cluster": {
           "summary": "A wrapping row with even gaps: buttons, badges, chips, logos (also on a list, without markers).",
           "modifiers": {
@@ -501,6 +515,15 @@
           "summary": "A text or icon prefix and suffix inside a field: a currency, a unit, an @.",
           "on": "div",
           "docs": "forms.html#adornments"
+        },
+        "peak-segmented": {
+          "summary": "Radio buttons as one row of joined buttons, the chosen one raised on a sunken track: a billing period, a view, a unit.",
+          "on": "fieldset, div[role=radiogroup]",
+          "docs": "forms.html#segmented"
+        },
+        "peak-choice": {
+          "summary": "Around a segmented control and the content it switches: an element with `data-peak-choice=\"n\"` shows only while the n-th radio is checked, without a script.",
+          "docs": "forms.html#segmented"
         }
       }
     },
@@ -515,9 +538,13 @@
             "flat": "the sunken surface, no shadow",
             "featured": "ringed in the primary color",
             "horizontal": "the image beside the content",
-            "unavailable": "can't be chosen now (sold out, booked out): flat and muted, a card link takes no clicks"
+            "unavailable": "can't be chosen now (sold out, booked out): flat and muted, a card link takes no clicks",
+            "raised": "taller than the cards beside it in a Peak grid (the recommended plan); the others give up `--peak-card-raise` above and below"
           },
-          "docs": "cards.html#basic-card"
+          "docs": "cards.html#basic-card",
+          "knobs": [
+            "--peak-card-raise"
+          ]
         },
         "peak-card-link": {
           "summary": "Stretches one link over the whole card: one click target that lifts on hover.",
@@ -711,7 +738,8 @@
           "summary": "A list of items separated by lines, without bullets or indent: events, results, files.",
           "on": "ul, ol",
           "modifiers": {
-            "files": "downloads: a document icon before each item, the `<small>` (type and size) on the line below"
+            "files": "downloads: a document icon before each item, the `<small>` (type and size) on the line below",
+            "checks": "features: a check mark before each item; `li.muted` (not included) muted, with a dash"
           },
           "knobs": [
             "--peak-list-icon"
@@ -734,7 +762,9 @@
             "lg": "large",
             "xl": "extra large",
             "menu": "the built-in menu shape (three bars)",
-            "close": "the built-in close shape (an x)"
+            "close": "the built-in close shape (an x)",
+            "check": "the built-in check mark (included)",
+            "minus": "the built-in dash (not included)"
           },
           "knobs": [
             "--peak-icon",
@@ -1013,6 +1043,10 @@
       "summary": "\"remember\" on an element with an id: once closed by `--peak-dismiss`, it stays closed in that browser.",
       "docs": "callouts.html#banner",
       "script": "peak-commands.js"
+    },
+    "data-peak-choice": {
+      "summary": "Inside `.peak-choice`: shown only while the segmented control's radio with this number (1–4) is checked.",
+      "docs": "forms.html#segmented"
     },
     "data-peak-collapse": {
       "summary": "\"remember\" on a `.site-sidebar`: it stays collapsed or open on the next pages.",

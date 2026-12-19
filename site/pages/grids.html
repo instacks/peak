@@ -255,14 +255,40 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <code>.peak-with-sidebar</code> or <code>.peak-media</code> puts the last item first once the
   layout stacks: alternating image-and-text rows whose image should always come first on a phone,
   or a sidebar that goes below the content. Side by side nothing changes. The flex layouts reverse
-  their wrapped lines; the grid reverses its last twelve items while it has one column (below
-  31rem, with the default minimum).
+  their wrapped lines; the grid reverses its last twelve items while it has one column: below
+  31rem with the default minimum, and where <code>--peak-cols-md: 1</code> or
+  <code>--peak-cols-sm: 1</code> stacks it (read with style queries, so write the value as
+  <code>1</code>; browsers without them go by the width alone).
 </p>
 <peak-example>
-  <div class="peak-grid reverse-stacked" style="--peak-cols: 2">
+  <div class="peak-grid reverse-stacked" style="--peak-cols: 2; --peak-cols-md: 1">
     <div class="docs-box">Text first on wide screens</div>
     <div class="docs-box">Image first on phones</div>
   </div>
+</peak-example>
+
+<h2 id="logos">Logo wall</h2>
+<p>
+  <code>.peak-logos</code> on a list lays out logos (customers, partners, sponsors) in even cells,
+  each scaled to the same height and centered, as many to a row as fit and at least two on a phone.
+  <code>--peak-logo-height</code> sets the height (2.5rem), <code>--peak-logos-min</code> the
+  narrowest cell (8rem). <code>.muted</code> turns them gray and lighter, so a row of brand colors
+  reads as one block; a logo that is a link takes its colors back on hover and focus.
+  <code>.boxed</code> puts each in a bordered tile. Give every logo its company's name as its
+  <code>alt</code>.
+</p>
+<peak-example>
+  <ul class="peak-logos muted" role="list">
+    <li><a href="#logos"><img src="assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-brightline.svg" alt="Brightline" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-tidewater.svg" alt="Tidewater" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-copperleaf.svg" alt="Copperleaf" width="160" height="48"></a></li>
+  </ul>
+  <ul class="peak-logos boxed" role="list" style="--peak-logo-height: 2rem">
+    <li><img src="assets/logo-halcyon.svg" alt="Halcyon" width="160" height="48"></li>
+    <li><img src="assets/logo-mosaic.svg" alt="Mosaic" width="160" height="48"></li>
+    <li><img src="assets/logo-fennick.svg" alt="Fennick" width="160" height="48"></li>
+  </ul>
 </peak-example>
 
 <h2 id="masonry">Masonry</h2>
