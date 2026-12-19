@@ -51,7 +51,25 @@ pair, a gallery with a lightbox, the client's quote, the next project) and `stud
 distinctive through inputs only: exact page colors for both schemes, a heavy grotesque with tight
 tracking, display type up to 7rem, a small radius, no shadows, a strong red that turns coral in
 dark mode. It added `.peak-breakout` and `.peak-stats.facts` (§7.3), and found B63–B65. Not
-built: scroll-in animations, filtering by the chips, a before/after slider.
+built then: scroll-in animations and filtering by the chips, both added since (`.peak-reveal`,
+`peak-filter.js`, with B66; the work page's chips filter now and the home page reveals its
+cards), and a before/after slider (still not built).
+
+Conference (19 Dec 2026): an invented two-day conference on four pages, `event.html` (a hero on
+a primary band with the dates, the place, "Get tickets" and a countdown as static numbers,
+speakers as a grid of avatar cards, a teaser of both days with leaders, the venue with a map that
+loads on request, sponsors by tier, the FAQ as vertical tabs of accordions, an early-bird
+banner), `event-schedule.html` (a section navigation that stays in the sticky header, with the
+section being read marked; a tab per day; time slots with three rooms side by side as a table
+that becomes one block per slot on phones, sessions with track badges and speaker avatars, breaks
+as muted rows; workshops with a booked-out one; the evenings as a timeline; the rooms),
+`event-speaker.html` (a photo beside the bio, links, the talk and the workshop with day, time
+and room, more speakers) and `event-tickets.html` (ticket types as pricing cards, the early-bird
+price struck through and a sold-out ticket that can't be chosen, a comparison table whose first
+column stays while it scrolls sideways, the order form with a summary beside it). Vivid: a
+saturated violet, a lime accent, a heavy heading font and a large radius. It added the table
+options `.stacked`, `.sticky-column` and `.align-start` with `tr.muted`, `.peak-tabs.vertical` and
+`.peak-card.unavailable` (§7.3), and found B67–B70. Not built: a live countdown (needs a script).
 
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
@@ -75,6 +93,7 @@ not single components:
 | 5 | Restaurant | `restaurant.html` (home), `restaurant-menu.html` (menu), `restaurant-booking.html` (booking) |
 | 6 | Documentation | `docs-home.html`, `docs-article.html`, `docs-changelog.html`, `docs-api.html` |
 | 7 | Design studio | `studio.html`, `studio-work.html`, `studio-case.html`, `studio-contact.html` |
+| 8 | Conference | `event.html`, `event-schedule.html`, `event-speaker.html`, `event-tickets.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages

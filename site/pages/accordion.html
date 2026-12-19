@@ -88,6 +88,34 @@ description: Both from the details element, with no JavaScript. Accordions anima
   ARIA tabs; for a strict tablist pattern, use a script.
 </p>
 
+<h3 id="vertical-tabs">Vertical tabs</h3>
+<p>
+  <code>.peak-tabs.vertical</code> puts the tabs in a column at the start and the open panel
+  beside them, from 768px; narrower, they are the usual row above the panel. Good for longer
+  labels and for more tabs than fit in a row: FAQ topics, settings, a speaker's sessions. The
+  column is as wide as the longest label, at most <code>--peak-tabs-width</code> (14rem); a longer
+  label wraps. A panel can hold anything, an accordion too.
+</p>
+<peak-example>
+  <div class="peak-tabs vertical">
+    <details name="faq-topic" open>
+      <summary>Tickets</summary>
+      <div class="peak-accordion flush">
+        <details name="faq-tickets" open><summary>Can I transfer my ticket?</summary><p>Yes, until a week before the event.</p></details>
+        <details name="faq-tickets"><summary>Do you have student tickets?</summary><p>Yes, with a valid student card.</p></details>
+      </div>
+    </details>
+    <details name="faq-topic">
+      <summary>Venue and travel</summary>
+      <p>Every room is step-free, with hearing loops and reserved seats.</p>
+    </details>
+    <details name="faq-topic">
+      <summary>Code of conduct</summary>
+      <p>It applies to every attendee, speaker, sponsor and volunteer.</p>
+    </details>
+  </div>
+</peak-example>
+
 <h3 id="tab-navigation">Tabs as links</h3>
 <p>
   When each tab is a page of its own (an account's Profile, Security and Billing pages), use
@@ -105,3 +133,17 @@ description: Both from the details element, with no JavaScript. Accordions anima
     </ul>
   </nav>
 </peak-example>
+<p>
+  The same row can link to the sections of a long page (Talks, Workshops, Rooms) and stay in view:
+  put it in the sticky site header, after the <code>.site-nav</code>, and add
+  <code>data-peak-scrollspy</code> to mark the section being read (<a href="navigation.html#scrollspy">Scrollspy</a>).
+  A sticky header that holds a tab nav is taller, so a section jumped to keeps more room below it
+  (8.5rem instead of 5rem); <code>--peak-scroll-offset</code> sets that room for a header of another
+  height.
+</p>
+<pre><code>&lt;header class="site-header nav-sticky"&gt;
+  &lt;nav class="site-nav container"&gt;…&lt;/nav&gt;
+  &lt;nav class="peak-tab-nav container" data-peak-scrollspy aria-label="On this page"&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#talks&quot;&gt;Talks&lt;/a&gt;&lt;/li&gt; …&lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>

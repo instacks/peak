@@ -34,8 +34,10 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
 <p>
   <code>.outline</code> draws a border instead of the shadow; <code>.flat</code> is a sunken surface
   without either; <code>.featured</code> rings the card in the primary color, for the one to pick in
-  a row (the popular plan in a pricing table). On an <code>&lt;article&gt;</code>, add
-  <code>.peak-card</code> with the variant.
+  a row (the popular plan in a pricing table); <code>.unavailable</code> is one that can't be
+  chosen now (a sold-out ticket, a booked-out workshop): flat and muted, a card link in it takes no
+  clicks, and its badges keep their colors so the reason stands out. Give it a disabled button, or
+  none. On an <code>&lt;article&gt;</code>, add <code>.peak-card</code> with the variant.
 </p>
 <peak-example>
   <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
@@ -43,6 +45,7 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
     <div class="peak-card outline"><h4>Outline</h4><p>A border.</p></div>
     <div class="peak-card flat"><h4>Flat</h4><p>Sunken, no shadow.</p></div>
     <article class="peak-card featured"><h4>Featured <span class="peak-badge accent">Popular</span></h4><p>A primary ring.</p></article>
+    <article class="peak-card unavailable"><h4>Unavailable <span class="peak-badge danger solid">Sold out</span></h4><p>Flat and muted.</p></article>
   </div>
 </peak-example>
 
@@ -108,6 +111,8 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
 <p>
   In <code>.peak-grid-auto</code>, <code>.peak-grid</code>, <code>.peak-switcher</code> and
   Blades' <code>.grid</code>, cards fill their row's height and push their footers to the bottom. See <a href="grids.html#auto-grid">Auto grid</a>.
+  A card there is a flex column; with <code>.peak-text-center</code> or <code>.peak-text-end</code>,
+  its avatar, icon, badges, rating and buttons still move with the text.
 </p>
 
 <h2>Tokens</h2>

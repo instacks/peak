@@ -142,7 +142,19 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     <code>--peak-table-max-height</code> tall (70vh) and the table scrolls inside it: a box that
     scrolls sideways can't let its header stick to the page.
   </li>
+  <li><code>.align-start</code>: cells start at the top, for rows whose cells hold several lines (a schedule, a comparison with notes).</li>
+  <li>
+    <code>.sticky-column</code>: the first column, the row headers, stays in view while the table
+    scrolls sideways (a comparison of plans, a timetable). Its cells get a solid background, the
+    page's, and a line at their end; inside a card, set <code>--peak-table-sticky-background</code>
+    to the card's color.
+  </li>
+  <li><code>.stacked</code>: below 40rem of width, each row becomes a block; see below.</li>
 </ul>
+<p>
+  A row takes <code>.muted</code>: a break in a schedule, a note or a subtotal, in muted text on the
+  sunken surface.
+</p>
 <peak-example>
   <div class="peak-table compact striped numeric sticky-header" style="--peak-table-max-height: 14rem">
     <table>
@@ -160,6 +172,57 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     </table>
   </div>
 </peak-example>
+
+<h3 id="comparison">Comparison tables</h3>
+<p>
+  With <code>.sticky-column</code>, the names of the rows stay beside their values while a wide
+  comparison scrolls on a phone. Narrow this page, or scroll the table sideways.
+</p>
+<peak-example>
+  <div class="peak-table sticky-column striped">
+    <table style="min-inline-size: 40rem">
+      <thead><tr><th scope="col">Included</th><th scope="col">Day ticket</th><th scope="col">Conference pass</th><th scope="col">Full pass</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Talks on both days</th><td>One day</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">A workshop seat</th><td>–</td><td>–</td><td>Yes</td></tr>
+        <tr><th scope="row">Recordings</th><td>–</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Reserved seat</th><td>–</td><td>–</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</peak-example>
+
+<h3 id="stacked">Tables that stack</h3>
+<p>
+  A table whose cells hold more than a word (a schedule with rooms side by side, an order list)
+  can't scroll its way to being readable on a phone. With <code>.stacked</code>, below 40rem of the
+  wrapper's width each row becomes a block: the row header on top, then one cell per line,
+  labelled by its <code>data-label</code>. Narrow the page to see it. The width is the wrapper's,
+  not the screen's, so a table in a narrow column stacks too. The header row is hidden then, but
+  stays in the page for screen readers; a cell without <code>data-label</code> has no label, as a
+  break that spans the row. A <code>.muted</code> row keeps its cells side by side.
+</p>
+<peak-example>
+  <div class="peak-table stacked align-start">
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Main stage</th><th scope="col">Hall B</th></tr></thead>
+      <tbody>
+        <tr class="muted"><th scope="row">08:30</th><td colspan="2">Doors and coffee</td></tr>
+        <tr>
+          <th scope="row">09:30</th>
+          <td data-label="Main stage"><strong>Tokens that survive a rebrand</strong><br><span class="peak-badge accent">Design</span></td>
+          <td data-label="Hall B"><strong>Container queries in production</strong><br><span class="peak-badge info">Engineering</span></td>
+        </tr>
+        <tr class="muted"><th scope="row">10:30</th><td colspan="2">Coffee break</td></tr>
+      </tbody>
+    </table>
+  </div>
+</peak-example>
+<p>
+  Display changes take a table's semantics away in some browsers (Safari reads a stacked table
+  as text). The labels and the row headers keep every value understandable, but where the
+  table matters for navigation, test it with a screen reader.
+</p>
 
 <h3 id="csv">Tables from CSV</h3>
 <p>

@@ -1,0 +1,342 @@
+---
+title: Conference: tickets
+description: The tickets of the invented conference: ticket types as pricing cards with the early-bird price struck through and a sold-out ticket that can't be chosen, a comparison table whose first column stays in view while it scrolls sideways, and the order form with an order summary beside it.
+order: 21
+uses: cards.html badges.html elements.html forms.html data.html grids.html callouts.html dialogs.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tickets · Conference example</title>
+<meta name="description" content="Ticket types, what each includes, and the order form of an invented conference.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 285;
+    --peak-chroma: 0.25;
+    --peak-accent-hue: 125;
+    --peak-accent-chroma: 0.22;
+    --peak-neutral-hue: 285;
+    --peak-neutral-chroma: 0.02;
+    --peak-font-family-heading: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-display-weight: 900;
+    --peak-heading-tracking: -0.02em;
+    --peak-display-size-max: 5.5rem;
+    --peak-radius: 1rem;
+    --peak-section-spacing: 5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="event.html">Kiteline <span class="peak-badge accent solid">2027</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu" aria-label="Menu"><span class="peak-icon menu" aria-hidden="true"></span></button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="event.html" class="secondary">Conference</a></li>
+          <li><a href="event-schedule.html" class="secondary">Programme</a></li>
+          <li><a href="event.html#speakers" class="secondary">Speakers</a></li>
+          <li><a href="event.html#venue" class="secondary">Venue</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="event-tickets.html" role="button" aria-current="page">Get tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="event.html">Kiteline 2027</a></li>
+      <li>Tickets</li>
+    </ul>
+  </nav>
+  <section class="peak-hero" aria-labelledby="page-title">
+    <hgroup>
+      <p>17–18 June 2027 · The Tram Depot</p>
+      <h1 id="page-title">Tickets</h1>
+    </hgroup>
+    <p class="peak-lead">Every ticket includes lunch, coffee, live captions and a seat in both rooms. Early-bird prices hold until 31 March or until they're gone.</p>
+  </section>
+
+  <section aria-labelledby="types-title">
+    <h2 id="types-title" class="peak-visually-hidden">Ticket types</h2>
+    <div class="peak-grid" style="--peak-cols: 4; --peak-cols-md: 2; --peak-cols-sm: 1; --peak-grid-min: 12rem">
+      <article class="peak-card unavailable">
+        <header><strong>Day ticket</strong> <span class="peak-badge danger solid">Sold out</span></header>
+        <p><span class="peak-h2 peak-tabular">€249</span> <span class="peak-text-muted">one day</span></p>
+        <ul>
+          <li>Talks on the day you pick</li>
+          <li>Lunch, coffee and the party</li>
+        </ul>
+        <footer><button type="button" class="secondary" disabled>Sold out</button></footer>
+      </article>
+      <article class="peak-card featured">
+        <header><strong>Conference pass</strong> <span class="peak-badge accent solid">Early bird</span></header>
+        <p><s class="peak-text-muted peak-tabular" aria-label="Was €469">€469</s> <span class="peak-h2 peak-tabular">€349</span> <span class="peak-text-muted">both days</span></p>
+        <ul>
+          <li>Every talk, both days</li>
+          <li>Lunch, coffee and the party</li>
+          <li>All the recordings</li>
+        </ul>
+        <footer><a href="#order" role="button">Choose the pass</a></footer>
+      </article>
+      <article class="peak-card outline">
+        <header><strong>Full pass</strong> <span class="peak-badge accent">Early bird</span></header>
+        <p><s class="peak-text-muted peak-tabular" aria-label="Was €649">€649</s> <span class="peak-h2 peak-tabular">€529</span> <span class="peak-text-muted">both days</span></p>
+        <ul>
+          <li>Everything in the Conference pass</li>
+          <li>A workshop seat of your choice</li>
+          <li>A reserved seat near the front</li>
+        </ul>
+        <footer><a href="#order" role="button" class="secondary">Choose the full pass</a></footer>
+      </article>
+      <article class="peak-card outline">
+        <header><strong>Student</strong> <span class="peak-badge secondary">40 left</span></header>
+        <p><span class="peak-h2 peak-tabular">€95</span> <span class="peak-text-muted">both days</span></p>
+        <ul>
+          <li>Every talk, both days</li>
+          <li>Lunch and coffee</li>
+          <li>A student card at the door</li>
+        </ul>
+        <footer><a href="#order" role="button" class="secondary">Choose student</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">What each ticket includes</h2>
+    <div class="peak-table sticky-column striped">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Included</th>
+            <th scope="col">Day ticket <span class="peak-badge danger">Sold out</span></th>
+            <th scope="col">Conference pass</th>
+            <th scope="col">Full pass</th>
+            <th scope="col">Student</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Talks on both days</th>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span> <small>one day</small></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">A workshop seat</th>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Lunch and coffee</th>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">The party on the quay</th>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span> <small>add for €25</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Recordings of every talk</th>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Live captions and a hearing loop</th>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Reserved seat near the front</th>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Invoice for your company</th>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Transferable until 10 June</th>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-success" role="img" aria-label="Included">✓</span></td>
+            <td><span class="peak-text-muted" role="img" aria-label="Not included">–</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Price</th>
+            <td class="peak-tabular"><s>€249</s></td>
+            <td class="peak-tabular"><strong>€349</strong></td>
+            <td class="peak-tabular"><strong>€529</strong></td>
+            <td class="peak-tabular"><strong>€95</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="order" aria-labelledby="order-title">
+    <h2 id="order-title">Order</h2>
+    <div class="peak-with-sidebar end sticky" style="--peak-sidebar-width: 20rem; --peak-gap: 3rem">
+      <div>
+        <form id="order-form" aria-labelledby="order-title">
+          <fieldset>
+            <legend>Ticket</legend>
+            <label><input type="radio" name="ticket" value="day" disabled> Day ticket, €249 <span class="peak-badge danger">Sold out</span></label>
+            <label><input type="radio" name="ticket" value="conference" checked> Conference pass, <s aria-label="was €469">€469</s> €349</label>
+            <label><input type="radio" name="ticket" value="full"> Full pass, <s aria-label="was €649">€649</s> €529</label>
+            <label><input type="radio" name="ticket" value="student"> Student, €95</label>
+          </fieldset>
+          <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+            <label>How many
+              <input type="number" name="quantity" min="1" max="10" value="1" inputmode="numeric" aria-describedby="quantity-help">
+              <small id="quantity-help">Five or more: 10% off, applied at checkout.</small>
+            </label>
+            <label>Workshop <span class="peak-text-muted">(Full pass)</span>
+              <select name="workshop">
+                <option value="">None yet</option>
+                <option disabled>Motion with manners (booked out)</option>
+                <option>Accessible forms clinic (6 left)</option>
+                <option>Tokens from scratch</option>
+                <option>Layout with grid and subgrid</option>
+              </select>
+            </label>
+          </div>
+
+          <h3 class="peak-h4">Attendee</h3>
+          <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+            <label>Name on the badge
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>E-mail
+              <input type="email" name="email" autocomplete="email" required aria-describedby="email-help">
+              <small id="email-help">The tickets go here.</small>
+            </label>
+            <label>Lunch
+              <select name="lunch">
+                <option>Anything</option>
+                <option>Vegetarian</option>
+                <option>Vegan</option>
+                <option>Gluten-free</option>
+              </select>
+            </label>
+            <label>T-shirt size <span class="peak-text-muted">(optional)</span>
+              <select name="shirt">
+                <option value="">No shirt, thanks</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+            </label>
+          </div>
+          <label>Anything we should know? <span class="peak-text-muted">(optional)</span>
+            <textarea name="access" rows="3" placeholder="Access needs, a quiet room, a companion ticket…"></textarea>
+          </label>
+
+          <h3 class="peak-h4">Invoice</h3>
+          <label><input type="checkbox" name="invoice" role="switch"> I need an invoice for my company</label>
+          <label>Company and address <span class="peak-text-muted">(for the invoice)</span>
+            <textarea name="company" rows="2" autocomplete="organization"></textarea>
+          </label>
+          <label><input type="checkbox" name="terms" required> I agree to the <a href="#">terms</a> and the <a href="#">code of conduct</a></label>
+          <button type="button" command="show-modal" commandfor="ordered">Pay €349</button>
+        </form>
+      </div>
+      <aside>
+        <article class="peak-card">
+          <header><strong>Your order</strong></header>
+          <dl class="peak-leaders">
+            <div><dt>Conference pass × 1</dt><dd class="peak-tabular">€469.00</dd></div>
+            <div><dt>Early bird</dt><dd class="peak-tabular peak-text-success">−€120.00</dd></div>
+            <div><dt>VAT (included)</dt><dd class="peak-tabular">€55.72</dd></div>
+            <div><dt><strong>Total</strong></dt><dd class="peak-tabular"><strong>€349.00</strong></dd></div>
+          </dl>
+          <footer><small class="peak-text-muted">Free cancellation until 1 May. Tickets arrive by e-mail as a PDF and in your wallet.</small></footer>
+        </article>
+        <div class="peak-callout accent">
+          <strong>Coming as a team?</strong>
+          <p>Five tickets or more get 10% off. For twenty or more, write to <a href="mailto:teams@example.com">teams@example.com</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <dialog id="ordered" closedby="any" aria-labelledby="ordered-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="ordered"></button>
+        <h2 id="ordered-title" class="peak-h4 peak-mb-0">See you in June</h2>
+      </header>
+      <p>This is an example page, so nothing was paid or sent. On a real site your tickets would now be on their way by e-mail.</p>
+      <footer>
+        <button command="close" commandfor="ordered">Close</button>
+      </footer>
+    </article>
+  </dialog>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Kiteline <span class="peak-badge accent solid">2027</span></p>
+      <p><small class="peak-text-muted">Two days on interfaces people enjoy.<br>17–18 June 2027, The Tram Depot, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-event">
+      <p id="footer-event"><strong>Conference</strong></p>
+      <ul>
+        <li><a href="event-schedule.html">Programme</a></li>
+        <li><a href="event.html#speakers">Speakers</a></li>
+        <li><a href="event-tickets.html">Tickets</a></li>
+        <li><a href="event.html#venue">Venue</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="event.html#faq">FAQ</a></li>
+        <li><a href="#">Code of conduct</a></li>
+        <li><a href="#">Become a sponsor</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Kiteline, an invented conference. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

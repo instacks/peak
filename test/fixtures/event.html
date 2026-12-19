@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak on a conference site: stacked and comparison tables, vertical tabs, unavailable cards</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <!-- A sticky header with a second row: the page's sections as a tab nav (B69) -->
+    <header class="site-header nav-sticky" id="header">
+      <nav class="site-nav container" aria-label="Site">
+        <ul><li><a class="site-title" href="#x">Conference</a></li></ul>
+        <ul><li><a href="#x">Tickets</a></li></ul>
+      </nav>
+      <nav class="peak-tab-nav container" aria-label="On this page">
+        <ul>
+          <li><a href="#target">Target</a></li>
+          <li><a href="#x">Other</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container" id="main">
+      <!-- A schedule: stacked on a phone, cells at the top, a muted break row -->
+      <div class="peak-table stacked align-start" id="sched">
+        <table>
+          <thead id="sched-head">
+            <tr><th scope="col" id="head-time">Time</th><th scope="col">Main stage</th><th scope="col">Hall B</th></tr>
+          </thead>
+          <tbody>
+            <tr class="muted" id="break">
+              <th scope="row" id="break-time">08:30</th>
+              <td colspan="2" id="break-cell">Doors and coffee</td>
+            </tr>
+            <tr id="slot">
+              <th scope="row" id="slot-time">10:00</th>
+              <td data-label="Main stage" id="cell-long"><p>A talk</p><p>with</p><p>several lines</p></td>
+              <td data-label="Hall B" id="cell-short">Short</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="body-text">Body text.</p>
+
+      <!-- A comparison: the first column stays while the table scrolls sideways -->
+      <div style="inline-size: 300px">
+        <div class="peak-table sticky-column striped" id="compare">
+          <table style="min-inline-size: 900px">
+            <thead>
+              <tr><th scope="col" id="corner">Included</th><th scope="col">Day</th><th scope="col">Pass</th><th scope="col">Full</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" id="row-1">Talks</th><td>One day</td><td>Both</td><td>Both</td></tr>
+              <tr><th scope="row" id="row-2">Workshop</th><td>–</td><td>–</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vertical tabs -->
+      <div class="peak-tabs vertical" id="vtabs">
+        <details name="vt" open>
+          <summary id="tab-1">Tickets</summary>
+          <p id="panel-1">Panel one, with enough text to be a panel beside the tabs.</p>
+        </details>
+        <details name="vt">
+          <summary id="tab-2">Venue and travel</summary>
+          <p>Panel two.</p>
+        </details>
+        <details name="vt">
+          <summary id="tab-3">Code of conduct</summary>
+          <p>Panel three.</p>
+        </details>
+      </div>
+
+      <!-- Cards in a row: one unavailable, footers with a button and with a link button (B67) -->
+      <div class="peak-grid" style="--peak-cols: 3; --peak-cols-sm: 1" id="cards">
+        <article class="peak-card unavailable" id="sold">
+          <header><strong id="sold-title">Day ticket</strong> <span class="peak-badge danger solid" id="sold-badge">Sold out</span></header>
+          <h3 id="sold-heading"><a href="#x" class="peak-card-link" id="sold-link">€249</a></h3>
+          <footer id="footer-button"><button type="button" disabled id="sold-button">Sold out</button></footer>
+        </article>
+        <article class="peak-card" id="open">
+          <header><strong>Pass</strong></header>
+          <h3 id="open-heading">€349</h3>
+          <footer id="footer-link"><a href="#x" role="button" id="open-button">Choose</a></footer>
+        </article>
+        <article class="peak-card flat" id="flat">
+          <h3>Flat, for the surface color</h3>
+        </article>
+      </div>
+
+      <!-- A centered card in a grid: its avatar centered too (B70) -->
+      <div class="peak-grid" style="--peak-cols: 2">
+        <article class="peak-card peak-text-center" id="speaker">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" id="speaker-avatar">MO</span>
+          <h3>Mira Okonkwo</h3>
+        </article>
+        <article class="peak-card peak-text-end" id="speaker-end">
+          <span class="peak-avatar" id="end-avatar">JF</span>
+          <h3>Jonas Feldmann</h3>
+        </article>
+      </div>
+
+      <!-- Outlined badges in the accent and contrast pairs (B68) -->
+      <p>
+        <span class="peak-badge accent outline" id="accent-outline">Design</span>
+        <span class="peak-badge contrast outline" id="contrast-outline">New</span>
+        <span class="peak-text-accent" id="accent-text">accent</span>
+        <span class="peak-text-contrast" id="contrast-text">contrast</span>
+      </p>
+
+      <div style="block-size: 150vh"></div>
+      <section id="target"><h2>Target</h2></section>
+      <div style="block-size: 150vh"></div>
+    </main>
+  </body>
+</html>

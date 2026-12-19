@@ -273,7 +273,15 @@ figure figcaption {
   }
 }
 
-/* A target jumped to stays clear of the theme's sticky header */
+/*
+ * A target jumped to stays clear of the theme's sticky header. A header with a second row, a tab
+ * navigation of the page's sections under the site nav, is taller and gets more room (B69);
+ * --peak-scroll-offset sets it for a header of another height.
+ */
 :scope:has(.nav-sticky) [id] {
-  scroll-margin-block-start: 5rem;
+  scroll-margin-block-start: var(--peak-scroll-offset, 5rem);
+}
+
+:scope:has(.nav-sticky .peak-tab-nav) [id] {
+  scroll-margin-block-start: var(--peak-scroll-offset, 8.5rem);
 }

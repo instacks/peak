@@ -162,7 +162,10 @@
         "peak-tab-nav": {
           "summary": "A row of links that looks like tabs, one page per tab; scrolls sideways when it doesn't fit.",
           "on": "nav",
-          "docs": "accordion.html#tab-navigation"
+          "docs": "accordion.html#tab-navigation",
+          "knobs": [
+            "--peak-scroll-offset"
+          ]
         }
       }
     },
@@ -414,19 +417,24 @@
       "doc": "Tables, dividers, embeds and figures.",
       "classes": {
         "peak-table": {
-          "summary": "A wrapper that lets a table scroll sideways on small screens.",
+          "summary": "A wrapper that lets a table scroll sideways on small screens. A row inside takes `.muted` (a break, a note, a subtotal: muted text on the sunken surface).",
           "on": "div",
           "modifiers": {
             "compact": "half the padding in the cells",
             "striped": "stripes",
             "numeric": "every column after the first aligned to the end, in tabular figures",
-            "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)"
+            "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)",
+            "align-start": "cells start at the top (rows of several lines)",
+            "sticky-column": "the first column stays in view while the table scrolls sideways, on a solid background (`--peak-table-sticky-background` inside a card)",
+            "stacked": "below 40rem of the wrapper's width each row becomes a block, its cells labelled by `data-label`"
           },
           "attributes": {
-            "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table"
+            "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table",
+            "data-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks"
           },
           "knobs": [
-            "--peak-table-max-height"
+            "--peak-table-max-height",
+            "--peak-table-sticky-background"
           ],
           "docs": "elements.html#tables"
         },
@@ -506,7 +514,8 @@
             "outline": "a border instead of the shadow",
             "flat": "the sunken surface, no shadow",
             "featured": "ringed in the primary color",
-            "horizontal": "the image beside the content"
+            "horizontal": "the image beside the content",
+            "unavailable": "can't be chosen now (sold out, booked out): flat and muted, a card link takes no clicks"
           },
           "docs": "cards.html#basic-card"
         },
@@ -635,7 +644,13 @@
         "peak-tabs": {
           "summary": "Exclusive `<details name>` as tabs: the summaries are the tab row.",
           "on": "div",
-          "docs": "accordion.html#tabs"
+          "docs": "accordion.html#tabs",
+          "modifiers": {
+            "vertical": "the tabs in a column beside the panel from 768px (`--peak-tabs-width`, 14rem)"
+          },
+          "knobs": [
+            "--peak-tabs-width"
+          ]
         },
         "peak-menu-label": {
           "summary": "A small heading for a group of menu items (li `role=\"separator\"` divides the groups).",
