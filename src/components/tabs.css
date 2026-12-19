@@ -144,6 +144,12 @@
   border-block-end: var(--pico-border-width) solid var(--pico-muted-border-color);
 }
 
+/* Last in its parent (a site header's second row), no space below it: the margin would leave a gap
+   between a sticky header and the page (B90) */
+.peak-tab-nav:last-child {
+  margin-block-end: 0;
+}
+
 .peak-tab-nav ul {
   display: flex;
   margin: 0;

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak: what the review of the example sites found</title>
+<!-- helpers.mjs serve() fills in peak.css or peak.scoped.css (?build=scoped) -->
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+</head>
+<body>
+<!-- B90: a tab nav as the header's second row -->
+<header class="site-header nav-sticky" id="header">
+  <nav class="site-nav container" aria-label="Site"><ul><li><a class="site-title" href="#">Site</a></li></ul><ul><li><a href="#">One</a></li></ul></nav>
+  <nav class="peak-tab-nav container" id="tabs" aria-label="On this page"><ul><li><a href="#a">A</a></li><li><a href="#b">B</a></li></ul></nav>
+</header>
+<main class="container site-main" id="main">
+  <nav class="peak-tab-nav" id="tabs-inline" aria-label="Account"><ul><li><a href="#a" aria-current="page">A</a></li></ul></nav>
+  <p id="after">Content after a tab nav keeps its space.</p>
+</main>
+</body>
+</html>

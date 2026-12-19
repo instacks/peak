@@ -35,13 +35,19 @@ uses: layout.html grids.html elements.html callouts.html cards.html badges.html 
 </head>
 <body id="top">
 <a class="peak-skip-link" href="#content">Skip to content</a>
+<div class="container">
+  <div class="peak-banner accent" id="kiteline-early-bird" data-peak-dismiss="remember" role="region" aria-label="Announcement">
+    <p><strong>Early bird</strong> tickets are €120 off until 31 March. <a href="event-tickets.html">See the tickets</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="kiteline-early-bird" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
+  </div>
+</div>
 <header class="site-header nav-sticky" data-nav-style="bordered">
   <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
     <ul>
       <li><a class="site-title contrast" href="event.html">Kiteline <span class="peak-badge accent solid">2027</span></a></li>
     </ul>
     <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu" aria-label="Menu"><span class="peak-icon menu" aria-hidden="true"></span></button>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
       <div class="site-menu-popover" id="site-menu" popover>
         <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
@@ -59,12 +65,6 @@ uses: layout.html grids.html elements.html callouts.html cards.html badges.html 
     </ul>
   </nav>
 </header>
-<div class="container">
-  <div class="peak-banner accent" id="kiteline-early-bird" data-peak-dismiss="remember" role="region" aria-label="Announcement">
-    <p><strong>Early bird</strong> tickets are €120 off until 31 March. <a href="event-tickets.html">See the tickets</a></p>
-    <button class="peak-banner-close" command="--peak-dismiss" commandfor="kiteline-early-bird" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
-  </div>
-</div>
 
 <main id="content" tabindex="-1">
   <section class="peak-band primary peak-seam-curve" aria-labelledby="hero-title">

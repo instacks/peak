@@ -1,5 +1,5 @@
 ---
-title: Restaurant booking
+title: Restaurant: booking
 description: The booking page of the same restaurant: a reservation form with two fields per row, times as chips, a note, a confirmation dialog instead of sending it anywhere, the opening hours beside it and a callout about large groups.
 order: 9
 uses: forms.html badges.html grids.html data.html callouts.html dialogs.html navigation.html
@@ -162,15 +162,30 @@ uses: forms.html badges.html grids.html data.html callouts.html dialogs.html nav
   </dialog>
 </main>
 <footer class="site-footer container">
-  <nav class="site-footer-nav" aria-label="Footer">
-    <ul>
-      <li><a href="restaurant.html">Home</a></li>
-      <li><a href="restaurant-menu.html">Menu</a></li>
-      <li><a href="restaurant-booking.html">Book a table</a></li>
-      <li><a href="../examples.html">All examples</a></li>
-    </ul>
-  </nav>
-  <p class="site-footer-text">© 2026 Brasserie Aster, an invented restaurant · Linden Square 4, 12345 Riverton.</p>
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p><strong>Brasserie Aster</strong></p>
+      <p><small class="peak-text-muted">Linden Square 4, 12345 Riverton<br>Tuesday to Sunday</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-visit">
+      <p id="footer-visit"><strong>Visit</strong></p>
+      <ul>
+        <li><a href="restaurant-menu.html">Menu</a></li>
+        <li><a href="restaurant-booking.html">Book a table</a></li>
+        <li><a href="restaurant.html#visit">Directions</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="#">Gift vouchers</a></li>
+        <li><a href="#">Private dining</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Brasserie Aster, an invented restaurant. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
 </footer>
 </body>
 </html>

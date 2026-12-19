@@ -135,6 +135,15 @@ headings, a light paper background, generous spacing, set only through inputs. I
 `.peak-meters`, `dl.timeline.compact`, `--peak-content-min`, the page-break classes,
 `.peak-print-urls` and the `--peak-print` command (§7.3), and found B83–B89.
 
+Review of the eight sites (19 Dec 2026, Peak 1.9.5): the same chrome everywhere, checked page by
+page. Gallery titles read "Kind: page" ("Club: events"; a site's first page just "Club") and
+`<title>`s "Page · Name · Kind example" (a first page "Name · Kind example"); the menu button shows
+"Menu" next to its icon on every page; every footer ends with the invented-name notice, "More Peak
+examples" and "Back to top" (the documentation pages had none); the restaurant's menu and booking pages
+got the home page's footer; pages that start with a breadcrumb or text use `main.site-main` (only
+pages that open with a full-width band or slider leave its padding out); a speaker page marks
+"Speakers" as its section (`aria-current="true"`); the conference's announcement banner sits above the header, as on the club and landing pages and in the docs. It found B90.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
