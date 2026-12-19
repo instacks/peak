@@ -94,10 +94,40 @@
 
   /*
    * Vertical: .peak-tabs.vertical puts the tabs in a column at the start and the open panel
-   * beside them, from 768px; narrower, they are the usual row above the panel. The column is as
-   * wide as the longest label, at most --peak-tabs-width (14rem); a longer label wraps. The panel
-   * spans every tab's row, so a short panel never squeezes the tabs and a long one runs below them.
+   * beside them, from 768px. The column is as wide as the longest label, at most
+   * --peak-tabs-width (14rem); a longer label wraps. The panel spans every tab's row, so a short
+   * panel never squeezes the tabs and a long one runs below them.
+   *
+   * Narrower, the tabs are a list above the open panel, one per line, marked at the start. A row
+   * like the plain tabs' can't be narrower than its longest words: four labels of two or three
+   * words were wider than a phone in a wide font (B91). The panel goes in the last row (-2 / -1),
+   * so the summaries fill the rows above it in order.
    */
+  .peak-tabs.vertical {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(var(--_peak-tabs), auto) auto;
+  }
+
+  .peak-tabs.vertical > details > summary {
+    grid-row: auto;
+    grid-column: 1;
+    margin: 0;
+    border-block-end: 0;
+    border-inline-start: calc(var(--pico-border-width) * 2) solid transparent;
+    text-align: start;
+  }
+
+  .peak-tabs.vertical > details[open] > summary {
+    margin-block-end: 0;
+    border-inline-start-color: var(--pico-primary);
+  }
+
+  .peak-tabs.vertical > details::details-content {
+    grid-row: -2 / -1;
+    grid-column: 1;
+    margin-block-start: calc(var(--pico-spacing) * 0.5);
+  }
+
   @media (width >= 768px) {
     .peak-tabs.vertical {
       grid-template-columns: fit-content(var(--peak-tabs-width, 14rem)) minmax(0, 1fr);
@@ -109,6 +139,7 @@
       grid-column: 1;
       margin: 0 calc(var(--pico-border-width) * -1) 0 0;
       border-block-end: 0;
+      border-inline-start: 0;
       border-inline-end: calc(var(--pico-border-width) * 2) solid transparent;
       text-align: start;
     }
@@ -121,6 +152,7 @@
     .peak-tabs.vertical > details::details-content {
       grid-row: 1 / -1;
       grid-column: 2;
+      margin-block-start: 0;
       padding-block-start: 0;
       padding-inline-start: calc(var(--pico-spacing) * 1.5);
       border-block-start: 0;

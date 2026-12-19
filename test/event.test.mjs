@@ -68,7 +68,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
-  test(`${file}: vertical tabs are a column beside the panel from 768px, a row below`, async () => {
+  test(`${file}: vertical tabs are a column beside the panel from 768px, a list above it below (B91)`, async () => {
     let page = await openFixture(browser, "event.html", file);
     let [t1, t2, t3, p1] = [await rect(page, "tab-1"), await rect(page, "tab-2"), await rect(page, "tab-3"), await rect(page, "panel-1")];
     assert.ok(Math.abs(t1.left - t2.left) < 0.5 && t2.top >= t1.bottom - 0.5 && t3.top >= t2.bottom - 0.5, "a column");
@@ -77,9 +77,17 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.notEqual(await style(page, "tab-1", "borderRightColor"), await style(page, "tab-2", "borderRightColor"), "the open tab is marked at its inline end");
     await page.close();
     page = await openFixture(browser, "event.html", file, { width: 390 });
-    [t1, t2, p1] = [await rect(page, "tab-1"), await rect(page, "tab-2"), await rect(page, "panel-1")];
-    assert.ok(t2.left > t1.right - 0.5, "a row");
-    assert.ok(p1.top >= Math.max(t1.bottom, t2.bottom) - 0.5, "the panel below");
+    [t1, t2, t3, p1] = [await rect(page, "tab-1"), await rect(page, "tab-2"), await rect(page, "tab-3"), await rect(page, "panel-1")];
+    assert.ok(Math.abs(t1.left - t2.left) < 0.5 && t2.top >= t1.bottom - 0.5 && t3.top >= t2.bottom - 0.5, "a list, one tab per line");
+    assert.ok(p1.top >= t3.bottom - 0.5, "the open panel below the last tab");
+    assert.notEqual(await style(page, "tab-1", "borderLeftColor"), await style(page, "tab-2", "borderLeftColor"), "the open tab is marked at its start");
+    // Long labels can't push the page sideways (a row couldn't be narrower than its words)
+    await page.evaluate(() => document.querySelectorAll("#vtabs summary").forEach((s, i) => (s.textContent = ["Accessibility and access", "Transportation and parking", "Recordings and slides", "Sponsorship packages"][i] ?? s.textContent)));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll with long labels");
+    await page.click("#tab-2");
+    assert.ok(await page.evaluate(() => document.querySelector("#vtabs > details:nth-of-type(2)").open), "a tab still opens its panel");
+    const p2 = await page.evaluate(() => document.querySelector("#vtabs > details:nth-of-type(2) > p").getBoundingClientRect().toJSON());
+    assert.ok(p2.top >= (await rect(page, "tab-3")).bottom - 0.5, "the other panel takes the same place");
     await page.close();
   });
 
