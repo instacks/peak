@@ -18,6 +18,7 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <li><code>--peak-cols</code>: the most columns of <code>.peak-grid</code> and <code>.peak-masonry</code> (3).</li>
   <li><code>--peak-cols-md</code>, <code>--peak-cols-sm</code>: the exact columns of <code>.peak-grid</code> on tablets and phones (<a href="#columns-per-width">below</a>).</li>
   <li><code>--peak-sidebar-width</code>: the sidebar's width in <code>.peak-with-sidebar</code> (an input, 16rem).</li>
+  <li><code>--peak-content-min</code>: the narrowest share of <code>.peak-with-sidebar</code> the content takes before the aside wraps (60%).</li>
   <li><code>--peak-switch-at</code>: where <code>.peak-switcher</code> stacks (40rem).</li>
   <li><code>--peak-media-min</code>: the narrowest the text of <code>.peak-media</code> gets before it wraps below the image (16rem).</li>
   <li><code>--peak-ratio</code>: the box shape of an image with <code>.peak-fit-cover</code> or <code>.peak-fit-contain</code> (<a href="utilities.html#image-fit">Image fit</a>).</li>
@@ -174,8 +175,10 @@ description: Layouts that adapt to the space they get, not to the viewport. None
 <h2>Sidebar layout</h2>
 <p>
   <code>.peak-with-sidebar</code> puts an <code>&lt;aside&gt;</code> (or <code>.peak-sidebar</code>) next
-  to the content, in either order. When the content would get narrower than 60%, the aside wraps
-  above or below it: no breakpoint. <code>.sticky</code> keeps the aside in view while the content
+  to the content, in either order. When the content would get narrower than 60% of the layout
+  (<code>--peak-content-min</code>), the aside wraps above or below it: no breakpoint. A lower
+  value keeps a narrow aside beside the content where room is short: on a printed A4 page, about
+  720px wide, 60% wraps an aside of 14rem, 55% doesn't (a CV's column of skills). <code>.sticky</code> keeps the aside in view while the content
   scrolls (offset by <code>--peak-sticky-offset</code>; under a sticky header, set it to the header's
   height). It applies from a layout width of 45rem, where the default aside stops wrapping: a
   wrapped aside scrolls with the page instead of sliding over the content.

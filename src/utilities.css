@@ -224,6 +224,22 @@
 }
 
 /*
+ * Page breaks: a new printed page before or after an element (a CV's projects on page two), or an
+ * element kept on one page. They also apply between the columns of a multi-column layout.
+ */
+.peak-break-before {
+  break-before: page;
+}
+
+.peak-break-after {
+  break-after: page;
+}
+
+.peak-break-avoid {
+  break-inside: avoid;
+}
+
+/*
  * Truncate: one line, cut with an ellipsis (it needs a width: a block, or a flex item, which this
  * lets shrink). Clamp: at most --peak-lines lines (3), the last one cut with an ellipsis.
  * line-clamp still needs its -webkit- form and display: -webkit-box everywhere.

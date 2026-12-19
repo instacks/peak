@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak on a CV: meters, a compact timeline, a sidebar layout on paper, page breaks</title>
+<!-- helpers.mjs serve() fills in peak.css or peak.scoped.css (?build=scoped) -->
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+<script src="/dist/peak-commands.js"></script>
+</head>
+<body>
+<main class="container" id="main">
+  <!-- B85: a meter in the theme's colors, drawn like a progress bar of the same value -->
+  <div style="inline-size: 20rem">
+    <meter id="meter" min="0" max="5" value="3">3 of 5</meter>
+    <progress id="progress" value="60" max="100"></progress>
+    <meter id="meter-bad" value="0.9" low="0.6" high="0.8" optimum="0">90%</meter>
+  </div>
+
+  <p class="peak-meta" id="meta"><span>Hallby</span><a href="mailto:a@example.com" id="meta-link">a@example.com</a></p>
+
+  <!-- 720px: a printed A4 page's content width -->
+  <div class="peak-with-sidebar" id="layout" style="inline-size: 720px; --peak-sidebar-width: 13rem; --peak-content-min: 55%; --peak-gap: 2.5rem">
+    <aside id="aside">
+      <section id="aside-section">
+        <h2>Skills</h2>
+        <!-- .peak-meters in an aside (B87) -->
+        <ul class="peak-meters" role="list" id="meters">
+          <li id="meter-item"><label for="s1" id="meter-label">Interface design</label> <small id="meter-value">Expert</small> <meter id="s1" min="0" max="5" value="5">5 of 5</meter></li>
+          <li><label for="s2">Research</label> <small>Good</small> <meter id="s2" min="0" max="5" value="3">3 of 5</meter></li>
+        </ul>
+        <ul class="peak-cluster" role="list" id="tags"><li id="tag"><span class="peak-badge">Figma</span></li><li><span class="peak-badge">CSS</span></li></ul>
+        <ul class="peak-list" role="list" id="list"><li id="list-item">One</li><li>Two</li></ul>
+      </section>
+    </aside>
+    <div id="content">
+      <section id="first">
+        <h2>Experience</h2>
+        <dl class="timeline compact" id="timeline">
+          <dt id="dt">2023 – today</dt>
+          <dd id="dd">
+            <h3 id="dd-heading">Freelance designer</h3>
+            <p id="dd-text">Design systems for eleven clients.</p>
+            <ul><li>A component library.</li></ul>
+          </dd>
+          <dt>2018 – 2023</dt>
+          <dd id="dd-last"><p>Lead designer.</p></dd>
+        </dl>
+      </section>
+      <section id="last"><h2>Profile</h2><p>Text.</p></section>
+    </div>
+  </div>
+  <p id="after-layout">After the layout</p>
+
+  <dl class="timeline" id="timeline-plain"><dt>2020</dt><dd><p>An entry.</p></dd></dl>
+
+  <section id="spaced" style="--peak-section-spacing: 8rem"><p>A section with 8rem of space below.</p></section>
+  <section class="peak-band" id="band" style="--peak-section-spacing: 8rem"><p>A band.</p></section>
+
+  <section id="projects" class="peak-break-before peak-print-urls">
+    <p><a href="https://example.com/work" id="url-link">The case study</a> <a href="mailto:a@example.com" id="mail-link">mail</a></p>
+  </section>
+  <p class="peak-break-after" id="break-after">x</p>
+  <p class="peak-break-avoid" id="break-avoid">x</p>
+
+  <button type="button" command="--peak-print" commandfor="main" id="print">Print</button>
+</main>
+</body>
+</html>

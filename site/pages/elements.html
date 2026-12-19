@@ -85,6 +85,30 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     <dd>Peak's documentation goes online.</dd>
   </dl>
 </peak-example>
+<p id="timeline-compact">
+  <code>.compact</code> is a dense timeline for a CV or a sidebar, where each entry holds a heading,
+  a meta line and a few lines or a list: the entry's blocks a quarter line apart, its heading
+  without space above, the entries closer and a smaller dot. Printed, a date stays on the page of
+  its entry.
+</p>
+<peak-example>
+  <dl class="timeline compact">
+    <dt><time datetime="2023-04">April 2023</time> – today</dt>
+    <dd>
+      <h3 class="peak-h6">Freelance product designer</h3>
+      <p class="peak-meta"><span>Self-employed</span><span>Remote</span></p>
+      <ul>
+        <li>Design systems and accessibility audits for eleven clients.</li>
+        <li>A component library for a bookkeeping app.</li>
+      </ul>
+    </dd>
+    <dt><time datetime="2018-02">2018</time> – <time datetime="2023-03">2023</time></dt>
+    <dd>
+      <h3 class="peak-h6">Lead designer, design system</h3>
+      <p>Six product teams on web and mobile.</p>
+    </dd>
+  </dl>
+</peak-example>
 
 <h2>Blockquote</h2>
 <p>
@@ -320,14 +344,41 @@ Team,"1,290.00",100</pre></div>
 <h2>Progress and meter</h2>
 <p>
   <code>&lt;progress&gt;</code> shows how far a task is, or that it's running (without a value).
-  <code>&lt;meter&gt;</code> shows a measurement in a known range, colored by the browser when it's
-  outside <code>low</code>/<code>high</code>; Peak gives it the same width and spacing as the progress bar.
+  <code>&lt;meter&gt;</code> shows a measurement in a known range. Peak draws it like the progress
+  bar, in the theme's colors and in both schemes: the primary color in the optimum range (always,
+  for a meter without <code>low</code>, <code>high</code> and <code>optimum</code>, such as a skill
+  level), warning when it's suboptimal and danger when it's worse.
 </p>
 <peak-example>
   <progress value="40" max="100"></progress>
   <progress></progress>
   <label for="meter-disk">Disk space</label>
   <meter id="meter-disk" value="0.3" low="0.25" high="0.75" optimum="1">30%</meter>
+  <label for="meter-quota">Storage used</label>
+  <meter id="meter-quota" value="0.9" low="0.6" high="0.8" optimum="0">90%</meter>
+</peak-example>
+
+<h2 id="meters">Meters</h2>
+<p>
+  <code>.peak-meters</code> on a <code>&lt;ul&gt;</code> (with <code>role="list"</code>) is a list of
+  labelled bars: skill levels, ratings by category, the parts of a budget. Each item holds a label,
+  an optional value at the end of its line in a <code>&lt;small&gt;</code>, and a
+  <code>&lt;meter&gt;</code> or <code>&lt;progress&gt;</code> on the line below. Write the level in
+  words too (the bar is a picture of it), and in the meter's own text for browsers that can't draw
+  it. <code>.thin</code> draws hairline bars, closer together, for a quiet page or print.
+  <code>--peak-meters-min</code> sets the bars in as many columns of at least that width as fit.
+</p>
+<peak-example>
+  <ul class="peak-meters" role="list" style="--peak-meters-min: 14rem">
+    <li><label for="skill-1">Interface design</label> <small>Expert</small> <meter id="skill-1" min="0" max="5" value="5">5 of 5</meter></li>
+    <li><label for="skill-2">Accessibility</label> <small>Advanced</small> <meter id="skill-2" min="0" max="5" value="4">4 of 5</meter></li>
+    <li><label for="skill-3">TypeScript</label> <small>Advanced</small> <meter id="skill-3" min="0" max="5" value="3.5">3.5 of 5</meter></li>
+    <li><label for="skill-4">User research</label> <small>Good</small> <meter id="skill-4" min="0" max="5" value="3">3 of 5</meter></li>
+  </ul>
+  <ul class="peak-meters thin" role="list">
+    <li><label for="budget-1">Design</label> <small>€12,000 of €15,000</small> <progress id="budget-1" value="12000" max="15000"></progress></li>
+    <li><label for="budget-2">Development</label> <small>€9,500 of €30,000</small> <progress id="budget-2" value="9500" max="30000"></progress></li>
+  </ul>
 </peak-example>
 <p>On a primary or contrast <a href="layout.html#band">band</a> a progress bar takes the band's text color, as the raised amount of a donation band:</p>
 <peak-example>

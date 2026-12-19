@@ -121,6 +121,20 @@ corners, no shadows, near-black pages, set only through inputs. It added
 `.fade` and `--peak-backdrop-ratio`, and the wider heading-weight range (§7.3), documented the dark
 default, and found B79–B82.
 
+CV (19 Dec 2026): a one-page personal site with a CV for an invented freelance product designer
+and front-end developer, `cv.html` (name, role and a round portrait with a line of facts and an
+availability badge; an about text; skills as a list of labelled meters beside methods, tools and
+languages as badges; experience and education as timelines; three projects as cards;
+testimonials; contact on a band with leaders; a Download CV button that opens the printable
+page), and `cv-print.html` (the same CV laid out for A4: a screen-only button that opens the
+print dialog, the contact line, two columns with skills, tools, languages and education beside
+the profile and experience, compact timelines, then on a page of its own the selected projects
+with their addresses printed after the links, and references; prints on two pages without
+backgrounds, with no navigation). Personal and quiet: one warm accent, an old-style serif for
+headings, a light paper background, generous spacing, set only through inputs. It added
+`.peak-meters`, `dl.timeline.compact`, `--peak-content-min`, the page-break classes,
+`.peak-print-urls` and the `--peak-print` command (§7.3), and found B83–B89.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -147,6 +161,7 @@ not single components:
 | 9 | Club | `club.html`, `club-events.html`, `club-team.html`, `club-join.html` |
 | 10 | SaaS | `saas-pricing.html`, `saas-features.html`, `saas-changelog.html`, `saas-customers.html` |
 | 11 | Photographer | `photo.html`, `photo-series.html`, `photo-about.html` |
+| 12 | CV | `cv.html`, `cv-print.html` (printable, A4) |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages
@@ -223,7 +238,7 @@ contents), the description, a live preview, and actions:
   in `docs/PLAN.md` (§5 as B22… for bugs, §7.3 for missing features). This is how B17–B19 were
   found while building the docs.
 - **No JavaScript of their own.** Peak's own scripts are allowed wherever a component needs them:
-  the scheme switch, the commands shim (`--peak-dismiss`, `--peak-collapse`, `--peak-load`), the
+  the scheme switch, the commands shim (`--peak-dismiss`, `--peak-collapse`, `--peak-load`, `--peak-print`), the
   slider and its lightbox, the CSV table. They are loaded the way the docs load them: all in
   `peak.min.js` (`../assets/peak.min.js`, in `<head>` without `defer`, since 1.9.2; before,
   `peak-scheme.js` alone), which the builder copies to `_site/assets/` with its map. Anything else

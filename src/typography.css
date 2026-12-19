@@ -131,6 +131,17 @@ section {
 }
 
 /*
+ * Paper is denser than a screen: a section's space (up to 8rem with --peak-section-spacing)
+ * printed as several centimetres of white between a CV's sections (B83). In print it is at most
+ * twice the block spacing, about 2.5rem (also .peak-section and a band's padding, layout.css).
+ */
+@media print {
+  section {
+    margin-block-end: min(var(--peak-section-spacing, var(--pico-block-spacing-vertical)), calc(var(--pico-block-spacing-vertical) * 2));
+  }
+}
+
+/*
  * A key combination, written as HTML specifies it: <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>. The
  * outer kbd is the combination, not a key: it drew a box of its own around the keys (B58). The
  * keys keep the size the combination already set (not 0.875 of 0.875em).

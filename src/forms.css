@@ -10,6 +10,64 @@ meter {
 }
 
 /*
+ * A meter in the theme's colors, like the progress bar (B85): the browser drew it green, yellow
+ * or red in its own colors, light on a dark page too. The value in the optimum range is the
+ * progress color (the primary), a suboptimal one warning, a bad one danger. A meter without
+ * low/high/optimum (a skill level, a rating) is always optimum, so always the primary.
+ * Chromium and Safari draw it from ::-webkit-meter-* parts, Firefox from ::-moz-meter-bar.
+ */
+meter {
+  --_peak-meter-value: var(--pico-progress-color);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-progress-background-color);
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
+meter:-moz-meter-sub-optimum {
+  --_peak-meter-value: var(--peak-warning);
+}
+
+meter:-moz-meter-sub-sub-optimum {
+  --_peak-meter-value: var(--peak-danger);
+}
+
+/* As a block (or the default box), Chromium draws the value as a strip at the top of the bar */
+meter::-webkit-meter-inner-element {
+  display: flex;
+  block-size: 100%;
+}
+
+meter::-webkit-meter-bar {
+  block-size: 100%;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-progress-background-color);
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--pico-progress-color);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: var(--peak-warning);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: var(--peak-danger);
+}
+
+meter::-moz-meter-bar {
+  border-radius: var(--pico-border-radius);
+  background: var(--_peak-meter-value);
+}
+
+/*
  * In a group, Pico lets every child shrink, and a text field is 100% wide, so the field and its
  * button share the shortfall: a <button> label wraps onto two lines (Pico's own examples use
  * <input type="submit">, whose label can't wrap). With a field in the group, the field gives up

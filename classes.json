@@ -348,6 +348,7 @@
           },
           "knobs": [
             "--peak-sidebar-width",
+            "--peak-content-min",
             "--peak-sticky-offset",
             "--peak-gap"
           ],
@@ -736,6 +737,17 @@
           ],
           "docs": "data.html#leaders"
         },
+        "peak-meters": {
+          "summary": "A list of labelled bars (skill levels, ratings, a budget): a label, a value at the end of its line and a `meter` or `progress` below.",
+          "on": "ul",
+          "modifiers": {
+            "thin": "hairline bars, closer together"
+          },
+          "knobs": [
+            "--peak-meters-min"
+          ],
+          "docs": "elements.html#meters"
+        },
         "peak-list": {
           "summary": "A list of items separated by lines, without bullets or indent: events, results, files.",
           "on": "ul, ol",
@@ -1017,6 +1029,22 @@
         "peak-hide-screen": {
           "summary": "Shown only when printed.",
           "docs": "utilities.html#print"
+        },
+        "peak-break-before": {
+          "summary": "A new printed page starts before it.",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-break-after": {
+          "summary": "A new printed page starts after it.",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-break-avoid": {
+          "summary": "Kept on one printed page (or in one column).",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-print-urls": {
+          "summary": "Prints the address after each external link inside it, as in prose.",
+          "docs": "utilities.html#page-breaks"
         }
       }
     }
@@ -1205,6 +1233,11 @@
     "--peak-load": {
       "summary": "Loads the frame of the `.peak-embed` named by `commandfor`.",
       "docs": "elements.html#load-on-request",
+      "script": "peak-commands.js"
+    },
+    "--peak-print": {
+      "summary": "Opens the browser's print dialog (print or save as PDF); `commandfor` names any element, the page is printed whole.",
+      "docs": "utilities.html#page-breaks",
       "script": "peak-commands.js"
     }
   }
