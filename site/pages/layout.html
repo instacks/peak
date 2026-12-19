@@ -158,7 +158,9 @@ description: Containers, sections, full-width bands and heroes. The building blo
   <code>.peak-cover</code> makes a section at least as tall as the screen, with its content
   centered in it (<code>.align-start</code> or <code>.align-end</code> to move it): a first screen
   with a backdrop and a hero. It uses the small viewport height, so it doesn't jump as a phone's
-  browser bars hide. <code>--peak-cover-offset</code> takes off the height of a sticky header.
+  browser bars hide. Under a sticky header it takes off the header's height
+  (<a href="navigation.html#header-height"><code>--peak-header-height</code></a>), so it fits the
+  screen below it; <code>--peak-cover-offset</code> sets what it takes off outright.
 </p>
 <peak-example>
   <section class="peak-band peak-backdrop peak-cover" style="background-image: url(assets/landscape.svg); --peak-cover-offset: 60svh">

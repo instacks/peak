@@ -23,6 +23,25 @@ x	y</pre></div>
 &lt;b&gt;bold&lt;/b&gt;</pre></div>
       <div class="peak-table" id="file" data-peak-csv="https://data.example/prices.csv"><a href="https://data.example/prices.csv">Prices (CSV)</a></div>
       <div class="peak-table" id="missing" data-peak-csv="https://data.example/missing.csv"><a id="missing-link" href="https://data.example/missing.csv">Missing (CSV)</a></div>
+      <div class="peak-table stacked" id="compare" data-peak-csv data-peak-csv-groups data-peak-csv-marks data-peak-csv-row-headers data-peak-csv-yes="Ja" data-peak-csv-no="Nein"><pre>Feature,Basic,Pro,Note
+Sharing,,,
+Links,yes,JA,
+Passwords,No,✓,maybe
+Support,,,
+Phone,-,x,</pre></div>
+      <div class="peak-table stacked" id="labelled" data-peak-labels>
+        <table>
+          <thead>
+            <tr><th scope="col" colspan="2">Who</th><th scope="col">Room</th></tr>
+            <tr><th scope="col">Time</th><th scope="col">Talk</th><th scope="col">Room</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">9:00</th><td>Opening</td><td data-label="Where">Hall</td></tr>
+            <tr><th scope="rowgroup" colspan="3">Afternoon</th></tr>
+            <tr><td colspan="2">Lunch</td><td>Foyer</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p id="after">After</p>
     </main>
   </body>

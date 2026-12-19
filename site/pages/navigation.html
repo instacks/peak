@@ -55,6 +55,26 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   The header of these docs uses <code>data-nav-style="bordered"</code>. An <code>&lt;i&gt;</code> before
   a link's text holds an icon: an emoji, an image, an SVG or an icon-font glyph.
 </p>
+<p id="header-height">
+  A sticky header covers the top of the screen, so what has to stay clear of it takes its height
+  off: a <a href="layout.html#cover">cover</a> and a <a href="slider.html#cover">full-screen
+  slider</a> fit the screen below it, a <a href="grids.html#sidebar-layout">sticky aside</a> and a
+  <a href="accordion.html#sticky-tab-nav">sticky tab navigation</a> stop below it, and a section
+  jumped to keeps room under it. Peak can't measure the header: it assumes 4rem (a row with a logo
+  or a scheme switch), 7rem when the header holds a tab navigation. Set
+  <code>--peak-header-height</code> to the real height, for example a taller logo. Where Peak can't
+  see the header (in the <a href="scoped.html">scoped build</a>, a header that is a scope root of
+  its own and content in other scope roots), set it on <code>:root</code> while the header is
+  sticky. An <a href="#overlay">overlay</a> header scrolls away and takes nothing off.
+</p>
+<peak-code lang="html">
+<style>
+  :root {
+    --peak-header-height: 5rem;
+  }
+</style>
+<header class="site-header nav-sticky">…</header>
+</peak-code>
 
 <h3 id="overlay">Over a picture</h3>
 <p>
@@ -64,6 +84,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   viewport and is drawn in the dark scheme's colors on a dark fade, so the title and the links read
   on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page
   (<code>.nav-sticky</code> doesn't apply): further down it would have no background of its own.
+  <code>.site-main</code> loses its top padding, so the picture starts at the top of the page.
   Use it on pages that start with a picture; see the
   <a href="examples/photo.html">photographer example</a>.
 </p>

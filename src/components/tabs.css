@@ -214,3 +214,19 @@
   border-block-end-color: var(--pico-primary);
   color: var(--pico-primary);
 }
+
+/*
+ * .sticky: the row stays in view while the page scrolls, below a sticky header
+ * (--peak-header-height, site.css) or at the top of the screen. Its parent must be as tall as
+ * what it navigates: write it as a child of main (or of the section it belongs to). It sticks
+ * 0.5rem higher, with 0.5rem of padding on top that goes under the header (one layer below it):
+ * a header up to 0.5rem shorter or taller than --peak-header-height leaves no gap and doesn't
+ * cover the links.
+ */
+.peak-tab-nav.sticky {
+  position: sticky;
+  inset-block-start: calc(var(--_peak-header, var(--peak-header-height, 0px)) - 0.5rem);
+  z-index: calc(var(--peak-z-sticky) - 1);
+  padding-block-start: 0.5rem;
+  background-color: var(--pico-background-color);
+}

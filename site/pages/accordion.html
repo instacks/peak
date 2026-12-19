@@ -139,8 +139,9 @@ description: Both from the details element, with no JavaScript. Accordions anima
   put it in the sticky site header, after the <code>.site-nav</code>, and add
   <code>data-peak-scrollspy</code> to mark the section being read (<a href="navigation.html#scrollspy">Scrollspy</a>).
   A sticky header that holds a tab nav is taller, so a section jumped to keeps more room below it
-  (8.5rem instead of 5rem); <code>--peak-scroll-offset</code> sets that room for a header of another
-  height.
+  (8.5rem instead of 5rem). Both follow the <a href="navigation.html#header-height">header's
+  height</a> (<code>--peak-header-height</code>: 1rem or 1.5rem more); <code>--peak-scroll-offset</code>
+  sets that room outright.
 </p>
 <pre><code>&lt;header class="site-header nav-sticky"&gt;
   &lt;nav class="site-nav container"&gt;…&lt;/nav&gt;
@@ -148,3 +149,20 @@ description: Both from the details element, with no JavaScript. Accordions anima
     &lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#talks&quot;&gt;Talks&lt;/a&gt;&lt;/li&gt; …&lt;/ul&gt;
   &lt;/nav&gt;
 &lt;/header&gt;</code></pre>
+<p id="sticky-tab-nav">
+  <code>.sticky</code> keeps a tab nav in the page in view instead: it scrolls with the content to
+  the top of the screen and stays there, below a sticky header (its
+  <a href="navigation.html#header-height">height</a>, <code>--peak-header-height</code>) or at the
+  very top without one. It sticks within its parent, so write it as a child of
+  <code>&lt;main&gt;</code> (or of the section it navigates). A section jumped to keeps room for
+  the header and the row.
+</p>
+<peak-code lang="html">
+<main class="site-main">
+  <section class="peak-hero">…</section>
+  <nav class="peak-tab-nav sticky container" data-peak-scrollspy aria-label="On this page">
+    <ul><li><a href="#talks">Talks</a></li> …</ul>
+  </nav>
+  <section id="talks">…</section>
+</main>
+</peak-code>

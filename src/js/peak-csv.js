@@ -12,6 +12,15 @@
  *                             (a tie between "," and ";" goes to ";": decimal commas)
  *   data-peak-csv-header      "none": no header row (by default the first row is the header)
  *   data-peak-csv-row-headers the first column as row headers (<th scope="row">)
+ *   data-peak-csv-groups      a row with only its first field filled is a group label: one
+ *                             <th scope="rowgroup"> across the row
+ *   data-peak-csv-marks       yes/no fields become marks (.peak-icon.check, .minus): yes, y, true,
+ *                             x, ✓, ✔ and no, n, false, -, –, —, ✗, ✕ (any case), and the words of
+ *                             data-peak-csv-yes / data-peak-csv-no, which also label the marks
+ *                             for screen readers ("Yes", "No" by default)
+ * Body cells get data-label from the header row, for .peak-table.stacked on narrow screens. A
+ * table written in the page (HTML, Markdown) gets those labels too: data-peak-labels on its
+ * .peak-table (the header's last row, colspan counted).
  * Quoted fields ("a, b", "say ""hi""", line breaks) follow RFC 4180; unquoted fields are trimmed.
  * A file must be UTF-8 (a byte order mark is skipped) and on the same site, or allow CORS (a
  * published Google Sheet does). If it can't be loaded the link stays and the element gets
@@ -65,25 +74,75 @@
     return rows.filter((r) => r.some((f) => f !== ""));
   };
 
-  const build = (rows, header, rowHeaders) => {
+  // The words a yes/no field may hold, besides the ones its labels name
+  const yes = ["yes", "y", "true", "x", "✓", "✔"];
+  const no = ["no", "n", "false", "-", "–", "—", "✗", "✕"];
+
+  const build = (rows, options) => {
     const table = document.createElement("table");
     const width = Math.max(...rows.map((r) => r.length));
+    const labels = options.header ? rows[0] : [];
     const cell = (tag, text, scope) => {
       const el = document.createElement(tag);
       el.textContent = text ?? "";
       if (scope) el.scope = scope;
       return el;
     };
-    if (header) {
+    const mark = (td, text) => {
+      const word = (text ?? "").trim().toLowerCase();
+      const kind = yes.includes(word) || word === options.yes.toLowerCase() ? "check" : no.includes(word) || word === options.no.toLowerCase() ? "minus" : "";
+      if (!kind) return;
+      const icon = document.createElement("span");
+      icon.className = `peak-icon ${kind}`;
+      icon.setAttribute("role", "img");
+      icon.setAttribute("aria-label", kind === "check" ? options.yes : options.no);
+      td.replaceChildren(icon);
+    };
+    if (options.header) {
       const tr = table.createTHead().insertRow();
       for (let i = 0; i < width; i++) tr.append(cell("th", rows[0][i], "col"));
     }
     const body = table.createTBody();
-    for (const r of header ? rows.slice(1) : rows) {
+    for (const r of options.header ? rows.slice(1) : rows) {
       const tr = body.insertRow();
-      for (let i = 0; i < width; i++) tr.append(i === 0 && rowHeaders ? cell("th", r[i], "row") : cell("td", r[i]));
+      if (options.groups && width > 1 && r[0] && r.slice(1).every((f) => f === "")) {
+        const th = cell("th", r[0], "rowgroup");
+        th.colSpan = width;
+        tr.append(th);
+        continue;
+      }
+      for (let i = 0; i < width; i++) {
+        if (i === 0 && options.rowHeaders) {
+          tr.append(cell("th", r[i], "row"));
+          continue;
+        }
+        const td = cell("td", r[i]);
+        if (labels[i]) td.dataset.label = labels[i];
+        if (options.marks) mark(td, r[i]);
+        tr.append(td);
+      }
     }
     return table;
+  };
+
+  // Labels for a table that is already in the page: each body cell gets the text of the header
+  // cell above it (the header's last row; a colspan covers as many columns)
+  const label = (table) => {
+    const head = table.tHead?.rows;
+    if (!head?.length) return;
+    const names = [];
+    for (const th of head[head.length - 1].cells) {
+      for (let n = 0; n < th.colSpan; n++) names.push(th.textContent.trim());
+    }
+    for (const body of table.tBodies) {
+      for (const tr of body.rows) {
+        let column = 0;
+        for (const c of tr.cells) {
+          if (c.tagName === "TD" && names[column] && !c.hasAttribute("data-label")) c.dataset.label = names[column];
+          column += c.colSpan;
+        }
+      }
+    }
   };
 
   const render = (el, text) => {
@@ -91,7 +150,14 @@
     const option = el.dataset.peakCsvDelimiter;
     const rows = parse(text, option === "tab" ? "\t" : option || guess(text));
     if (!rows.length) return;
-    const table = build(rows, el.dataset.peakCsvHeader !== "none", el.hasAttribute("data-peak-csv-row-headers"));
+    const table = build(rows, {
+      header: el.dataset.peakCsvHeader !== "none",
+      rowHeaders: el.hasAttribute("data-peak-csv-row-headers"),
+      groups: el.hasAttribute("data-peak-csv-groups"),
+      marks: el.hasAttribute("data-peak-csv-marks"),
+      yes: el.dataset.peakCsvYes || "Yes",
+      no: el.dataset.peakCsvNo || "No",
+    });
     const fallback = el.querySelector(":scope > pre, :scope > a");
     if (fallback) fallback.replaceWith(table);
     else el.append(table);
@@ -99,6 +165,9 @@
   };
 
   const start = () => {
+    for (const el of document.querySelectorAll("[data-peak-labels]")) {
+      for (const table of el.matches("table") ? [el] : el.querySelectorAll("table")) label(table);
+    }
     for (const el of document.querySelectorAll("[data-peak-csv]")) {
       const url = el.dataset.peakCsv;
       if (!url) {

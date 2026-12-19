@@ -42,6 +42,22 @@
 }
 
 /*
+ * The height of a sticky header, for what has to stay clear of it: a cover (a screen less the
+ * header), a sticky aside, a sticky tab navigation, the targets of links within the page (B93).
+ * Peak can't measure the header, so it assumes 4rem (a header row with a logo or a scheme switch),
+ * 7rem with a tab navigation row in the header; --peak-header-height sets the real height. Where
+ * the header isn't in the scope (a scope root of its own, or another page part), set
+ * --peak-header-height on :root yourself. An overlay header scrolls away: nothing to keep clear.
+ */
+:scope:has(.nav-sticky:not([data-nav-style="overlay"])) {
+  --_peak-header: var(--peak-header-height, 4rem);
+}
+
+:scope:has(.nav-sticky:not([data-nav-style="overlay"]) .peak-tab-nav) {
+  --_peak-header: var(--peak-header-height, 7rem);
+}
+
+/*
  * HTML in titles: an <i> before the text, holding an emoji, an image, an SVG or an icon-font
  * glyph. Blades lays out links that contain an <i> (inline-flex with a gap) and sizes images in
  * it, but not dropdown labels (summary) or SVGs. Pico makes dropdown menu links display: block,
@@ -220,6 +236,12 @@
   z-index: var(--peak-z-sticky);
   color-scheme: dark;
   background: linear-gradient(oklch(0.12 0 0 / 0.6), oklch(0.12 0 0 / 0));
+}
+
+/* The picture under an overlay header starts at the top of the page: main's block padding left a
+   strip of page background above it (B92) */
+:scope:has(.site-header[data-nav-style="overlay"]) .site-main {
+  padding-block-start: 0;
 }
 
 /*

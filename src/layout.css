@@ -113,14 +113,15 @@
 
 /*
  * Cover: at least as tall as the screen (svh: the height with the browser's bars shown, so it
- * doesn't jump), less --peak-cover-offset for a sticky header; the content centered in it, or at
- * .align-start/.align-end.
+ * doesn't jump), less --peak-cover-offset: by default the height of a sticky header
+ * (--peak-header-height, site.css), so the cover fits the screen below it (B93); the content
+ * centered in it, or at .align-start/.align-end.
  */
 .peak-cover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: calc(100svh - var(--peak-cover-offset, 0px));
+  min-block-size: calc(100svh - var(--peak-cover-offset, var(--_peak-header, var(--peak-header-height, 0px))));
 }
 
 .peak-cover.align-start {
@@ -549,12 +550,13 @@
  * Sticky only while the aside is beside the content: wrapped above it, a sticky aside would slide
  * over the text the whole way down. A container query can't read --peak-sidebar-width, so it
  * switches at 45rem, where the default 16rem aside and its gap stop wrapping (like the grid spans).
+ * It sticks below a sticky header (--peak-header-height), not under it (B93).
  */
 @container peak-sidebar (width >= 45rem) {
   .peak-with-sidebar:is(.sticky, .shell) > :is(aside, .peak-sidebar),
   .peak-with-sidebar:is(.sticky, .shell) > .out:has(> .peak-sidebar) {
     position: sticky;
-    inset-block-start: var(--peak-sticky-offset, var(--pico-spacing));
+    inset-block-start: var(--peak-sticky-offset, calc(var(--_peak-header, var(--peak-header-height, 0px)) + var(--pico-spacing)));
     align-self: start;
   }
 
@@ -565,7 +567,7 @@
    */
   .peak-with-sidebar.shell > :is(aside, .peak-sidebar),
   .peak-with-sidebar.shell > .out:has(> .peak-sidebar) {
-    max-block-size: calc(100dvh - var(--peak-sticky-offset, var(--pico-spacing)));
+    max-block-size: calc(100dvh - var(--peak-sticky-offset, calc(var(--_peak-header, var(--peak-header-height, 0px)) + var(--pico-spacing))));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
