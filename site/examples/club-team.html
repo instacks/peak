@@ -1,0 +1,299 @@
+---
+title: Club team
+description: The team page of an invented sports club: the board and the coaches as cards with avatars, roles and contact links, volunteering as a call to action, and the club's history since 1921 as a timeline.
+order: 24
+uses: cards.html grids.html badges.html elements.html typography.html callouts.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Board and coaches · Club example</title>
+<meta name="description" content="The volunteers who run an invented community sports club, and its history since 1921.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 215;
+    --peak-chroma: 0.12;
+    --peak-accent-hue: 150;
+    --peak-accent-chroma: 0.13;
+    --peak-neutral-hue: 215;
+    --peak-neutral-chroma: 0.012;
+    --peak-font-family-sans-serif: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 700;
+    --peak-radius: 0.625rem;
+    --peak-outline-width: 0.1875rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="club.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Alderbrook SC</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu" aria-label="Menu"><span class="peak-icon menu" aria-hidden="true"></span></button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="club.html" class="secondary">Club</a></li>
+          <li><a href="club-events.html" class="secondary">Events</a></li>
+          <li><a href="club-team.html" aria-current="page" class="secondary">Team</a></li>
+          <li><a href="club.html#news" class="secondary">News</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="club-join.html" role="button">Join the club</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="club.html">Alderbrook SC</a></li>
+      <li>Board and coaches</li>
+    </ul>
+  </nav>
+  <hgroup>
+    <p>The people</p>
+    <h1>Board and coaches</h1>
+  </hgroup>
+  <p class="peak-lead">Alderbrook SC is run by volunteers: a board of five elected by the members, 32 qualified coaches and dozens of helpers on match days.</p>
+
+  <section aria-labelledby="board">
+    <h2 id="board">The board</h2>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1; --peak-grid-min: 15rem">
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" role="img" aria-label="Margaret Osei">MO</span>
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Margaret Osei</h3>
+            <p class="peak-mb-0"><span class="peak-badge">Chair</span></p>
+          </div>
+        </div>
+        <p>Since 2019. Ran the 400 m for the county in the eighties and has not stopped organising since.</p>
+        <footer><a href="mailto:chair@example.com">chair@example.com</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" role="img" aria-label="Daniel Brandt">DB</span>
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Daniel Brandt</h3>
+            <p class="peak-mb-0"><span class="peak-badge">Treasurer</span></p>
+          </div>
+        </div>
+        <p>Keeps the accounts, the grants and the bar float. Accountant by day.</p>
+        <footer><a href="mailto:treasurer@example.com">treasurer@example.com</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" role="img" aria-label="Sofia Lindqvist">SL</span>
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Sofia Lindqvist</h3>
+            <p class="peak-mb-0"><span class="peak-badge">Secretary</span></p>
+          </div>
+        </div>
+        <p>Minutes, membership, the newsletter, and the answer to most questions.</p>
+        <footer><a href="mailto:secretary@example.com">secretary@example.com</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" role="img" aria-label="Kwame Asante">KA</span>
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Kwame Asante</h3>
+            <p class="peak-mb-0"><span class="peak-badge">Youth officer</span></p>
+          </div>
+        </div>
+        <p>Looks after our 600 young members, safeguarding and the junior committee.</p>
+        <footer><a href="mailto:youth@example.com">youth@example.com</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 4rem" role="img" aria-label="Helen Murray">HM</span>
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Helen Murray</h3>
+            <p class="peak-mb-0"><span class="peak-badge">Facilities</span></p>
+          </div>
+        </div>
+        <p>Clubhouse, grounds and the new changing rooms. Knows where every key is.</p>
+        <footer><a href="mailto:facilities@example.com">facilities@example.com</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="coaches">
+    <h2 id="coaches">Head coaches</h2>
+    <p>Every coach holds a current licence, a first aid certificate and a safeguarding check.</p>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1; --peak-grid-min: 15rem">
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Tom Reilly">TR</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Athletics</p>
+            <h3 class="peak-h5 peak-mb-0">Tom Reilly</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>Head coach, UKA level 3</li>
+          <li>Sprints and jumps, Tue and Thu</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Athletics">Events</a> · <a href="mailto:athletics@example.com">Write to Tom</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Ana Ferreira">AF</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Swimming</p>
+            <h3 class="peak-h5 peak-mb-0">Ana Ferreira</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>Head coach, ASA level 2</li>
+          <li>Squad and learn-to-swim, Mon and Wed</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Swimming">Events</a> · <a href="mailto:swimming@example.com">Write to Ana</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Jamal Haddad">JH</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Football</p>
+            <h3 class="peak-h5 peak-mb-0">Jamal Haddad</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>UEFA C licence</li>
+          <li>Under-8 to under-14, Wed and Fri</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Football">Events</a> · <a href="mailto:football@example.com">Write to Jamal</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Lucy Chen">LC</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Gymnastics</p>
+            <h3 class="peak-h5 peak-mb-0">Lucy Chen</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>British Gymnastics level 2</li>
+          <li>Toddlers to squad, Sat</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Gymnastics">Events</a> · <a href="mailto:gymnastics@example.com">Write to Lucy</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Peter Novak">PN</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Cycling</p>
+            <h3 class="peak-h5 peak-mb-0">Peter Novak</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>Ride leader</li>
+          <li>Sunday rides, Sun</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Cycling">Events</a> · <a href="mailto:cycling@example.com">Write to Peter</a></footer>
+      </article>
+      <article class="peak-card">
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 9rem">
+          <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" role="img" aria-label="Grace Okafor">GO</span>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Walking group</p>
+            <h3 class="peak-h5 peak-mb-0">Grace Okafor</h3>
+          </div>
+        </div>
+        <ul class="peak-mb-0">
+          <li>Walk leader</li>
+          <li>Thursday walks, Thu</li>
+        </ul>
+        <footer><a href="club-events.html?calendar=Club">Events</a> · <a href="mailto:walking@example.com">Write to Grace</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="peak-band surface" aria-labelledby="volunteer">
+    <div class="peak-cluster justify-between align-center">
+      <div>
+        <h2 id="volunteer" class="peak-h3">Give us two hours a month</h2>
+        <p class="peak-mb-0">Timekeeping, the café, the minibus, the website: we train you, and you meet half the town.</p>
+      </div>
+      <a href="mailto:volunteer@example.com" role="button">Volunteer with us</a>
+    </div>
+  </section>
+
+  <section id="history" aria-labelledby="history-title">
+    <h2 id="history-title">A hundred years and a bit</h2>
+    <div class="peak-with-sidebar end" style="--peak-sidebar-width: 18rem; --peak-gap: 3rem">
+      <div>
+        <dl class="timeline">
+          <dt><time datetime="1921">1921</time></dt>
+          <dd><strong>Founded</strong> by twelve railway workers as Alderbrook Harriers, a running club that met behind the goods yard.</dd>
+          <dt><time datetime="1934">1934</time></dt>
+          <dd><strong>Football joins.</strong> The club takes its present name and rents its first pitch on Meadow Lane.</dd>
+          <dt><time datetime="1952">1952</time></dt>
+          <dd><strong>The clubhouse</strong> is built by members over three summers, from bricks of the old mill.</dd>
+          <dt><time datetime="1974">1974</time></dt>
+          <dd><strong>Swimming and gymnastics</strong> arrive with the new leisure centre, and the club opens to women and girls in every sport.</dd>
+          <dt><time datetime="1996">1996</time></dt>
+          <dd><strong>1,000 members</strong> for the first time. The cycling section starts with six riders and a borrowed van.</dd>
+          <dt><time datetime="2021">2021</time></dt>
+          <dd><strong>A hundred years</strong> celebrated with a relay through every street of Alderbrook: 214 runners, one baton.</dd>
+          <dt><time datetime="2027">2027</time></dt>
+          <dd><strong>New changing rooms</strong>, step-free and with family cubicles, if the fundraising goes to plan. <a href="club.html#donate">Help us get there</a>.</dd>
+        </dl>
+      </div>
+      <aside aria-labelledby="archive-title">
+        <figure>
+          <img src="../assets/track.svg" alt="Two runners on a red running track" width="960" height="600">
+          <figcaption>The track in its current colors, laid in 2009.</figcaption>
+        </figure>
+        <article>
+          <h3 id="archive-title" class="peak-h5">The club archive</h3>
+          <p>Photos, programmes and minutes since 1921 live in the clubhouse. Ask Sofia for a look, or bring your own old photos to scan.</p>
+        </article>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Alderbrook SC</p>
+      <p><small class="peak-text-muted">Sport for everyone since 1921.<br>Clubhouse: Meadow Lane 12, Alderbrook<br>Office hours Tue and Thu, 17:00–19:00</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-club">
+      <p id="footer-club"><strong>Club</strong></p>
+      <ul>
+        <li><a href="club-events.html">Events</a></li>
+        <li><a href="club-team.html">Board and coaches</a></li>
+        <li><a href="club-team.html#history">History</a></li>
+        <li><a href="club.html#news">News</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-members">
+      <p id="footer-members"><strong>Members</strong></p>
+      <ul>
+        <li><a href="club-join.html">Join the club</a></li>
+        <li><a href="club-join.html#downloads">Statutes and fees</a></li>
+        <li><a href="club.html#donate">Donate</a></li>
+        <li><a href="mailto:office@example.com">office@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Alderbrook Sports Club, an invented club. Registered charity no. 000000. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

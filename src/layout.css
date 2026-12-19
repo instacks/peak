@@ -72,6 +72,16 @@
 }
 
 /*
+ * A progress bar resolves its colors at the theme root: on a primary band its bar was the band's
+ * own fill, so the raised amount of a donation band didn't show (B71). It takes the band's text
+ * color, on a track of a tint of it.
+ */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) progress {
+  --pico-progress-color: var(--_peak-band-fg);
+  --pico-progress-background-color: color-mix(in srgb, var(--_peak-band-fg) 25%, transparent);
+}
+
+/*
  * Outline buttons draw text and border in their own color: a .secondary one was dim on the fill
  * and a .contrast one vanished on a contrast band (B55). On a fill all of them take the band's
  * text color, and a tint of it on hover.

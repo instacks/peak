@@ -32,6 +32,34 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   </ul>
 </peak-example>
 
+<h3 id="list">Lists with lines</h3>
+<p>
+  <code>.peak-list</code> on a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> is a list of
+  items separated by lines, without bullets or indent: events, search results, files. Add
+  <code>role="list"</code>, as Safari drops a list's semantics without markers. An item can hold
+  anything, a <a href="grids.html#media-object">media object</a> with a <a href="badges.html#date">date badge</a> too.
+</p>
+<p>
+  <code>.files</code> makes it a list of downloads: each item starts with a document icon in the
+  link color, and a <code>&lt;small&gt;</code> after the link, the file type and size, goes on the
+  line below. <code>--peak-list-icon</code> sets another icon (an SVG <code>url()</code>, drawn as a
+  mask).
+</p>
+<peak-example>
+  <div class="grid">
+    <ul class="peak-list" role="list">
+      <li><strong>Junior swim gala</strong><br><small class="peak-text-muted">Sat 23 January, leisure centre pool</small></li>
+      <li><strong>Indoor football cup</strong><br><small class="peak-text-muted">Sat 30 January, sports hall</small></li>
+      <li><strong>First aid course</strong><br><small class="peak-text-muted">Thu 4 February, clubhouse</small></li>
+    </ul>
+    <ul class="peak-list files" role="list">
+      <li><a href="#list">Statutes</a> <small>PDF, 180 KB</small></li>
+      <li><a href="#list">Fee table 2027</a> <small>PDF, 64 KB</small></li>
+      <li><a href="#list">Gift Aid declaration</a> <small>Word, 38 KB</small></li>
+    </ul>
+  </div>
+</peak-example>
+
 <h2>Timeline</h2>
 <p>
   Blades styles <code>dl.timeline</code> (or a <code>&lt;dl&gt;</code> inside
@@ -275,6 +303,13 @@ Team,"1,290.00",100</pre></div>
   <progress></progress>
   <label for="meter-disk">Disk space</label>
   <meter id="meter-disk" value="0.3" low="0.25" high="0.75" optimum="1">30%</meter>
+</peak-example>
+<p>On a primary or contrast <a href="layout.html#band">band</a> a progress bar takes the band's text color, as the raised amount of a donation band:</p>
+<peak-example>
+  <section class="peak-band primary">
+    <p class="peak-mb-0"><strong>€38,400</strong> of €60,000</p>
+    <progress value="38400" max="60000" aria-label="Raised so far"></progress>
+  </section>
 </peak-example>
 
 <h2>Loading</h2>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak on a club site: date badges, lists of events and files, a long form, a donation band</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <h2 id="heading">A heading</h2>
+      <p id="text">Text</p>
+
+      <!-- Date badges: a list of events, two of them colored -->
+      <ul class="peak-list" role="list" id="events">
+        <li id="event-1" class="peak-media center">
+          <time class="peak-date" id="date" datetime="2027-06-12"><span id="date-month">Jun</span> <span id="date-day">12</span> <span id="date-weekday">Sat</span></time>
+          <div><h3 class="peak-h5">Club day</h3></div>
+        </li>
+        <li id="event-2" class="peak-media center">
+          <time class="peak-date" id="date-short" datetime="2027-01-04"><span>Jan</span> <span>4</span></time>
+          <div><h3 class="peak-h5">Course</h3></div>
+        </li>
+        <li id="event-3">
+          <time class="peak-date accent" datetime="2027-03-18"><span id="accent-month">Mar</span> <span>18</span></time>
+          <time class="peak-date secondary" datetime="2027-03-19"><span id="secondary-month">Mar</span> <span>19</span></time>
+          <time class="peak-date contrast" datetime="2027-03-20"><span id="contrast-month">Mar</span> <span>20</span></time>
+        </li>
+      </ul>
+      <span class="peak-badge accent solid" id="accent-badge">A</span>
+      <span class="peak-badge secondary solid" id="secondary-badge">S</span>
+      <span class="peak-badge contrast solid" id="contrast-badge">C</span>
+      <button type="button" id="button">Button</button>
+
+      <!-- Downloads -->
+      <ul class="peak-list files" role="list" id="files">
+        <li id="file-1"><a href="#x" id="file-link">Statutes</a> <small id="file-size">PDF, 180 KB</small></li>
+        <li id="file-2"><a href="#x">Fee table</a> <small>PDF, 64 KB</small></li>
+        <li id="file-3" style="--peak-list-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E&quot;)"><a href="#x">Other icon</a></li>
+      </ul>
+
+      <!-- A card's meta line over its title (B74) -->
+      <article>
+        <p class="peak-meta" id="meta"><span>Swimming</span> <time datetime="2026-12-14">14 December</time></p>
+        <h3 class="peak-h4" id="meta-title">Four club records</h3>
+        <p>Text</p>
+      </article>
+
+      <!-- A long form in sections -->
+      <form>
+        <fieldset id="section">
+          <legend class="peak-h4" id="legend">About you</legend>
+          <label>IBAN
+            <input type="text" id="iban" aria-invalid="true" aria-describedby="iban-error iban-hint">
+            <small id="iban-error">Two characters short.</small>
+            <small id="iban-hint">On your bank card.</small>
+          </label>
+          <label>Name
+            <input type="text" id="name" aria-describedby="name-hint">
+            <small id="name-hint">As on your passport.</small>
+          </label>
+        </fieldset>
+        <fieldset id="section-2">
+          <legend class="peak-h4">Consent</legend>
+          <label id="statutes-label"><input type="checkbox" id="statutes" aria-invalid="true" aria-describedby="statutes-error"> I accept the statutes.</label>
+          <small id="statutes-error">Membership needs the statutes.</small>
+          <label id="privacy-label"><input type="checkbox" id="privacy" aria-invalid="false" aria-describedby="privacy-ok"> I agree to the privacy notice.</label>
+          <small id="privacy-ok">Thank you.</small>
+          <label id="photos-label"><input type="checkbox" id="photos" aria-describedby="photos-hint"> Photos of me may appear.</label>
+          <small id="photos-hint">You can change this later.</small>
+          <label id="next-label"><input type="checkbox"> Next</label>
+        </fieldset>
+        <fieldset id="plain">
+          <legend id="plain-legend">Type</legend>
+          <label><input type="radio" name="t"> Adult</label>
+        </fieldset>
+      </form>
+      <input type="email" id="email" aria-invalid="true" aria-label="Email">
+      <small id="email-error">Not an address.</small>
+
+      <!-- A donation band: a progress bar on the primary fill (B71) -->
+      <section class="peak-band primary" id="band">
+        <progress id="band-progress" value="64" max="100">64%</progress>
+      </section>
+      <progress id="page-progress" value="64" max="100">64%</progress>
+    </main>
+  </body>
+</html>

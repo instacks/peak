@@ -1,0 +1,52 @@
+/*
+ * List (docs: site/pages/elements.html#list): a <ul> or <ol> of items separated by lines, without
+ * bullets or indent: events, search results, files. Keep role="list" for Safari, which drops a
+ * list's semantics without markers. An item can be anything, a .peak-media with a date badge too.
+ *   <ul class="peak-list" role="list"><li>…</li> …</ul>
+ * .files: downloads. Each item starts with a document icon in the primary color, and a <small>
+ * after the link (the file type and size) goes on the line below it, muted.
+ *   <li><a href="statutes.pdf">Statutes</a> <small>PDF, 180 KB</small></li>
+ * --peak-list-icon sets another icon (an SVG url(), drawn as a mask in the link color).
+ */
+:is(ul, ol).peak-list {
+  padding-inline-start: 0;
+}
+
+.peak-list > li {
+  margin-block: 0;
+  padding-block: 0.75rem;
+  list-style: none;
+}
+
+.peak-list > li + li {
+  border-block-start: var(--pico-border-width) solid var(--peak-border);
+}
+
+.peak-list.files > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: start;
+}
+
+.peak-list.files > li::before {
+  content: "";
+  grid-row: span 2;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: calc((1lh - 1.25em) / 2);
+  background-color: var(--pico-primary);
+  mask: var(
+      --peak-list-icon,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E")
+    )
+    center / contain no-repeat;
+}
+
+.peak-list.files > li > * {
+  grid-column: 2;
+}
+
+.peak-list.files > li > small {
+  color: var(--peak-muted);
+}

@@ -21,7 +21,9 @@
  * An input's tag is its data-peak-filter-value, or its value; the value "" is "All" (checking it
  * clears the others). Hidden items get the hidden attribute (only those the script hid get it back
  * off), and an element with data-peak-filter-empty inside the list (or data-peak-filter-empty="id"
- * anywhere) shows when no item matches (items without tags aren't counted): write it with hidden. After each change a status message
+ * anywhere) shows when no item matches (items without tags aren't counted): write it with hidden.
+ * An element with data-peak-filter-group inside the list (a month's heading and its events)
+ * hides while none of its items shows, and comes back with them. After each change a status message
  * tells screen readers how many show, from data-peak-filter-status on the chips ("{shown} of
  * {total} shown"). data-peak-filter-url keeps the choice in the address (?id=Identity) for a link
  * to share, and opens with it. Without the script every item shows and the chips do nothing.
@@ -75,6 +77,17 @@
       } else if (!item.hidden) {
         item.hidden = true;
         item.setAttribute("data-peak-filtered", "");
+      }
+    }
+    // A group (a heading with its list, such as a month of events) hides while none of its items shows
+    for (const g of target.querySelectorAll("[data-peak-filter-group]")) {
+      const any = [...g.querySelectorAll("[data-peak-tags]")].some((item) => !item.hidden);
+      if (any && g.hasAttribute("data-peak-filtered")) {
+        g.hidden = false;
+        g.removeAttribute("data-peak-filtered");
+      } else if (!any && !g.hidden) {
+        g.hidden = true;
+        g.setAttribute("data-peak-filtered", "");
       }
     }
     const empties = [...target.querySelectorAll("[data-peak-filter-empty]"), ...document.querySelectorAll(`[data-peak-filter-empty="${CSS.escape(target.id)}"]`)];

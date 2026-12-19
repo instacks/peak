@@ -70,6 +70,44 @@ description: Small labels for status and counts, interactive chips for tags and 
   </div>
 </peak-example>
 
+<h3 id="date">Date badges</h3>
+<p>
+  <code>.peak-date</code> is a calendar leaf for an event in a list, a card or a dialog. Write it
+  on a <code>&lt;time&gt;</code> with <code>datetime</code>: the first child is the month on a
+  filled band, the second the day, large, an optional third the weekday or the time, small and
+  muted. The spaces between the parts keep "Jun 12 Sat" readable without styles. The band is the
+  primary color, or <code>.secondary</code>, <code>.accent</code> or <code>.contrast</code>.
+  <code>--peak-date-size</code> (3.5rem) is the narrowest it gets, so dates in a list line up.
+</p>
+<peak-example>
+  <div class="peak-cluster" style="--peak-gap: 0.75rem">
+    <time class="peak-date" datetime="2027-06-12"><span>Jun</span> <span>12</span> <span>Sat</span></time>
+    <time class="peak-date" datetime="2027-01-04"><span>Jan</span> <span>4</span></time>
+    <time class="peak-date secondary" datetime="2027-03-07"><span>Mar</span> <span>7</span> <span>8:00</span></time>
+    <time class="peak-date accent" datetime="2027-03-18"><span>Mar</span> <span>18</span> <span>Thu</span></time>
+    <time class="peak-date contrast" datetime="2027-12-31"><span>Dec</span> <span>31</span></time>
+  </div>
+</peak-example>
+<p>Beside an event's title in a <a href="elements.html#list">list</a>, as a <a href="grids.html#media-object">media object</a>:</p>
+<peak-example>
+  <ul class="peak-list" role="list">
+    <li class="peak-media center" style="--peak-gap: 1rem">
+      <time class="peak-date" datetime="2027-01-10"><span>Jan</span> <span>10</span></time>
+      <div>
+        <h3 class="peak-h5 peak-mb-0"><a href="#date">New Year 5 km run</a></h3>
+        <p class="peak-meta peak-mb-0"><span>10:00</span> <span>Alderbrook Park</span></p>
+      </div>
+    </li>
+    <li class="peak-media center" style="--peak-gap: 1rem">
+      <time class="peak-date accent" datetime="2027-03-18"><span>Mar</span> <span>18</span></time>
+      <div>
+        <h3 class="peak-h5 peak-mb-0"><a href="#date">Annual general meeting</a></h3>
+        <p class="peak-meta peak-mb-0"><span>19:00</span> <span>Clubhouse</span></p>
+      </div>
+    </li>
+  </ul>
+</peak-example>
+
 <h2>Chips</h2>
 <p>
   <code>.peak-chip</code> is larger than a badge and meant to be interacted with. As a link, it's a
@@ -144,6 +182,8 @@ description: Small labels for status and counts, interactive chips for tags and 
   <li>An element with <code>data-peak-filter-empty</code> inside the list (or
     <code>data-peak-filter-empty="id"</code> anywhere) shows when no item matches: write it with
     <code>hidden</code>.</li>
+  <li>An element with <code>data-peak-filter-group</code> inside the list, such as a month's heading
+    with its events, hides while none of its items shows and comes back with them.</li>
   <li>After each change a status message tells screen readers how many show:
     <code>data-peak-filter-status="{shown} of {total} projects"</code> on the chips sets the words
     ("{shown} of {total} shown").</li>

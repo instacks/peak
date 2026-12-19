@@ -81,7 +81,9 @@ test("internal links point to pages and anchors that exist", () => {
     const resolve = (target) => path.posix.normalize(path.posix.join(path.posix.dirname(file), target));
     for (const [, href] of html[file].matchAll(/\shref="([^"]+)"/g)) {
       if (/^(https?:|mailto:|tel:)/.test(href)) continue;
-      const [target, hash] = href.split("#");
+      // A query (?calendar=Athletics: a filter chosen through data-peak-filter-url) isn't part of the page
+      const [address, hash] = href.split("#");
+      const target = address.split("?")[0];
       const page = target ? resolve(target) : file;
       if (target && !existsSync(path.join(out, page))) broken.push(`${file}: ${href}`);
       else if (hash && page.endsWith(".html") && !ids[page]?.has(hash)) broken.push(`${file}: ${href}`);

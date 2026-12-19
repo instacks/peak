@@ -1,7 +1,7 @@
 // peak-filter.js (src/js/), in the global and scoped builds: button chips (one at a time, "All",
 // a second click back to all), checkbox chips (several, as the Chip stack's filter mode writes
 // them), radio chips, tags with spaces and any case, items hidden by their author, the empty
-// state, the status message, the choice kept in the address; the pressed chip's look.
+// state, groups that hide with their items, the status message, the choice kept in the address; the pressed chip's look.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { launch, serve } from "./helpers.mjs";
@@ -60,6 +60,21 @@ for (const build of ["global", "scoped"]) {
     await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent === "2 of 4 projects");
     await page.click("#chips >> text=All");
     assert.equal(await page.$eval("#none", (e) => e.hidden), true);
+    await page.close();
+  });
+
+  test(`${build}: a group (a month and its events) hides while none of its items shows`, async () => {
+    const page = await open(build);
+    const groups = () => page.$$eval("#calendar [data-peak-filter-group]", (gs) => gs.filter((g) => !g.hidden).map((g) => g.id));
+    assert.deepEqual(await groups(), ["jan", "feb"], "the author's hidden group stays hidden");
+    await page.click("#sports >> text=Swimming");
+    assert.deepEqual(await groups(), ["jan"], "February has no swimming");
+    assert.deepEqual(await page.$$eval("#calendar li:not([hidden])", (els) => els.map((e) => e.id)), ["e1"]);
+    await page.click("#sports >> text=Football");
+    assert.deepEqual(await groups(), ["jan", "feb"], "back with its items");
+    assert.equal(await page.$eval("#mar", (g) => g.hidden), true, "never shown by the script, though its item matches");
+    await page.click("#sports >> text=All");
+    assert.deepEqual(await groups(), ["jan", "feb"]);
     await page.close();
   });
 

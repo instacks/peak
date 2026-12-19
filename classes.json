@@ -541,6 +541,19 @@
           },
           "docs": "badges.html#badges"
         },
+        "peak-date": {
+          "summary": "A calendar leaf on a `<time>`: the month on a filled band, the day large, an optional weekday or time small and muted.",
+          "on": "time",
+          "modifiers": {
+            "secondary": "secondary band",
+            "accent": "accent band",
+            "contrast": "contrast band"
+          },
+          "knobs": [
+            "--peak-date-size"
+          ],
+          "docs": "badges.html#date"
+        },
         "peak-chip": {
           "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio, or a button with aria-pressed) or removable (with a button inside).",
           "docs": "badges.html#chips"
@@ -693,6 +706,17 @@
             "--peak-leader-style"
           ],
           "docs": "data.html#leaders"
+        },
+        "peak-list": {
+          "summary": "A list of items separated by lines, without bullets or indent: events, results, files.",
+          "on": "ul, ol",
+          "modifiers": {
+            "files": "downloads: a document icon before each item, the `<small>` (type and size) on the line below"
+          },
+          "knobs": [
+            "--peak-list-icon"
+          ],
+          "docs": "elements.html#list"
         },
         "peak-steps": {
           "summary": "Numbered steps joined by a line; `aria-current=\"step\"` marks the current one.",
@@ -1056,6 +1080,11 @@
     },
     "data-peak-filter-empty": {
       "summary": "Shown when no item matches: inside the filtered list, or anywhere with the list's id; write it with hidden.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-group": {
+      "summary": "Inside a filtered list: a group (a month's heading and its events) that hides while none of its items shows.",
       "docs": "badges.html#filter",
       "script": "peak-filter.js"
     },

@@ -154,3 +154,54 @@ label:has(> span):has(input:not([type="checkbox"], [type="radio"], [type="range"
     opacity: 1;
   }
 }
+
+/*
+ * A long form in sections: a <fieldset> per section, its <legend> with a heading size
+ * (.peak-h3 to .peak-h6) as the section's title. Pico draws a legend as a label, so a heading
+ * class only made it larger: it takes the heading font, weight and color, and the section ends
+ * with more space before the next.
+ */
+legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6) {
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  color: var(--peak-heading);
+  font-family: var(--peak-font-family-heading, var(--peak-font-family, var(--pico-font-family-sans-serif)));
+  font-weight: var(--peak-heading-font-weight);
+  line-height: var(--peak-heading-line-height);
+}
+
+fieldset:has(> legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6)) {
+  margin-block-end: calc(var(--pico-spacing) * 2.5);
+}
+
+/*
+ * A field with an error and a hint: the first <small> after it is the message (in the danger
+ * color when the field is aria-invalid), a second one the hint. Pico spaced only the first, so
+ * the hint hung a line below it (B72); it follows closely, muted.
+ */
+:where(input, select, textarea, fieldset) + small + small {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
+  color: var(--pico-muted-color);
+}
+
+/*
+ * A checkbox or a radio sits inside its label, so a message after it follows the label, not the
+ * field: Pico's rule for a field's <small> missed it, and an invalid checkbox's message was
+ * neither colored nor spaced (B73). It goes under the label's text, in the danger (or success)
+ * color when the input is aria-invalid.
+ */
+label:has(> input:is([type="checkbox"], [type="radio"])) + small {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.25) var(--pico-spacing);
+  /* The box (1.25em) and its gap (0.5em) in the label's size, which is the root's: the small is smaller */
+  padding-inline-start: 1.75rem;
+  color: var(--pico-muted-color);
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]) + small {
+  color: var(--pico-del-color);
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="false"]) + small {
+  color: var(--pico-ins-color);
+}

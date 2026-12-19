@@ -128,6 +128,28 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <input type="email" value="ada@" aria-invalid="true" aria-describedby="bad-help" aria-label="Email">
   <small id="bad-help">Please enter a full address.</small>
 </peak-example>
+<p>
+  A field with both a message and a hint: the first <code>&lt;small&gt;</code> after it is the
+  message, a second one the hint, close under it and muted. Name both in
+  <code>aria-describedby</code>, the message first.
+</p>
+<peak-example>
+  <label>IBAN
+    <input type="text" value="GB33 BUKB 2020 1555 5555" aria-invalid="true" aria-describedby="iban-error iban-hint" spellcheck="false">
+    <small id="iban-error">This IBAN has 20 characters; a British one has 22.</small>
+    <small id="iban-hint">On your bank card or statement, starting with two letters.</small>
+  </label>
+</peak-example>
+<p>
+  A checkbox or a radio sits inside its label, so its message follows the label: it goes under the
+  label's text, in the danger or success color when the input is <code>aria-invalid</code>.
+</p>
+<peak-example>
+  <label><input type="checkbox" aria-invalid="true" aria-describedby="terms-error"> I accept the statutes.</label>
+  <small id="terms-error">Membership is only possible with the statutes.</small>
+  <label><input type="checkbox" aria-describedby="photos-hint"> Photos of me may appear in the newsletter.</label>
+  <small id="photos-hint">You can change this at any time.</small>
+</peak-example>
 
 <h3 id="adornments">Prefix and suffix</h3>
 <p>
@@ -169,6 +191,54 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
     <label><input type="radio" name="size" checked> Small</label>
     <label><input type="radio" name="size"> Large</label>
   </fieldset>
+</peak-example>
+
+<h2 id="long-forms">Long forms</h2>
+<p>
+  A form with many fields reads best in sections: a <code>&lt;fieldset&gt;</code> per section, its
+  <code>&lt;legend&gt;</code> with a heading size (<code>.peak-h3</code> to <code>.peak-h6</code>)
+  as the section's title. That legend takes the heading font, weight and color, and the section
+  ends with more space before the next. A legend without one stays a label, for a group of radios
+  inside a section.
+</p>
+<p>
+  Two fields to a row: a <a href="grids.html#columns-per-width"><code>.peak-grid</code></a> with
+  <code>--peak-cols: 2; --peak-cols-sm: 1</code>, and <code>.peak-span-full</code> on a field that
+  needs the whole row. After a failed submit, list the errors above the form in a
+  <a href="callouts.html#callouts"><code>.peak-callout.danger</code></a> with <code>role="alert"</code>,
+  each a link to its field (the field's <code>id</code>), and mark the fields.
+</p>
+<peak-example>
+  <div class="peak-callout danger" role="alert" aria-labelledby="summary-title">
+    <p id="summary-title"><strong>One field needs another look</strong></p>
+    <ul>
+      <li><a href="#long-postcode">Postcode: please enter it</a></li>
+    </ul>
+  </div>
+  <form onsubmit="return false" novalidate>
+    <fieldset>
+      <legend class="peak-h4">About you</legend>
+      <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+        <label>First name <input type="text" autocomplete="given-name"></label>
+        <label>Last name <input type="text" autocomplete="family-name"></label>
+        <label class="peak-span-full">Street and number <input type="text" autocomplete="street-address"></label>
+        <label>Postcode
+          <input type="text" id="long-postcode" autocomplete="postal-code" aria-invalid="true" aria-describedby="long-postcode-error">
+          <small id="long-postcode-error">Please enter your postcode.</small>
+        </label>
+        <label>Town <input type="text" autocomplete="address-level2"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="peak-h4">Membership</legend>
+      <fieldset>
+        <legend>Type</legend>
+        <label><input type="radio" name="long-type" checked> Adult</label>
+        <label><input type="radio" name="long-type"> Youth</label>
+      </fieldset>
+    </fieldset>
+    <button type="submit">Send</button>
+  </form>
 </peak-example>
 
 <h2>Filters as chips</h2>

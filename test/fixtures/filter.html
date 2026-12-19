@@ -48,6 +48,17 @@
         <div id="m2" data-peak-tags="Fish"><dt>Trout</dt><dd>19</dd></div>
         <p data-peak-filter-empty hidden>Nothing.</p>
       </dl>
+      <!-- Groups: a month with its events hides while none of them shows -->
+      <p class="peak-cluster" role="group" aria-label="Sport" id="sports" data-peak-filter="calendar">
+        <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+        <button type="button" class="peak-chip" data-peak-filter-value="Swimming" aria-pressed="false">Swimming</button>
+        <button type="button" class="peak-chip" data-peak-filter-value="Football" aria-pressed="false">Football</button>
+      </p>
+      <div id="calendar">
+        <section id="jan" data-peak-filter-group><h2>January</h2><ul><li id="e1" data-peak-tags="Swimming">Gala</li><li id="e2" data-peak-tags="Football">Cup</li></ul></section>
+        <section id="feb" data-peak-filter-group><h2>February</h2><ul><li id="e3" data-peak-tags="Football">League</li></ul></section>
+        <section id="mar" data-peak-filter-group hidden><h2>March</h2><ul><li id="e4" data-peak-tags="Football">Hidden by its author</li></ul></section>
+      </div>
     </main>
   </body>
 </html>

@@ -72,6 +72,21 @@ options `.stacked`, `.sticky-column` and `.align-start` with `tr.muted`, `.peak-
 `.peak-card.unavailable` (§7.3), and found B67–B70. Not built then: a live countdown (needs a script), added since
 (`peak-countdown.js`; the home page counts down to the opening).
 
+Club (19 Dec 2026): an invented community sports club on four pages, `club.html` (a remembered
+banner with the next event, a hero with a call to join, news cards, the next events as a list
+with date badges beside a "Try a sport" card with leaders, the club in numbers, partners' logos,
+a donate band with a progress bar), `club-events.html` (filter chips by sport that hide the
+months left empty, events by month with date badges, place and audience badges, each event's
+details in a dialog, past events as a table that stacks on phones with pagination),
+`club-team.html` (the board and the head coaches as cards with initials avatars, roles and
+contact links, a volunteering band, the history since 1921 as a timeline) and `club-join.html`
+(membership types as pricing cards, a long membership form in sections with two fields to a row,
+shown after a first try with an error summary, an invalid IBAN with its hint and an invalid
+consent checkbox; downloads with file type and size; a contact card). Friendly and accessible
+through inputs only: a calm blue, a green accent, a humanist font, a medium radius and a wider
+focus ring (`--peak-outline-width`). It added `.peak-date`, `.peak-list` with `.files`, form
+sections (a legend with a heading size) and `data-peak-filter-group` (§7.3), and found B71–B74.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -95,6 +110,7 @@ not single components:
 | 6 | Documentation | `docs-home.html`, `docs-article.html`, `docs-changelog.html`, `docs-api.html` |
 | 7 | Design studio | `studio.html`, `studio-work.html`, `studio-case.html`, `studio-contact.html` |
 | 8 | Conference | `event.html`, `event-schedule.html`, `event-speaker.html`, `event-tickets.html` |
+| 9 | Club | `club.html`, `club-events.html`, `club-team.html`, `club-join.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages
