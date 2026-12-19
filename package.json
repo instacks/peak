@@ -65,6 +65,10 @@
       "import": "./dist/peak-filter.mjs",
       "default": "./dist/peak-filter.js"
     },
+    "./countdown": {
+      "import": "./dist/peak-countdown.mjs",
+      "default": "./dist/peak-countdown.js"
+    },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",
       "import": "./dist/peak-slider.mjs",

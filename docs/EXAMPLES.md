@@ -56,7 +56,7 @@ built then: scroll-in animations and filtering by the chips, both added since (`
 cards), and a before/after slider (still not built).
 
 Conference (19 Dec 2026): an invented two-day conference on four pages, `event.html` (a hero on
-a primary band with the dates, the place, "Get tickets" and a countdown as static numbers,
+a primary band with the dates, the place, "Get tickets" and a countdown to the opening,
 speakers as a grid of avatar cards, a teaser of both days with leaders, the venue with a map that
 loads on request, sponsors by tier, the FAQ as vertical tabs of accordions, an early-bird
 banner), `event-schedule.html` (a section navigation that stays in the sticky header, with the
@@ -69,7 +69,8 @@ price struck through and a sold-out ticket that can't be chosen, a comparison ta
 column stays while it scrolls sideways, the order form with a summary beside it). Vivid: a
 saturated violet, a lime accent, a heavy heading font and a large radius. It added the table
 options `.stacked`, `.sticky-column` and `.align-start` with `tr.muted`, `.peak-tabs.vertical` and
-`.peak-card.unavailable` (§7.3), and found B67–B70. Not built: a live countdown (needs a script).
+`.peak-card.unavailable` (§7.3), and found B67–B70. Not built then: a live countdown (needs a script), added since
+(`peak-countdown.js`; the home page counts down to the opening).
 
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the

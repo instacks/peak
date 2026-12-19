@@ -1,6 +1,6 @@
 ---
 title: Conference
-description: The home page of an invented two-day conference: a hero with the dates, the place, a "Get tickets" button and a countdown (static), speakers as a grid of avatars, a teaser of both days, the venue with a map that loads on request, sponsors by tier and the FAQ in vertical tabs.
+description: The home page of an invented two-day conference: a hero with the dates, the place, a "Get tickets" button and a countdown to the opening (peak-countdown.js), speakers as a grid of avatars, a teaser of both days, the venue with a map that loads on request, sponsors by tier and the FAQ in vertical tabs.
 order: 18
 uses: layout.html grids.html elements.html callouts.html cards.html badges.html data.html accordion.html navigation.html typography.html
 ---
@@ -81,13 +81,14 @@ uses: layout.html grids.html elements.html callouts.html cards.html badges.html 
         </div>
         <img src="../assets/stage.svg" width="960" height="540" alt="The main stage of the Tram Depot, with lights over the seats">
       </div>
-      <h2 class="peak-eyebrow contrast" id="countdown">Doors open in</h2>
-      <dl class="peak-stats" aria-labelledby="countdown">
-        <div><dt>Days</dt><dd>180</dd></div>
-        <div><dt>Hours</dt><dd>06</dd></div>
-        <div><dt>Minutes</dt><dd>42</dd></div>
+      <h2 class="peak-eyebrow contrast" id="countdown" data-peak-countdown-before="doors">Doors open on <time datetime="2027-06-17T08:30+01:00">17 June at 08:30</time>, in</h2>
+      <dl class="peak-stats" id="doors" data-peak-countdown="2027-06-17T08:30+01:00" data-peak-countdown-before aria-labelledby="countdown">
+        <div><dt>Days</dt><dd data-peak-countdown-unit="days">180</dd></div>
+        <div><dt>Hours</dt><dd data-peak-countdown-unit="hours">06</dd></div>
+        <div><dt>Minutes</dt><dd data-peak-countdown-unit="minutes">42</dd></div>
         <div><dt>Seats left</dt><dd>212</dd></div>
       </dl>
+      <p class="peak-lead" data-peak-countdown-after="doors" hidden>The doors are open. <a href="event-schedule.html">See what's on now</a>.</p>
     </div>
   </section>
 

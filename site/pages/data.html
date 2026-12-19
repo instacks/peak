@@ -2,7 +2,7 @@
 title: Stats, leaders and steps
 group: Components
 order: 8
-description: Big numbers with labels, names and values joined by a dotted line (a menu, opening hours, a price list), and a numbered sequence of steps with the current one marked.
+description: Big numbers with labels (and a countdown), names and values joined by a dotted line (a menu, opening hours, a price list), and a numbered sequence of steps with the current one marked.
 ---
 
 <h2>Stats</h2>
@@ -39,6 +39,48 @@ description: Big numbers with labels, names and values joined by a dotted line (
     <div><dt>Team</dt><dd>Four designers</dd></div>
   </dl>
 </peak-example>
+
+<h3 id="countdown">Countdown</h3>
+<p>
+  <code>peak-countdown.js</code> (<code>@instacks/peak/countdown</code>, also in <code>peak.js</code>)
+  counts down to a date and time. <code>data-peak-countdown</code> holds the moment as an ISO date
+  and time; give it an offset (<code>+01:00</code>) or <code>Z</code>, so it is the same moment for
+  every visitor (without one it is each visitor's own clock time). The elements inside with
+  <code>data-peak-countdown-unit</code> (<code>days</code>, <code>hours</code>, <code>minutes</code>,
+  <code>seconds</code>) get the number of that unit left; write only the number in them.
+</p>
+<peak-example>
+  <p id="countdown-title">The launch starts on 1 January 2030 at midnight UTC.</p>
+  <dl class="peak-stats" id="party" data-peak-countdown="2030-01-01T00:00:00Z" aria-describedby="countdown-title">
+    <div><dt>Days</dt><dd data-peak-countdown-unit="days">1000</dd></div>
+    <div><dt>Hours</dt><dd data-peak-countdown-unit="hours">00</dd></div>
+    <div><dt>Minutes</dt><dd data-peak-countdown-unit="minutes">00</dd></div>
+    <div><dt>Seconds</dt><dd data-peak-countdown-unit="seconds">00</dd></div>
+  </dl>
+  <p data-peak-countdown-after="party" hidden>We have launched.</p>
+</peak-example>
+<ul>
+  <li>
+    The largest unit shown takes all that is left: without days, hours go past 24. Units below it
+    get two digits (<code>06</code>), in the digits of the page's language.
+  </li>
+  <li>
+    The smallest unit shown is rounded up, so the countdown reaches 0 at the moment itself. It
+    changes when that unit does: every second with seconds, else every minute or less often. It
+    stops while the tab is hidden and catches up when the visitor comes back.
+  </li>
+  <li>
+    At the moment the units read 0 and the countdown gets <code>data-peak-countdown-done</code>.
+    Elements with <code>data-peak-countdown-after</code> show and those with
+    <code>data-peak-countdown-before</code> hide. Both work on the countdown itself or inside it
+    (no value), or anywhere with the countdown's id as their value. Write an "after" element with
+    <code>hidden</code>. A page opened later shows the after state at once.
+  </li>
+  <li>
+    Screen readers aren't told every change. Say in the text what is counted down to and when, as
+    above. That date is also what visitors without the script read: the numbers stay as written.
+  </li>
+</ul>
 
 <p>
   Peak has no chart component: for a trend or a comparison, draw an inline SVG (it takes

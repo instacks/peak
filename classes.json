@@ -1074,6 +1074,31 @@
       "docs": "badges.html#filter",
       "script": "peak-filter.js"
     },
+    "data-peak-countdown": {
+      "summary": "The moment to count down to, as an ISO date and time with an offset or Z (peak-countdown.js).",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-unit": {
+      "summary": "Inside a countdown: days, hours, minutes or seconds; the script writes the number of that unit left.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-after": {
+      "summary": "Shown once the moment has passed: on or inside the countdown (no value), or anywhere with its id; write it with hidden.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-before": {
+      "summary": "Hidden once the moment has passed: on or inside the countdown (no value), or anywhere with its id.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-done": {
+      "summary": "Set by peak-countdown.js on a countdown whose moment has passed.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
     "data-peak-csv": {
       "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",
       "docs": "elements.html#csv",
