@@ -2,8 +2,46 @@
 title: Why Peak
 group: About
 order: 1
-description: What Peak adds to Pico and Blades, the ideas it is built on, and what it deliberately isn't.
+description: How Peak started, as a modernized Pico with OKLCH colors; what it adds to Pico and Blades, the ideas it is built on, and what it deliberately isn't.
 ---
+
+<h2>Why we built it</h2>
+<p>
+  We wanted <strong>a modernized Pico with OKLCH colors</strong>. We liked Pico's idea from the
+  start: write semantic HTML and it looks right. But every site we built with it began the same
+  way, by fighting its colors.
+</p>
+<p>
+  Pico's colors are fixed values in 20 prebuilt themes. A brand color that isn't one of them
+  means overriding many <code>--pico-*</code> variables, once for light and once for dark, then
+  checking every pair of text and background by hand. Change the brand color and you start over.
+</p>
+<p>
+  OKLCH changes that. Its lightness matches what the eye sees, so a framework can fix the
+  lightness of each color for each scheme and take only the hue and chroma from the brand. Text on
+  a button then stays readable whatever the hue. That is the core of Peak: set
+  <code>--peak-hue</code>, and <code>oklch()</code> and <code>light-dark()</code> derive the whole
+  palette for both schemes, with contrast tested across the range.
+</p>
+<p>
+  The rest followed from the same wish to use what browsers can do today:
+</p>
+<ul>
+  <li>cascade layers, so a framework never fights the site's own CSS;</li>
+  <li><code>@property</code>, so every input can be a slider;</li>
+  <li><code>popover</code>, <code>&lt;dialog&gt;</code> and <code>&lt;details name&gt;</code>, so menus, dialogs and tabs need no JavaScript;</li>
+  <li>container queries, so layouts fit where they are placed.</li>
+</ul>
+<p>
+  We also build pages in page builders, where a stylesheet shares the page with blocks from other
+  vendors. A framework that styles every <code>button</code> and <code>input</code> restyles their
+  blocks too. That is why Peak has a <a href="scoped.html">scoped build</a>.
+</p>
+<p>
+  We didn't want to fork Pico to get there. <a href="https://blades.dev/">Blades</a> already keeps
+  Pico maintained and moves it toward native features, so Peak builds on Blades, imports it into a
+  layer of its own, and never patches it.
+</p>
 
 <h2>The gap Peak fills</h2>
 <p>
@@ -15,10 +53,8 @@ description: What Peak adds to Pico and Blades, the ideas it is built on, and wh
 </p>
 <ul>
   <li>
-    <strong>A palette from one hue, not a color file.</strong> Pico ships 20 color themes, each a
-    separate stylesheet. Changing anything beyond that means overriding many <code>--pico-*</code>
-    variables for light and dark. In Peak, <code>--peak-hue</code> and a few more
-    <a href="theming.html">inputs</a> generate every color for both schemes, with
+    <strong>A palette from one hue, not a color file.</strong> <code>--peak-hue</code> and a few
+    more <a href="theming.html">inputs</a> generate every color for both schemes, with
     <a href="accessibility.html">contrast tested</a> across each input's whole range.
   </li>
   <li>
