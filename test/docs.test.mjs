@@ -225,6 +225,37 @@ test("the customizer writes CSS, themes every page, and resets", async () => {
   await page.close();
 });
 
+test("home page: the hero's playground re-themes the page without saving; the CDN line comes first", async () => {
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(url("index.html"));
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const hue = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--peak-hue").trim());
+  assert.equal(await page.inputValue("#playground-hue"), "250", "starts from the default");
+  await page.locator("#playground-hue").fill("30");
+  await page.locator("#playground-radius").fill("1.25");
+  assert.equal(await hue(), "30", "the whole page follows");
+  assert.equal(await page.textContent("#playground-css"), ":root {\n  --peak-hue: 30;\n  --peak-radius: 1.25rem;\n}");
+  assert.equal(await page.evaluate(() => localStorage.getItem("peak-docs-theme")), null, "nothing saved while trying");
+  await page.click("#playground button[type=reset]");
+  assert.equal(await hue(), "250");
+  assert.equal(await page.evaluate(() => document.documentElement.style.length), 0);
+
+  // The customizer link takes the values along
+  await page.locator("#playground-hue").fill("140");
+  await Promise.all([page.waitForURL(/customize\.html$/), page.click("#playground-more")]);
+  assert.equal(await page.inputValue("#c-hue"), "140");
+  // and the playground starts from a saved theme
+  await page.goto(url("index.html"));
+  assert.equal(await page.inputValue("#playground-hue"), "140");
+  await page.evaluate(() => localStorage.clear());
+
+  // The hero's first code is the stylesheet link from the CDN, pinned to the major version
+  const first = await page.textContent(".docs-home-start .docs-cdn pre");
+  assert.match(first, /<link rel="stylesheet" href="https:\/\/cdn\.jsdelivr\.net\/npm\/@instacks\/peak@1\/dist\/peak\.min\.css">/);
+  await page.close();
+});
+
 test("the scheme switch turns the docs dark; examples render live", async () => {
   const page = await newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
   await page.goto(url("badges.html"));

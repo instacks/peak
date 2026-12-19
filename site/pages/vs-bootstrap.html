@@ -1,0 +1,115 @@
+---
+title: Peak vs Bootstrap
+group: About
+order: 3
+description: Bootstrap's components without its JavaScript. How Peak and Bootstrap differ, when each fits, and a class-by-class table for moving a Bootstrap page to Peak.
+---
+
+<h2>At a glance</h2>
+<div class="peak-table stacked striped">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Bootstrap 5.3</th><th scope="col">Peak 1.9</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Idea</th><td data-label="Bootstrap 5.3">Components and utilities, a class on every element</td><td data-label="Peak 1.9">Semantic HTML styled as it is; classes for layouts and components</td></tr>
+      <tr><th scope="row">Interactive parts</th><td data-label="Bootstrap 5.3">Dropdowns, modals, collapse, tabs, offcanvas, tooltips, carousel and toasts need <code>bootstrap.bundle.js</code></td><td data-label="Peak 1.9">Native <code>popover</code>, <code>&lt;dialog&gt;</code> and <code>&lt;details&gt;</code>: no JavaScript</td></tr>
+      <tr><th scope="row">Theming</th><td data-label="Bootstrap 5.3">Sass variables (compiled), <code>--bs-*</code> variables</td><td data-label="Peak 1.9">About seventy <code>--peak-*</code> inputs at runtime: one hue gives the whole palette</td></tr>
+      <tr><th scope="row">Dark mode</th><td data-label="Bootstrap 5.3"><code>data-bs-theme="dark"</code></td><td data-label="Peak 1.9">Follows the system; <code>data-theme</code> or a <a href="theming.html#scheme-switch">remembered switch</a></td></tr>
+      <tr><th scope="row">Grid</th><td data-label="Bootstrap 5.3">12 columns, a class per breakpoint (<code>.col-md-6</code>)</td><td data-label="Peak 1.9">Grids that fit their container; exact columns per width when wanted</td></tr>
+      <tr><th scope="row">Spacing</th><td data-label="Bootstrap 5.3">Utility scale (<code>.mt-3</code>, <code>.px-4</code>, <code>.gap-2</code>)</td><td data-label="Peak 1.9">A spacing rhythm and layout gaps; no spacing utilities</td></tr>
+      <tr><th scope="row">Your CSS vs the framework</th><td data-label="Bootstrap 5.3">Specificity</td><td data-label="Peak 1.9">Cascade layers: your CSS always wins</td></tr>
+      <tr><th scope="row">Size (min + gzip)</th><td data-label="Bootstrap 5.3">30.8 KB CSS + 23.8 KB JavaScript</td><td data-label="Peak 1.9">30.6 KB CSS (+ 7.0 KB of optional scripts)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><small class="peak-text-muted">Sizes of <code>bootstrap.min.css</code> and <code>bootstrap.bundle.min.js</code> 5.3.9, <code>peak.min.css</code> and <code>peak.min.js</code> 1.9.2, from npm, compressed with gzip -9 (December 2026).</small></p>
+
+<h2>When Bootstrap fits better</h2>
+<ul>
+  <li>Your team knows it, and the project relies on its JavaScript plugins, its icons or its themes.</li>
+  <li>You need older browsers: Peak needs Chrome and Edge 123+, Firefox 128+ or Safari 18+.</li>
+  <li>You prefer composing pages from spacing and display utilities.</li>
+</ul>
+
+<h2>When Peak fits better</h2>
+<ul>
+  <li>You want Bootstrap's components <strong>without JavaScript</strong>: menus, modals, drawers, tabs and accordions are native elements in Peak.</li>
+  <li>You'd rather write <code>&lt;button&gt;</code> than <code>&lt;button class="btn btn-primary"&gt;</code>: plain HTML is already styled.</li>
+  <li>You want your own colors without a Sass build: set <code>--peak-hue</code> in one line.</li>
+  <li>Your page is shared with other code: the <a href="scoped.html">scoped build</a> styles only what is inside <code>.peak</code>.</li>
+</ul>
+
+<h2>Bootstrap's components without JavaScript</h2>
+<p>A Bootstrap modal needs the bundle and <code>data-bs-*</code> attributes. In Peak it is a <code>&lt;dialog&gt;</code> and a command button:</p>
+<peak-example>
+  <button type="button" command="show-modal" commandfor="vs-modal">Open the dialog</button>
+  <dialog id="vs-modal" closedby="any" aria-labelledby="vs-modal-title">
+    <article>
+      <header><h2 id="vs-modal-title" class="peak-h4">No JavaScript</h2></header>
+      <p>A native dialog: it traps focus, closes with Escape, and returns focus to the button.</p>
+      <footer><button type="button" command="close" commandfor="vs-modal">Close</button></footer>
+    </article>
+  </dialog>
+</peak-example>
+<p>
+  <code>command</code> and <code>commandfor</code> are native in current browsers;
+  <code>peak-commands.js</code> adds them to older ones (<a href="dialogs.html">Dialogs</a>). Tabs
+  are <code>&lt;details name&gt;</code>, dropdowns a <code>popover</code> list, tooltips a
+  <code>data-tooltip</code> attribute.
+</p>
+
+<h2>Moving from Bootstrap to Peak</h2>
+<ol>
+  <li>Replace <code>bootstrap.min.css</code> with <code>peak.min.css</code> and remove <code>bootstrap.bundle.min.js</code>.</li>
+  <li>Set your brand color: <code>:root { --peak-brand: #0d6efd; }</code> (any color; Peak sets its lightness per scheme). Or set <code>--peak-hue</code> in the <a href="customize.html">customizer</a>.</li>
+  <li>Remove classes HTML already covers (buttons, form controls, tables), then map the rest with the table below.</li>
+  <li>Replace spacing utilities with layouts: a <code>.peak-cluster</code> or <code>.peak-grid</code> sets the gaps between its items.</li>
+</ol>
+
+<h3 id="class-map">Class by class</h3>
+<div class="overflow-auto">
+  <table class="striped">
+    <thead><tr><th scope="col">Bootstrap</th><th scope="col">Peak</th></tr></thead>
+    <tbody>
+      <tr><td><code>.container</code>, <code>.container-fluid</code></td><td>The same (from Pico)</td></tr>
+      <tr><td><code>.row</code> + <code>.col-md-4</code></td><td><code>.peak-grid</code> with <code>--peak-cols: 3</code>; <code>--peak-cols-md</code> and <code>--peak-cols-sm</code> for tablets and phones (<a href="grids.html#columns-per-width">Grids</a>)</td></tr>
+      <tr><td><code>.row-cols-auto</code>, cards that wrap</td><td><code>.peak-grid-auto</code> with <code>--peak-grid-min</code></td></tr>
+      <tr><td><code>.d-flex .flex-wrap .gap-3</code></td><td><code>.peak-cluster</code> (<code>--peak-gap</code>)</td></tr>
+      <tr><td><code>.btn .btn-primary</code></td><td><code>&lt;button&gt;</code>, or <code>&lt;a role="button"&gt;</code></td></tr>
+      <tr><td><code>.btn-secondary</code>, <code>.btn-dark</code>, <code>.btn-outline-primary</code></td><td><code>.secondary</code>, <code>.contrast</code>, <code>.outline</code></td></tr>
+      <tr><td><code>.btn-group</code>, <code>.input-group</code></td><td><code>role="group"</code>; text or icons inside a field: <a href="forms.html#adornments"><code>.peak-input</code></a></td></tr>
+      <tr><td><code>.form-control</code>, <code>.form-select</code>, <code>.form-label</code></td><td>Plain <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;label&gt;</code></td></tr>
+      <tr><td><code>.form-check.form-switch</code></td><td><code>&lt;input type="checkbox" role="switch"&gt;</code></td></tr>
+      <tr><td><code>.is-invalid</code></td><td><code>aria-invalid="true"</code></td></tr>
+      <tr><td><code>.card</code>, <code>.card-header</code>, <code>.card-footer</code></td><td><code>&lt;article&gt;</code> (or <a href="cards.html"><code>.peak-card</code></a>) with <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code>; <code>.stretched-link</code> → <code>.peak-card-link</code></td></tr>
+      <tr><td><code>.alert .alert-warning</code></td><td><a href="callouts.html"><code>.peak-callout.warning</code></a></td></tr>
+      <tr><td><code>.badge .text-bg-success</code></td><td><a href="badges.html"><code>.peak-badge.success.solid</code></a></td></tr>
+      <tr><td><code>.modal</code></td><td><code>&lt;dialog&gt;</code> (<a href="dialogs.html">Dialogs</a>)</td></tr>
+      <tr><td><code>.offcanvas</code></td><td><code>dialog.peak-drawer</code> (<a href="dialogs.html#drawer">Drawer</a>)</td></tr>
+      <tr><td><code>.dropdown</code></td><td>A <code>popover</code> list (<a href="overlays.html#menus">Menus</a>)</td></tr>
+      <tr><td><code>.collapse</code>, <code>.accordion</code></td><td><code>&lt;details&gt;</code>, <a href="accordion.html"><code>.peak-accordion</code></a></td></tr>
+      <tr><td><code>.nav-tabs</code></td><td><a href="accordion.html"><code>.peak-tabs</code></a>; between pages, <code>.peak-tab-nav</code></td></tr>
+      <tr><td><code>.navbar</code> with a toggler</td><td><code>.site-header</code> + <code>.site-nav</code> with <code>data-peak-menu</code> (<a href="navigation.html">Navigation</a>)</td></tr>
+      <tr><td><code>.breadcrumb</code>, <code>.pagination</code></td><td><code>&lt;nav aria-label="breadcrumb"&gt;</code>, <code>.peak-pagination</code></td></tr>
+      <tr><td><code>.table .table-striped</code>, <code>.table-responsive</code></td><td>A plain <code>&lt;table&gt;</code>, <code>.striped</code>; <a href="elements.html#table-options"><code>.peak-table</code></a> to scroll, stack on phones or keep a sticky header</td></tr>
+      <tr><td><code>.list-group</code></td><td><a href="navigation.html"><code>.peak-sidebar-nav</code></a> for links</td></tr>
+      <tr><td><code>.toast</code></td><td><code>.peak-toast</code> (a popover; <a href="callouts.html">Toasts</a>)</td></tr>
+      <tr><td><code>.carousel</code></td><td><a href="slider.html"><code>.peak-slider</code></a> (CSS only; a script adds buttons and autoplay)</td></tr>
+      <tr><td><code>.tooltip</code> (Popper)</td><td><code>data-tooltip="…"</code> (<a href="overlays.html#tooltips">Tooltips</a>)</td></tr>
+      <tr><td><code>.spinner-border</code>, <code>.placeholder</code></td><td><code>aria-busy="true"</code>, <a href="badges.html#skeletons"><code>.peak-skeleton</code></a></td></tr>
+      <tr><td><code>.progress</code></td><td><code>&lt;progress&gt;</code></td></tr>
+      <tr><td><code>.display-1</code>, <code>.lead</code>, <code>.h3</code></td><td><code>.peak-display</code>, <code>.peak-lead</code>, <code>.peak-h3</code></td></tr>
+      <tr><td><code>.text-center</code>, <code>.text-body-secondary</code></td><td><code>.peak-text-center</code>, <code>.peak-text-muted</code></td></tr>
+      <tr><td><code>.text-truncate</code></td><td><a href="utilities.html#truncate"><code>.peak-truncate</code></a></td></tr>
+      <tr><td><code>.shadow-sm</code></td><td><code>.peak-shadow-sm</code></td></tr>
+      <tr><td><code>.d-none .d-md-block</code></td><td><code>.peak-hide-below-md</code></td></tr>
+      <tr><td><code>.d-print-none</code></td><td><a href="utilities.html#print"><code>.peak-hide-print</code></a></td></tr>
+      <tr><td><code>.visually-hidden</code></td><td><code>.peak-visually-hidden</code></td></tr>
+      <tr><td><code>.mt-0</code>, <code>.mb-0</code></td><td><code>.peak-mt-0</code>, <code>.peak-mb-0</code>; other spacing comes from layouts</td></tr>
+      <tr><td><code>data-bs-theme="dark"</code></td><td><code>data-theme="dark"</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  Bootstrap's breakpoints are 576, 768, 992, 1200 and 1400px; Peak's are 576, 768, 1024 and
+  1280px. Most layouts don't need them: Peak's grids respond to the width of their container.
+</p>

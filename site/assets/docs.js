@@ -35,6 +35,50 @@
   }
 
   // ---------------------------------------------------------------------------------------------
+  // The home page's playground: a few inputs that re-theme the page while they move. Nothing is
+  // saved until "All inputs in the customizer" takes the values along.
+  // ---------------------------------------------------------------------------------------------
+  const playground = document.getElementById("playground");
+  if (playground) {
+    const inputs = [...playground.querySelectorAll("[data-token]")];
+    const code = document.getElementById("playground-css");
+    // Start from what the page uses: the defaults, or a theme saved in the customizer
+    const start = new Map(
+      inputs.map((input) => {
+        const raw = getComputedStyle(root).getPropertyValue(input.dataset.token).trim();
+        // A length in px (a theme written by hand) becomes rem, the slider's unit
+        const value = parseFloat(raw) / (raw.endsWith("px") ? parseFloat(getComputedStyle(root).fontSize) : 1);
+        if (!Number.isNaN(value)) input.value = value;
+        return [input, input.value];
+      }),
+    );
+    const changed = () => inputs.filter((input) => input.value !== start.get(input));
+    const css = (input) => `${input.value}${input.dataset.unit ?? ""}`;
+    const render = () => {
+      for (const input of inputs) {
+        input.closest("label").querySelector("output").textContent = css(input);
+        if (input.value === start.get(input) && !(input.dataset.token in theme)) root.style.removeProperty(input.dataset.token);
+        else root.style.setProperty(input.dataset.token, css(input));
+      }
+      const lines = (changed().length ? changed() : inputs.slice(0, 1)).map((input) => `${input.dataset.token}: ${css(input)};`);
+      code.textContent = `:root {\n  ${lines.join("\n  ")}\n}`;
+    };
+    playground.addEventListener("input", render);
+    playground.addEventListener("submit", (event) => event.preventDefault());
+    playground.addEventListener("reset", (event) => {
+      event.preventDefault();
+      for (const input of inputs) input.value = start.get(input);
+      render();
+    });
+    // Take the values to the customizer, which keeps them in this browser
+    document.getElementById("playground-more")?.addEventListener("click", () => {
+      const values = Object.fromEntries(changed().map((input) => [input.dataset.token, css(input)]));
+      if (Object.keys(values).length) save({ ...theme, ...values });
+    });
+    render();
+  }
+
+  // ---------------------------------------------------------------------------------------------
   // Customizer
   // ---------------------------------------------------------------------------------------------
   const form = document.getElementById("customizer");

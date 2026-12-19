@@ -62,7 +62,7 @@ const SEARCH_SCRIPT = `<script src="https://api.siteweiser.com/widget/search.js"
 const searchBox = (where) => `<div class="docs-search docs-search-${where}" data-siteweiser-search data-mode="dropdown"></div>`;
 
 // Sidebar groups, in order. A page's `group` must be one of these.
-const GROUPS = ["Getting started", "Foundations", "Layout", "Components", "Examples", "Reference"];
+const GROUPS = ["Getting started", "About", "Foundations", "Layout", "Components", "Examples", "Reference"];
 
 // A theme saved by the customizer, applied before the first paint (docs pages and examples)
 const THEME_SCRIPT =
@@ -541,6 +541,7 @@ ${body}
 ${column("docs", "Docs", [["getting-started.html", "Getting started"], ["theming.html", "Theming"], ["cards.html", "Components"], ["customize.html", "Customizer"]])}
 ${column("reference", "Reference", [["tokens.html", "Tokens"], ["classes.html", "Class reference"], ["examples.html", "Examples"], ["accessibility.html", "Accessibility"]])}
 ${column("project", "Project", [[repoUrl, "GitHub"], [`https://www.npmjs.com/package/${pkg.name}`, "npm"], [`${repoUrl}/releases`, "Releases"], [`${repoUrl}/issues`, "Issues"]])}
+${column("about", "About", [["why.html", "Why Peak"], ["vs-pico.html", "Peak vs Pico"], ["vs-bootstrap.html", "Peak vs Bootstrap"], ["vs-tailwind.html", "Peak vs Tailwind"]])}
 ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llms-full.txt"], ["tokens.json", "tokens.json"], ["classes.json", "classes.json"]])}
 </div>
 <p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself.</p>

@@ -700,3 +700,68 @@ body.docs {
   font-weight: 700;
   font-size: 1.125rem;
 }
+
+/*
+ * The home page's start: the playground (a few inputs that re-theme the page) beside the CDN line.
+ * Peak's grid and cards do the layout; these rules size the parts.
+ */
+.docs-home-start {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  margin-block-start: 2rem;
+  text-align: start;
+}
+
+.docs-home-start > .peak-card {
+  margin-block-end: 0;
+}
+
+.docs-home-start .docs-code pre {
+  margin-block-end: 1rem;
+}
+
+/* The CDN line wraps: the whole address stays in view, to read before copying */
+.docs-cdn .docs-code[data-lang="html"] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.docs-playground label {
+  margin-block-end: 0.75rem;
+}
+
+.docs-playground output {
+  float: inline-end;
+  color: var(--peak-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The hue slider shows the hues it picks from */
+.docs-hue {
+  --docs-hue-track: linear-gradient(
+    to right in oklch longer hue,
+    oklch(65% var(--peak-chroma) 0),
+    oklch(65% var(--peak-chroma) 359.9)
+  );
+}
+
+.docs-hue::-webkit-slider-runnable-track {
+  background: var(--docs-hue-track);
+}
+
+.docs-hue::-moz-range-track {
+  background: var(--docs-hue-track);
+}
+
+.docs-playground-swatches {
+  display: flex;
+  gap: 0.375rem;
+  margin-block: 0.25rem 1rem;
+}
+
+.docs-playground-swatches span {
+  flex: 1;
+  block-size: 1.75rem;
+  border-radius: var(--pico-border-radius);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, currentColor 12%, transparent);
+}
