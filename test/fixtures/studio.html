@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak on a design studio site: breakout images, facts, large display type, layouts on lists</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- A layout on a list: no markers, no indent (B63) -->
+      <ul class="peak-cluster" role="list" id="logos">
+        <li id="logo-1"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'/%3E" alt="One" width="160" height="48"></li>
+        <li id="logo-2"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'/%3E" alt="Two" width="160" height="48"></li>
+      </ul>
+      <ul class="peak-grid" role="list" style="--peak-cols: 2" id="list-grid">
+        <li id="grid-item">One</li>
+        <li>Two</li>
+      </ul>
+
+      <!-- A cluster on a nav starts at the start (B65) -->
+      <nav class="peak-cluster" aria-label="Filter" id="chips">
+        <a class="peak-chip" href="#x" id="chip-1">All</a>
+        <a class="peak-chip" href="#x">Identity</a>
+        <a class="peak-chip" href="#x" id="chip-3">Print</a>
+      </nav>
+
+      <!-- Display type: the defaults, and a large maximum (B64, the wider input range) -->
+      <p class="peak-display" id="display-default">Default</p>
+      <p class="peak-display" id="display-big" style="--peak-display-size-min: 3rem; --peak-display-size-max: 7rem">Big</p>
+
+      <!-- Facts: the label above, the value in body text -->
+      <dl class="peak-stats facts" id="facts">
+        <div><dt id="fact-dt">Client</dt><dd id="fact-dd">Northgate City Library</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+      <p id="body-text">Body text.</p>
+
+      <!-- Breakout: centered prose, a figure as wide as the prose's parent -->
+      <article class="peak-prose center" id="prose">
+        <p id="prose-p">A paragraph in the text column, long enough to fill the measure of the column and then some more words to wrap onto a second line.</p>
+        <figure class="peak-breakout" id="breakout">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'/%3E" alt="Wide" width="200" height="100" id="breakout-img">
+          <figcaption>A caption</figcaption>
+        </figure>
+        <p>After the figure.</p>
+      </article>
+
+      <!-- Start-aligned prose: the breakout runs to the end of the parent -->
+      <div id="start-parent">
+        <div class="peak-prose" id="prose-start">
+          <p>Text.</p>
+          <div class="peak-grid peak-breakout" style="--peak-cols: 2" id="breakout-start"><div>Before</div><div>After</div></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

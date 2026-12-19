@@ -1,0 +1,108 @@
+---
+title: Why Peak
+group: About
+order: 1
+description: How Peak started, as a modernized Pico with OKLCH colors; what it adds to Pico and Blades, the ideas it is built on, and what it deliberately isn't.
+---
+
+<h2>Why we built it</h2>
+<p>
+  We wanted <strong>a modernized Pico with OKLCH colors</strong>. We liked Pico's idea from the
+  start: write semantic HTML and it looks right. But every site we built with it began the same
+  way, by fighting its colors.
+</p>
+<p>
+  Pico's colors are fixed values in 20 prebuilt themes. A brand color that isn't one of them
+  means overriding many <code>--pico-*</code> variables, once for light and once for dark, then
+  checking every pair of text and background by hand. Change the brand color and you start over.
+</p>
+<p>
+  OKLCH changes that. Its lightness matches what the eye sees, so a framework can fix the
+  lightness of each color for each scheme and take only the hue and chroma from the brand. Text on
+  a button then stays readable whatever the hue. That is the core of Peak: set
+  <code>--peak-hue</code>, and <code>oklch()</code> and <code>light-dark()</code> derive the whole
+  palette for both schemes, with contrast tested across the range.
+</p>
+<p>
+  The rest followed from the same wish to use what browsers can do today:
+</p>
+<ul>
+  <li>cascade layers, so a framework never fights the site's own CSS;</li>
+  <li><code>@property</code>, so every input can be a slider;</li>
+  <li><code>popover</code>, <code>&lt;dialog&gt;</code> and <code>&lt;details name&gt;</code>, so menus, dialogs and tabs need no JavaScript;</li>
+  <li>container queries, so layouts fit where they are placed.</li>
+</ul>
+<p>
+  We also build pages in page builders, where a stylesheet shares the page with blocks from other
+  vendors. A framework that styles every <code>button</code> and <code>input</code> restyles their
+  blocks too. That is why Peak has a <a href="scoped.html">scoped build</a>.
+</p>
+<p>
+  We didn't want to fork Pico to get there. <a href="https://blades.dev/">Blades</a> already keeps
+  Pico maintained and moves it toward native features, so Peak builds on Blades, imports it into a
+  layer of its own, and never patches it.
+</p>
+
+<h2>The gap Peak fills</h2>
+<p>
+  <a href="https://picocss.com/">Pico CSS</a> showed that semantic HTML can look good without a
+  class on every element: a form, a table or an article is styled because it is a form, a table or
+  an article. <a href="https://blades.dev/">Blades</a> keeps that idea alive as a maintained fork and
+  moves it toward native browser features such as popovers and <code>&lt;dialog&gt;</code>. Peak is
+  built on Blades and never patches it. It adds what real sites kept asking for:
+</p>
+<ul>
+  <li>
+    <strong>A palette from one hue, not a color file.</strong> <code>--peak-hue</code> and a few
+    more <a href="theming.html">inputs</a> generate every color for both schemes, with
+    <a href="accessibility.html">contrast tested</a> across each input's whole range.
+  </li>
+  <li>
+    <strong>Layouts.</strong> Pico has a container and a simple grid. Peak adds
+    <a href="grids.html">auto grids, a switcher, sidebars, clusters and masonry</a> that fit their
+    container, plus <a href="layout.html">bands, heroes and page chrome</a>.
+  </li>
+  <li>
+    <strong>The components sites are made of.</strong> Cards, callouts, badges, tabs, drawers, a
+    slider, stats, steps and more, each on a native element: <code>&lt;details&gt;</code>,
+    <code>&lt;dialog&gt;</code>, <code>popover</code>, scroll snapping.
+  </li>
+  <li>
+    <strong>Pages Peak doesn't own alone.</strong> The <a href="scoped.html">scoped build</a>
+    styles only what is inside <code>.peak</code>. It is meant for page builders, CMS blocks and
+    widgets next to code from other vendors.
+  </li>
+</ul>
+
+<h2>The ideas behind it</h2>
+<ul>
+  <li><strong>HTML first.</strong> Elements look right without classes. A class is for what HTML can't say, such as a layout or a component.</li>
+  <li><strong>Inputs, not themes.</strong> About seventy <code>--peak-*</code> inputs, each one value with one unit, so a slider or a page builder can set them. Every other color and size is derived from them.</li>
+  <li><strong>No build step.</strong> One stylesheet from a CDN works. npm and the source are there for those who want them, but nothing requires Node or Sass.</li>
+  <li><strong>JavaScript is optional.</strong> Menus, dialogs, drawers, tabs, accordions and tooltips work without it. The <a href="getting-started.html#scripts">small scripts</a> are for what CSS can't do: a remembered scheme, a table from CSV, copy buttons, filtering, a countdown, slider controls.</li>
+  <li><strong>Never fight your CSS.</strong> Peak lives in <a href="getting-started.html#cascade-layers">cascade layers</a>. Your own rules win, whatever their specificity, without <code>!important</code>.</li>
+  <li><strong>Today's browsers.</strong> Peak uses <code>oklch()</code>, <code>light-dark()</code>, container queries and <code>@scope</code> rather than polyfilling the past. Newer features, like anchor positioning, are progressive enhancements.</li>
+  <li><strong>Described for tools.</strong> <code>tokens.json</code>, <code>classes.json</code> and <code>llms.txt</code> list every input and class, so editors and language models can use Peak correctly.</li>
+</ul>
+
+<h2>What Peak isn't</h2>
+<ul>
+  <li><strong>Not utility-first.</strong> Peak has a few utilities, but no spacing or color scale to compose pages from. If you like building with utilities, <a href="vs-tailwind.html">Tailwind</a> is the better fit.</li>
+  <li><strong>Not a JavaScript component library.</strong> There are no framework bindings. Peak styles the HTML you write, in any framework or none.</li>
+  <li><strong>Not for old browsers.</strong> It needs Chrome and Edge 123+, Firefox 128+ or Safari 18+.</li>
+</ul>
+
+<h2>How it compares</h2>
+<p>Side by side with the frameworks people usually weigh it against, each with a guide for moving over:</p>
+<ul>
+  <li><a href="vs-pico.html">Peak vs Pico CSS</a>: the same semantic HTML; what changes when you switch.</li>
+  <li><a href="vs-bootstrap.html">Peak vs Bootstrap</a>: Bootstrap's components without its JavaScript, and a class-by-class table.</li>
+  <li><a href="vs-tailwind.html">Peak vs Tailwind CSS</a>: two opposite ideas of where styling belongs.</li>
+</ul>
+
+<h2>Who makes it</h2>
+<p>
+  Peak is open source under the MIT license, made by <a href="https://github.com/instacks">inStacks</a>
+  and developed in the open on <a href="https://github.com/instacks/peak">GitHub</a>, where issues and
+  pull requests are welcome. Each release is published to npm as <code>@instacks/peak</code>.
+</p>

@@ -9,7 +9,7 @@
           "summary": "The site's header around the nav; a scope root of its own in the scoped build.",
           "on": "header",
           "attributes": {
-            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges"
+            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
           },
           "docs": "navigation.html#site-header"
         },
@@ -142,7 +142,7 @@
       "doc": "Lists of links beyond the header.",
       "classes": {
         "peak-sidebar-nav": {
-          "summary": "A vertical list of links, the current page marked by a colored edge; nested lists open on the current branch.",
+          "summary": "A vertical list of links, the current page marked by a colored edge; nested lists open on the current branch, and a `details` holds a section that opens and closes.",
           "on": "nav",
           "modifiers": {
             "icons": "only the icons (the `<i>` before each link's text), always"
@@ -162,7 +162,10 @@
         "peak-tab-nav": {
           "summary": "A row of links that looks like tabs, one page per tab; scrolls sideways when it doesn't fit.",
           "on": "nav",
-          "docs": "accordion.html#tab-navigation"
+          "docs": "accordion.html#tab-navigation",
+          "knobs": [
+            "--peak-scroll-offset"
+          ]
         }
       }
     },
@@ -185,12 +188,14 @@
           "docs": "layout.html#band"
         },
         "peak-backdrop": {
-          "summary": "Covers a section, band or card with its background-image (set in a style attribute) under a scrim; text turns white.",
+          "summary": "Covers a section, band or card with its background-image (set in a style attribute), or with an img or picture as its first child (responsive sources), under a scrim; text turns white.",
           "modifiers": {
-            "light": "a white scrim under dark text"
+            "light": "a white scrim under dark text",
+            "fade": "the scrim fades out toward the top, the content at the bottom"
           },
           "knobs": [
-            "--peak-backdrop-overlay"
+            "--peak-backdrop-overlay",
+            "--peak-backdrop-ratio"
           ],
           "docs": "layout.html#backdrop"
         },
@@ -295,8 +300,22 @@
           ],
           "docs": "grids.html#masonry"
         },
+        "peak-logos": {
+          "summary": "A logo wall: logos in even cells, each the same height and centered, as many to a row as fit (two on a phone).",
+          "on": "ul, ol",
+          "modifiers": {
+            "muted": "gray and lighter; a linked logo takes its colors back on hover and focus",
+            "boxed": "each logo in a bordered tile"
+          },
+          "knobs": [
+            "--peak-logo-height",
+            "--peak-logos-min",
+            "--peak-gap"
+          ],
+          "docs": "grids.html#logos"
+        },
         "peak-cluster": {
-          "summary": "A wrapping row with even gaps: buttons, badges, chips, logos.",
+          "summary": "A wrapping row with even gaps: buttons, badges, chips, logos (also on a list, without markers).",
           "modifiers": {
             "justify-center": "centered",
             "justify-end": "at the end",
@@ -329,6 +348,7 @@
           },
           "knobs": [
             "--peak-sidebar-width",
+            "--peak-content-min",
             "--peak-sticky-offset",
             "--peak-gap"
           ],
@@ -383,6 +403,10 @@
           },
           "docs": "typography.html#prose"
         },
+        "peak-breakout": {
+          "summary": "A child of `.peak-prose` wider than the text column: as wide as the prose's parent.",
+          "docs": "typography.html#breakout"
+        },
         "peak-meta": {
           "summary": "A row of small muted details (author, date, reading time) separated by middle dots.",
           "on": "p",
@@ -392,6 +416,12 @@
           "summary": "A link inside a heading that appears on hover and keyboard focus.",
           "on": "a",
           "docs": "typography.html#heading-anchors"
+        },
+        "peak-copy": {
+          "summary": "The copy button's holder that peak-copy.js puts first in a `<pre>` with `data-peak-copy`: kept in the block's top corner while the code scrolls.",
+          "on": "span",
+          "docs": "typography.html#copy",
+          "script": "peak-copy.js"
         },
         "peak-tabular": {
           "summary": "Tabular (equal-width) figures.",
@@ -404,19 +434,24 @@
       "doc": "Tables, dividers, embeds and figures.",
       "classes": {
         "peak-table": {
-          "summary": "A wrapper that lets a table scroll sideways on small screens.",
+          "summary": "A wrapper that lets a table scroll sideways on small screens. A row inside takes `.muted` (a break, a note, a subtotal: muted text on the sunken surface).",
           "on": "div",
           "modifiers": {
             "compact": "half the padding in the cells",
             "striped": "stripes",
             "numeric": "every column after the first aligned to the end, in tabular figures",
-            "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)"
+            "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)",
+            "align-start": "cells start at the top (rows of several lines)",
+            "sticky-column": "the first column stays in view while the table scrolls sideways, on a solid background (`--peak-table-sticky-background` inside a card)",
+            "stacked": "below 40rem of the wrapper's width each row becomes a block, its cells labelled by `data-label`"
           },
           "attributes": {
-            "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table"
+            "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table",
+            "data-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks"
           },
           "knobs": [
-            "--peak-table-max-height"
+            "--peak-table-max-height",
+            "--peak-table-sticky-background"
           ],
           "docs": "elements.html#tables"
         },
@@ -483,6 +518,15 @@
           "summary": "A text or icon prefix and suffix inside a field: a currency, a unit, an @.",
           "on": "div",
           "docs": "forms.html#adornments"
+        },
+        "peak-segmented": {
+          "summary": "Radio buttons as one row of joined buttons, the chosen one raised on a sunken track: a billing period, a view, a unit.",
+          "on": "fieldset, div[role=radiogroup]",
+          "docs": "forms.html#segmented"
+        },
+        "peak-choice": {
+          "summary": "Around a segmented control and the content it switches: an element with `data-peak-choice=\"n\"` shows only while the n-th radio is checked, without a script.",
+          "docs": "forms.html#segmented"
         }
       }
     },
@@ -496,9 +540,14 @@
             "outline": "a border instead of the shadow",
             "flat": "the sunken surface, no shadow",
             "featured": "ringed in the primary color",
-            "horizontal": "the image beside the content"
+            "horizontal": "the image beside the content",
+            "unavailable": "can't be chosen now (sold out, booked out): flat and muted, a card link takes no clicks",
+            "raised": "taller than the cards beside it in a Peak grid (the recommended plan); the others give up `--peak-card-raise` above and below"
           },
-          "docs": "cards.html#basic-card"
+          "docs": "cards.html#basic-card",
+          "knobs": [
+            "--peak-card-raise"
+          ]
         },
         "peak-card-link": {
           "summary": "Stretches one link over the whole card: one click target that lifts on hover.",
@@ -522,8 +571,21 @@
           },
           "docs": "badges.html#badges"
         },
+        "peak-date": {
+          "summary": "A calendar leaf on a `<time>`: the month on a filled band, the day large, an optional weekday or time small and muted.",
+          "on": "time",
+          "modifiers": {
+            "secondary": "secondary band",
+            "accent": "accent band",
+            "contrast": "contrast band"
+          },
+          "knobs": [
+            "--peak-date-size"
+          ],
+          "docs": "badges.html#date"
+        },
         "peak-chip": {
-          "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio) or removable (with a button).",
+          "summary": "An interactive label: a tag (link), a filter (around a checkbox or radio, or a button with aria-pressed) or removable (with a button inside).",
           "docs": "badges.html#chips"
         },
         "peak-counter": {
@@ -625,7 +687,13 @@
         "peak-tabs": {
           "summary": "Exclusive `<details name>` as tabs: the summaries are the tab row.",
           "on": "div",
-          "docs": "accordion.html#tabs"
+          "docs": "accordion.html#tabs",
+          "modifiers": {
+            "vertical": "the tabs in a column beside the panel from 768px (`--peak-tabs-width`, 14rem)"
+          },
+          "knobs": [
+            "--peak-tabs-width"
+          ]
         },
         "peak-menu-label": {
           "summary": "A small heading for a group of menu items (li `role=\"separator\"` divides the groups).",
@@ -656,7 +724,41 @@
         "peak-stats": {
           "summary": "Big numbers with labels, in as many columns as fit.",
           "on": "dl",
+          "modifiers": {
+            "facts": "short facts instead of numbers: the label above, the value in body text"
+          },
           "docs": "data.html#stats"
+        },
+        "peak-leaders": {
+          "summary": "Names and values joined by a dotted line, the values lined up at the end: a menu, opening hours, a price list. A further `dd` is a description below.",
+          "on": "dl",
+          "knobs": [
+            "--peak-leader-style"
+          ],
+          "docs": "data.html#leaders"
+        },
+        "peak-meters": {
+          "summary": "A list of labelled bars (skill levels, ratings, a budget): a label, a value at the end of its line and a `meter` or `progress` below.",
+          "on": "ul",
+          "modifiers": {
+            "thin": "hairline bars, closer together"
+          },
+          "knobs": [
+            "--peak-meters-min"
+          ],
+          "docs": "elements.html#meters"
+        },
+        "peak-list": {
+          "summary": "A list of items separated by lines, without bullets or indent: events, results, files.",
+          "on": "ul, ol",
+          "modifiers": {
+            "files": "downloads: a document icon before each item, the `<small>` (type and size) on the line below",
+            "checks": "features: a check mark before each item; `li.muted` (not included) muted, with a dash"
+          },
+          "knobs": [
+            "--peak-list-icon"
+          ],
+          "docs": "elements.html#list"
         },
         "peak-steps": {
           "summary": "Numbered steps joined by a line; `aria-current=\"step\"` marks the current one.",
@@ -674,7 +776,9 @@
             "lg": "large",
             "xl": "extra large",
             "menu": "the built-in menu shape (three bars)",
-            "close": "the built-in close shape (an x)"
+            "close": "the built-in close shape (an x)",
+            "check": "the built-in check mark (included)",
+            "minus": "the built-in dash (not included)"
           },
           "knobs": [
             "--peak-icon",
@@ -691,7 +795,8 @@
         "peak-slider": {
           "summary": "A slider: a track of slides with optional buttons and dots.",
           "modifiers": {
-            "below": "the buttons and dots below the slides"
+            "below": "the buttons and dots below the slides",
+            "cover": "fills the screen (less `--peak-cover-offset`), square corners; full width outside `.container`"
           },
           "attributes": {
             "data-peak-slider": "start it with the script (options: `data-loop`, `data-autoplay`, `data-interval`, `data-label-*`)"
@@ -848,6 +953,20 @@
           "summary": "Rises with the large shadow on hover or focus within.",
           "docs": "utilities.html#lift"
         },
+        "peak-reveal": {
+          "summary": "Fades in and rises as it scrolls into view (CSS only; shown as it is with reduced motion, in print and in older browsers).",
+          "modifiers": {
+            "items": "each child instead of the element (cards in a grid, row by row)",
+            "fade": "no movement",
+            "scale": "grows a little",
+            "start": "comes in from the inline start",
+            "end": "comes in from the inline end"
+          },
+          "knobs": [
+            "--peak-reveal-distance"
+          ],
+          "docs": "utilities.html#reveal"
+        },
         "peak-smooth-scroll": {
           "summary": "Smooth scrolling to in-page targets, never under reduced motion.",
           "on": "html",
@@ -910,6 +1029,22 @@
         "peak-hide-screen": {
           "summary": "Shown only when printed.",
           "docs": "utilities.html#print"
+        },
+        "peak-break-before": {
+          "summary": "A new printed page starts before it.",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-break-after": {
+          "summary": "A new printed page starts after it.",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-break-avoid": {
+          "summary": "Kept on one printed page (or in one column).",
+          "docs": "utilities.html#page-breaks"
+        },
+        "peak-print-urls": {
+          "summary": "Prints the address after each external link inside it, as in prose.",
+          "docs": "utilities.html#page-breaks"
         }
       }
     }
@@ -940,6 +1075,10 @@
       "docs": "callouts.html#banner",
       "script": "peak-commands.js"
     },
+    "data-peak-choice": {
+      "summary": "Inside `.peak-choice`: shown only while the segmented control's radio with this number (1–4) is checked.",
+      "docs": "forms.html#segmented"
+    },
     "data-peak-collapse": {
       "summary": "\"remember\" on a `.site-sidebar`: it stays collapsed or open on the next pages.",
       "docs": "navigation.html#collapsible-sidebar",
@@ -958,6 +1097,101 @@
       "summary": "On a checkbox in an embed cover: remembers the frame's host, so its embeds load at once.",
       "docs": "elements.html#load-on-request",
       "script": "peak-commands.js"
+    },
+    "data-peak-copy": {
+      "summary": "On a `<pre>`, or an element with code blocks inside: peak-copy.js adds a copy button to each (\"off\" on a `<pre>` leaves it out).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-label": {
+      "summary": "On any element: the copy buttons' word inside it (\"Copy\"); with data-peak-copy-done (\"Copied\") and data-peak-copy-failed (\"Press Ctrl+C\").",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-done": {
+      "summary": "On any element: the copy buttons' word after a copy inside it (\"Copied\").",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-copy-failed": {
+      "summary": "On any element: the copy buttons' word when the browser refuses inside it (\"Press Ctrl+C\"); the text is selected.",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-copied": {
+      "summary": "Set by peak-copy.js on a copy button for two seconds after a copy (\"failed\" when the browser refused).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
+    "data-peak-scrollspy": {
+      "summary": "On a table of contents or any nav of links to the page's sections: peak-scrollspy.js marks the section being read with aria-current=\"true\".",
+      "docs": "navigation.html#scrollspy",
+      "script": "peak-scrollspy.js"
+    },
+    "data-peak-filter": {
+      "summary": "On a group of chips: the id of the list, grid or masonry they filter (peak-filter.js).",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-value": {
+      "summary": "On a button chip (one at a time, aria-pressed) or a checkbox or radio chip: the tag it chooses; \"\" is All.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-tags": {
+      "summary": "On an item of a filtered list: its tags, separated by commas.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-empty": {
+      "summary": "Shown when no item matches: inside the filtered list, or anywhere with the list's id; write it with hidden.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-group": {
+      "summary": "Inside a filtered list: a group (a month's heading and its events) that hides while none of its items shows.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-status": {
+      "summary": "On a group of chips: the status message after a change, with {shown} and {total} (\"{shown} of {total} shown\").",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filter-url": {
+      "summary": "On a group of chips: keeps the choice in the address (?id=tag), and a link opens with it.",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-filtered": {
+      "summary": "Set by peak-filter.js on an item it hid (with hidden).",
+      "docs": "badges.html#filter",
+      "script": "peak-filter.js"
+    },
+    "data-peak-countdown": {
+      "summary": "The moment to count down to, as an ISO date and time with an offset or Z (peak-countdown.js).",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-unit": {
+      "summary": "Inside a countdown: days, hours, minutes or seconds; the script writes the number of that unit left.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-after": {
+      "summary": "Shown once the moment has passed: on or inside the countdown (no value), or anywhere with its id; write it with hidden.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-before": {
+      "summary": "Hidden once the moment has passed: on or inside the countdown (no value), or anywhere with its id.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
+    },
+    "data-peak-countdown-done": {
+      "summary": "Set by peak-countdown.js on a countdown whose moment has passed.",
+      "docs": "data.html#countdown",
+      "script": "peak-countdown.js"
     },
     "data-peak-csv": {
       "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",
@@ -991,9 +1225,19 @@
       "docs": "navigation.html#collapsible-sidebar",
       "script": "peak-commands.js"
     },
+    "--peak-copy": {
+      "summary": "Copies the button's `value`, or else the text of the element named by `commandfor` (an input's or textarea's value).",
+      "docs": "typography.html#copy",
+      "script": "peak-copy.js"
+    },
     "--peak-load": {
       "summary": "Loads the frame of the `.peak-embed` named by `commandfor`.",
       "docs": "elements.html#load-on-request",
+      "script": "peak-commands.js"
+    },
+    "--peak-print": {
+      "summary": "Opens the browser's print dialog (print or save as PDF); `commandfor` names any element, the page is printed whole.",
+      "docs": "utilities.html#page-breaks",
       "script": "peak-commands.js"
     }
   }

@@ -1,0 +1,317 @@
+---
+title: SaaS: features
+description: The features page of the same product: features as image and text rows that alternate on wide screens and always start with the image on phones, check-mark lists, an integrations grid of logo cards filtered by category chips, and a security section with compliance badges on a band.
+order: 27
+uses: grids.html cards.html badges.html forms.html layout.html elements.html icons.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Features · Pathline · SaaS example</title>
+<meta name="description" content="What Pathline, an invented product analytics tool, does: funnels, paths, trends, alerts, integrations and security.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-neutral-chroma: 0.008;
+    --peak-accent-hue: 170;
+    --peak-accent-chroma: 0.12;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.02em;
+    --peak-radius: 0.5rem;
+    --peak-shadow-strength: 0.5;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="saas-features.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Pathline</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="saas-features.html" aria-current="page" class="secondary">Features</a></li>
+          <li><a href="saas-pricing.html" class="secondary">Pricing</a></li>
+          <li><a href="saas-customers.html" class="secondary">Customers</a></li>
+          <li><a href="saas-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="saas-pricing.html#plans" role="button">Start free trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <div class="peak-hero">
+    <hgroup>
+      <p>Product analytics for small teams</p>
+      <h1>Answers about your product, without a data team</h1>
+    </hgroup>
+    <p class="peak-lead">Pathline shows how people use your product: where they get stuck, what brings them back and what they pay for. Add one snippet and the first chart is ready in minutes.</p>
+    <p class="peak-cluster">
+      <a href="saas-pricing.html#plans" role="button">Start free trial</a>
+      <a href="saas-customers.html" role="button" class="secondary outline">See customer stories</a>
+    </p>
+  </div>
+
+  <div class="peak-grid peak-section" style="--peak-cols: 1; --peak-gap: 4rem">
+    <section class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="funnels">
+      <img class="peak-shadow-md" src="../assets/saas-funnel.svg" alt="A funnel chart with four steps, each bar shorter than the one before" width="960" height="600" loading="lazy">
+      <div>
+        <hgroup>
+          <p>Funnels</p>
+          <h2 id="funnels">Find where people drop off</h2>
+        </hgroup>
+        <p>Pick the steps that matter, from the first visit to the first invoice, and see how many people make it through each one, and how long they take.</p>
+        <ul class="peak-list checks" role="list">
+          <li>Any event as a step, in any order</li>
+          <li>Split by plan, country, device or campaign</li>
+          <li>Click a step to see the people who left</li>
+        </ul>
+      </div>
+    </section>
+    <section class="peak-grid align-center reverse-stacked" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="paths">
+      <div>
+        <hgroup>
+          <p>User paths</p>
+          <h2 id="paths">See the routes people really take</h2>
+        </hgroup>
+        <p>Start from any screen and follow every path forward or backward. The paths you didn't design are often the ones that matter.</p>
+        <ul class="peak-list checks" role="list">
+          <li>Forward from a start, backward from a goal</li>
+          <li>Group similar screens into one step</li>
+          <li>Save a path as a funnel in one click</li>
+        </ul>
+      </div>
+      <img class="peak-shadow-md" src="../assets/saas-paths.svg" alt="A diagram of user paths branching from one start to one goal" width="960" height="600" loading="lazy">
+    </section>
+    <section class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="trends">
+      <img class="peak-shadow-md" src="../assets/saas-trends.svg" alt="A line chart rising over twelve months, with a dotted comparison line" width="960" height="600" loading="lazy">
+      <div>
+        <hgroup>
+          <p>Trends</p>
+          <h2 id="trends">Know if this week was a good week</h2>
+        </hgroup>
+        <p>Every number your team checks, on one dashboard: active users, revenue per plan, the adoption of the feature you shipped on Tuesday.</p>
+        <ul class="peak-list checks" role="list">
+          <li>Compare with last week, last month or a target</li>
+          <li>Formulas across events: conversion, ratios, sums</li>
+          <li>Dashboards your whole team can comment on</li>
+        </ul>
+      </div>
+    </section>
+    <section class="peak-grid align-center reverse-stacked" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="alerts">
+      <div>
+        <hgroup>
+          <p>Alerts</p>
+          <h2 id="alerts">Hear about it before your customers do</h2>
+        </hgroup>
+        <p>Set a threshold or let Pathline learn what normal looks like. When sign-ups drop or errors spike, the right channel hears about it.</p>
+        <ul class="peak-list checks" role="list">
+          <li>Thresholds or automatic anomaly detection</li>
+          <li>To chat, e-mail or your on-call tool</li>
+          <li>A link to the chart that explains it</li>
+        </ul>
+      </div>
+      <img class="peak-shadow-md" src="../assets/saas-alerts.svg" alt="A list of four alerts, one red, one yellow and two green" width="960" height="600" loading="lazy">
+    </section>
+  </div>
+
+  <section id="integrations" aria-labelledby="integrations-title">
+    <hgroup>
+      <p>Integrations</p>
+      <h2 id="integrations-title">Works with the tools you already use</h2>
+    </hgroup>
+    <p>More than 40 integrations, each set up in a few clicks. Nine of them here:</p>
+    <p class="peak-cluster" style="--peak-gap: 0.5rem" role="group" aria-label="Show integrations for" data-peak-filter="integration-list" data-peak-filter-status="{shown} of {total} integrations">
+      <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Messaging" aria-pressed="false">Messaging</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Data" aria-pressed="false">Data</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Developer" aria-pressed="false">Developer</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Billing" aria-pressed="false">Billing</button>
+    </p>
+    <div class="peak-grid" id="integration-list" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1">
+      <article class="peak-card" data-peak-tags="Messaging">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-chatterbox.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Chatterbox</h3>
+            <small class="peak-text-muted">Messaging</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Alerts and weekly reports in your team's channels.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Messaging">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-mailfox.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Mailfox</h3>
+            <small class="peak-text-muted">Messaging</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Send a campaign to the people in any chart.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Messaging">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-tickdesk.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Tickdesk</h3>
+            <small class="peak-text-muted">Messaging</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">See what a customer did before they wrote in.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Data">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-ledgerly.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Ledgerly</h3>
+            <small class="peak-text-muted">Data</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Revenue and plans next to product usage.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Data">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-stackyard.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Stackyard</h3>
+            <small class="peak-text-muted">Data</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Sync every event to your warehouse, hourly.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Data">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-cloudrift.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Cloudrift</h3>
+            <small class="peak-text-muted">Data</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Import events from your cloud storage.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Developer">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-gitwell.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Gitwell</h3>
+            <small class="peak-text-muted">Developer</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Mark releases on every chart from your repository.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Developer">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-pagewise.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Pagewise</h3>
+            <small class="peak-text-muted">Developer</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Feature flags as properties of every event.</p>
+      </article>
+      <article class="peak-card" data-peak-tags="Billing">
+        <div class="peak-media center" style="--peak-gap: 0.75rem; --peak-media-min: 8rem">
+          <img src="../assets/int-paybridge.svg" alt="" width="40" height="40">
+          <div>
+            <h3 class="peak-h5 peak-mb-0">Paybridge</h3>
+            <small class="peak-text-muted">Billing</small>
+          </div>
+        </div>
+        <p class="peak-mb-0">Payments, refunds and churn as events.</p>
+      </article>
+    </div>
+    <p><a href="mailto:hello@example.com">Missing one? Tell us which</a></p>
+  </section>
+
+  <section id="security" class="peak-band surface" aria-labelledby="security-title">
+    <hgroup>
+      <p>Security and privacy</p>
+      <h2 id="security-title">Your users' data stays yours</h2>
+    </hgroup>
+    <p class="peak-lead">Hosted in the EU, encrypted everywhere, audited every year.</p>
+    <ul class="peak-cluster" role="list" style="--peak-gap: 0.5rem" aria-label="Certifications">
+      <li><span class="peak-badge success"><span class="peak-icon check sm" aria-hidden="true"></span> SOC 2 Type II</span></li>
+      <li><span class="peak-badge success"><span class="peak-icon check sm" aria-hidden="true"></span> ISO 27001</span></li>
+      <li><span class="peak-badge success"><span class="peak-icon check sm" aria-hidden="true"></span> GDPR</span></li>
+      <li><span class="peak-badge success"><span class="peak-icon check sm" aria-hidden="true"></span> CCPA</span></li>
+      <li><span class="peak-badge secondary">HIPAA: on request</span></li>
+    </ul>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1">
+      <div>
+        <h3 class="peak-h5">Where your data lives</h3>
+        <ul class="peak-list checks" role="list">
+          <li>Data centers in Frankfurt and Dublin</li>
+          <li>Backups every hour, kept for 30 days</li>
+          <li>Delete a person's data with one API call</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="peak-h5">Who can see it</h3>
+        <ul class="peak-list checks" role="list">
+          <li>Single sign-on and two-factor login</li>
+          <li>Roles per project, guests read-only</li>
+          <li>An audit log of every export</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="peak-h5">How we protect it</h3>
+        <ul class="peak-list checks" role="list">
+          <li>TLS 1.3 in transit, AES-256 at rest</li>
+          <li>A yearly penetration test by a third party</li>
+          <li>No third-party trackers in Pathline itself</li>
+        </ul>
+      </div>
+    </div>
+    <p><a href="mailto:security@example.com">Ask for our security overview</a></p>
+  </section>
+
+  <section class="peak-band primary peak-text-center" aria-labelledby="cta">
+    <h2 id="cta">See your own numbers today</h2>
+    <p>Free for small projects. No card needed to start.</p>
+    <p><a href="saas-pricing.html#plans" role="button" class="contrast">Start free trial</a></p>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Pathline</p>
+      <p><small class="peak-text-muted">Product analytics for small teams. An invented product by Pathline Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-product">
+      <p id="footer-product"><strong>Product</strong></p>
+      <ul>
+        <li><a href="saas-features.html">Features</a></li>
+        <li><a href="saas-features.html#integrations">Integrations</a></li>
+        <li><a href="saas-pricing.html">Pricing</a></li>
+        <li><a href="saas-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-company">
+      <p id="footer-company"><strong>Company</strong></p>
+      <ul>
+        <li><a href="saas-customers.html">Customers</a></li>
+        <li><a href="saas-features.html#security">Security</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Pathline Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

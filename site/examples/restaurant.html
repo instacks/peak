@@ -1,0 +1,288 @@
+---
+title: Restaurant
+description: The home page of an invented neighborhood restaurant: a full-height hero over a photo of food with a dark scrim, a story beside a picture, three highlights, opening hours with dot leaders, a gallery that opens a lightbox, guest quotes, a map that loads on request and a booking band. With a menu page (prices with leaders, dietary badges, print layout) and a booking page (a form with two fields per row).
+order: 7
+uses: layout.html grids.html navigation.html typography.html cards.html badges.html data.html elements.html slider.html callouts.html forms.html utilities.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Brasserie Aster · Restaurant example</title>
+<meta name="description" content="An example restaurant website built with Peak.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 35;
+    --peak-chroma: 0.13;
+    --peak-accent-hue: 120;
+    --peak-accent-chroma: 0.1;
+    --peak-neutral-hue: 60;
+    --peak-neutral-chroma: 0.018;
+    --peak-font-family-heading: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    --peak-heading-font-weight: 600;
+    --peak-display-weight: 500;
+    --peak-heading-tracking: -0.01em;
+    --peak-radius: 0.75rem;
+    --peak-section-spacing: 5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="restaurant.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Brasserie Aster</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="restaurant.html" class="secondary" aria-current="page">Home</a></li>
+          <li><a href="restaurant-menu.html" class="secondary">Our menu</a></li>
+          <li><a href="#visit" class="secondary">Visit</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="restaurant-booking.html" role="button">Book a table</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-band peak-backdrop peak-cover" style="background-image: url(../assets/dish.svg); --peak-backdrop-overlay: 0.65; --peak-cover-offset: 4rem">
+    <div class="peak-hero center">
+      <hgroup>
+        <p>Seasonal kitchen · Since 2014</p>
+        <h1 class="peak-display">Brasserie Aster</h1>
+      </hgroup>
+      <p class="peak-lead">Market vegetables, fish from the coast and bread from our own oven, cooked over wood and served at long tables.</p>
+      <div class="peak-cluster justify-center">
+        <a href="restaurant-booking.html" role="button">Book a table</a>
+        <a href="restaurant-menu.html" role="button" class="outline">See the menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="story">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-grid-min: 18rem; --peak-gap: 3rem">
+      <div>
+        <hgroup>
+          <p>Our story</p>
+          <h2 id="story">A corner bakery that grew a kitchen</h2>
+        </hgroup>
+        <p>Ines and Tomas Varga opened a bakery on this corner ten years ago. The neighbors came for the bread, stayed for lunch, and kept asking about dinner. In 2014 the oven moved to the back, the counter became a bar, and Brasserie Aster was born.</p>
+        <p>We still bake every morning. The menu changes with what the growers bring on Tuesdays and Fridays, and nothing on it comes from further away than we would drive ourselves.</p>
+        <p><a href="restaurant-menu.html">Read this week's menu →</a></p>
+      </div>
+      <figure>
+        <img src="../assets/room.svg" alt="The dining room with pendant lamps over two wooden tables" width="640" height="400">
+        <figcaption>The dining room on a quiet afternoon.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="highlights">
+    <hgroup class="peak-text-center">
+      <p>Why guests come back</p>
+      <h2 id="highlights">Three things we're known for</h2>
+    </hgroup>
+    <div class="peak-grid-auto" style="--peak-grid-min: 16rem">
+      <article class="peak-lift">
+        <img src="../assets/bread.svg" alt="A loaf of sourdough on a wooden board" width="640" height="400">
+        <h3>Bread from our own oven</h3>
+        <p>A long-fermented sourdough, baked twice a day and served warm with cultured butter.</p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/dish.svg" alt="A plate of roasted squash, tomatoes and greens" width="640" height="400">
+        <h3>Cooked over wood</h3>
+        <p>Vegetables and fish from the grill, finished with herbs from the courtyard. <span class="peak-badge success">Vegetarian all week</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/wine.svg" alt="A glass of red wine beside a green bottle" width="640" height="400">
+        <h3>Natural wines</h3>
+        <p>Thirty wines from small growers, ten of them by the glass, and a juice pairing for every course.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="peak-band surface" aria-labelledby="hours">
+    <div class="peak-grid" style="--peak-cols: 2; --peak-grid-min: 17rem; --peak-gap: 3rem">
+      <div>
+        <hgroup>
+          <p>Opening hours</p>
+          <h2 id="hours">When the oven is on</h2>
+        </hgroup>
+        <dl class="peak-leaders">
+          <div><dt>Monday</dt><dd>Closed</dd></div>
+          <div><dt>Tuesday – Thursday</dt><dd><time>12:00</time>–<time>14:30</time>, <time>18:00</time>–<time>22:00</time></dd></div>
+          <div><dt>Friday</dt><dd><time>12:00</time>–<time>23:00</time></dd></div>
+          <div><dt>Saturday</dt><dd><time>10:00</time>–<time>23:00</time></dd><dd>Brunch until 14:00</dd></div>
+          <div><dt>Sunday</dt><dd><time>10:00</time>–<time>16:00</time></dd><dd>Brunch only</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li>The kitchen takes last orders an hour before closing.</li>
+          <li>Walk-ins are welcome at the bar; tables are best booked.</li>
+          <li>The bakery counter opens at 7:00 every day but Monday.</li>
+        </ul>
+        <div class="peak-callout info">
+          <strong>Closed for the holidays</strong>
+          <p>From 24 December to 2 January. Gift vouchers are sold at the counter until the 23rd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gallery">
+    <hgroup class="peak-text-center">
+      <p>Gallery</p>
+      <h2 id="gallery">The room and the plates</h2>
+    </hgroup>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-sm: 2; --peak-grid-min: 9rem" data-peak-gallery aria-label="Photos of the restaurant">
+      <figure>
+        <img src="../assets/room.svg" alt="The dining room with pendant lamps" width="640" height="400">
+        <figcaption>The dining room</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/dish.svg" alt="Roasted squash with tomatoes and greens" width="640" height="400">
+        <figcaption>Squash from the grill</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/bread.svg" alt="A sourdough loaf on a board" width="640" height="400">
+        <figcaption>The morning bake</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/cafe.svg" alt="A cup of coffee beside a pastry" width="640" height="400">
+        <figcaption>Brunch on Sundays</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/wine.svg" alt="A glass of red wine and a bottle" width="640" height="400">
+        <figcaption>The wine list</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/landscape.svg" alt="The hills behind the farm that grows our vegetables" width="640" height="400">
+        <figcaption>Where the vegetables grow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="guests">
+    <hgroup class="peak-text-center">
+      <p>Guests</p>
+      <h2 id="guests">What people say after dinner</h2>
+    </hgroup>
+    <div class="peak-grid-auto" style="--peak-grid-min: 16rem">
+      <article>
+        <span class="peak-rating" role="img" aria-label="5 out of 5 stars" style="--peak-rating: 5"></span>
+        <blockquote>
+          <p>The bread alone is worth the trip. We stayed three hours and nobody rushed us.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center">
+            <span class="peak-avatar" role="img" aria-label="Marta">M</span>
+            <p class="peak-mb-0"><strong>Marta</strong><br><small class="peak-text-muted">Dinner for two, October</small></p>
+          </div>
+        </footer>
+      </article>
+      <article>
+        <span class="peak-rating" role="img" aria-label="5 out of 5 stars" style="--peak-rating: 5"></span>
+        <blockquote>
+          <p>A vegan menu that isn't an afterthought: four courses and each one better than the last.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center">
+            <span class="peak-avatar" role="img" aria-label="Jonas">J</span>
+            <p class="peak-mb-0"><strong>Jonas</strong><br><small class="peak-text-muted">Tasting menu, September</small></p>
+          </div>
+        </footer>
+      </article>
+      <article>
+        <span class="peak-rating" role="img" aria-label="4.5 out of 5 stars" style="--peak-rating: 4.5"></span>
+        <blockquote>
+          <p>Our office party of fourteen in the back room: easy to plan, and the staff remembered every allergy.</p>
+        </blockquote>
+        <footer>
+          <div class="peak-media center">
+            <span class="peak-avatar" role="img" aria-label="Priya">P</span>
+            <p class="peak-mb-0"><strong>Priya</strong><br><small class="peak-text-muted">Group dinner, June</small></p>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-grid-min: 18rem; --peak-gap: 3rem">
+      <div>
+        <hgroup>
+          <p>Visit</p>
+          <h2 id="visit-title">Find us on Linden Square</h2>
+        </hgroup>
+        <address>
+          Brasserie Aster<br>
+          Linden Square 4<br>
+          12345 Riverton
+        </address>
+        <p>Three minutes from the Market Hall tram stop (lines 2 and 7). Bicycle racks are in the courtyard; the square has no parking.</p>
+        <p><a href="tel:+10000000000">+1 000 000 0000</a> · <a href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+      <div class="peak-embed" id="map" data-peak-load style="--peak-ratio: 16 / 9">
+        <template><iframe src="../assets/map.svg" title="Map of Linden Square"></iframe></template>
+        <div class="peak-embed-cover peak-backdrop light" style="background-image: url(../assets/map.svg)">
+          <p>The map loads from an outside service, whose privacy policy applies.</p>
+          <button type="button" command="--peak-load" commandfor="map">Show the map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="peak-band primary" aria-labelledby="book">
+    <div class="peak-hero center">
+      <h2 id="book">Save yourself a seat</h2>
+      <p class="peak-lead">Tables for up to eight can be booked online. For larger groups and the back room, write to us.</p>
+      <div class="peak-cluster justify-center">
+        <a href="restaurant-booking.html" role="button" class="contrast">Book a table</a>
+        <a href="restaurant-menu.html" role="button" class="outline">See the menu</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p><strong>Brasserie Aster</strong></p>
+      <p><small class="peak-text-muted">Linden Square 4, 12345 Riverton<br>Tuesday to Sunday</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-visit">
+      <p id="footer-visit"><strong>Visit</strong></p>
+      <ul>
+        <li><a href="restaurant-menu.html">Menu</a></li>
+        <li><a href="restaurant-booking.html">Book a table</a></li>
+        <li><a href="#visit">Directions</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="#">Gift vouchers</a></li>
+        <li><a href="#">Private dining</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Brasserie Aster, an invented restaurant. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

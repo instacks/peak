@@ -20,6 +20,15 @@ tbody th[scope="rowgroup"] {
 }
 
 /*
+ * In the .peak-table wrapper, which scrolls sideways, a value keeps its words whole: wrapping
+ * anywhere let a column shrink below its words, so short names broke mid-word ("billabl|e") while
+ * a description beside them had room (B60). A long value still wraps at the end of the cell.
+ */
+.peak-table :is(td, th) code {
+  overflow-wrap: break-word;
+}
+
+/*
  * Table wrapper: <div class="peak-table"><table>…</table></div>. It scrolls sideways when the
  * table is wider than its column, and carries the options, so a table that can't take classes
  * (written in Markdown) gets them too:
@@ -68,4 +77,129 @@ tbody th[scope="rowgroup"] {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--peak-z-raised);
+}
+
+/*
+ * More options on the wrapper:
+ *   .align-start    cells start at the top: rows whose cells hold several lines (a schedule, a
+ *                   comparison with notes) read across from the top instead of from the middle
+ *   .sticky-column  the first column (the row headers) stays in view while the table scrolls
+ *                   sideways: a comparison of plans, a timetable. Its cells get a solid background
+ *                   (the page's, or --peak-table-sticky-background inside a card) and a line at
+ *                   their inline end
+ *   .stacked        below 40rem of width (the wrapper's, so a table in a narrow column stacks
+ *                   too) each row becomes a block: its row header on top, then one cell per line,
+ *                   each labelled by its data-label (<td data-label="Main stage">). The header
+ *                   row is hidden then, but stays in the document for screen readers
+ * A row of the table takes .muted: a break in a schedule, a note, a subtotal, in muted text on
+ * the sunken surface.
+ */
+.peak-table.align-start :is(th, td) {
+  vertical-align: top;
+}
+
+.peak-table tr.muted > :is(th, td) {
+  background-color: var(--peak-surface-sunken);
+  color: var(--peak-muted);
+}
+
+.peak-table.sticky-column tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--peak-z-raised);
+  background-color: var(--peak-table-sticky-background, var(--pico-background-color));
+  box-shadow: inset calc(var(--pico-border-width) * -1) 0 0 var(--pico-muted-border-color);
+}
+
+.peak-table.sticky-column tr > :first-child:dir(rtl) {
+  box-shadow: inset var(--pico-border-width) 0 0 var(--pico-muted-border-color);
+}
+
+/* A stripe or a muted row is see-through: laid over the solid background, or the cells sliding under would show */
+.peak-table.sticky-column.striped tbody tr:nth-child(odd) > :first-child {
+  background-color: var(--peak-table-sticky-background, var(--pico-background-color));
+  background-image: linear-gradient(var(--pico-table-row-stripped-background-color), var(--pico-table-row-stripped-background-color));
+}
+
+.peak-table.sticky-column tr.muted > :first-child {
+  background-image: linear-gradient(var(--peak-surface-sunken), var(--peak-surface-sunken));
+}
+
+/*
+ * A group label that spans the row can't stay at the start (it is as wide as the table), and the
+ * column's line drew at its far end, a stray stroke at the table's edge (B75). It scrolls with
+ * the table, without the line.
+ */
+.peak-table.sticky-column tr > th[scope="rowgroup"][colspan]:first-child {
+  position: static;
+  box-shadow: none;
+}
+
+/* The corner cell stays above both the sticky header row and the sticky column */
+.peak-table.sticky-column.sticky-header thead tr > :first-child {
+  z-index: calc(var(--peak-z-raised) + 1);
+}
+
+.peak-table.stacked {
+  container: peak-table / inline-size;
+}
+
+@container peak-table (width < 40rem) {
+  .peak-table.stacked :is(table, tbody, tfoot, tr, th, td) {
+    display: block;
+  }
+
+  .peak-table.stacked thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .peak-table.stacked tr {
+    padding-block: calc(var(--pico-spacing) * 0.5);
+    border-block-end: var(--pico-border-width) solid var(--pico-table-border-color);
+  }
+
+  .peak-table.stacked :is(th, td) {
+    padding-block: calc(var(--pico-spacing) * 0.25);
+    border: 0;
+    background-color: transparent;
+    text-align: start;
+  }
+
+  .peak-table.stacked tr > th:first-child {
+    font-weight: 600;
+  }
+
+  .peak-table.stacked td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--peak-muted);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* A muted row keeps its surface as a whole block; its cells sit side by side, the time first */
+  .peak-table.stacked tr.muted {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--pico-spacing);
+    background-color: var(--peak-surface-sunken);
+    color: var(--peak-muted);
+  }
+
+  .peak-table.stacked tr.muted > :is(th, td) {
+    background-color: transparent;
+    font-weight: normal;
+  }
+
+  .peak-table.stacked.sticky-column tr > :first-child {
+    position: static;
+    box-shadow: none;
+  }
 }

@@ -1,0 +1,189 @@
+---
+title: SaaS: changelog
+description: The changelog of the same product: releases with version, date and category badges, a screenshot with a caption, the changes as a list, a subscribe form and the list of releases beside them that marks the one being read, and pagination.
+order: 28
+uses: badges.html typography.html elements.html grids.html forms.html navigation.html cards.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Changelog · Pathline · SaaS example</title>
+<meta name="description" content="Every release of Pathline, an invented product analytics tool: what is new, improved and fixed.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-neutral-chroma: 0.008;
+    --peak-accent-hue: 170;
+    --peak-accent-chroma: 0.12;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.02em;
+    --peak-radius: 0.5rem;
+    --peak-shadow-strength: 0.5;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="saas-features.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Pathline</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="saas-features.html" class="secondary">Features</a></li>
+          <li><a href="saas-pricing.html" class="secondary">Pricing</a></li>
+          <li><a href="saas-customers.html" class="secondary">Customers</a></li>
+          <li><a href="saas-changelog.html" aria-current="page" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="saas-pricing.html#plans" role="button">Start free trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <hgroup>
+    <p>Changelog</p>
+    <h1>What's new in Pathline</h1>
+  </hgroup>
+  <p class="peak-lead">New features, improvements and fixes, about every two weeks.</p>
+
+  <div class="peak-with-sidebar sticky" style="--peak-sidebar-width: 17rem; --peak-gap: 3rem; --peak-sticky-offset: 5rem">
+    <div>
+    <article class="peak-prose" id="v4-3" aria-labelledby="v4-3-title">
+      <p class="peak-meta"><strong>Version 4.3</strong> <time datetime="2026-12-10">10 December 2026</time></p>
+      <h2 id="v4-3-title">Experiments: A/B tests on the numbers you already track <a class="peak-anchor" href="#v4-3" aria-label="Link to version 4.3">#</a></h2>
+      <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-badge success">New</span> <span class="peak-badge info">Improved</span></p>
+      <figure>
+        <img src="../assets/saas-trends.svg" alt="A line chart comparing two variants of an experiment over twelve weeks" width="960" height="600" loading="lazy">
+        <figcaption>Variant B (blue) against the original (dotted): a 14 % lift in activation after four weeks.</figcaption>
+      </figure>
+      <p>Run an experiment on any metric in Pathline, not only on clicks: activation, retention, revenue per account. Pathline tells you when the result is significant and how long to wait when it isn't yet.</p>
+      <ul class="peak-list" role="list">
+        <li><span class="peak-badge success">New</span> Experiments on the Growth plan, with feature flags from Pagewise or your own.</li>
+        <li><span class="peak-badge success">New</span> A sample size calculator before you start.</li>
+        <li><span class="peak-badge info">Improved</span> Funnels load twice as fast on projects with more than 100 million events.</li>
+      </ul>
+    </article>
+      <hr>
+    <article class="peak-prose" id="v4-2" aria-labelledby="v4-2-title">
+      <p class="peak-meta"><strong>Version 4.2</strong> <time datetime="2026-11-18">18 November 2026</time></p>
+      <h2 id="v4-2-title">User paths: see the routes people really take <a class="peak-anchor" href="#v4-2" aria-label="Link to version 4.2">#</a></h2>
+      <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-badge success">New</span> <span class="peak-badge warning">Fixed</span></p>
+      <figure>
+        <img src="../assets/saas-paths.svg" alt="A diagram of paths branching from one start to one goal" width="960" height="600" loading="lazy">
+        <figcaption>Paths backward from “Upgraded”: most people saw the comparison table first.</figcaption>
+      </figure>
+      <p>Pick a start or a goal and see every route between them, grouped so the chart stays readable. Save any path as a funnel to keep an eye on it.</p>
+      <ul class="peak-list" role="list">
+        <li><span class="peak-badge success">New</span> User paths, forward from a start and backward from a goal.</li>
+        <li><span class="peak-badge success">New</span> Group screens by URL pattern, such as <code>/projects/*</code>.</li>
+        <li><span class="peak-badge warning">Fixed</span> Dashboards shared with guests showed the owner's time zone.</li>
+      </ul>
+    </article>
+      <hr>
+    <article class="peak-prose" id="v4-1-2" aria-labelledby="v4-1-2-title">
+      <p class="peak-meta"><strong>Version 4.1.2</strong> <time datetime="2026-11-04">4 November 2026</time></p>
+      <h2 id="v4-1-2-title">Fixes for exports and time zones <a class="peak-anchor" href="#v4-1-2" aria-label="Link to version 4.1.2">#</a></h2>
+      <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-badge warning">Fixed</span> <span class="peak-badge danger">Security</span></p>
+      <p>A small release with fixes found by our customers. Thank you for the reports.</p>
+      <ul class="peak-list" role="list">
+        <li><span class="peak-badge warning">Fixed</span> CSV exports used a comma as the decimal separator in some languages.</li>
+        <li><span class="peak-badge warning">Fixed</span> Weekly reports were sent an hour early after the change to winter time.</li>
+        <li><span class="peak-badge danger">Security</span> Session tokens are now rotated every 12 hours.</li>
+      </ul>
+    </article>
+      <hr>
+    <article class="peak-prose" id="v4-1" aria-labelledby="v4-1-title">
+      <p class="peak-meta"><strong>Version 4.1</strong> <time datetime="2026-10-21">21 October 2026</time></p>
+      <h2 id="v4-1-title">Alerts that learn what normal looks like <a class="peak-anchor" href="#v4-1" aria-label="Link to version 4.1">#</a></h2>
+      <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-badge success">New</span> <span class="peak-badge info">Improved</span></p>
+      <figure>
+        <img src="../assets/saas-alerts.svg" alt="A list of alerts, one red, one yellow and two green" width="960" height="600" loading="lazy">
+        <figcaption>Alerts list: the red one fired when sign-ups fell 40 % below the usual Tuesday.</figcaption>
+      </figure>
+      <p>Instead of a fixed threshold, an alert can now learn the usual pattern of a metric, weekday and hour included, and tell you only when something is really off.</p>
+      <ul class="peak-list" role="list">
+        <li><span class="peak-badge success">New</span> Anomaly detection for every alert.</li>
+        <li><span class="peak-badge success">New</span> Alerts to Chatterbox channels, with the chart attached.</li>
+        <li><span class="peak-badge info">Improved</span> Alert e-mails say what changed and by how much, in the subject.</li>
+      </ul>
+    </article>
+      <nav class="peak-pagination" aria-label="Older releases">
+        <ul>
+          <li><a href="#" aria-current="page">1</a></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">3</a></li>
+          <li><a href="#" rel="next">Older releases</a></li>
+        </ul>
+      </nav>
+    </div>
+    <aside aria-label="Subscribe and releases">
+      <article class="peak-card" id="subscribe">
+        <h2 class="peak-h5">Get the changelog by e-mail</h2>
+        <form action="#">
+          <label for="email">E-mail address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <fieldset>
+            <legend>How often</legend>
+            <label><input type="radio" name="often" value="release" checked> Every release</label>
+            <label><input type="radio" name="often" value="month"> A monthly digest</label>
+          </fieldset>
+          <button type="submit">Subscribe</button>
+        </form>
+        <small class="peak-text-muted">Or follow the <a href="#">RSS feed</a>. Unsubscribe in one click.</small>
+      </article>
+      <nav class="peak-toc" aria-labelledby="releases" data-peak-scrollspy>
+        <p id="releases"><strong>Releases</strong></p>
+        <ul>
+          <li><a href="#v4-3">4.3 <small class="peak-text-muted">· 10 December</small></a></li>
+          <li><a href="#v4-2">4.2 <small class="peak-text-muted">· 18 November</small></a></li>
+          <li><a href="#v4-1-2">4.1.2 <small class="peak-text-muted">· 4 November</small></a></li>
+          <li><a href="#v4-1">4.1 <small class="peak-text-muted">· 21 October</small></a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Pathline</p>
+      <p><small class="peak-text-muted">Product analytics for small teams. An invented product by Pathline Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-product">
+      <p id="footer-product"><strong>Product</strong></p>
+      <ul>
+        <li><a href="saas-features.html">Features</a></li>
+        <li><a href="saas-features.html#integrations">Integrations</a></li>
+        <li><a href="saas-pricing.html">Pricing</a></li>
+        <li><a href="saas-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-company">
+      <p id="footer-company"><strong>Company</strong></p>
+      <ul>
+        <li><a href="saas-customers.html">Customers</a></li>
+        <li><a href="saas-features.html#security">Security</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Pathline Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

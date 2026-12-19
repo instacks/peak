@@ -16,7 +16,9 @@
   flex-wrap: wrap;
 }
 
-.site-nav :is(a, summary)[aria-current="page"] {
+/* The current page, or a section of this page in view (peak-scrollspy.js on a one-page site) */
+.site-nav :is(a, summary)[aria-current="page"],
+.site-nav a:is([aria-current="true"], [aria-current="location"]) {
   font-weight: bold;
 }
 
@@ -80,6 +82,16 @@
 
 .site-nav li > .site-title {
   flex: none;
+}
+
+/*
+ * A long title alone in its item (no subtitle beside it) wraps its words when the bar runs out
+ * of room, as on a phone beside the menu button and the scheme switch. Kept at its full width,
+ * it ran under them (B56).
+ */
+.site-nav li > .site-title:only-child {
+  flex: 0 1 auto;
+  min-inline-size: min-content;
 }
 
 .site-subtitle {
@@ -191,6 +203,23 @@
 
 :is(.site-header, :scope.site-header)[data-nav-style="surface"] {
   --_peak-nav-bg: var(--peak-surface);
+}
+
+/*
+ * Overlay: the header lies over the top of what follows (a full-screen slider, a backdrop band, a
+ * cover image) instead of above it. It leaves the flow, so the picture starts at the top of the
+ * page and the header spans the viewport. It is drawn in the dark scheme's colors on a dark fade,
+ * so the title and links read on any picture.
+ * The menus it opens are dark too. It scrolls away with the page: .nav-sticky doesn't apply, since
+ * over the content further down it would have no background of its own.
+ */
+:is(.site-header, :scope.site-header)[data-nav-style="overlay"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--peak-z-sticky);
+  color-scheme: dark;
+  background: linear-gradient(oklch(0.12 0 0 / 0.6), oklch(0.12 0 0 / 0));
 }
 
 /*

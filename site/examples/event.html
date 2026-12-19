@@ -1,0 +1,346 @@
+---
+title: Conference
+description: The home page of an invented two-day conference: a hero with the dates, the place, a "Get tickets" button and a countdown to the opening (peak-countdown.js), speakers as a grid of avatars, a teaser of both days, the venue with a map that loads on request, sponsors by tier and the FAQ in vertical tabs.
+order: 18
+uses: layout.html grids.html elements.html callouts.html cards.html badges.html data.html accordion.html navigation.html typography.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kiteline Conf 2027 · Conference example</title>
+<meta name="description" content="The home page of an invented two-day conference on interface design and front-end engineering.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 285;
+    --peak-chroma: 0.25;
+    --peak-accent-hue: 125;
+    --peak-accent-chroma: 0.22;
+    --peak-neutral-hue: 285;
+    --peak-neutral-chroma: 0.02;
+    --peak-font-family-heading: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-display-weight: 900;
+    --peak-heading-tracking: -0.02em;
+    --peak-display-size-max: 5.5rem;
+    --peak-radius: 1rem;
+    --peak-section-spacing: 5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<div class="container">
+  <div class="peak-banner accent" id="kiteline-early-bird" data-peak-dismiss="remember" role="region" aria-label="Announcement">
+    <p><strong>Early bird</strong> tickets are €120 off until 31 March. <a href="event-tickets.html">See the tickets</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="kiteline-early-bird" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
+  </div>
+</div>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="event.html">Kiteline <span class="peak-badge accent solid">2027</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="event.html" aria-current="page" class="secondary">Conference</a></li>
+          <li><a href="event-schedule.html" class="secondary">Programme</a></li>
+          <li><a href="event.html#speakers" class="secondary">Speakers</a></li>
+          <li><a href="event.html#venue" class="secondary">Venue</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="event-tickets.html" role="button">Get tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <section class="peak-band primary peak-seam-curve" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+        <div class="peak-hero">
+          <p class="peak-eyebrow contrast">17–18 June 2027 · The Tram Depot, Harbourside</p>
+          <h1 id="hero-title" class="peak-display">Kiteline Conf</h1>
+          <p class="peak-lead">Two days on interfaces people enjoy: design systems, accessible forms, motion, performance and the CSS that holds it all together. Sixteen talks, four workshops, one very long lunch.</p>
+          <div class="peak-cluster">
+            <a href="event-tickets.html" role="button" class="contrast">Get tickets</a>
+            <a href="event-schedule.html" role="button" class="contrast outline">See the programme</a>
+          </div>
+        </div>
+        <img src="../assets/stage.svg" width="960" height="540" alt="The main stage of the Tram Depot, with lights over the seats">
+      </div>
+      <h2 class="peak-eyebrow contrast" id="countdown" data-peak-countdown-before="doors">Doors open on <time datetime="2027-06-17T08:30+01:00">17 June at 08:30</time>, in</h2>
+      <dl class="peak-stats" id="doors" data-peak-countdown="2027-06-17T08:30+01:00" data-peak-countdown-before aria-labelledby="countdown">
+        <div><dt>Days</dt><dd data-peak-countdown-unit="days">180</dd></div>
+        <div><dt>Hours</dt><dd data-peak-countdown-unit="hours">06</dd></div>
+        <div><dt>Minutes</dt><dd data-peak-countdown-unit="minutes">42</dd></div>
+        <div><dt>Seats left</dt><dd>212</dd></div>
+      </dl>
+      <p class="peak-lead" data-peak-countdown-after="doors" hidden>The doors are open. <a href="event-schedule.html">See what's on now</a>.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section id="speakers" aria-labelledby="speakers-title">
+      <div class="peak-cluster justify-between align-baseline">
+        <hgroup>
+          <p>Speakers</p>
+          <h2 id="speakers-title">People who have shipped it</h2>
+        </hgroup>
+        <a href="event-schedule.html">Who talks when →</a>
+      </div>
+      <div class="peak-grid" style="--peak-cols: 4; --peak-cols-md: 3; --peak-cols-sm: 2; --peak-gap: 1rem; --peak-grid-min: 9rem">
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem"><img src="../assets/portrait.svg" width="480" height="480" alt=""></span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Mira Okonkwo</a></h3>
+          <p class="peak-text-muted"><small>Design systems lead, Tessellate</small></p>
+          <p><span class="peak-badge accent">Design</span> Tokens that survive a rebrand</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Jonas Feldmann">JF</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Jonas Feldmann</a></h3>
+          <p class="peak-text-muted"><small>Front-end engineer, Paperkite</small></p>
+          <p><span class="peak-badge info">Engineering</span> Container queries in production</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Aiko Tanabe">AT</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Aiko Tanabe</a></h3>
+          <p class="peak-text-muted"><small>Accessibility consultant</small></p>
+          <p><span class="peak-badge accent">Design</span> Forms people can finish</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Rafael Duarte">RD</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Rafael Duarte</a></h3>
+          <p class="peak-text-muted"><small>Product designer, Lumen Health</small></p>
+          <p><span class="peak-badge accent">Design</span> Designing for bad days</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Priya Raman">PR</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Priya Raman</a></h3>
+          <p class="peak-text-muted"><small>Staff engineer, Northgate</small></p>
+          <p><span class="peak-badge info">Engineering</span> Performance budgets that stick</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Elif Kaya">EK</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Elif Kaya</a></h3>
+          <p class="peak-text-muted"><small>Motion designer</small></p>
+          <p><span class="peak-badge success">Workshop</span> Motion with manners</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Tom Brennan">TB</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Tom Brennan</a></h3>
+          <p class="peak-text-muted"><small>Author of “Layers, Gently”</small></p>
+          <p><span class="peak-badge info">Engineering</span> The cascade layer cake</p>
+        </article>
+        <article class="peak-card peak-text-center">
+          <span class="peak-avatar" style="--peak-avatar-size: 6rem" role="img" aria-label="Sofia Lindqvist">SL</span>
+          <h3 class="peak-h5"><a href="event-speaker.html" class="peak-card-link contrast">Sofia Lindqvist</a></h3>
+          <p class="peak-text-muted"><small>User researcher, Fieldnote</small></p>
+          <p><span class="peak-badge accent">Design</span> What people skim</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="programme" aria-labelledby="programme-title">
+      <hgroup>
+        <p>Programme</p>
+        <h2 id="programme-title">Two days, three rooms</h2>
+      </hgroup>
+      <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1">
+        <article class="peak-card">
+          <header><strong>Day 1</strong> · <time datetime="2027-06-17">Thursday 17 June</time></header>
+          <dl class="peak-leaders">
+            <div><dt>Doors and coffee</dt><dd><time>08:30</time></dd></div>
+            <div><dt>Tokens that survive a rebrand</dt><dd><time>09:30</time></dd></div>
+            <div><dt>Container queries in production</dt><dd><time>11:00</time></dd></div>
+            <div><dt>Forms people can finish</dt><dd><time>14:00</time></dd></div>
+            <div><dt>Party on the quay</dt><dd><time>19:00</time></dd></div>
+          </dl>
+        </article>
+        <article class="peak-card">
+          <header><strong>Day 2</strong> · <time datetime="2027-06-18">Friday 18 June</time></header>
+          <dl class="peak-leaders">
+            <div><dt>Doors and coffee</dt><dd><time>09:00</time></dd></div>
+            <div><dt>Designing for bad days</dt><dd><time>09:30</time></dd></div>
+            <div><dt>Performance budgets that stick</dt><dd><time>11:00</time></dd></div>
+            <div><dt>The cascade layer cake</dt><dd><time>15:30</time></dd></div>
+            <div><dt>Closing and drinks</dt><dd><time>17:00</time></dd></div>
+          </dl>
+        </article>
+      </div>
+      <p><a href="event-schedule.html" role="button" class="secondary">The full programme</a></p>
+    </section>
+
+    <section id="venue" aria-labelledby="venue-title">
+      <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 2.5rem">
+        <div>
+          <hgroup>
+            <p>Venue</p>
+            <h2 id="venue-title">The Tram Depot</h2>
+          </hgroup>
+          <p>A tram shed from 1903 on the harbour, with the main stage under the old roof lights, two halls for the second track and the workshops, and a yard for lunch.</p>
+          <address>
+            The Tram Depot<br>
+            Quayside 4, Harbourside
+          </address>
+          <ul>
+            <li>Tram 3 or 7 to <em>Depot</em>, two minutes on foot</li>
+            <li>Bike parking in the yard, no car park</li>
+            <li>Hotels nearby with a code for attendees</li>
+          </ul>
+          <div class="peak-callout info">
+            <p><strong>Step-free throughout.</strong> Every room has step-free access, hearing loops and reserved seats near the front. Live captions run on both stages.</p>
+          </div>
+        </div>
+        <div class="peak-embed" id="map" data-peak-load style="--peak-ratio: 4 / 3">
+          <template><iframe src="../assets/map.svg" title="Map of the Tram Depot and the harbour"></iframe></template>
+          <div class="peak-embed-cover peak-backdrop light" style="background-image: url(../assets/map.svg)">
+            <p>The map loads from an outside service, whose privacy policy applies.</p>
+            <button type="button" command="--peak-load" commandfor="map">Show the map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors" aria-labelledby="sponsors-title">
+      <hgroup class="peak-text-center">
+        <p>Sponsors</p>
+        <h2 id="sponsors-title">Thanks to the people paying for lunch</h2>
+      </hgroup>
+      <h3 class="peak-eyebrow peak-text-center">Headline</h3>
+      <ul class="peak-cluster justify-center" role="list" style="--peak-gap: 1rem 3rem">
+        <li><img src="../assets/logo-northgate.svg" width="240" height="60" alt="Northgate"></li>
+        <li><img src="../assets/logo-quillon.svg" width="240" height="60" alt="Quillon"></li>
+      </ul>
+      <hr class="peak-divider short">
+      <h3 class="peak-eyebrow peak-text-center">Partners</h3>
+      <ul class="peak-cluster justify-center" role="list" style="--peak-gap: 0.75rem 2.5rem">
+        <li><img src="../assets/logo-fennick.svg" width="160" height="40" alt="Fennick"></li>
+        <li><img src="../assets/logo-marrow.svg" width="160" height="40" alt="Marrow"></li>
+        <li><img src="../assets/logo-oriel.svg" width="160" height="40" alt="Oriel"></li>
+        <li><img src="../assets/logo-pilotbay.svg" width="160" height="40" alt="Pilot Bay"></li>
+      </ul>
+      <hr class="peak-divider short">
+      <h3 class="peak-eyebrow peak-text-center">Supporters</h3>
+      <ul class="peak-cluster justify-center peak-text-muted" role="list">
+        <li>Paperkite</li>
+        <li>Tessellate</li>
+        <li>Fieldnote</li>
+        <li>Lumen Health</li>
+        <li>Harbourside Coffee</li>
+      </ul>
+      <p class="peak-text-center"><a href="#">Become a sponsor</a></p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <hgroup>
+        <p>FAQ</p>
+        <h2 id="faq-title">Questions, answered</h2>
+      </hgroup>
+      <div class="peak-tabs vertical">
+        <details name="faq-topic" open>
+          <summary>Tickets</summary>
+          <div class="peak-accordion flush">
+            <details name="faq-tickets" open>
+              <summary>Can I transfer my ticket?</summary>
+              <p>Yes, until 10 June. Change the name on the ticket from the link in your confirmation mail.</p>
+            </details>
+            <details name="faq-tickets">
+              <summary>Do you have student tickets?</summary>
+              <p>Yes: €95 for both days, with a valid student card at the door.</p>
+            </details>
+            <details name="faq-tickets">
+              <summary>Can I get an invoice for my company?</summary>
+              <p>Add your company's name and address at checkout and the invoice comes with the tickets.</p>
+            </details>
+          </div>
+        </details>
+        <details name="faq-topic">
+          <summary>Venue and travel</summary>
+          <div class="peak-accordion flush">
+            <details name="faq-venue" open>
+              <summary>Is the venue accessible?</summary>
+              <p>Every room is step-free, with hearing loops and reserved seats. Write to us about anything else you need.</p>
+            </details>
+            <details name="faq-venue">
+              <summary>Is there a cloakroom?</summary>
+              <p>Yes, free, by the main entrance, for coats and luggage.</p>
+            </details>
+          </div>
+        </details>
+        <details name="faq-topic">
+          <summary>Talks and recordings</summary>
+          <div class="peak-accordion flush">
+            <details name="faq-talks" open>
+              <summary>Will the talks be recorded?</summary>
+              <p>Every main-stage talk is recorded and sent to attendees within two weeks. Workshops aren't recorded.</p>
+            </details>
+            <details name="faq-talks">
+              <summary>Do I need to book workshops?</summary>
+              <p>Yes: they hold 24 people each. Pick one when you buy a Full pass.</p>
+            </details>
+          </div>
+        </details>
+        <details name="faq-topic">
+          <summary>Code of conduct</summary>
+          <p>Kiteline is for everyone. Our code of conduct applies to every attendee, speaker, sponsor and volunteer, at the venue and online. Find a volunteer in a lime shirt, or call the number on your badge, at any time.</p>
+          <p><a href="#">Read the code of conduct</a></p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section class="peak-band contrast" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="peak-hero center">
+        <h2 id="cta-title">Early bird ends 31 March</h2>
+        <p class="peak-lead">Two days, every talk, lunch, the party and the recordings, for €349 instead of €469.</p>
+        <div class="peak-cluster justify-center">
+          <a href="event-tickets.html" role="button">Get tickets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Kiteline <span class="peak-badge accent solid">2027</span></p>
+      <p><small class="peak-text-muted">Two days on interfaces people enjoy.<br>17–18 June 2027, The Tram Depot, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-event">
+      <p id="footer-event"><strong>Conference</strong></p>
+      <ul>
+        <li><a href="event-schedule.html">Programme</a></li>
+        <li><a href="event.html#speakers">Speakers</a></li>
+        <li><a href="event-tickets.html">Tickets</a></li>
+        <li><a href="event.html#venue">Venue</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="event.html#faq">FAQ</a></li>
+        <li><a href="#">Code of conduct</a></li>
+        <li><a href="#">Become a sponsor</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Kiteline, an invented conference. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

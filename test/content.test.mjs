@@ -186,3 +186,29 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 }
+
+for (const file of ["peak.css", "peak.scoped.css"]) {
+  test(`${file}: leaders: the value at the end on the name's last line, a dotted line between, the description below`, async () => {
+    const page = await openFixture(browser, "content.html", file);
+    const list = await rect(page, "leaders");
+    for (const [dt, dd] of [["l-dt1", "l-dd1"], ["l-dt2", "l-dd2"]]) {
+      const [n, v] = [await rect(page, dt), await rect(page, dd)];
+      assert.ok(Math.abs(v.right - list.right) < 1, `${dd} at the end`);
+      assert.ok(Math.abs(v.bottom - n.bottom) < 2, `${dd} on the name's last line`);
+      assert.ok(v.left > n.right + 20, `${dd}: room for the leader`);
+    }
+    assert.ok((await rect(page, "l-dt2")).height > (await rect(page, "l-dd2")).height * 1.5, "a long name wraps beside the value");
+    assert.equal(await style(page, "l-row1", "borderBottomStyle", "::after"), "dotted");
+    assert.equal(await style(page, "l-row3", "borderBottomStyle", "::after"), "dashed", "--peak-leader-style");
+    const [d, n] = [await rect(page, "l-desc1"), await rect(page, "l-dt1")];
+    assert.ok(d.top >= n.bottom && Math.abs(d.left - list.left) < 1, "the description on a line of its own");
+    assert.ok(parseFloat(await style(page, "l-desc1", "fontSize")) < parseFloat(await style(page, "l-dt1", "fontSize")), "smaller");
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => (document.getElementById("leaders").style.inlineSize = "auto"));
+    const fits = await page.evaluate(() => [...document.querySelectorAll("#leaders, #leaders *")].every((e) => e.getBoundingClientRect().right <= innerWidth + 0.5));
+    assert.ok(fits, "the list and its rows fit a phone");
+    const [n2, v2] = [await rect(page, "l-dt2"), await rect(page, "l-dd2")];
+    assert.ok(Math.abs(v2.bottom - n2.bottom) < 2 && v2.left > n2.right, "the value stays beside the name");
+    await page.close();
+  });
+}

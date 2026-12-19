@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak on a documentation site: sidebar sections, key combinations, highlighting</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- Sidebar navigation with sections that open (a details between lists and inside an item) -->
+      <aside class="site-sidebar" id="sidebar" style="max-inline-size: 16rem">
+        <nav class="peak-sidebar-nav" aria-label="Docs">
+          <ul>
+            <li><a href="#x" id="nav-link">Overview</a></li>
+          </ul>
+          <details id="section-closed">
+            <summary id="summary-closed">Getting started</summary>
+            <ul><li><a href="#x" id="hidden-link">Install</a></li></ul>
+          </details>
+          <details open id="section-open">
+            <summary id="summary-open">Plugins</summary>
+            <ul>
+              <li><a href="#x" id="section-link">How plugins work</a></li>
+              <li><a href="#x" aria-current="page" id="current-link">Writing a plugin</a></li>
+            </ul>
+          </details>
+        </nav>
+      </aside>
+
+      <!-- Key combinations (B58) -->
+      <p>Press <kbd id="combo"><kbd id="key-ctrl">Ctrl</kbd>+<kbd id="key-k">K</kbd></kbd> or <kbd id="single">Esc</kbd>.</p>
+
+      <!-- A search field with a prefix (B59) -->
+      <div class="peak-input"><span id="search-prefix">Q</span><input type="search" id="search" placeholder="Search" aria-label="Search" /></div>
+
+      <!-- Code in a table cell (B60) -->
+      <div class="peak-table" id="code-table" style="inline-size: 22rem">
+        <table>
+          <thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code id="cell-code">billable</code></td><td><code>boolean</code></td><td>Only billable or unbillable entries, a description long enough to wrap in this narrow table.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- A meta line that wraps (B61) -->
+      <p class="peak-meta" id="meta" style="inline-size: 14rem"><span id="meta-1">Updated 12 December 2026</span><span id="meta-2">Version 3.2</span><span id="meta-3">6 min</span></p>
+
+      <!-- A table of contents with a block after it (B62) -->
+      <aside>
+        <nav class="peak-toc" id="toc" aria-label="On this page"><ul><li><a href="#x" id="toc-last">Last</a></li></ul></nav>
+        <div class="peak-callout" id="after-toc">After</div>
+      </aside>
+
+      <!-- Highlighted code: highlight.js and Prism markup -->
+      <pre><code id="code"><span class="hljs-keyword" id="hl-keyword">const</span> a = <span class="hljs-string" id="hl-string">"x"</span> + <span class="hljs-number" id="hl-number">1</span>; <span class="hljs-title function_" id="hl-title">f</span>(<span class="hljs-attr" id="hl-attr">b</span>) <span class="hljs-comment" id="hl-comment">// note</span> <span id="hl-plain">plain</span>
+<span class="token keyword" id="pr-keyword">let</span> <span class="token string" id="pr-string">"y"</span> <span class="token comment" id="pr-comment">/* c */</span></code></pre>
+    </main>
+  </body>
+</html>

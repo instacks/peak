@@ -20,6 +20,130 @@ an app shell with a collapsible sidebar, a counter, grouped menus, a skeleton ca
 state; the shop a banner, a mega menu, a counter and price fields with a currency; the product
 page a gallery lightbox and a bottom sheet menu. They found B53 and B54 (PLAN §5).
 
+Restaurant (18 Dec 2026): a café and restaurant on three pages, `restaurant.html` (a full-height
+hero over a backdrop, story, highlights, opening hours, a gallery with a lightbox, guest quotes, a
+map placeholder that loads on request, a call to action), `restaurant-menu.html` (the menu by
+course with prices at the end, dietary badges with a legend, chips as anchors, two A4 pages in
+print) and `restaurant-booking.html` (a booking form with two fields per row, time chips, opening
+hours and a callout, a confirmation dialog). A warm, editorial theme: a serif heading font, warm
+hues, a softer radius. It added `.peak-leaders` (§7.3) and found B56 and B57.
+
+Documentation site (18 Dec 2026): the docs of an invented app with plugins on four pages,
+`docs-home.html` (a hero with a search field and a keyboard hint, section cards, popular
+articles, what's new, help links), `docs-article.html` (three columns: a collapsible sidebar tree
+with sections that open and a drawer on phones, the article in prose with heading anchors,
+highlighted code with a filename, key combinations, callouts, an options table and a figure, an
+"On this page" list that stays in view, previous and next, "Was this helpful?"),
+`docs-changelog.html` (a timeline of versions with kind badges) and `docs-api.html` (an endpoint
+table with a sticky header row, method badges, parameter tables, request examples in two
+languages as tabs). Neutral and dense: the density input at 0.8, low chroma, a code font. It added
+sections that open in `.peak-sidebar-nav` and colors for highlighted code (§7.3), and found
+B58–B62. The table of contents doesn't mark the section in view: that needs a script.
+
+Design studio (18 Dec 2026): an invented studio on four pages, `studio.html` (a full-height hero
+in display type with a slanted seam, selected work as a masonry grid of cards with discipline
+badges, services in three columns, numbers on a band, client logos, a team teaser with avatars,
+a call to action on a contrast band), `studio-work.html` (a slider of featured projects, filter
+chips as links, every project in masonry), `studio-case.html` (a cover image under the title,
+the project facts, the case in prose with images that break out of the column, a before/after
+pair, a gallery with a lightbox, the client's quote, the next project) and `studio-contact.html`
+(details beside a project form, a map that loads on request, the team). High contrast and
+distinctive through inputs only: exact page colors for both schemes, a heavy grotesque with tight
+tracking, display type up to 7rem, a small radius, no shadows, a strong red that turns coral in
+dark mode. It added `.peak-breakout` and `.peak-stats.facts` (§7.3), and found B63–B65. Not
+built then: scroll-in animations and filtering by the chips, both added since (`.peak-reveal`,
+`peak-filter.js`, with B66; the work page's chips filter now and the home page reveals its
+cards), and a before/after slider (still not built).
+
+Conference (19 Dec 2026): an invented two-day conference on four pages, `event.html` (a hero on
+a primary band with the dates, the place, "Get tickets" and a countdown to the opening,
+speakers as a grid of avatar cards, a teaser of both days with leaders, the venue with a map that
+loads on request, sponsors by tier, the FAQ as vertical tabs of accordions, an early-bird
+banner), `event-schedule.html` (a section navigation that stays in the sticky header, with the
+section being read marked; a tab per day; time slots with three rooms side by side as a table
+that becomes one block per slot on phones, sessions with track badges and speaker avatars, breaks
+as muted rows; workshops with a booked-out one; the evenings as a timeline; the rooms),
+`event-speaker.html` (a photo beside the bio, links, the talk and the workshop with day, time
+and room, more speakers) and `event-tickets.html` (ticket types as pricing cards, the early-bird
+price struck through and a sold-out ticket that can't be chosen, a comparison table whose first
+column stays while it scrolls sideways, the order form with a summary beside it). Vivid: a
+saturated violet, a lime accent, a heavy heading font and a large radius. It added the table
+options `.stacked`, `.sticky-column` and `.align-start` with `tr.muted`, `.peak-tabs.vertical` and
+`.peak-card.unavailable` (§7.3), and found B67–B70. Not built then: a live countdown (needs a script), added since
+(`peak-countdown.js`; the home page counts down to the opening).
+
+Club (19 Dec 2026): an invented community sports club on four pages, `club.html` (a remembered
+banner with the next event, a hero with a call to join, news cards, the next events as a list
+with date badges beside a "Try a sport" card with leaders, the club in numbers, partners' logos,
+a donate band with a progress bar), `club-events.html` (filter chips by sport that hide the
+months left empty, events by month with date badges, place and audience badges, each event's
+details in a dialog, past events as a table that stacks on phones with pagination),
+`club-team.html` (the board and the head coaches as cards with initials avatars, roles and
+contact links, a volunteering band, the history since 1921 as a timeline) and `club-join.html`
+(membership types as pricing cards, a long membership form in sections with two fields to a row,
+shown after a first try with an error summary, an invalid IBAN with its hint and an invalid
+consent checkbox; downloads with file type and size; a contact card). Friendly and accessible
+through inputs only: a calm blue, a green accent, a humanist font, a medium radius and a wider
+focus ring (`--peak-outline-width`). It added `.peak-date`, `.peak-list` with `.files`, form
+sections (a legend with a heading size) and `data-peak-filter-group` (§7.3), and found B71–B74.
+
+SaaS (19 Dec 2026): the marketing site of an invented product analytics tool on four pages, the
+parts the landing page doesn't cover: `saas-pricing.html` (a monthly and yearly switch without a
+script that changes every price on the page, three plans with the recommended one raised,
+check-mark feature lists, an enterprise card, a full comparison grouped by category whose plan
+header stays at the top and whose first column stays at the start, check and minus marks, a
+money-back callout, FAQ), `saas-features.html` (features as image and text rows that alternate on
+wide screens and always start with the image when stacked, an integrations grid of logo cards
+filtered by category chips, security and compliance badges on a band, a call to action),
+`saas-changelog.html` (releases with version, date, category badges, a screenshot with a caption
+and the changes as a list, a subscribe form and the list of releases beside them that marks the
+one being read, pagination) and `saas-customers.html` (a wall of customer logos in gray that take
+their colors on hover, a featured story with a quote and its results as big numbers on a band,
+the other stories as cards with logos, industry badges and a result each, quotes with
+figcaptions). A crisp product look through inputs only: the default hue, a teal accent, low
+neutral chroma, a medium radius, light shadows, tight heading tracking, antialiased text. It added
+`.peak-segmented` with `.peak-choice`, `.peak-card.raised`, the `.check` and `.minus` icons,
+`.peak-list.checks` and `.peak-logos` (§7.3), and found B75–B78.
+
+Photographer (19 Dec 2026): an invented landscape and portrait photographer on three pages, dark
+by default (`data-theme="dark"` on `<html>`, the switch's dark option selected; a saved choice
+wins), `photo.html` (a full-screen slider of recent photographs with captions under a header that
+lies over it, each slide a `<picture>` with a portrait crop for phones and a `srcset`; the series
+as large image cards with their titles over the photographs; a short about with a portrait; a
+contact link), `photo-series.html` (a cover image under the header with the series title over
+it, the series text beside its facts, the photographs as a masonry gallery of `<picture>`s that
+opens a lightbox with captions and the large files, the next series as an image card) and
+`photo-about.html` (a portrait beside the story, services and prices with leaders, clients as a
+grey logo wall with light logos on the dark page, a booking form with the kind of shoot as a
+segmented control). Image first: a thin heading font (weight 300, 200 for display type), square
+corners, no shadows, near-black pages, set only through inputs. It added
+`data-nav-style="overlay"`, `.peak-slider.cover`, a `.peak-backdrop` from an image element with
+`.fade` and `--peak-backdrop-ratio`, and the wider heading-weight range (§7.3), documented the dark
+default, and found B79–B82.
+
+CV (19 Dec 2026): a one-page personal site with a CV for an invented freelance product designer
+and front-end developer, `cv.html` (name, role and a round portrait with a line of facts and an
+availability badge; an about text; skills as a list of labelled meters beside methods, tools and
+languages as badges; experience and education as timelines; three projects as cards;
+testimonials; contact on a band with leaders; a Download CV button that opens the printable
+page), and `cv-print.html` (the same CV laid out for A4: a screen-only button that opens the
+print dialog, the contact line, two columns with skills, tools, languages and education beside
+the profile and experience, compact timelines, then on a page of its own the selected projects
+with their addresses printed after the links, and references; prints on two pages without
+backgrounds, with no navigation). Personal and quiet: one warm accent, an old-style serif for
+headings, a light paper background, generous spacing, set only through inputs. It added
+`.peak-meters`, `dl.timeline.compact`, `--peak-content-min`, the page-break classes,
+`.peak-print-urls` and the `--peak-print` command (§7.3), and found B83–B89.
+
+Review of the eight sites (19 Dec 2026, Peak 1.9.5): the same chrome everywhere, checked page by
+page. Gallery titles read "Kind: page" ("Club: events"; a site's first page just "Club") and
+`<title>`s "Page · Name · Kind example" (a first page "Name · Kind example"); the menu button shows
+"Menu" next to its icon on every page; every footer ends with the invented-name notice, "More Peak
+examples" and "Back to top" (the documentation pages had none); the restaurant's menu and booking pages
+got the home page's footer; pages that start with a breadcrumb or text use `main.site-main` (only
+pages that open with a full-width band or slider leave its padding out); a speaker page marks
+"Speakers" as its section (`aria-current="true"`); the conference's announcement banner sits above the header, as on the club and landing pages and in the docs. It found B90.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -39,6 +163,14 @@ not single components:
 | 2 | Admin dashboard | `dashboard.html` |
 | 3 | Blog | `blog.html` (index), `blog-post.html` (article) |
 | 4 | Shop | `shop.html` (listing), `product.html` (product detail) |
+| 5 | Restaurant | `restaurant.html` (home), `restaurant-menu.html` (menu), `restaurant-booking.html` (booking) |
+| 6 | Documentation | `docs-home.html`, `docs-article.html`, `docs-changelog.html`, `docs-api.html` |
+| 7 | Design studio | `studio.html`, `studio-work.html`, `studio-case.html`, `studio-contact.html` |
+| 8 | Conference | `event.html`, `event-schedule.html`, `event-speaker.html`, `event-tickets.html` |
+| 9 | Club | `club.html`, `club-events.html`, `club-team.html`, `club-join.html` |
+| 10 | SaaS | `saas-pricing.html`, `saas-features.html`, `saas-changelog.html`, `saas-customers.html` |
+| 11 | Photographer | `photo.html`, `photo-series.html`, `photo-about.html` |
+| 12 | CV | `cv.html`, `cv-print.html` (printable, A4) |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages
@@ -114,10 +246,12 @@ contents), the description, a live preview, and actions:
   CSS, that is a gap or a bug in Peak: fix it in `src/` (with a fixture and a test) or record it
   in `docs/PLAN.md` (§5 as B22… for bugs, §7.3 for missing features). This is how B17–B19 were
   found while building the docs.
-- **No JavaScript of their own**: only Peak's scripts, all in `peak.min.js` (loaded in `<head>`
-  without `defer`, since 1.9.2; before, `peak-scheme.js` alone). They switch the scheme, close a
-  banner (`--peak-dismiss`), collapse a sidebar (`--peak-collapse`) and open a gallery's lightbox;
-  anything else stays CSS: `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and
+- **No JavaScript of their own.** Peak's own scripts are allowed wherever a component needs them:
+  the scheme switch, the commands shim (`--peak-dismiss`, `--peak-collapse`, `--peak-load`, `--peak-print`), the
+  slider and its lightbox, the CSV table. They are loaded the way the docs load them: all in
+  `peak.min.js` (`../assets/peak.min.js`, in `<head>` without `defer`, since 1.9.2; before,
+  `peak-scheme.js` alone), which the builder copies to `_site/assets/` with its map. Anything else
+  stays CSS: `popover`/`popovertarget`, `<dialog>` with `command`/`commandfor` and
   `closedby`, `<details name>` for accordions and tabs. A toast is shown by a button with
   `popovertarget` (toasts are `popover="manual"`, see `src/components/toast.css`).
 - Every page: `lang`, `<meta name="viewport">`, `<meta name="color-scheme" content="light dark">`,

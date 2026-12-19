@@ -1,0 +1,234 @@
+---
+title: Club
+description: The home page of an invented sports club: a dismissible banner with the next event, a hero with a call to join, news teasers, the next events as a list with date badges, the club in numbers, partners and a donate band with a progress bar. Friendly and clear, set only through inputs, with a wide focus ring.
+order: 22
+uses: layout.html grids.html elements.html cards.html badges.html data.html typography.html navigation.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Alderbrook Sports Club · Club example</title>
+<meta name="description" content="The home page of an invented community sports club with athletics, swimming, football, gymnastics and cycling.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 215;
+    --peak-chroma: 0.12;
+    --peak-accent-hue: 150;
+    --peak-accent-chroma: 0.13;
+    --peak-neutral-hue: 215;
+    --peak-neutral-chroma: 0.012;
+    --peak-font-family: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 700;
+    --peak-radius: 0.625rem;
+    --peak-outline-width: 0.1875rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<div class="container">
+  <div class="peak-banner accent" id="alderbrook-club-day-2027" data-peak-dismiss="remember" role="region" aria-label="Announcement">
+    <p><strong>Club day and summer fête</strong>, Saturday 12 June, from 11:00 at the clubhouse. <a href="club-events.html#club-day">What's on</a></p>
+    <button class="peak-banner-close" command="--peak-dismiss" commandfor="alderbrook-club-day-2027" aria-label="Close"><span class="peak-icon close" aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="club.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Alderbrook SC</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="club.html" aria-current="page" class="secondary">Club</a></li>
+          <li><a href="club-events.html" class="secondary">Events</a></li>
+          <li><a href="club-team.html" class="secondary">Team</a></li>
+          <li><a href="club.html#news" class="secondary">News</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="club-join.html" role="button">Join the club</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <section aria-labelledby="hero-title">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1">
+      <div>
+        <p class="peak-eyebrow">Sport for everyone since 1921</p>
+        <h1 id="hero-title" class="peak-display">Find your sport in Alderbrook.</h1>
+        <p class="peak-lead">Six sports, forty groups a week and 1,240 members from four to ninety-one. Come to two trial sessions for free, then decide.</p>
+        <div class="peak-cluster">
+          <a href="club-join.html" role="button">Join the club</a>
+          <a href="club-events.html" role="button" class="outline">What's on</a>
+        </div>
+      </div>
+      <img src="../assets/track.svg" alt="Two runners on a red running track under a blue sky" width="960" height="600">
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="peak-cluster justify-between align-baseline">
+      <h2 id="news-title">News</h2>
+      <a href="#news">All news →</a>
+    </div>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-grid-min: 15rem">
+      <article class="peak-lift">
+        <img src="../assets/pool.svg" alt="A swimmer in a pool lane between red and white lane ropes" width="640" height="400">
+        <p class="peak-meta"><span class="peak-badge secondary">Swimming</span> <time datetime="2026-12-14">14 December</time></p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#news">Four club records at the county championships</a></h3>
+        <p class="peak-clamp" style="--peak-lines: 3">Our juniors came home from Westford with three golds, two silvers and four new club records, two of them in the relay.</p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/landscape.svg" alt="Green hills under a wide sky" width="640" height="400">
+        <p class="peak-meta"><span class="peak-badge secondary">Club</span> <time datetime="2026-12-02">2 December</time></p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#news">New changing rooms: building starts in April</a></h3>
+        <p class="peak-clamp" style="--peak-lines: 3">The council approved the plans. With your donations we are two thirds of the way there; the rest comes from a grant and the club's savings.</p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/shapes.svg" alt="Colored circles, squares and triangles" width="640" height="400">
+        <p class="peak-meta"><span class="peak-badge secondary">Gymnastics</span> <time datetime="2026-11-20">20 November</time></p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#news">Parent and toddler gym moves to Saturday mornings</a></h3>
+        <p class="peak-clamp" style="--peak-lines: 3">From January the group meets on Saturdays at 9:30 in the small hall, so working parents can come too. Places are free for members.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <div>
+        <div class="peak-cluster justify-between align-baseline">
+          <h2 id="next-title">Coming up</h2>
+          <a href="club-events.html">All events →</a>
+        </div>
+        <ul class="peak-list" role="list">
+          <li class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 12rem">
+            <time class="peak-date" datetime="2027-01-10"><span>Jan</span> <span>10</span></time>
+            <div>
+              <h3 class="peak-h5 peak-mb-0"><a href="club-events.html#new-year-run">New Year 5 km run</a></h3>
+              <p class="peak-meta peak-mb-0"><span>10:00</span> <span>Alderbrook Park</span> <span>Open to all</span></p>
+            </div>
+          </li>
+          <li class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 12rem">
+            <time class="peak-date" datetime="2027-01-23"><span>Jan</span> <span>23</span></time>
+            <div>
+              <h3 class="peak-h5 peak-mb-0"><a href="club-events.html#swim-gala">Junior swim gala</a></h3>
+              <p class="peak-meta peak-mb-0"><span>14:00</span> <span>Leisure centre pool</span> <span>Members</span></p>
+            </div>
+          </li>
+          <li class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 12rem">
+            <time class="peak-date" datetime="2027-02-04"><span>Feb</span> <span>4</span></time>
+            <div>
+              <h3 class="peak-h5 peak-mb-0"><a href="club-events.html#first-aid">First aid course for coaches</a></h3>
+              <p class="peak-meta peak-mb-0"><span>18:30</span> <span>Clubhouse</span> <span>Volunteers</span></p>
+            </div>
+          </li>
+          <li class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 12rem">
+            <time class="peak-date accent" datetime="2027-03-18"><span>Mar</span> <span>18</span></time>
+            <div>
+              <h3 class="peak-h5 peak-mb-0"><a href="club-events.html#agm">Annual general meeting</a></h3>
+              <p class="peak-meta peak-mb-0"><span>19:00</span> <span>Clubhouse</span> <span>Members vote</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <aside aria-labelledby="try-title">
+        <article>
+          <h2 id="try-title" class="peak-h4">Try a sport</h2>
+          <p>Every group takes newcomers for two free sessions. Bring sports clothes and a drink; the coach will do the rest.</p>
+          <dl class="peak-leaders">
+            <div><dt>Athletics</dt><dd>Tue, Thu 17:30</dd></div>
+            <div><dt>Swimming</dt><dd>Mon, Wed 18:00</dd></div>
+            <div><dt>Football</dt><dd>Wed, Fri 17:00</dd></div>
+            <div><dt>Gymnastics</dt><dd>Sat 9:30</dd></div>
+            <div><dt>Cycling</dt><dd>Sun 8:00</dd></div>
+            <div><dt>Walking group</dt><dd>Thu 10:00</dd></div>
+          </dl>
+          <a href="club-join.html" role="button" class="secondary outline">Book a trial session</a>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <section class="peak-band surface" aria-labelledby="numbers">
+    <h2 id="numbers" class="peak-visually-hidden">The club in numbers</h2>
+    <dl class="peak-stats">
+      <div><dt>Members</dt><dd>1,240</dd></div>
+      <div><dt>Sports</dt><dd>6</dd></div>
+      <div><dt>Volunteers</dt><dd>85</dd></div>
+      <div><dt>Founded</dt><dd>1921</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="partners">
+    <h2 id="partners" class="peak-eyebrow">With the support of</h2>
+    <ul class="peak-cluster justify-between" role="list">
+      <li><img src="../assets/logo-fennick.svg" alt="Fennick Bikes" width="160" height="48"></li>
+      <li><img src="../assets/logo-marrow.svg" alt="Marrow Coffee" width="160" height="48"></li>
+      <li><img src="../assets/logo-oriel.svg" alt="Oriel Health" width="160" height="48"></li>
+      <li><img src="../assets/logo-northgate.svg" alt="Northgate Library" width="160" height="48"></li>
+      <li><img src="../assets/logo-pilotbay.svg" alt="Pilot Bay Ferries" width="160" height="48"></li>
+    </ul>
+  </section>
+
+  <section id="donate" class="peak-band primary" aria-labelledby="donate-title">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <div>
+        <h2 id="donate-title">Help us build new changing rooms</h2>
+        <p class="peak-lead">The old ones date from 1974. New rooms will have step-free access, family cubicles and showers that stay warm.</p>
+      </div>
+      <div>
+        <p class="peak-cluster justify-between align-baseline peak-mb-0"><strong class="peak-h3 peak-mb-0">€38,400</strong> <span>of €60,000</span></p>
+        <progress value="38400" max="60000" aria-label="Raised so far: €38,400 of €60,000"></progress>
+        <div class="peak-cluster">
+          <a href="#donate" role="button" class="contrast">Donate</a>
+          <a href="club-join.html#downloads" role="button" class="outline contrast">Gift Aid form</a>
+        </div>
+        <p><small>Alderbrook SC is a registered charity. Every donation gets a receipt for your tax return.</small></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Alderbrook SC</p>
+      <p><small class="peak-text-muted">Sport for everyone since 1921.<br>Clubhouse: Meadow Lane 12, Alderbrook<br>Office hours Tue and Thu, 17:00–19:00</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-club">
+      <p id="footer-club"><strong>Club</strong></p>
+      <ul>
+        <li><a href="club-events.html">Events</a></li>
+        <li><a href="club-team.html">Board and coaches</a></li>
+        <li><a href="club-team.html#history">History</a></li>
+        <li><a href="club.html#news">News</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-members">
+      <p id="footer-members"><strong>Members</strong></p>
+      <ul>
+        <li><a href="club-join.html">Join the club</a></li>
+        <li><a href="club-join.html#downloads">Statutes and fees</a></li>
+        <li><a href="club.html#donate">Donate</a></li>
+        <li><a href="mailto:office@example.com">office@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Alderbrook Sports Club, an invented club. Registered charity no. 000000. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

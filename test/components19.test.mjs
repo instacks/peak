@@ -113,3 +113,22 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 }
+
+for (const file of ["peak.css", "peak.scoped.css"]) {
+  test(`${file}: a hint in a label before the field stays in the label's text; a span after the field is a float label (B57)`, async () => {
+    const page = await openFixture(browser, "components19.html", file);
+    for (const [label, hint, field] of [["hint-label", "hint", "hint-input"], ["hint-label2", "hint2", "hint-textarea"]]) {
+      assert.equal(await style(page, hint, "position"), "static", `${hint}: in the flow`);
+      const [l, h, f] = [await rect(page, label), await rect(page, hint), await rect(page, field)];
+      assert.ok(h.left > l.left + 10, `${hint}: after the label's text, not on its corner`);
+      assert.ok(h.bottom <= f.top + 0.5, `${hint}: above the field, not over it`);
+      assert.equal(await style(page, hint, "fontSize"), await style(page, label, "fontSize"), `${hint}: the label's size`);
+    }
+    const placeholder = await page.evaluate(() => getComputedStyle(document.getElementById("hint-input"), "::placeholder").opacity);
+    assert.equal(placeholder, "1", "the field's placeholder shows");
+    assert.equal(await style(page, "float", "position"), "absolute", "the float label still floats");
+    const [fl, fi] = [await rect(page, "float"), await rect(page, "float-input")];
+    assert.ok(fl.top >= fi.top - 0.5 && fl.bottom <= fi.bottom + 0.5, "inside the field");
+    await page.close();
+  });
+}

@@ -1,6 +1,7 @@
 /*!
  * peak.js: all of Peak's scripts in one file (docs: site/pages/getting-started.html#scripts):
- * peak-scheme.js, peak-commands.js, peak-csv.js and peak-slider.js, in that order.
+ * peak-scheme.js, peak-commands.js, peak-csv.js, peak-copy.js, peak-scrollspy.js,
+ * peak-filter.js, peak-countdown.js and peak-slider.js, in that order.
  *
  * Load it in <head> as a classic script (no module, no defer): the saved light/dark scheme and
  * remembered banners are then set before the first paint, and the rest waits for the document.
@@ -10,5 +11,9 @@
 import "./peak-scheme.js";
 import "./peak-commands.js";
 import "./peak-csv.js";
+import "./peak-copy.js";
+import "./peak-scrollspy.js";
+import "./peak-filter.js";
+import "./peak-countdown.js";
 
 export { default } from "./peak-slider.js";

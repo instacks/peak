@@ -91,6 +91,19 @@
   box-shadow: inset 0 0 0 var(--pico-border-width) currentcolor;
 }
 
+/*
+ * The accent and contrast pairs color their words for their own fill (dark on lime, light on
+ * dark). Without the fill those words sat on the page instead: dark on a dark page, or light on a
+ * light one, and the badge disappeared (B68). Outlined, they take the colors made for the page.
+ */
+.peak-badge.accent.outline {
+  color: var(--peak-accent);
+}
+
+.peak-badge.contrast.outline {
+  color: var(--peak-contrast);
+}
+
 /* A status dot before the label; it keeps its size when the label wraps */
 .peak-badge.dot::before {
   content: "";

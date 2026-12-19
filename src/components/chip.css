@@ -2,6 +2,7 @@
  * Chip (docs: site/pages/badges.html): bigger than a badge and meant to be interacted with.
  *   <a class="peak-chip" href="…">Tag</a>                          a link
  *   <label class="peak-chip"><input type="checkbox"> Tag</label>   selectable (filters)
+ *   <button class="peak-chip" aria-pressed="true">Tag</button>      one of a group (peak-filter.js)
  *   <span class="peak-chip">Tag <button aria-label="Remove">×</button></span>
  * Put several in a .peak-cluster.
  */
@@ -44,8 +45,14 @@
   overflow: hidden;
 }
 
-/* Selected: a checked filter, or the link to the page you're on (a tag list) */
+/* A button chip: Blades' button look (fill, shadow, focus ring) taken off */
+button.peak-chip {
+  box-shadow: none;
+}
+
+/* Selected: a checked filter, a pressed button chip, or the link to the page you're on (a tag list) */
 .peak-chip:has(> input:checked),
+button.peak-chip[aria-pressed="true"],
 a.peak-chip[aria-current]:not([aria-current="false"]) {
   border-color: var(--peak-primary);
   background-color: var(--peak-primary-tint);
@@ -57,7 +64,7 @@ a.peak-chip[aria-current]:not([aria-current="false"]) {
 }
 
 .peak-chip:has(> input:focus-visible),
-a.peak-chip:focus-visible {
+:is(a, button).peak-chip:focus-visible {
   outline: var(--pico-outline-width) solid var(--pico-primary-focus);
   outline-offset: 2px;
 }

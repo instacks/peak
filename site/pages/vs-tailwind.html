@@ -1,0 +1,103 @@
+---
+title: Peak vs Tailwind CSS
+group: About
+order: 4
+description: Two opposite ideas of where styling belongs. When Tailwind's utilities fit, when Peak's semantic HTML and inputs fit, and how common Tailwind patterns look in Peak.
+---
+
+<h2>Two different ideas</h2>
+<p>
+  Tailwind is <strong>utility-first</strong>: you style each element in the markup with small
+  classes (<code>flex gap-4 rounded-lg bg-blue-600 px-4 py-2</code>), and a build step generates
+  the CSS for exactly the classes you used. Peak is <strong>HTML-first</strong>: elements are
+  styled as they are, a few classes add layouts and components, and the design comes from
+  <a href="theming.html">inputs</a> such as <code>--peak-hue</code>, not from the markup.
+</p>
+<peak-example layout="split">
+  <article style="max-inline-size: 22rem">
+    <header><strong>Team plan</strong> <span class="peak-badge accent">Popular</span></header>
+    <p>Everything in Free, plus shared workspaces.</p>
+    <button type="button">Start a trial</button>
+  </article>
+</peak-example>
+<p>The same card in Tailwind lists its look on each element:</p>
+<peak-code lang="html">
+  <div class="max-w-sm rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <p class="font-semibold text-gray-900 dark:text-white">Team plan
+      <span class="ms-2 rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-800">Popular</span></p>
+    <p class="mt-2 text-gray-600 dark:text-gray-300">Everything in Free, plus shared workspaces.</p>
+    <button class="mt-4 rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-2">Start a trial</button>
+  </div>
+</peak-code>
+
+<h2>At a glance</h2>
+<div class="peak-table stacked striped">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Tailwind CSS 4</th><th scope="col">Peak 1.9</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Where the design lives</th><td data-label="Tailwind CSS 4">In the markup, as utility classes</td><td data-label="Peak 1.9">In the stylesheet and a few inputs; the markup stays semantic</td></tr>
+      <tr><th scope="row">Build step</th><td data-label="Tailwind CSS 4">Needed for production (CLI, Vite or PostCSS); the browser build is for development</td><td data-label="Peak 1.9">None: link one stylesheet</td></tr>
+      <tr><th scope="row">Theme</th><td data-label="Tailwind CSS 4">Design tokens in <code>@theme</code></td><td data-label="Peak 1.9">About seventy <code>--peak-*</code> inputs; one hue gives the palette, at runtime</td></tr>
+      <tr><th scope="row">Dark mode</th><td data-label="Tailwind CSS 4">A <code>dark:</code> variant on each element</td><td data-label="Peak 1.9">Every color has a light and a dark value: nothing to write</td></tr>
+      <tr><th scope="row">Components</th><td data-label="Tailwind CSS 4">None built in (paid and community kits exist)</td><td data-label="Peak 1.9">Cards, tabs, dialogs, drawers, menus, a slider and more, without JavaScript</td></tr>
+      <tr><th scope="row">Contrast</th><td data-label="Tailwind CSS 4">Your choice of color pairs</td><td data-label="Peak 1.9">Tested for every text and background pair across each input's range</td></tr>
+      <tr><th scope="row">Size</th><td data-label="Tailwind CSS 4">Only the classes you use</td><td data-label="Peak 1.9">30.6 KB min + gzip, the whole framework</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>When Tailwind fits better</h2>
+<ul>
+  <li>An app built from components (React, Vue, Svelte), where each component carries its own classes and the build step is there anyway.</li>
+  <li>A custom design that doesn't follow a framework's look, by a team that likes utilities.</li>
+  <li>A page where every kilobyte counts: Tailwind sends only what you use.</li>
+</ul>
+
+<h2>When Peak fits better</h2>
+<ul>
+  <li>Content written by hand or in a CMS, a page builder or Markdown: the HTML can't carry utility classes, and Peak styles it as it is.</li>
+  <li>No build step: a static page, a prototype in CodePen, a server-rendered site.</li>
+  <li>A themeable site: one input changes every color, in light and dark, and users or editors can set it.</li>
+  <li>Accessible defaults: focus rings, contrast and reduced motion are handled for you.</li>
+</ul>
+
+<h2>Tailwind patterns in Peak</h2>
+<div class="overflow-auto">
+  <table class="striped">
+    <thead><tr><th scope="col">Tailwind</th><th scope="col">Peak</th></tr></thead>
+    <tbody>
+      <tr><td><code>flex flex-wrap items-center gap-4</code></td><td><code>.peak-cluster</code> (<code>--peak-gap</code>)</td></tr>
+      <tr><td><code>grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6</code></td><td><code>.peak-grid</code> with <code>--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1</code> (<a href="grids.html#columns-per-width">Grids</a>)</td></tr>
+      <tr><td><code>grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]</code></td><td><code>.peak-grid-auto</code> with <code>--peak-grid-min: 16rem</code></td></tr>
+      <tr><td><code>columns-3</code> (masonry)</td><td><code>.peak-masonry</code></td></tr>
+      <tr><td>A sidebar beside content with <code>flex</code> and fixed widths</td><td><code>.peak-with-sidebar</code> (<code>--peak-sidebar-width</code>)</td></tr>
+      <tr><td><code>prose</code> (typography plugin)</td><td><a href="typography.html"><code>.peak-prose</code></a></td></tr>
+      <tr><td><code>mx-auto max-w-7xl px-4</code></td><td><code>.container</code></td></tr>
+      <tr><td>A full-width colored section</td><td><a href="layout.html"><code>.peak-band.primary</code></a></td></tr>
+      <tr><td><code>rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700</code></td><td><code>&lt;button&gt;</code></td></tr>
+      <tr><td><code>text-5xl font-bold tracking-tight</code></td><td><code>.peak-display</code>, or <code>.peak-h1</code></td></tr>
+      <tr><td><code>text-lg text-gray-600</code></td><td><code>.peak-lead</code>, <code>.peak-text-muted</code></td></tr>
+      <tr><td><code>truncate</code>, <code>line-clamp-3</code></td><td><a href="utilities.html#truncate"><code>.peak-truncate</code>, <code>.peak-clamp</code></a> (<code>--peak-lines: 3</code>)</td></tr>
+      <tr><td><code>shadow-md</code></td><td><code>.peak-shadow-md</code></td></tr>
+      <tr><td><code>object-cover</code></td><td><code>.peak-fit-cover</code></td></tr>
+      <tr><td><code>hidden md:block</code></td><td><code>.peak-hide-below-md</code></td></tr>
+      <tr><td><code>print:hidden</code></td><td><code>.peak-hide-print</code></td></tr>
+      <tr><td><code>sr-only</code></td><td><code>.peak-visually-hidden</code></td></tr>
+      <tr><td><code>dark:bg-gray-800 dark:text-white</code></td><td>Nothing: Peak's colors switch with the scheme</td></tr>
+      <tr><td><code>@theme { --color-primary: … }</code></td><td><code>:root { --peak-hue: …; }</code> or <code>--peak-brand</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  Tailwind's <code>sm</code>, <code>md</code> and <code>lg</code> start at 640, 768 and 1024px. Peak's
+  <code>--peak-cols-sm</code> applies below 576px and <code>--peak-cols-md</code> below 1024px, so
+  the columns above are close, not identical. Without them, Peak's grids fit their container.
+</p>
+
+<h2>Using both</h2>
+<p>
+  Peak and Tailwind on the same page aren't tested together. Tailwind's Preflight resets the
+  element styles that Peak builds on, such as headings, lists, buttons and form fields, so use one
+  of them per page. A site can still move over page by page: Tailwind pages keep Tailwind, new
+  pages link Peak.
+</p>

@@ -1,0 +1,60 @@
+/*
+ * Meters (docs: site/pages/elements.html#meters): a list of labelled bars, skill levels, ratings
+ * by category, the parts of a budget. Each item is a label, an optional value at the end of its
+ * line (a <small>: "Expert", "4 of 5") and a <meter> or <progress> on the line below.
+ *   <ul class="peak-meters" role="list">
+ *     <li><label for="s1">Interface design</label> <small>Expert</small>
+ *       <meter id="s1" min="0" max="5" value="5">5 of 5</meter></li>
+ *   </ul>
+ * A <label> around the text and the bar works too (it lays out as if it weren't there). The bars
+ * line up at full width, one below the other; --peak-meters-min (a length, e.g. 14rem) sets them in
+ * as many columns of at least that width as fit. .thin: hairline bars for a quiet page or print.
+ */
+:is(ul, ol).peak-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--peak-meters-min, 100%), 100%), 1fr));
+  gap: 0.875rem var(--peak-gap, calc(var(--pico-spacing) * 2));
+  margin-block: 0 var(--pico-typography-spacing-vertical);
+  padding-inline-start: 0;
+}
+
+.peak-meters > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  break-inside: avoid;
+}
+
+.peak-meters > li > label:has(> :is(meter, progress)) {
+  display: contents;
+}
+
+.peak-meters > li :is(meter, progress) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.peak-meters > li :is(small, data) {
+  color: var(--peak-muted);
+  text-align: end;
+}
+
+.peak-meters > li label {
+  margin: 0;
+}
+
+.peak-meters.thin {
+  row-gap: 0.5rem;
+}
+
+.peak-meters.thin > li {
+  row-gap: 0.125rem;
+}
+
+.peak-meters.thin > li :is(meter, progress) {
+  block-size: 0.25rem;
+}

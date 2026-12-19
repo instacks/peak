@@ -79,7 +79,8 @@
 
 /*
  * Print: the light scheme on white (also for a dark page), no site chrome, no shadows or bands,
- * cards and figures kept on one page, and the address of each external link in prose.
+ * cards and figures kept on one page, and the address of each external link in prose or in a
+ * .peak-print-urls container (a CV's project list).
  */
 @media print {
   :scope,
@@ -115,7 +116,17 @@
     print-color-adjust: exact;
   }
 
-  .peak-prose a[href^="http"]::after {
+  /*
+   * The same for marks that are only a background: a timeline's dots, and the value of a progress
+   * bar or a meter (a skill level). Browsers print without backgrounds by default, so the dots
+   * vanished and every bar printed empty (B84).
+   */
+  :is(dl.timeline, .has-timeline > dl) > dt::before,
+  :is(progress, meter) {
+    print-color-adjust: exact;
+  }
+
+  :is(.peak-prose, .peak-print-urls) a[href^="http"]::after {
     content: " (" attr(href) ")";
     color: var(--peak-muted);
     font-size: 0.875em;

@@ -1,0 +1,403 @@
+---
+title: Conference: programme
+description: The full programme of the invented conference: a tab per day, time slots with three parallel rooms as a table that becomes a list of slots on phones, sessions with track badges and speaker avatars, breaks marked, a section navigation that stays under the header, workshops (one booked out), the evenings and the rooms.
+order: 19
+uses: accordion.html elements.html navigation.html badges.html cards.html grids.html data.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Programme · Kiteline Conf 2027 · Conference example</title>
+<meta name="description" content="The full programme of an invented two-day conference, by day and room.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 285;
+    --peak-chroma: 0.25;
+    --peak-accent-hue: 125;
+    --peak-accent-chroma: 0.22;
+    --peak-neutral-hue: 285;
+    --peak-neutral-chroma: 0.02;
+    --peak-font-family-heading: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-display-weight: 900;
+    --peak-heading-tracking: -0.02em;
+    --peak-display-size-max: 5.5rem;
+    --peak-radius: 1rem;
+    --peak-section-spacing: 5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="event.html">Kiteline <span class="peak-badge accent solid">2027</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="event.html" class="secondary">Conference</a></li>
+          <li><a href="event-schedule.html" aria-current="page" class="secondary">Programme</a></li>
+          <li><a href="event.html#speakers" class="secondary">Speakers</a></li>
+          <li><a href="event.html#venue" class="secondary">Venue</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="event-tickets.html" role="button">Get tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+  <nav class="peak-tab-nav container" data-peak-scrollspy aria-label="On this page">
+    <ul>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#workshops">Workshops</a></li>
+      <li><a href="#evenings">Evenings</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="event.html">Kiteline 2027</a></li>
+      <li>Programme</li>
+    </ul>
+  </nav>
+  <section class="peak-hero" aria-labelledby="page-title">
+    <hgroup>
+      <p>17–18 June 2027</p>
+      <h1 id="page-title">Programme</h1>
+    </hgroup>
+    <p class="peak-lead">Sixteen talks in two rooms, four workshops in the Studio, and breaks long enough to talk to people. Times are local; the programme may still change a little.</p>
+    <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-badge accent">Design</span> <span class="peak-badge info">Engineering</span> <span class="peak-badge success">Workshop</span> <span class="peak-text-muted"><small>Keynotes are in every room, on screens.</small></span></p>
+  </section>
+
+  <section id="talks" aria-labelledby="talks-title">
+    <h2 id="talks-title">Talks</h2>
+    <div class="peak-tabs">
+      <details name="day" open>
+        <summary>Day 1 · Thu 17 June</summary>
+          <div class="peak-table stacked align-start">
+            <table>
+              <caption class="peak-visually-hidden">Day 1, Thursday 17 June: sessions by time and room</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Main stage</th><th scope="col">Hall B</th><th scope="col">Studio</th></tr>
+              </thead>
+              <tbody>
+            <tr class="muted">
+              <th scope="row"><time>08:30</time></th>
+              <td colspan="3">Doors, badges and coffee</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>09:30</time></th>
+              <td colspan="3" data-label="Main stage">
+                <p><span class="peak-badge accent">Keynote</span> <small class="peak-text-muted">All rooms</small></p>
+                <p><a href="event-speaker.html" class="contrast"><strong>Tokens that survive a rebrand</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">MO</span> <small>Mira Okonkwo</small></p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><time>10:30</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Container queries in production</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">JF</span> <small>Jonas Feldmann</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>What people skim</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">SL</span> <small>Sofia Lindqvist</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span> <small class="peak-text-muted">Booked out</small></p>
+                <p><a href="#" class="contrast"><strong>Motion with manners, part 1</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">EK</span> <small>Elif Kaya</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>11:30</time></th>
+              <td colspan="3">Coffee break</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>12:00</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Forms people can finish</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">AT</span> <small>Aiko Tanabe</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Lightning talks: five tools in five minutes</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">5</span> <small>Five speakers</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span> <small class="peak-text-muted">Booked out</small></p>
+                <p><a href="#" class="contrast"><strong>Motion with manners, part 2</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">EK</span> <small>Elif Kaya</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>13:00</time></th>
+              <td colspan="3">Lunch in the yard</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>14:30</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Testing what the browser draws</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">NH</span> <small>Noor Haddad</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Icons at scale</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">BA</span> <small>Ben Achebe</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span></p>
+                <p><a href="#" class="contrast"><strong>Accessible forms clinic</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">AT</span> <small>Aiko Tanabe</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>16:00</time></th>
+              <td colspan="3">Coffee break</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>16:30</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Dark mode, done properly</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">LP</span> <small>Lina Petrov</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Shipping without a framework</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">KN</span> <small>Kasper Nyholm</small></p>
+              </td>
+              <td data-label="Studio"><small class="peak-text-muted">No session</small></td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>19:00</time></th>
+              <td colspan="3">Party on the quay, with food trucks and a band</td>
+            </tr>
+              </tbody>
+            </table>
+          </div>
+      </details>
+      <details name="day">
+        <summary>Day 2 · Fri 18 June</summary>
+          <div class="peak-table stacked align-start">
+            <table>
+              <caption class="peak-visually-hidden">Day 2, Friday 18 June: sessions by time and room</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Main stage</th><th scope="col">Hall B</th><th scope="col">Studio</th></tr>
+              </thead>
+              <tbody>
+            <tr class="muted">
+              <th scope="row"><time>09:00</time></th>
+              <td colspan="3">Doors and coffee</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>09:30</time></th>
+              <td colspan="3" data-label="Main stage">
+                <p><span class="peak-badge accent">Keynote</span> <small class="peak-text-muted">All rooms</small></p>
+                <p><a href="#" class="contrast"><strong>Designing for bad days</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">RD</span> <small>Rafael Duarte</small></p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><time>10:30</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Performance budgets that stick</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">PR</span> <small>Priya Raman</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Writing for interfaces</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">HM</span> <small>Hana Mbeki</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span></p>
+                <p><a href="event-speaker.html" class="contrast"><strong>Tokens from scratch</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">MO</span> <small>Mira Okonkwo</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>11:30</time></th>
+              <td colspan="3">Coffee break</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>12:00</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Charts people can read</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">OC</span> <small>Owen Clarke</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>The web on a bad connection</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">IV</span> <small>Ines Varga</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span></p>
+                <p><a href="event-speaker.html" class="contrast"><strong>Tokens from scratch, part 2</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">MO</span> <small>Mira Okonkwo</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>13:00</time></th>
+              <td colspan="3">Lunch in the yard</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>14:00</time></th>
+              <td data-label="Main stage">
+                <p><span class="peak-badge info">Engineering</span></p>
+                <p><a href="#" class="contrast"><strong>Forms without JavaScript</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">KN</span> <small>Kasper Nyholm</small></p>
+              </td>
+              <td data-label="Hall B">
+                <p><span class="peak-badge accent">Design</span></p>
+                <p><a href="#" class="contrast"><strong>Research on a budget</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">SL</span> <small>Sofia Lindqvist</small></p>
+              </td>
+              <td data-label="Studio">
+                <p><span class="peak-badge success">Workshop</span></p>
+                <p><a href="#" class="contrast"><strong>Layout with grid and subgrid</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">JF</span> <small>Jonas Feldmann</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>15:00</time></th>
+              <td colspan="3">Coffee break</td>
+            </tr>
+            <tr>
+              <th scope="row"><time>15:30</time></th>
+              <td colspan="3" data-label="Main stage">
+                <p><span class="peak-badge info">Closing</span> <small class="peak-text-muted">All rooms</small></p>
+                <p><a href="#" class="contrast"><strong>The cascade layer cake</strong></a></p>
+                <p class="peak-cluster" style="--peak-gap: 0.5rem"><span class="peak-avatar" style="--peak-avatar-size: 2rem" aria-hidden="true">TB</span> <small>Tom Brennan</small></p>
+              </td>
+            </tr>
+            <tr class="muted">
+              <th scope="row"><time>17:00</time></th>
+              <td colspan="3">Closing words and drinks</td>
+            </tr>
+              </tbody>
+            </table>
+          </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="workshops" aria-labelledby="workshops-title">
+    <hgroup>
+      <p>Studio · 24 seats each</p>
+      <h2 id="workshops-title">Workshops</h2>
+    </hgroup>
+    <div class="peak-grid-auto" style="--peak-grid-min: 16rem">
+      <article class="peak-card unavailable">
+        <header><span class="peak-badge success">Workshop</span> <span class="peak-badge danger solid">Booked out</span></header>
+        <h3 class="peak-h5">Motion with manners</h3>
+        <p class="peak-meta"><span>Day 1</span> <span><time>10:30</time>–<time>13:00</time></span> <span>Elif Kaya</span></p>
+        <p>Transitions that explain instead of decorate, and how to turn them down for people who asked.</p>
+        <footer><button type="button" disabled>Booked out</button></footer>
+      </article>
+      <article class="peak-card">
+        <header><span class="peak-badge success">Workshop</span> <span class="peak-badge warning">6 seats left</span></header>
+        <h3 class="peak-h5">Accessible forms clinic</h3>
+        <p class="peak-meta"><span>Day 1</span> <span><time>14:30</time>–<time>16:00</time></span> <span>Aiko Tanabe</span></p>
+        <p>Bring a form from your own product; leave with a list of fixes, tested with a screen reader.</p>
+        <footer><a href="event-tickets.html" role="button" class="secondary">Book with a Full pass</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><span class="peak-badge success">Workshop</span></header>
+        <h3 class="peak-h5">Tokens from scratch</h3>
+        <p class="peak-meta"><span>Day 2</span> <span><time>10:30</time>–<time>13:00</time></span> <span>Mira Okonkwo</span></p>
+        <p>Name, layer and ship design tokens for two brands from one set, with a rebrand at the end.</p>
+        <footer><a href="event-tickets.html" role="button" class="secondary">Book with a Full pass</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><span class="peak-badge success">Workshop</span></header>
+        <h3 class="peak-h5">Layout with grid and subgrid</h3>
+        <p class="peak-meta"><span>Day 2</span> <span><time>14:00</time>–<time>15:00</time></span> <span>Jonas Feldmann</span></p>
+        <p>One hour, one page, no media queries: card rows that line up, from a phone to a wall screen.</p>
+        <footer><a href="event-tickets.html" role="button" class="secondary">Book with a Full pass</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section id="evenings" aria-labelledby="evenings-title">
+    <h2 id="evenings-title">Evenings</h2>
+    <dl class="timeline">
+      <dt><time datetime="2027-06-16T18:00">Wed 16 June, 18:00</time></dt>
+      <dd><strong>Badge pick-up and drinks</strong> at Harbourside Coffee, for anyone in town early.</dd>
+      <dt><time datetime="2027-06-17T19:00">Thu 17 June, 19:00</time></dt>
+      <dd><strong>Party on the quay:</strong> food trucks, a band and the lightest of quizzes. Included in every ticket.</dd>
+      <dt><time datetime="2027-06-18T17:00">Fri 18 June, 17:00</time></dt>
+      <dd><strong>Closing drinks</strong> in the yard, until the last tram.</dd>
+    </dl>
+  </section>
+
+  <section id="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Rooms</h2>
+    <div class="peak-grid-auto" style="--peak-grid-min: 14rem">
+      <article class="peak-card">
+        <h3 class="peak-h5">Main stage</h3>
+        <p>Under the old roof lights. 600 seats, live captions, hearing loop.</p>
+        <p class="peak-meta"><span>Ground floor</span> <span>Entrance A</span></p>
+      </article>
+      <article class="peak-card">
+        <h3 class="peak-h5">Hall B</h3>
+        <p>The second track, in the former repair shop. 250 seats, live captions.</p>
+        <p class="peak-meta"><span>Ground floor</span> <span>Through the yard</span></p>
+      </article>
+      <article class="peak-card">
+        <h3 class="peak-h5">Studio</h3>
+        <p>Workshops at tables of six, with power at every seat. 24 seats.</p>
+        <p class="peak-meta"><span>First floor</span> <span>Lift by entrance A</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Kiteline <span class="peak-badge accent solid">2027</span></p>
+      <p><small class="peak-text-muted">Two days on interfaces people enjoy.<br>17–18 June 2027, The Tram Depot, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-event">
+      <p id="footer-event"><strong>Conference</strong></p>
+      <ul>
+        <li><a href="event-schedule.html">Programme</a></li>
+        <li><a href="event.html#speakers">Speakers</a></li>
+        <li><a href="event-tickets.html">Tickets</a></li>
+        <li><a href="event.html#venue">Venue</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="event.html#faq">FAQ</a></li>
+        <li><a href="#">Code of conduct</a></li>
+        <li><a href="#">Become a sponsor</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Kiteline, an invented conference. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

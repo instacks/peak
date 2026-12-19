@@ -224,6 +224,22 @@
 }
 
 /*
+ * Page breaks: a new printed page before or after an element (a CV's projects on page two), or an
+ * element kept on one page. They also apply between the columns of a multi-column layout.
+ */
+.peak-break-before {
+  break-before: page;
+}
+
+.peak-break-after {
+  break-after: page;
+}
+
+.peak-break-avoid {
+  break-inside: avoid;
+}
+
+/*
  * Truncate: one line, cut with an ellipsis (it needs a width: a block, or a flex item, which this
  * lets shrink). Clamp: at most --peak-lines lines (3), the last one cut with an ellipsis.
  * line-clamp still needs its -webkit- form and display: -webkit-box everywhere.
@@ -335,6 +351,70 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .peak-lift:hover {
     transform: translateY(-0.25rem);
+  }
+}
+
+/*
+ * Reveal (docs: site/pages/utilities.html#reveal): fades in and rises as it scrolls into view, CSS
+ * only (a scroll-driven animation). .items does it to each child instead (cards in a grid come in
+ * row by row). .fade doesn't move, .scale grows, .start and .end come in from that side;
+ * --peak-reveal-distance (1.5rem) is how far. Only on screen, where the browser has view
+ * timelines and the visitor allows motion: anywhere else (print, reduced motion, an older browser)
+ * the content simply shows. Done once fully in view, or once 8rem of a tall one is: a long section
+ * isn't faded while it's read, and the last item on the page always finishes. translate and scale,
+ * not transform, so .peak-lift on the same card still works.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .peak-reveal:not(.items),
+    .peak-reveal.items > * {
+      animation: peak-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 8rem);
+    }
+  }
+}
+
+.peak-reveal {
+  --_peak-reveal-x: 0;
+  --_peak-reveal-y: var(--peak-reveal-distance, 1.5rem);
+  --_peak-reveal-scale: 1;
+}
+
+.peak-reveal.fade {
+  --_peak-reveal-y: 0;
+}
+
+.peak-reveal.scale {
+  --_peak-reveal-y: 0;
+  --_peak-reveal-scale: 0.94;
+}
+
+.peak-reveal:is(.start, .end) {
+  --_peak-reveal-y: 0;
+}
+
+.peak-reveal.start {
+  --_peak-reveal-x: calc(-1 * var(--peak-reveal-distance, 1.5rem));
+}
+
+.peak-reveal.end {
+  --_peak-reveal-x: var(--peak-reveal-distance, 1.5rem);
+}
+
+.peak-reveal.start:dir(rtl) {
+  --_peak-reveal-x: var(--peak-reveal-distance, 1.5rem);
+}
+
+.peak-reveal.end:dir(rtl) {
+  --_peak-reveal-x: calc(-1 * var(--peak-reveal-distance, 1.5rem));
+}
+
+@keyframes peak-reveal {
+  from {
+    opacity: 0;
+    translate: var(--_peak-reveal-x) var(--_peak-reveal-y);
+    scale: var(--_peak-reveal-scale);
   }
 }
 

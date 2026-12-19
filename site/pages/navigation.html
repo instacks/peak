@@ -31,7 +31,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <li><code>.site-header</code> around the navigation; <code>.nav-sticky</code> keeps it at the top while scrolling.</li>
   <li><code>.site-nav</code> on the <code>&lt;nav&gt;</code>: wrapping lists, the current page in bold.</li>
   <li><code>.site-title</code> for the brand link, with an optional logo image or SVG (height <code>--peak-logo-size</code>) and <code>.site-subtitle</code> after it.</li>
-  <li><code>data-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges.</li>
+  <li><code>data-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges; <code>"overlay"</code> lays it <a href="#overlay">over a picture</a>.</li>
   <li><code>data-nav-align="start"</code> on the nav puts the links right after the title.</li>
 </ul>
 <peak-example>
@@ -55,6 +55,27 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   The header of these docs uses <code>data-nav-style="bordered"</code>. An <code>&lt;i&gt;</code> before
   a link's text holds an icon: an emoji, an image, an SVG or an icon-font glyph.
 </p>
+
+<h3 id="overlay">Over a picture</h3>
+<p>
+  <code>data-nav-style="overlay"</code> lays the header over the top of what follows instead of
+  above it: a <a href="slider.html#cover">full-screen slider</a>, a
+  <a href="layout.html#backdrop">backdrop</a> band or a cover image. It leaves the flow, spans the
+  viewport and is drawn in the dark scheme's colors on a dark fade, so the title and the links read
+  on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page
+  (<code>.nav-sticky</code> doesn't apply): further down it would have no background of its own.
+  Use it on pages that start with a picture; see the
+  <a href="examples/photo.html">photographer example</a>.
+</p>
+<peak-code lang="html">
+<header class="site-header" data-nav-style="overlay">
+  <nav class="site-nav container">…</nav>
+</header>
+<main>
+  <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
+  <div class="container">…</div>
+</main>
+</peak-code>
 
 <h2>Mobile menu</h2>
 <p>
@@ -228,6 +249,39 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   </div>
 </peak-code>
 
+<h3 id="sidebar-sections">Sections that open</h3>
+<p>
+  For a long tree, as in documentation, put a section's links in a <code>&lt;details&gt;</code>
+  with a <code>&lt;summary&gt;</code> as its title, between the lists or inside an item. The title
+  lines up with the links and keeps the line along the edge; the section's links are indented a
+  level. Give the section that holds the current page the <code>open</code> attribute: CSS can't
+  open a <code>details</code>. In a collapsed sidebar the titles are hidden like group labels, and
+  the links of open sections stay as icons.
+</p>
+<peak-example>
+  <aside style="max-inline-size: 16rem">
+    <nav class="peak-sidebar-nav" aria-label="Documentation">
+      <ul>
+        <li><a href="#sidebar-sections">Overview</a></li>
+      </ul>
+      <details>
+        <summary>Getting started</summary>
+        <ul>
+          <li><a href="#sidebar-sections">Install</a></li>
+          <li><a href="#sidebar-sections">First steps</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Plugins</summary>
+        <ul>
+          <li><a href="#sidebar-sections">How plugins work</a></li>
+          <li><a href="#sidebar-sections" aria-current="page">Writing a plugin</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+</peak-example>
+
 <h3 id="collapsible-sidebar">Collapsible sidebar</h3>
 <p>
   <code>data-collapsed</code> on a <code>.site-sidebar</code> narrows it to
@@ -264,9 +318,9 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <h3 id="toc">Table of contents</h3>
 <p>
   <code>.peak-toc</code> on a <code>&lt;nav&gt;</code> lists the sections of the page: nested
-  lists of links, small, every level open and indented. Mark the section in view with
-  <code>aria-current="true"</code> (a script that watches the headings sets it); a heading or
-  paragraph first labels the list.
+  lists of links, small, every level open and indented. The section being read is marked with
+  <code>aria-current="true"</code>: <a href="#scrollspy"><code>peak-scrollspy.js</code></a> sets
+  it, or a script of your own. A heading or paragraph first labels the list.
 </p>
 <peak-example>
   <nav class="peak-toc" aria-label="On this page" style="max-inline-size: 16rem">
@@ -281,6 +335,50 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
       <li><a href="#toc">Theming</a></li>
     </ul>
   </nav>
+</peak-example>
+
+<h3 id="scrollspy">Scrollspy</h3>
+<p>
+  <code>peak-scrollspy.js</code> (<code>@instacks/peak/scrollspy</code>, also in
+  <code>peak.js</code>) marks the section being read. Put <code>data-peak-scrollspy</code> on a
+  table of contents, a <a href="#sidebar-navigation">sidebar nav</a>, the <a href="#site-header">site nav</a> of a
+  one-page site or a <a href="accordion.html#tab-navigation">tab nav</a>: every link in it to an element of
+  this page (<code>href="#id"</code>) gets <code>aria-current="true"</code> while its section is
+  being read, and Peak styles that in each of them (the sidebar nav marks the section like a table
+  of contents, and keeps the page in bold). Links to other pages and
+  <code>aria-current="page"</code> are left alone.
+</p>
+<ul>
+  <li>A section counts once its heading passes a line a quarter of the way down the window,
+    below a sticky header: the heading's <code>scroll-margin</code> (the theme's sticky header sets
+    one) and the page's <code>scroll-padding</code>.</li>
+  <li>At the end of the page the last section counts, as it may be too short to reach the line;
+    above the first, none.</li>
+  <li>A link clicked, or a <code>#hash</code> opened, stays marked while its section is in view,
+    until the visitor scrolls.</li>
+  <li>A table of contents that scrolls on its own (a long one in a sticky sidebar) keeps the marked
+    link in view, without moving the page.</li>
+  <li>Content that scrolls in a box of its own, such as an <a href="grids.html#app-shell">app
+    shell</a>, is followed too. This page's "On this page" list uses it.</li>
+</ul>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; align-items: start">
+    <div id="spy-box" style="block-size: 12rem; overflow: auto">
+      <h4 id="spy-install">Install</h4>
+      <p style="min-block-size: 9rem">Scroll this box: the list marks the section being read.</p>
+      <h4 id="spy-configure">Configure</h4>
+      <p style="min-block-size: 9rem">The line sits a quarter of the way down the box.</p>
+      <h4 id="spy-deploy">Deploy</h4>
+      <p>At the end the last section counts.</p>
+    </div>
+    <nav class="peak-toc" aria-label="In the box" data-peak-scrollspy>
+      <ul>
+        <li><a href="#spy-install">Install</a></li>
+        <li><a href="#spy-configure">Configure</a></li>
+        <li><a href="#spy-deploy">Deploy</a></li>
+      </ul>
+    </nav>
+  </div>
 </peak-example>
 
 <h2>Breadcrumb</h2>

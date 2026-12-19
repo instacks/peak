@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak countdown</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-countdown.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <!-- Days to seconds, with an element before and after, inside and linked by id -->
+      <dl class="peak-stats" id="full" data-peak-countdown="2027-06-17T09:00:00+01:00">
+        <div><dt>Days</dt><dd id="full-days" data-peak-countdown-unit="days">180</dd></div>
+        <div><dt>Hours</dt><dd id="full-hours" data-peak-countdown-unit="hours">06</dd></div>
+        <div><dt>Minutes</dt><dd id="full-minutes" data-peak-countdown-unit="minutes">42</dd></div>
+        <div><dt>Seconds</dt><dd id="full-seconds" data-peak-countdown-unit="seconds">00</dd></div>
+        <div><dt>Seats</dt><dd id="seats">212</dd></div>
+        <p id="inside-after" data-peak-countdown-after hidden>Open</p>
+        <p id="inside-before" data-peak-countdown-before>Soon</p>
+      </dl>
+      <p id="after" data-peak-countdown-after="full" hidden>Doors are open.</p>
+      <p id="before" data-peak-countdown-before="full">Doors open on 17 June at 9:00.</p>
+
+      <!-- No days: hours take all that is left; minutes are the smallest unit -->
+      <p id="hm" data-peak-countdown="2027-06-17T09:00:00Z" data-peak-countdown-before>
+        <span id="hm-hours" data-peak-countdown-unit="hours">0</span>:<span id="hm-minutes" data-peak-countdown-unit="minutes">0</span>
+        <!-- A countdown inside another keeps its own units -->
+        <span id="inner" data-peak-countdown="2027-06-16T09:00:00Z"><b id="inner-days" data-peak-countdown-unit="days">9</b></span>
+      </p>
+
+      <!-- Another language's digits -->
+      <p lang="ar-EG" id="ar" data-peak-countdown="2027-06-17T09:00:00Z"><span id="ar-days" data-peak-countdown-unit="days">0</span> <span id="ar-hours" data-peak-countdown-unit="hours">0</span></p>
+
+      <!-- Not a date: left as written -->
+      <p id="bad" data-peak-countdown="next June"><span id="bad-days" data-peak-countdown-unit="days">12</span></p>
+    </main>
+  </body>
+</html>

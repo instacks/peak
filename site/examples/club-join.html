@@ -1,0 +1,280 @@
+---
+title: Club: membership
+description: The membership page of an invented sports club: membership types as cards, a long membership form in groups with two fields per row (personal details, membership, bank details for a direct debit, consent) shown with an error summary, hints and errors, and downloads with file type and size.
+order: 25
+uses: cards.html badges.html forms.html grids.html callouts.html layout.html elements.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Join the club · Alderbrook Sports Club · Club example</title>
+<meta name="description" content="Membership types, the membership form and the club's statutes and fee table, for an invented community sports club.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 215;
+    --peak-chroma: 0.12;
+    --peak-accent-hue: 150;
+    --peak-accent-chroma: 0.13;
+    --peak-neutral-hue: 215;
+    --peak-neutral-chroma: 0.012;
+    --peak-font-family: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 700;
+    --peak-radius: 0.625rem;
+    --peak-outline-width: 0.1875rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="club.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Alderbrook SC</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="club.html" class="secondary">Club</a></li>
+          <li><a href="club-events.html" class="secondary">Events</a></li>
+          <li><a href="club-team.html" class="secondary">Team</a></li>
+          <li><a href="club.html#news" class="secondary">News</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="club-join.html" role="button" aria-current="page">Join the club</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="club.html">Alderbrook SC</a></li>
+      <li>Join the club</li>
+    </ul>
+  </nav>
+  <hgroup>
+    <p>Membership</p>
+    <h1>Join the club</h1>
+  </hgroup>
+  <p class="peak-lead">One membership covers every sport and every group. No joining fee, no minimum term: you can leave at the end of any quarter.</p>
+
+  <section id="types" aria-labelledby="types-title">
+    <h2 id="types-title" class="peak-visually-hidden">Membership types</h2>
+    <div class="peak-grid" style="--peak-cols: 4; --peak-cols-md: 2; --peak-cols-sm: 1; --peak-grid-min: 12rem">
+      <article class="peak-card">
+        <header><strong>Adult</strong></header>
+        <p><span class="peak-h2 peak-tabular">€12</span> <span class="peak-text-muted">a month</span></p>
+        <ul>
+          <li>Every sport and group</li>
+          <li>Club events at member prices</li>
+          <li>A vote at the general meeting</li>
+        </ul>
+        <footer><a href="#join" role="button" class="secondary outline">Choose Adult</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><strong>Youth</strong> <span class="peak-text-muted">under 18</span></header>
+        <p><span class="peak-h2 peak-tabular">€6</span> <span class="peak-text-muted">a month</span></p>
+        <ul>
+          <li>Every sport and group</li>
+          <li>Competitions and kit grants</li>
+          <li>A vote from age 16</li>
+        </ul>
+        <footer><a href="#join" role="button" class="secondary outline">Choose Youth</a></footer>
+      </article>
+      <article class="peak-card featured">
+        <header><strong>Family</strong> <span class="peak-badge accent solid">Best value</span></header>
+        <p><span class="peak-h2 peak-tabular">€24</span> <span class="peak-text-muted">a month</span></p>
+        <ul>
+          <li>Two adults and all children under 18 at one address</li>
+          <li>Everything in Adult and Youth</li>
+        </ul>
+        <footer><a href="#join" role="button">Choose Family</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><strong>Supporting</strong></header>
+        <p><span class="peak-h2 peak-tabular">€4</span> <span class="peak-text-muted">a month</span></p>
+        <ul>
+          <li>No training, all the club life</li>
+          <li>The newsletter and a vote</li>
+        </ul>
+        <footer><a href="#join" role="button" class="secondary outline">Choose Supporting</a></footer>
+      </article>
+    </div>
+    <p><small class="peak-text-muted">Students, apprentices and anyone on benefits pay the youth rate. Talk to us if the fee is a problem: no one is turned away.</small></p>
+  </section>
+
+  <div class="peak-with-sidebar end" style="--peak-sidebar-width: 18rem; --peak-gap: 3rem">
+    <section id="join" aria-labelledby="join-title">
+      <h2 id="join-title">Membership form</h2>
+      <p>Fields marked <span class="peak-text-muted">(optional)</span> can stay empty; all others are needed. It takes about five minutes.</p>
+
+      <div class="peak-callout danger" id="errors" role="alert" tabindex="-1" aria-labelledby="errors-title">
+        <p id="errors-title"><strong>Two fields need another look</strong></p>
+        <ul>
+          <li><a href="#iban">IBAN: it is two characters short</a></li>
+          <li><a href="#statutes">Accept the statutes to become a member</a></li>
+        </ul>
+        <p><small>This example shows the form as it would look after a first try with two mistakes.</small></p>
+      </div>
+
+      <form aria-labelledby="join-title" novalidate>
+        <fieldset>
+          <legend class="peak-h4">About you</legend>
+          <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+            <label>First name
+              <input type="text" name="given-name" autocomplete="given-name" value="Ruth" required>
+            </label>
+            <label>Last name
+              <input type="text" name="family-name" autocomplete="family-name" value="Adeyemi" required>
+            </label>
+            <label>Date of birth
+              <input type="date" name="bday" autocomplete="bday" value="1988-04-17" required aria-describedby="bday-help">
+              <small id="bday-help">For the youth rate and the insurance.</small>
+            </label>
+            <label>Phone <span class="peak-text-muted">(optional)</span>
+              <input type="tel" name="tel" autocomplete="tel">
+            </label>
+            <label class="peak-span-full">E-mail
+              <input type="email" name="email" autocomplete="email" value="ruth@example.com" required aria-describedby="email-help">
+              <small id="email-help">We send the confirmation and the newsletter here, nothing else.</small>
+            </label>
+            <label class="peak-span-full">Street and number
+              <input type="text" name="street" autocomplete="street-address" value="Orchard Road 7" required>
+            </label>
+            <label>Postcode
+              <input type="text" name="postcode" autocomplete="postal-code" value="AB1 2CD" required>
+            </label>
+            <label>Town
+              <input type="text" name="town" autocomplete="address-level2" value="Alderbrook" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="peak-h4">Membership</legend>
+          <fieldset>
+            <legend>Type</legend>
+            <label><input type="radio" name="type" value="adult"> Adult, €12 a month</label>
+            <label><input type="radio" name="type" value="youth"> Youth or reduced, €6 a month</label>
+            <label><input type="radio" name="type" value="family" checked> Family, €24 a month</label>
+            <label><input type="radio" name="type" value="supporting"> Supporting, €4 a month</label>
+          </fieldset>
+          <fieldset>
+            <legend>Sports you'd like to try <span class="peak-text-muted">(optional)</span></legend>
+            <div class="peak-cluster" style="--peak-gap: 0.5rem">
+              <label class="peak-chip"><input type="checkbox" name="sport" value="athletics" checked> Athletics</label>
+              <label class="peak-chip"><input type="checkbox" name="sport" value="swimming" checked> Swimming</label>
+              <label class="peak-chip"><input type="checkbox" name="sport" value="football"> Football</label>
+              <label class="peak-chip"><input type="checkbox" name="sport" value="gymnastics"> Gymnastics</label>
+              <label class="peak-chip"><input type="checkbox" name="sport" value="cycling"> Cycling</label>
+              <label class="peak-chip"><input type="checkbox" name="sport" value="walking"> Walking group</label>
+            </div>
+            <small>The coaches get in touch about a first session.</small>
+          </fieldset>
+          <label>Start
+            <select name="start" required>
+              <option>1 January 2027</option>
+              <option>1 April 2027</option>
+              <option>1 July 2027</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend class="peak-h4">Bank details for the direct debit</legend>
+          <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
+            <label class="peak-span-full">Account holder
+              <input type="text" name="holder" autocomplete="cc-name" value="Ruth Adeyemi" required>
+            </label>
+            <label>IBAN
+              <input type="text" id="iban" name="iban" value="GB33 BUKB 2020 1555 5555" required aria-invalid="true" aria-describedby="iban-error iban-help" inputmode="text" spellcheck="false">
+              <small id="iban-error">This IBAN has 20 characters; a British one has 22.</small>
+              <small id="iban-help">On your bank card or statement, starting with two letters.</small>
+            </label>
+            <label>BIC <span class="peak-text-muted">(optional)</span>
+              <input type="text" name="bic" spellcheck="false">
+            </label>
+          </div>
+          <fieldset>
+            <legend>Pay</legend>
+            <label><input type="radio" name="interval" value="monthly" checked> Monthly, on the 1st</label>
+            <label><input type="radio" name="interval" value="yearly"> Yearly, in January <span class="peak-badge success">One month free</span></label>
+          </fieldset>
+          <label><input type="checkbox" name="mandate" checked required> I allow Alderbrook SC to collect the fee from this account by direct debit. Creditor ID GB00ZZZ000000.</label>
+        </fieldset>
+
+        <fieldset>
+          <legend class="peak-h4">Consent</legend>
+          <label><input type="checkbox" id="statutes" name="statutes" required aria-invalid="true" aria-describedby="statutes-error"> I have read the <a href="#downloads">statutes</a> and accept them.</label>
+          <small id="statutes-error">Membership is only possible with the statutes.</small>
+          <label><input type="checkbox" name="privacy" checked required> I agree that the club keeps my details for the membership, as the <a href="#downloads">privacy notice</a> describes.</label>
+          <label><input type="checkbox" name="photos" role="switch"> Photos of me at club events may appear on the website and in the newsletter <span class="peak-text-muted">(optional)</span></label>
+        </fieldset>
+
+        <button type="submit">Send the form</button>
+        <p><small class="peak-text-muted">We confirm by e-mail within a week. The first fee is collected on your start date.</small></p>
+      </form>
+    </section>
+
+    <aside aria-label="Downloads and contact">
+      <section id="downloads" aria-labelledby="downloads-title">
+        <h2 id="downloads-title" class="peak-h4">Downloads</h2>
+        <ul class="peak-list files" role="list">
+          <li><a href="#downloads">Statutes</a> <small>PDF, 180 KB</small></li>
+          <li><a href="#downloads">Fee table 2027</a> <small>PDF, 64 KB</small></li>
+          <li><a href="#downloads">Membership form to print</a> <small>PDF, 210 KB</small></li>
+          <li><a href="#downloads">Privacy notice</a> <small>PDF, 96 KB</small></li>
+          <li><a href="#downloads">Gift Aid declaration</a> <small>Word, 38 KB</small></li>
+        </ul>
+      </section>
+      <article>
+        <h2 class="peak-h5">Questions?</h2>
+        <p>Sofia Lindqvist, our secretary, answers in the office on Tuesdays and Thursdays from 17:00 to 19:00.</p>
+        <p class="peak-mb-0"><a href="mailto:secretary@example.com">secretary@example.com</a><br><a href="tel:+440000000000">01234 567 890</a></p>
+      </article>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Alderbrook SC</p>
+      <p><small class="peak-text-muted">Sport for everyone since 1921.<br>Clubhouse: Meadow Lane 12, Alderbrook<br>Office hours Tue and Thu, 17:00–19:00</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-club">
+      <p id="footer-club"><strong>Club</strong></p>
+      <ul>
+        <li><a href="club-events.html">Events</a></li>
+        <li><a href="club-team.html">Board and coaches</a></li>
+        <li><a href="club-team.html#history">History</a></li>
+        <li><a href="club.html#news">News</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-members">
+      <p id="footer-members"><strong>Members</strong></p>
+      <ul>
+        <li><a href="club-join.html">Join the club</a></li>
+        <li><a href="club-join.html#downloads">Statutes and fees</a></li>
+        <li><a href="club.html#donate">Donate</a></li>
+        <li><a href="mailto:office@example.com">office@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Alderbrook Sports Club, an invented club. Registered charity no. 000000. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

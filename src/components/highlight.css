@@ -1,0 +1,50 @@
+/*
+ * Syntax highlighting (docs: site/pages/typography.html#syntax-highlighting): colors for the
+ * markup a highlighter writes, taken from Peak's palette, so highlighted code follows the theme
+ * in light and dark and in every hue. Peak doesn't highlight: run highlight.js (hljs-* classes)
+ * or Prism (token classes), in a build step or in the browser, and leave out their own theme.
+ *   keywords                         --peak-primary
+ *   strings                          --peak-success
+ *   numbers, literals                --peak-accent
+ *   functions, titles, types         --peak-info
+ *   attributes, properties, tags     --peak-danger
+ *   comments                         --peak-muted, italic
+ * Low specificity (:where), so a rule of the site's own wins.
+ */
+:where(pre, code) :where(.hljs-keyword, .hljs-selector-tag, .hljs-meta .hljs-keyword, .token.keyword, .token.atrule, .token.important) {
+  color: var(--peak-primary);
+}
+
+:where(pre, code) :where(.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-addition, .token.string, .token.char, .token.regex, .token.attr-value, .token.inserted, .token.url) {
+  color: var(--peak-success);
+}
+
+:where(pre, code) :where(.hljs-number, .hljs-literal, .hljs-variable.constant_, .token.number, .token.boolean, .token.constant) {
+  color: var(--peak-accent);
+}
+
+:where(pre, code) :where(.hljs-title, .hljs-built_in, .hljs-type, .hljs-section, .token.function, .token.class-name, .token.builtin) {
+  color: var(--peak-info);
+}
+
+:where(pre, code) :where(.hljs-attr, .hljs-attribute, .hljs-property, .hljs-name, .hljs-selector-class, .hljs-selector-id, .hljs-deletion, .token.property, .token.attr-name, .token.tag, .token.selector, .token.deleted) {
+  color: var(--peak-danger);
+}
+
+:where(pre, code) :where(.hljs-comment, .hljs-quote, .token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--peak-muted);
+  font-style: italic;
+}
+
+/* Markup inside an interpolation or a substitution is code again: the surrounding text color */
+:where(pre, code) :where(.hljs-subst, .token.interpolation) {
+  color: var(--pico-code-color);
+}
+
+:where(pre, code) :where(.hljs-emphasis) {
+  font-style: italic;
+}
+
+:where(pre, code) :where(.hljs-strong, .token.bold) {
+  font-weight: bold;
+}

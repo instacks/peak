@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak copy buttons</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-copy.js" defer></script>
+    <script src="/dist/peak-csv.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <pre id="long" data-peak-copy style="--peak-code-max-height: 7rem"><code data-caption="peak.css">@layer blades, peak.tokens, peak.base, peak.layout, peak.components, peak.utilities; /* a long line that scrolls sideways, far beyond the block */
+:root {
+  --peak-hue: 250;
+  --peak-chroma: 0.16;
+  --peak-radius: 0.375rem;
+}
+</code></pre>
+      <pre id="plain" data-peak-copy>no code element</pre>
+      <pre id="rtl" dir="rtl" data-peak-copy><code>שלום</code></pre>
+      <pre id="hidden" class="peak-hide-below-xl" data-peak-copy><code>hidden</code></pre>
+      <article id="cms" data-peak-copy data-peak-copy-label="Kopieren" data-peak-copy-done="Kopiert">
+        <p>Text from a CMS with two blocks.</p>
+        <pre id="cms-1"><code>one</code></pre>
+        <pre id="cms-2"><code>two</code></pre>
+        <pre id="off" data-peak-copy="off"><code>no button</code></pre>
+        <div class="peak-table" id="csv" data-peak-csv><pre>Plan,Price
+Basic,9.00</pre></div>
+      </article>
+      <p>Write to <code id="mail">hello@example.com</code>
+        <button id="copy-mail" type="button" class="secondary outline" command="--peak-copy" commandfor="mail">Copy address</button>
+        <button id="copy-value" type="button" command="--peak-copy" value="SPRING24"><span aria-hidden="true">⧉</span> Code</button>
+      </p>
+      <textarea id="area">from a field</textarea>
+      <button id="copy-area" type="button" command="--peak-copy" commandfor="area">Copy</button>
+      <div class="peak-grid" id="grid" style="--peak-cols: 2"><pre id="grid-a" data-peak-copy><code>a</code></pre><pre id="grid-b" data-peak-copy><code>b</code></pre></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+---
+title: CV
+description: A one-page personal site with a CV for an invented freelance designer and developer: name, role and photo, skills as tags and meters, experience and education as a timeline, selected projects as cards, testimonials and contact, with a print version of the CV.
+order: 33
+uses: elements.html badges.html cards.html forms.html grids.html typography.html utilities.html navigation.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Rosa Lindqvist · CV example</title>
+<meta name="description" content="Rosa Lindqvist designs and builds calm, accessible interfaces for small product teams. CV, skills, projects and contact.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 35;
+    --peak-chroma: 0.11;
+    --peak-neutral-chroma: 0.006;
+    --peak-bg-light: #fbfaf8;
+    --peak-font-family-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --peak-heading-font-weight: 500;
+    --peak-display-weight: 400;
+    --peak-radius: 0.375rem;
+    --peak-shadow-strength: 0.3;
+    --peak-section-spacing: 6rem;
+    --peak-container-max: 64rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky">
+  <nav class="site-nav container" data-peak-menu="768" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="cv.html">Rosa Lindqvist</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="#skills" class="secondary">Skills</a></li>
+          <li><a href="#experience" class="secondary">Experience</a></li>
+          <li><a href="#projects" class="secondary">Projects</a></li>
+          <li><a href="#contact" class="secondary">Contact</a></li>
+          <li><a href="cv-print.html" class="secondary">Printable CV</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+
+  <section class="peak-media center" style="--peak-media-min: 18rem; --peak-gap: 3rem" aria-labelledby="name">
+    <img class="peak-avatar" src="../assets/portrait.svg" width="480" height="480" alt="Rosa Lindqvist, smiling, in front of a bookshelf" style="--peak-avatar-size: 11rem">
+    <div>
+      <p class="peak-eyebrow">Freelance product designer and front-end developer</p>
+      <h1 id="name" class="peak-display">Rosa Lindqvist</h1>
+      <p class="peak-lead">I design and build calm, accessible interfaces for small product teams, from the first sketch to the component library in production.</p>
+      <p class="peak-meta"><span>Hallby, working remotely</span><span>Fluent in English, Swedish and German</span></p>
+      <p><span class="peak-badge success dot">Available for projects from March 2027</span></p>
+      <p class="peak-cluster peak-hide-print">
+        <a href="cv-print.html" role="button">Download CV</a>
+        <a href="#contact" role="button" class="secondary outline">Get in touch</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="peak-prose" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>For twelve years I have worked where design meets code: first in an agency, then leading the design system of a travel booking product, and since 2023 on my own. I like small teams, short feedback loops and interfaces that explain themselves.</p>
+    <p>Most of my projects start with a messy product and a tired team. I map what is there, cut what isn't needed, and leave behind a design system the developers actually enjoy using.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <div>
+        <h3 class="peak-h5">What I'm best at</h3>
+        <ul class="peak-meters" role="list">
+          <li><label for="skill-1">Interface design</label> <small>Expert</small> <meter id="skill-1" min="0" max="5" value="5">5 of 5</meter></li>
+          <li><label for="skill-2">Design systems</label> <small>Expert</small> <meter id="skill-2" min="0" max="5" value="5">5 of 5</meter></li>
+          <li><label for="skill-3">HTML and CSS</label> <small>Expert</small> <meter id="skill-3" min="0" max="5" value="4.5">4.5 of 5</meter></li>
+          <li><label for="skill-4">Accessibility</label> <small>Advanced</small> <meter id="skill-4" min="0" max="5" value="4">4 of 5</meter></li>
+          <li><label for="skill-5">JavaScript and TypeScript</label> <small>Advanced</small> <meter id="skill-5" min="0" max="5" value="3.5">3.5 of 5</meter></li>
+          <li><label for="skill-6">User research</label> <small>Good</small> <meter id="skill-6" min="0" max="5" value="3">3 of 5</meter></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="peak-h5">Methods</h3>
+        <ul class="peak-cluster" role="list" style="--peak-gap: 0.5rem">
+          <li><span class="peak-badge secondary">Workshops</span></li>
+          <li><span class="peak-badge secondary">Usability testing</span></li>
+          <li><span class="peak-badge secondary">Prototyping</span></li>
+          <li><span class="peak-badge secondary">Content design</span></li>
+          <li><span class="peak-badge secondary">Design tokens</span></li>
+        </ul>
+        <h3 class="peak-h5">Tools</h3>
+        <ul class="peak-cluster" role="list" style="--peak-gap: 0.5rem">
+          <li><span class="peak-badge secondary">Vector design tools</span></li>
+          <li><span class="peak-badge secondary">Web components</span></li>
+          <li><span class="peak-badge secondary">React</span></li>
+          <li><span class="peak-badge secondary">Vue</span></li>
+          <li><span class="peak-badge secondary">Static site generators</span></li>
+          <li><span class="peak-badge secondary">Git</span></li>
+        </ul>
+        <h3 class="peak-h5">Languages</h3>
+        <ul class="peak-cluster" role="list" style="--peak-gap: 0.5rem">
+          <li><span class="peak-badge secondary">Swedish, native</span></li>
+          <li><span class="peak-badge secondary">English, fluent</span></li>
+          <li><span class="peak-badge secondary">German, fluent</span></li>
+          <li><span class="peak-badge secondary">French, basic</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <dl class="timeline">
+      <dt><time datetime="2023-04">April 2023</time> – today</dt>
+      <dd>
+        <h3 class="peak-h5">Freelance product designer and front-end developer</h3>
+        <p class="peak-meta"><span>Self-employed</span><span>Remote</span></p>
+        <p>Design systems, redesigns and accessibility audits for eleven clients, from a two-person start-up to a public library network.</p>
+        <ul>
+          <li>Built the component library of a bookkeeping app with 40 000 users, cutting new screens from weeks to days.</li>
+          <li>Led the accessibility work for a regional transport website (WCAG 2.2 AA).</li>
+        </ul>
+      </dd>
+      <dt><time datetime="2018-02">February 2018</time> – <time datetime="2023-03">March 2023</time></dt>
+      <dd>
+        <h3 class="peak-h5">Lead designer, design system</h3>
+        <p class="peak-meta"><span>Resvik, a travel booking product</span><span>Stockvik</span></p>
+        <p>Started and led the design system used by six product teams on web and mobile.</p>
+        <ul>
+          <li>Grew the team from one to five designers and developers.</li>
+          <li>Moved 300 screens onto shared components and tokens in two years.</li>
+        </ul>
+      </dd>
+      <dt><time datetime="2014-08">August 2014</time> – <time datetime="2018-01">January 2018</time></dt>
+      <dd>
+        <h3 class="peak-h5">Interaction designer</h3>
+        <p class="peak-meta"><span>Lindgren &amp; Moss, a digital agency</span><span>Stockvik</span></p>
+        <p>Websites and apps for public-sector and cultural clients; front-end development for most of them.</p>
+      </dd>
+    </dl>
+
+    <h2 id="education-title">Education</h2>
+    <dl class="timeline">
+      <dt><time datetime="2012">2012</time> – <time datetime="2014">2014</time></dt>
+      <dd>
+        <h3 class="peak-h5">Master's degree in interaction design</h3>
+        <p class="peak-meta"><span>University of Hallby</span></p>
+      </dd>
+      <dt><time datetime="2009">2009</time> – <time datetime="2012">2012</time></dt>
+      <dd>
+        <h3 class="peak-h5">Bachelor's degree in graphic design</h3>
+        <p class="peak-meta"><span>Stockvik School of Arts</span></p>
+      </dd>
+    </dl>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Selected projects</h2>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1">
+      <article class="peak-card">
+        <img src="../assets/app.svg" width="640" height="400" alt="The bookkeeping app's dashboard with an invoice list">
+        <p class="peak-cluster"><span class="peak-badge secondary">Design system</span><span class="peak-badge secondary">2025</span></p>
+        <h3 class="peak-h4">Bokfink components</h3>
+        <p>A component library in web components and tokens for a bookkeeping app, with docs the team writes itself.</p>
+        <footer><a class="peak-card-link" href="#projects">Bokfink components: the case study</a></footer>
+      </article>
+      <article class="peak-card">
+        <img src="../assets/shapes.svg" width="640" height="400" alt="Abstract shapes from the transport website's new illustrations">
+        <p class="peak-cluster"><span class="peak-badge secondary">Accessibility</span><span class="peak-badge secondary">2024</span></p>
+        <h3 class="peak-h4">Regional transport website</h3>
+        <p>An audit, a plan and the fixes: timetables that work with a screen reader and at 400&nbsp;% zoom.</p>
+        <footer><a class="peak-card-link" href="#projects">The transport website: the case study</a></footer>
+      </article>
+      <article class="peak-card">
+        <img src="../assets/product.svg" width="640" height="400" alt="A library app's search screen on a phone">
+        <p class="peak-cluster"><span class="peak-badge secondary">Redesign</span><span class="peak-badge secondary">2023</span></p>
+        <h3 class="peak-h4">Library network app</h3>
+        <p>Search, loans and events for twenty libraries in one calm app, tested with readers aged 9 to 87.</p>
+        <footer><a class="peak-card-link" href="#projects">The library app: the case study</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title">What clients say</h2>
+    <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <figure>
+        <blockquote><p>Rosa turned a pile of inconsistent screens into a system our developers ask for by name. She asks the questions nobody else does.</p></blockquote>
+        <figcaption>Henrik Dahl, CTO at Bokfink</figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>The first designer we worked with who tested with real screen-reader users and then fixed the code herself.</p></blockquote>
+        <figcaption>Amina Yusuf, digital lead at the regional transport authority</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="contact" class="peak-band surface" aria-labelledby="contact-title">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <div>
+        <h2 id="contact-title">Let's work together</h2>
+        <p class="peak-lead">Tell me about your product and your team. I usually answer within two working days.</p>
+        <p class="peak-cluster peak-hide-print">
+          <a href="mailto:rosa@example.com" role="button">Write an e-mail</a>
+          <a href="cv-print.html" role="button" class="secondary outline">Download CV</a>
+        </p>
+      </div>
+      <dl class="peak-leaders">
+        <div><dt>E-mail</dt><dd><a href="mailto:rosa@example.com">rosa@example.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+000000000">+00 000 000 000</a></dd></div>
+        <div><dt>Portfolio</dt><dd><a href="https://rosa.example.com/work">rosa.example.com/work</a></dd></div>
+        <div><dt>Code</dt><dd><a href="https://code.example.com/rosalind">code.example.com/rosalind</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer container">
+  <p class="site-footer-text">© 2026 Rosa Lindqvist, an invented person. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

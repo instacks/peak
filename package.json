@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.9.2",
+  "version": "1.9.5",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -52,6 +52,22 @@
     "./csv": {
       "import": "./dist/peak-csv.mjs",
       "default": "./dist/peak-csv.js"
+    },
+    "./copy": {
+      "import": "./dist/peak-copy.mjs",
+      "default": "./dist/peak-copy.js"
+    },
+    "./scrollspy": {
+      "import": "./dist/peak-scrollspy.mjs",
+      "default": "./dist/peak-scrollspy.js"
+    },
+    "./filter": {
+      "import": "./dist/peak-filter.mjs",
+      "default": "./dist/peak-filter.js"
+    },
+    "./countdown": {
+      "import": "./dist/peak-countdown.mjs",
+      "default": "./dist/peak-countdown.js"
     },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",

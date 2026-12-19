@@ -4,23 +4,46 @@
  * first gets no dot after it, and <strong> (the author) is in the text color.
  *   <p class="peak-meta"><span class="peak-avatar">…</span><strong>Ada</strong><time>12 Dec</time><span>4 min</span></p>
  */
+/*
+ * The dot sits in the gap before an item, outside it, and the line clips its inline edges: an
+ * item that wraps to the start of a line takes no dot with it. It led the line before (B61).
+ */
 .peak-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25em 0.5em;
+  gap: 0.25em 1em;
+  overflow-x: clip;
   color: var(--peak-muted);
   font-size: 0.875em;
+}
+
+.peak-meta > * {
+  position: relative;
 }
 
 .peak-meta > :not(:first-child, .peak-avatar + *)::before {
   content: "·";
   content: "·" / "";
-  margin-inline-end: 0.5em;
+  position: absolute;
+  inset-inline-end: 100%;
+  inline-size: 1em;
+  text-align: center;
+}
+
+/*
+ * Before a link (an e-mail address in a contact line) the dot was the link's: Blades gives every
+ * ::before its element's text-decoration, so it was underlined and in the link color (B89).
+ */
+.peak-meta > a:not(:first-child, .peak-avatar + *)::before {
+  color: var(--peak-muted);
+  text-decoration: none;
 }
 
 .peak-meta > .peak-avatar {
   --peak-avatar-size: 2em;
+  /* No dot after an avatar: half the gap, as before */
+  margin-inline-end: -0.5em;
 }
 
 .peak-meta strong {
@@ -57,4 +80,54 @@
   margin-inline-start: calc((var(--_peak-timeline-dot) - var(--_peak-timeline-line)) / 2);
   padding-inline-start: calc(var(--_peak-timeline-dot) / 2 + 0.75rem - var(--_peak-timeline-line) / 2);
   border-inline-start: var(--_peak-timeline-line) solid var(--peak-border);
+}
+
+/*
+ * A date stays with its entry: printed, a page could end between a dt and its dd, the date alone at
+ * the foot of the page (B86).
+ */
+:is(dl.timeline, .has-timeline > dl) > dt {
+  break-after: avoid;
+}
+
+/*
+ * .compact: a dense timeline for a CV or a sidebar, where each entry holds a heading, a meta line
+ * and a few lines of text. The entry's own blocks sit a quarter line apart instead of a full
+ * paragraph, its first heading has no space above, and the entries are closer, with a smaller dot.
+ */
+:is(dl.timeline.compact, .has-timeline.compact > dl) {
+  --_peak-timeline-dot: 0.5rem;
+}
+
+:is(dl.timeline.compact, .has-timeline.compact > dl) > dd {
+  padding-block: 0.125rem 0.5rem;
+}
+
+:is(dl.timeline.compact, .has-timeline.compact > dl) > dd:last-child {
+  padding-block-end: 0;
+}
+
+:is(dl.timeline.compact, .has-timeline.compact > dl) > dd > * {
+  margin-block: 0 0.25rem;
+}
+
+:is(dl.timeline.compact, .has-timeline.compact > dl) > dd > :last-child {
+  margin-block-end: 0;
+}
+
+:is(dl.timeline.compact, .has-timeline.compact > dl) > dd > :is(ul, ol) > li {
+  margin-block: 0;
+}
+
+/*
+ * A meta line above a heading (a card's category and date over its title) belongs to it, like an
+ * eyebrow: the heading took a new section's space above it, on top of the line's own margin, and
+ * stood 4rem below its date (B74).
+ */
+.peak-meta:has(+ :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-end: 0.5rem;
+}
+
+.peak-meta + :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 0;
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak scrollspy</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-scrollspy.js" defer></script>
+    <style>
+      .tall { block-size: 60rem; }
+      .short { block-size: 3rem; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header nav-sticky">
+      <nav class="site-nav" id="site" data-peak-scrollspy>
+        <ul><li><a class="site-title" href="./">Spy</a></li></ul>
+        <ul>
+          <li><a href="scrollspy.html" aria-current="page">Docs</a></li>
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#usage">Usage</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container" id="top">
+      <div style="display: grid; grid-template-columns: 1fr 12rem; gap: 2rem; align-items: start">
+        <article>
+          <p class="tall" id="before">Before the first section.</p>
+          <h2 id="intro">Intro</h2>
+          <p class="tall">…</p>
+          <h2 id="usage">Usage</h2>
+          <p class="tall">…</p>
+          <h2 id="a b">Spaces in the id</h2>
+          <p class="tall">…</p>
+          <div id="box" style="block-size: 20rem; overflow: auto">
+            <h3 id="b1">Box one</h3>
+            <p class="tall">…</p>
+            <h3 id="b2">Box two</h3>
+            <p class="tall">…</p>
+          </div>
+          <nav class="peak-toc" id="boxnav" data-peak-scrollspy aria-label="In the box"><ul><li><a href="#b1">Box one</a></li><li><a href="#b2">Box two</a></li></ul></nav>
+          <p class="tall">…</p>
+          <h2 id="short1">Short one</h2>
+          <p class="short">…</p>
+          <h2 id="last">Last</h2>
+          <p class="short">…</p>
+        </article>
+        <aside style="position: sticky; top: 5rem">
+          <nav class="peak-toc" id="toc" data-peak-scrollspy aria-label="On this page" style="max-block-size: 4.5rem; overflow: auto">
+            <ul>
+              <li><a href="#intro">Intro</a></li>
+              <li><a href="#usage">Usage</a></li>
+              <li><a href="#a%20b">Spaces</a></li>
+              <li><a href="#short1">Short one</a></li>
+              <li><a href="#last">Last</a></li>
+              <li><a href="#missing">Not on this page</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

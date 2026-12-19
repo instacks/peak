@@ -32,6 +32,15 @@
 }
 
 /*
+ * The band ends with its padding, not with the last item's margin: a <button> keeps Blades'
+ * bottom margin (a link button has none), so a card with a button in its footer was taller there
+ * than the card beside it with a link, and their buttons didn't line up (B67).
+ */
+:is(article, .peak-card) > footer > :last-child {
+  margin-block-end: 0;
+}
+
+/*
  * Cards in a grid line up: every card fills its row's height and its footer sits at the bottom, in
  * every Peak grid and Blades' .grid. A switcher sizes its items with flex-basis, so there the card
  * is a flex column without flex: 1 (which would reset that basis).
@@ -46,6 +55,19 @@
   flex: 1;
   flex-direction: column;
   margin-block: 0;
+}
+
+/*
+ * That flex column turns the card's inline items into blocks at its start: an avatar, an icon, a
+ * badge or a button no longer followed .peak-text-center or .peak-text-end, which move only
+ * text (B70). They move with it again.
+ */
+:is(article, .peak-card).peak-text-center > :is(.peak-avatar, .peak-avatar-group, .peak-icon, .peak-badge, .peak-rating, button, [role="button"]) {
+  align-self: center;
+}
+
+:is(article, .peak-card).peak-text-end > :is(.peak-avatar, .peak-avatar-group, .peak-icon, .peak-badge, .peak-rating, button, [role="button"]) {
+  align-self: end;
 }
 
 .peak-switcher > :is(article, .peak-card) {
@@ -117,6 +139,30 @@ article.peak-prose > footer {
 }
 
 /*
+ * Unavailable: a card that can't be chosen now (a sold-out ticket, a booked-out workshop, a plan
+ * that is coming soon). It sits flat on the sunken surface with muted text, and a card link in it
+ * takes no clicks; badges keep their colors, so the reason ("Sold out") still stands out. Put a
+ * disabled button in it, or none: the class only changes the look.
+ */
+.peak-card.unavailable {
+  background: var(--peak-surface-sunken);
+  box-shadow: 0 0 0 var(--pico-border-width) var(--pico-muted-border-color);
+  color: var(--peak-muted);
+}
+
+.peak-card.unavailable :is(h1, h2, h3, h4, h5, h6, strong, .peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6) {
+  color: inherit;
+}
+
+.peak-card.unavailable > :is(header, footer) {
+  background-color: transparent;
+}
+
+.peak-card.unavailable .peak-card-link {
+  pointer-events: none;
+}
+
+/*
  * Featured: the one to pick in a row (the popular plan in a pricing table), ringed in the primary
  * color on top of the card's shadow. The ring is a shadow, so it moves no layout in a grid.
  */
@@ -124,6 +170,15 @@ article.peak-prose > footer {
   box-shadow:
     0 0 0 calc(var(--pico-border-width) * 2) var(--peak-primary),
     var(--pico-card-box-shadow);
+}
+
+/*
+ * Raised: the card stands taller than the cards beside it in a Peak grid (the recommended plan).
+ * The others give up --peak-card-raise (1rem) above and below and stay as tall as each other;
+ * stacked on a phone that is a little more space between them. Usually together with .featured.
+ */
+:is(.peak-grid-auto, .peak-grid, .grid):has(> :is(article.raised, .peak-card.raised)) > :is(article, .peak-card):not(.raised) {
+  margin-block: var(--peak-card-raise, 1rem);
 }
 
 /*

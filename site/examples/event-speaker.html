@@ -1,0 +1,158 @@
+---
+title: Conference: speaker
+description: One speaker of the invented conference: a photo beside the name, role and a short bio, links to their site and profiles, their talk and workshop with day, time and room, and more speakers.
+order: 20
+uses: grids.html cards.html badges.html typography.html navigation.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mira Okonkwo · Kiteline Conf 2027 · Conference example</title>
+<meta name="description" content="A speaker page of an invented conference: bio, talks with time and room, links.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 285;
+    --peak-chroma: 0.25;
+    --peak-accent-hue: 125;
+    --peak-accent-chroma: 0.22;
+    --peak-neutral-hue: 285;
+    --peak-neutral-chroma: 0.02;
+    --peak-font-family-heading: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-display-weight: 900;
+    --peak-heading-tracking: -0.02em;
+    --peak-display-size-max: 5.5rem;
+    --peak-radius: 1rem;
+    --peak-section-spacing: 5rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="event.html">Kiteline <span class="peak-badge accent solid">2027</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="event.html" class="secondary">Conference</a></li>
+          <li><a href="event-schedule.html" class="secondary">Programme</a></li>
+          <li><a href="event.html#speakers" aria-current="true" class="secondary">Speakers</a></li>
+          <li><a href="event.html#venue" class="secondary">Venue</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="event-tickets.html" role="button">Get tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="event.html">Kiteline 2027</a></li>
+      <li><a href="event.html#speakers">Speakers</a></li>
+      <li>Mira Okonkwo</li>
+    </ul>
+  </nav>
+
+  <section class="peak-with-sidebar" style="--peak-sidebar-width: 18rem; --peak-gap: 3rem" aria-labelledby="speaker-name">
+    <aside>
+      <img src="../assets/portrait.svg" width="480" height="480" alt="Mira Okonkwo, smiling, in front of a lime-green circle">
+    </aside>
+    <div>
+      <hgroup>
+        <p>Design systems lead, Tessellate</p>
+        <h1 id="speaker-name">Mira Okonkwo</h1>
+      </hgroup>
+      <p class="peak-lead">Mira has spent ten years making large products look like they were designed by one person, and the last four teaching teams to name things.</p>
+      <p>She leads the design system at Tessellate, where one set of tokens serves four brands and two dark modes. Before that she built the component library of a public broadcaster, wrote the color chapter of “Systems, Slowly”, and ran the city's design meetup for six years. She lives by the harbour, which is why she said yes.</p>
+      <p>At Kiteline she gives the opening keynote, and runs a workshop for the people who want to try it themselves the next day.</p>
+      <ul class="peak-cluster" role="list" aria-label="Mira Okonkwo elsewhere" style="--peak-gap: 0.75rem">
+        <li><a href="#" role="button" class="secondary outline">Website</a></li>
+        <li><a href="#" role="button" class="secondary outline">Newsletter</a></li>
+        <li><a href="#" role="button" class="secondary outline">Profile on the fediverse</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="talks-title">
+    <h2 id="talks-title">At Kiteline</h2>
+    <div class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1">
+      <article class="peak-card featured">
+        <header><span class="peak-badge accent">Keynote</span> <span class="peak-badge accent outline">Design</span></header>
+        <h3>Tokens that survive a rebrand</h3>
+        <p class="peak-meta"><span><time datetime="2027-06-17T09:30">Thu 17 June, 09:30</time>–<time>10:15</time></span> <span>Main stage</span> <span>All rooms on screens</span></p>
+        <p>Most token sets are a snapshot of one brand on one day. Mira shows how Tessellate's survived two rebrands and a merger: names for decisions, not colors; layers you can swap; and the tests that told them when something broke.</p>
+        <footer class="peak-cluster"><a href="event-schedule.html">In the programme</a> <a href="#">Add to calendar</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><span class="peak-badge success">Workshop</span> <span class="peak-badge warning">8 seats left</span></header>
+        <h3>Tokens from scratch</h3>
+        <p class="peak-meta"><span><time datetime="2027-06-18T10:30">Fri 18 June, 10:30</time>–<time>13:00</time></span> <span>Studio</span> <span>24 seats</span></p>
+        <p>Two and a half hours with a laptop: name, layer and ship tokens for two brands from one set, then survive a rebrand at the end. Bring a design you know well.</p>
+        <footer class="peak-cluster"><a href="event-tickets.html" role="button" class="secondary">Book with a Full pass</a> <a href="#">Add to calendar</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title" class="peak-h4">More speakers</h2>
+    <div class="peak-grid-auto" style="--peak-grid-min: 15rem">
+      <div class="peak-media center" style="--peak-gap: 1rem">
+        <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" aria-hidden="true">JF</span>
+        <p class="peak-mb-0"><a href="event-speaker.html" class="contrast"><strong>Jonas Feldmann</strong></a><br><small class="peak-text-muted">Container queries in production</small></p>
+      </div>
+      <div class="peak-media center" style="--peak-gap: 1rem">
+        <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" aria-hidden="true">AT</span>
+        <p class="peak-mb-0"><a href="event-speaker.html" class="contrast"><strong>Aiko Tanabe</strong></a><br><small class="peak-text-muted">Forms people can finish</small></p>
+      </div>
+      <div class="peak-media center" style="--peak-gap: 1rem">
+        <span class="peak-avatar" style="--peak-avatar-size: 3.5rem" aria-hidden="true">RD</span>
+        <p class="peak-mb-0"><a href="event-speaker.html" class="contrast"><strong>Rafael Duarte</strong></a><br><small class="peak-text-muted">Designing for bad days</small></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Kiteline <span class="peak-badge accent solid">2027</span></p>
+      <p><small class="peak-text-muted">Two days on interfaces people enjoy.<br>17–18 June 2027, The Tram Depot, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-event">
+      <p id="footer-event"><strong>Conference</strong></p>
+      <ul>
+        <li><a href="event-schedule.html">Programme</a></li>
+        <li><a href="event.html#speakers">Speakers</a></li>
+        <li><a href="event-tickets.html">Tickets</a></li>
+        <li><a href="event.html#venue">Venue</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-more">
+      <p id="footer-more"><strong>More</strong></p>
+      <ul>
+        <li><a href="event.html#faq">FAQ</a></li>
+        <li><a href="#">Code of conduct</a></li>
+        <li><a href="#">Become a sponsor</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Kiteline, an invented conference. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

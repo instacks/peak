@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Peak: a page that is dark until the visitor picks a scheme</title>
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+<script src="/dist/peak-scheme.js"></script>
+</head>
+<body>
+<main class="container" id="main">
+  <select class="peak-scheme" aria-label="Color scheme" id="scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark" selected>Dark</option></select>
+  <p id="text">Text</p>
+</main>
+</body>
+</html>

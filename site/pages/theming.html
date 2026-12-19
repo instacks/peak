@@ -102,6 +102,28 @@ description: Peak's look comes from a small set of inputs. Set them for the page
   <script src="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak-scheme.js"></script>
 </peak-code>
 
+<h3 id="dark-default">Dark by default</h3>
+<p>
+  A page that should be dark until the visitor picks otherwise (a photographer's portfolio, a
+  film site) sets <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> and marks the dark
+  option of its switch <code>selected</code>. Keep
+  <code>&lt;meta name="color-scheme" content="light dark"&gt;</code>: the page still has both
+  schemes. With <code>peak-scheme.js</code> a saved choice wins over the page's default, Light or
+  Dark, and "Auto" follows the system again; without it the switch still works on the page.
+  <code>.peak-only-light</code> and <code>.peak-only-dark</code> follow the page's
+  <code>data-theme</code>, so a logo can have its light version on the dark page.
+</p>
+<peak-code lang="html">
+<html lang="en" data-theme="dark">
+…
+<select class="peak-scheme" aria-label="Color scheme">
+  <option value="">Auto</option>
+  <option value="light">Light</option>
+  <option value="dark" selected>Dark</option>
+</select>
+</peak-code>
+<p>See it in the <a href="examples/photo.html">photographer example</a>.</p>
+
 <h3 id="dark-fills">Deep fills in dark mode</h3>
 <p>
   In dark mode, primary and secondary buttons are light fills with dark text by default. Set

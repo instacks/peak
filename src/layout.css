@@ -12,6 +12,13 @@
   margin-block-end: var(--peak-section-spacing, var(--pico-block-spacing-vertical));
 }
 
+/* In print at most twice the block spacing, like a section (B83, typography.css) */
+@media print {
+  .peak-section {
+    margin-block-end: min(var(--peak-section-spacing, var(--pico-block-spacing-vertical)), calc(var(--pico-block-spacing-vertical) * 2));
+  }
+}
+
 /*
  * Band: a section whose background runs to the viewport edges while its content stays in the
  * container. A border image with a sideways outset paints the background 100vmax beyond each
@@ -24,6 +31,13 @@
   padding-block: var(--peak-section-spacing, calc(var(--pico-block-spacing-vertical) * 2));
   background-color: var(--_peak-band-bg);
   border-image: linear-gradient(var(--_peak-band-bg), var(--_peak-band-bg)) fill 0 / 0 / 0 100vmax;
+}
+
+/* Printed, a band loses its background, and its padding is capped like a section's space (B83) */
+@media print {
+  .peak-band {
+    padding-block: min(var(--peak-section-spacing, calc(var(--pico-block-spacing-vertical) * 2)), calc(var(--pico-block-spacing-vertical) * 2));
+  }
 }
 
 .peak-band.surface {
@@ -69,6 +83,16 @@
   --pico-primary-hover-underline: var(--_peak-band-fg);
   --pico-primary-focus: var(--_peak-band-fg);
   color: var(--_peak-band-fg);
+}
+
+/*
+ * A progress bar resolves its colors at the theme root: on a primary band its bar was the band's
+ * own fill, so the raised amount of a donation band didn't show (B71). It takes the band's text
+ * color, on a track of a tint of it; a meter's optimum value too.
+ */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) :is(progress, meter) {
+  --pico-progress-color: var(--_peak-band-fg);
+  --pico-progress-background-color: color-mix(in srgb, var(--_peak-band-fg) 25%, transparent);
 }
 
 /*
@@ -192,9 +216,11 @@
 }
 
 /* Cluster: a wrapping row (buttons, badges, chips, icons, logos) */
+/* justify-content: on a <nav> Blades spreads the items across the row (space-between, B65) */
 .peak-cluster {
   display: flex;
   flex-wrap: wrap;
+  justify-content: start;
   align-items: center;
   gap: var(--peak-gap, var(--pico-spacing));
 }
@@ -224,11 +250,21 @@
 }
 
 /*
+ * Blades pads every li in an <aside> like a nav link (its sidebar menus): a list of tags, a list,
+ * meters or a logo wall in the aside of a sidebar layout came out indented, with gaps between the
+ * tags (B87). Peak's lists set their own spacing; a .peak-list keeps its padding above and below
+ * (peak.components).
+ */
+:where(aside) :where(.peak-cluster, .peak-list, .peak-meters, .peak-logos) > li {
+  padding: 0;
+}
+
+/*
  * A row is a block of its own: the space below it that a <p class="peak-cluster"> would have, also
  * on a <div> (a Stacks Row stack writes one). Zero specificity, so a grid's or another cluster's
  * margin reset on its children still wins.
  */
-:where(.peak-cluster) {
+:where(.peak-cluster):where(:not(section)) {
   margin-block-end: var(--pico-typography-spacing-vertical);
 }
 
@@ -236,14 +272,49 @@
  * A grid of cards is spaced like a card: the cards drop their own margins inside it, so without
  * this the next block (pagination, a heading) touched the last row. Not when it's the last child,
  * where the section or card around it already spaces it. Zero specificity, like the cluster.
+ * A <section> that is a grid or a cluster keeps a section's space (base layer), which this later
+ * layer replaced with a card's: the next section touched it (B81). A sidebar layout too, now that
+ * its columns drop their last block's margin (B88).
  */
-:where(.peak-grid-auto, .peak-grid, .peak-switcher):where(:not(:last-child)) {
+:where(.peak-grid-auto, .peak-grid, .peak-switcher, .peak-with-sidebar):where(:not(:last-child, section)) {
   margin-block-end: var(--pico-block-spacing-vertical);
+}
+
+/*
+ * A layout on a list (logos or tags in a <ul class="peak-cluster">, cards in a grid) is a list
+ * of items, not bullets: Blades' markers and indent would push every item sideways (B63). Add
+ * role="list" to keep the list's semantics in Safari, which drops them without markers.
+ */
+:is(ul, ol):is(.peak-cluster, .peak-grid, .peak-grid-auto, .peak-switcher, .peak-masonry) {
+  padding-inline-start: 0;
+}
+
+:is(ul, ol):is(.peak-cluster, .peak-grid, .peak-grid-auto, .peak-switcher, .peak-masonry) > li {
+  list-style: none;
 }
 
 /* Buttons and figures bring their own block margins; in a row they would only misalign it */
 .peak-cluster > * {
   margin-block: 0;
+}
+
+/*
+ * role="group" names a cluster (a group of filter chips or buttons), but Pico makes any
+ * [role="group"] a joined field group: its items stretched to fill the row, buttons with wider
+ * padding pulled together, and a focus ring around the whole row (B66). A cluster stays a row of
+ * separate items; a joined group is role="group" without .peak-cluster.
+ */
+.peak-cluster[role="group"] {
+  box-shadow: none;
+}
+
+.peak-cluster[role="group"] > * {
+  flex: initial;
+  margin-inline-start: 0;
+}
+
+.peak-cluster[role="group"] :is(button, [type="submit"], [type="button"], [type="reset"], [role="button"]) {
+  --pico-form-element-spacing-horizontal: inherit;
 }
 
 /*
@@ -347,30 +418,52 @@
  * an image-and-text pair whose image comes second on wide screens. The flex layouts wrap their
  * lines bottom-up, which reverses them only once they wrap; beside each other nothing changes
  * (align-items uses start/end, which wrap-reverse doesn't flip). The grid has no reversed flow, so
- * its items are ordered from the end, the last twelve of them, in one column at the default
- * minimum (below 31rem).
+ * its items are ordered from the end, the last twelve of them, once it is one column: below 31rem
+ * at the default minimum, and where --peak-cols-md: 1 or --peak-cols-sm: 1 stacks it at that
+ * breakpoint (B77: before, a pair stacked on a tablet kept its wide-screen order). Those two are
+ * read with style queries (the grid's own value, as written: 1); without them only the width counts.
  */
 :is(.peak-cluster, .peak-media, .peak-with-sidebar).reverse-stacked {
   flex-wrap: wrap-reverse;
 }
 
+.peak-grid.reverse-stacked > * {
+  order: calc(var(--_peak-reversed, 0) * 13);
+}
+
+.peak-grid.reverse-stacked > :nth-last-child(1) { order: calc(var(--_peak-reversed, 0) * 1); }
+.peak-grid.reverse-stacked > :nth-last-child(2) { order: calc(var(--_peak-reversed, 0) * 2); }
+.peak-grid.reverse-stacked > :nth-last-child(3) { order: calc(var(--_peak-reversed, 0) * 3); }
+.peak-grid.reverse-stacked > :nth-last-child(4) { order: calc(var(--_peak-reversed, 0) * 4); }
+.peak-grid.reverse-stacked > :nth-last-child(5) { order: calc(var(--_peak-reversed, 0) * 5); }
+.peak-grid.reverse-stacked > :nth-last-child(6) { order: calc(var(--_peak-reversed, 0) * 6); }
+.peak-grid.reverse-stacked > :nth-last-child(7) { order: calc(var(--_peak-reversed, 0) * 7); }
+.peak-grid.reverse-stacked > :nth-last-child(8) { order: calc(var(--_peak-reversed, 0) * 8); }
+.peak-grid.reverse-stacked > :nth-last-child(9) { order: calc(var(--_peak-reversed, 0) * 9); }
+.peak-grid.reverse-stacked > :nth-last-child(10) { order: calc(var(--_peak-reversed, 0) * 10); }
+.peak-grid.reverse-stacked > :nth-last-child(11) { order: calc(var(--_peak-reversed, 0) * 11); }
+.peak-grid.reverse-stacked > :nth-last-child(12) { order: calc(var(--_peak-reversed, 0) * 12); }
+
 @container peak-grid (width < 31rem) {
   .peak-grid.reverse-stacked > * {
-    order: 13;
+    --_peak-reversed: 1;
   }
+}
 
-  .peak-grid.reverse-stacked > :nth-last-child(1) { order: 1; }
-  .peak-grid.reverse-stacked > :nth-last-child(2) { order: 2; }
-  .peak-grid.reverse-stacked > :nth-last-child(3) { order: 3; }
-  .peak-grid.reverse-stacked > :nth-last-child(4) { order: 4; }
-  .peak-grid.reverse-stacked > :nth-last-child(5) { order: 5; }
-  .peak-grid.reverse-stacked > :nth-last-child(6) { order: 6; }
-  .peak-grid.reverse-stacked > :nth-last-child(7) { order: 7; }
-  .peak-grid.reverse-stacked > :nth-last-child(8) { order: 8; }
-  .peak-grid.reverse-stacked > :nth-last-child(9) { order: 9; }
-  .peak-grid.reverse-stacked > :nth-last-child(10) { order: 10; }
-  .peak-grid.reverse-stacked > :nth-last-child(11) { order: 11; }
-  .peak-grid.reverse-stacked > :nth-last-child(12) { order: 12; }
+@media (width < 1024px) {
+  @container style(--peak-cols-md: 1) {
+    .peak-grid.reverse-stacked > * {
+      --_peak-reversed: 1;
+    }
+  }
+}
+
+@media (width < 576px) {
+  @container style(--peak-cols-sm: 1) {
+    .peak-grid.reverse-stacked > * {
+      --_peak-reversed: 1;
+    }
+  }
 }
 
 /*
@@ -404,14 +497,16 @@
   }
 }
 
-:where(.peak-masonry):where(:not(:last-child)) {
+:where(.peak-masonry):where(:not(:last-child, section)) {
   margin-block-end: var(--pico-block-spacing-vertical);
 }
 
 /*
  * Sidebar layout: an aside (or .peak-sidebar) next to the content, in either order. It wraps the
- * aside above or below once the content would get narrower than 60%, with no breakpoint.
- * --peak-sidebar-width (an input, 16rem) sets the aside's width.
+ * aside above or below once the content would get narrower than --peak-content-min (60% of the
+ * layout), with no breakpoint. --peak-sidebar-width (an input, 16rem) sets the aside's width. A
+ * lower --peak-content-min keeps a narrow aside beside the content on a narrower page: a printed
+ * A4 page is about 720px wide, where 60% wraps a 14rem aside.
  */
 .peak-with-sidebar {
   display: flex;
@@ -427,7 +522,17 @@
 
 .peak-with-sidebar > :not(aside, .peak-sidebar, .out:has(> .peak-sidebar)) {
   flex: 999 1 0;
-  min-inline-size: 60%;
+  min-inline-size: var(--peak-content-min, 60%);
+}
+
+/*
+ * Each column is a flex item, so its last block's bottom margin (a section's, up to 8rem) stayed
+ * inside it, below the content, on top of the layout's own space; printed, that empty band could
+ * spill onto a page of its own (B88).
+ */
+.peak-with-sidebar > * > :last-child,
+.peak-with-sidebar > .out:has(> .peak-sidebar) > .peak-sidebar > :last-child {
+  margin-block-end: 0;
 }
 
 /*

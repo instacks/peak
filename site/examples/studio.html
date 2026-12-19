@@ -1,0 +1,240 @@
+---
+title: Design studio
+description: The home page of an invented design studio: a full-height hero with display type and a slanted seam, selected work in a masonry grid of cards with discipline badges that come in as they scroll into view, services in three columns, numbers on a band, client logos, a team teaser with avatars and a call to action on a contrast band. High contrast, a small radius and a strong accent, set only through inputs.
+order: 14
+uses: layout.html grids.html typography.html cards.html badges.html data.html navigation.html utilities.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lathe · Design studio example</title>
+<meta name="description" content="The home page of a small design studio.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 32;
+    --peak-chroma: 0.21;
+    --peak-neutral-chroma: 0;
+    --peak-accent-hue: 100;
+    --peak-accent-chroma: 0.2;
+    --peak-bg-light: #f7f6f2;
+    --peak-bg-dark: #0c0c0c;
+    --peak-surface-dark: #171717;
+    --peak-heading-light: #0c0c0c;
+    --peak-font-family: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+    --peak-font-family-heading: "Helvetica Neue", "Arial Nova", Arial, "Nimbus Sans", sans-serif;
+    --peak-heading-font-weight: 800;
+    --peak-subheading-font-weight: 700;
+    --peak-heading-tracking: -0.035em;
+    --peak-heading-line-height: 1.05;
+    --peak-type-ratio: 1.3;
+    --peak-display-size-min: 3rem;
+    --peak-display-size-max: 7rem;
+    --peak-radius: 0.125rem;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 6rem;
+    --peak-measure: 62ch;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="studio.html">Lathe<span class="peak-text-primary">.</span></a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="studio.html" class="secondary" aria-current="page">Studio</a></li>
+          <li><a href="studio-work.html" class="secondary">Work</a></li>
+          <li><a href="studio-case.html" class="secondary">Case study</a></li>
+          <li><a href="studio-contact.html" class="secondary">Contact</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-band primary peak-cover peak-seam-slant" aria-labelledby="hero-title" style="--peak-seam-size: 5rem">
+    <div>
+      <p class="peak-eyebrow">Lathe · Design studio, Harbourside</p>
+      <h1 id="hero-title" class="peak-display">We shape brands that people remember.</h1>
+      <p class="peak-lead">Identity, digital and wayfinding for libraries, makers and the odd ferry company. Eleven people, one long table, since 2015.</p>
+      <div class="peak-cluster">
+        <a href="studio-work.html" role="button" class="contrast">See the work</a>
+        <a href="studio-contact.html" role="button" class="outline">Start a project</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="work">
+    <div class="peak-cluster justify-between align-baseline">
+      <hgroup>
+        <p>Selected work</p>
+        <h2 id="work" class="peak-h1">Recent projects</h2>
+      </hgroup>
+      <a href="studio-work.html">All projects →</a>
+    </div>
+    <div class="peak-masonry peak-reveal items" style="--peak-cols: 3; --peak-grid-min: 16rem">
+      <article class="peak-lift">
+        <img src="../assets/work-northgate.svg" alt="Black signs with yellow arrows and a large floor number" width="640" height="400">
+        <p class="peak-eyebrow">Northgate Library</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="studio-case.html">Signs that read like a book</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Wayfinding</span> <span class="peak-badge secondary">Identity</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/work-marrow.svg" alt="A coffee bag with a black band and an orange ring on a dark ground" width="480" height="600">
+        <p class="peak-eyebrow">Marrow Coffee</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#">A cup with a point of view</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Branding</span> <span class="peak-badge secondary">Packaging</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/work-oriel.svg" alt="A blue circle split in two shades around a light center" width="480" height="480">
+        <p class="peak-eyebrow">Oriel Health</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#">Calm, in two blues</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Identity</span> <span class="peak-badge secondary">Digital</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/work-pilot.svg" alt="A poster of a ferry over three bands of blue waves under a yellow sun" width="480" height="640">
+        <p class="peak-eyebrow">Pilot Bay Ferries</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#">Timetables you can feel</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Motion</span> <span class="peak-badge secondary">Print</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/work-fennick.svg" alt="A browser window with a bicycle wheel and an orange button" width="640" height="480">
+        <p class="peak-eyebrow">Fennick Bikes</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#">A shop that shifts gears</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Digital</span></p>
+      </article>
+      <article class="peak-lift">
+        <img src="../assets/work-quillon.svg" alt="A large orange italic Q beside a white bold r on black" width="480" height="480">
+        <p class="peak-eyebrow">Quillon Records</p>
+        <h3 class="peak-h4"><a class="peak-card-link" href="#">Q, in italics</a></h3>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Type</span> <span class="peak-badge secondary">Print</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <hgroup>
+      <p>Services</p>
+      <h2 id="services-title" class="peak-h1">What we do</h2>
+    </hgroup>
+    <div class="peak-grid peak-reveal items" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 2.5rem">
+      <div>
+        <p class="peak-display peak-text-primary">01</p>
+        <h3>Identity</h3>
+        <p>Names, marks, type and the rules that hold them together. We start with a week of listening, not a mood board.</p>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge">Strategy</span> <span class="peak-badge">Logos</span> <span class="peak-badge">Guidelines</span></p>
+      </div>
+      <div>
+        <p class="peak-display peak-text-primary">02</p>
+        <h3>Digital</h3>
+        <p>Websites, shops and small apps, designed and built in-house, then handed over so your team can run them.</p>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge">Websites</span> <span class="peak-badge">Shops</span> <span class="peak-badge">Design systems</span></p>
+      </div>
+      <div>
+        <p class="peak-display peak-text-primary">03</p>
+        <h3>Wayfinding</h3>
+        <p>Signs, maps and floor plans for buildings people get lost in. Tested on site with the people who use it every day.</p>
+        <p class="peak-cluster" style="--peak-gap: 0.375rem"><span class="peak-badge">Signage</span> <span class="peak-badge">Maps</span> <span class="peak-badge">Print</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="peak-band surface" aria-labelledby="numbers">
+    <h2 id="numbers" class="peak-visually-hidden">The studio in numbers</h2>
+    <dl class="peak-stats peak-reveal scale">
+      <div><dt>Projects since 2015</dt><dd>140</dd></div>
+      <div><dt>People at the table</dt><dd>11</dd></div>
+      <div><dt>Clients who came back</dt><dd>72%</dd></div>
+      <div><dt>Signs on the walls</dt><dd>3,600</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="clients">
+    <h2 id="clients" class="peak-eyebrow">Clients we've worked with</h2>
+    <ul class="peak-cluster justify-between" role="list">
+      <li><img src="../assets/logo-marrow.svg" alt="Marrow Coffee" width="160" height="48"></li>
+      <li><img src="../assets/logo-northgate.svg" alt="Northgate Library" width="160" height="48"></li>
+      <li><img src="../assets/logo-fennick.svg" alt="Fennick Bikes" width="160" height="48"></li>
+      <li><img src="../assets/logo-oriel.svg" alt="Oriel Health" width="160" height="48"></li>
+      <li><img src="../assets/logo-pilotbay.svg" alt="Pilot Bay Ferries" width="160" height="48"></li>
+      <li><img src="../assets/logo-quillon.svg" alt="Quillon Records" width="160" height="48"></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="team">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-sm: 1">
+      <hgroup>
+        <p>The studio</p>
+        <h2 id="team" class="peak-h1">Eleven people, one long table.</h2>
+      </hgroup>
+      <div>
+        <div class="peak-avatar-group" role="group" aria-label="Some of the team" style="--peak-avatar-size: 3.5rem">
+        <span class="peak-avatar" role="img" aria-label="Ines Varga">IV</span>
+        <span class="peak-avatar" role="img" aria-label="Tomás Reyes">TR</span>
+        <span class="peak-avatar" role="img" aria-label="Priya Nandakumar">PN</span>
+        <span class="peak-avatar" role="img" aria-label="Jonah Ebbe">JE</span>
+        <span class="peak-avatar" role="img" aria-label="Mei Lund">ML</span>
+          <span class="peak-avatar" role="img" aria-label="6 more">+6</span>
+        </div>
+        <p>Designers, a developer, a writer and a studio dog. We work in small teams, and the people you meet on the first call are the ones who do the work.</p>
+        <p><a href="studio-contact.html#team">Meet the team →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="peak-band contrast" aria-labelledby="contact">
+    <div class="peak-hero">
+      <h2 id="contact" class="peak-display">Got a project? Let's talk.</h2>
+      <p class="peak-lead">Tell us what you're making. We answer every message within two working days, with questions rather than a quote.</p>
+      <div class="peak-cluster">
+        <a href="studio-contact.html" role="button">Start a project</a>
+        <a href="mailto:hello@example.com" role="button" class="outline">hello@example.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h3 peak-mb-0">Lathe<span class="peak-text-primary">.</span></p>
+      <p><small class="peak-text-muted">Brand, digital and wayfinding design.<br>Quay Street 18, Harbourside</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-studio">
+      <p id="footer-studio"><strong>Studio</strong></p>
+      <ul>
+        <li><a href="studio-work.html">Work</a></li>
+        <li><a href="studio.html#services">Services</a></li>
+        <li><a href="studio-contact.html#team">Team</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-contact">
+      <p id="footer-contact"><strong>Talk to us</strong></p>
+      <ul>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li><a href="studio-contact.html">Start a project</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Lathe, an invented design studio. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

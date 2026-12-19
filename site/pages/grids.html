@@ -8,7 +8,9 @@ description: Layouts that adapt to the space they get, not to the viewport. None
 <h2>Per-element knobs</h2>
 <p>
   The layouts read a few custom properties you can set per element, with a <code>style</code>
-  attribute or a class of your own. They inherit like any custom property.
+  attribute or a class of your own. They inherit like any custom property, so a gap set on a
+  layout also reaches the layouts inside it (a row of chips in a sidebar layout's form): give an
+  inner layout its own value where it should differ.
 </p>
 <ul>
   <li><code>--peak-gap</code>: the gap of grids, clusters, switchers, media objects and sidebar layouts.</li>
@@ -16,6 +18,7 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <li><code>--peak-cols</code>: the most columns of <code>.peak-grid</code> and <code>.peak-masonry</code> (3).</li>
   <li><code>--peak-cols-md</code>, <code>--peak-cols-sm</code>: the exact columns of <code>.peak-grid</code> on tablets and phones (<a href="#columns-per-width">below</a>).</li>
   <li><code>--peak-sidebar-width</code>: the sidebar's width in <code>.peak-with-sidebar</code> (an input, 16rem).</li>
+  <li><code>--peak-content-min</code>: the narrowest share of <code>.peak-with-sidebar</code> the content takes before the aside wraps (60%).</li>
   <li><code>--peak-switch-at</code>: where <code>.peak-switcher</code> stacks (40rem).</li>
   <li><code>--peak-media-min</code>: the narrowest the text of <code>.peak-media</code> gets before it wraps below the image (16rem).</li>
   <li><code>--peak-ratio</code>: the box shape of an image with <code>.peak-fit-cover</code> or <code>.peak-fit-contain</code> (<a href="utilities.html#image-fit">Image fit</a>).</li>
@@ -130,6 +133,14 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <code>.justify-end</code>, <code>.justify-between</code>, <code>.align-start</code>,
   <code>.align-end</code>, <code>.align-baseline</code>.
 </p>
+<p>
+  A row of logos or tags is often a list: on a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>,
+  the cluster (and the grids, the switcher and masonry) drops the list's markers and indent. Add
+  <code>role="list"</code>, so Safari still announces it as a list. On a <code>&lt;nav&gt;</code>
+  the items start at the start, like anywhere else. <code>role="group"</code> with an
+  <code>aria-label</code> names a row of chips or buttons (the <a href="badges.html#filter">filter
+  chips</a>); the items stay separate, where Pico would join them into one field group.
+</p>
 <peak-example>
   <div class="peak-cluster">
     <button>Save</button>
@@ -164,8 +175,10 @@ description: Layouts that adapt to the space they get, not to the viewport. None
 <h2>Sidebar layout</h2>
 <p>
   <code>.peak-with-sidebar</code> puts an <code>&lt;aside&gt;</code> (or <code>.peak-sidebar</code>) next
-  to the content, in either order. When the content would get narrower than 60%, the aside wraps
-  above or below it: no breakpoint. <code>.sticky</code> keeps the aside in view while the content
+  to the content, in either order. When the content would get narrower than 60% of the layout
+  (<code>--peak-content-min</code>), the aside wraps above or below it: no breakpoint. A lower
+  value keeps a narrow aside beside the content where room is short: on a printed A4 page, about
+  720px wide, 60% wraps an aside of 14rem, 55% doesn't (a CV's column of skills). <code>.sticky</code> keeps the aside in view while the content
   scrolls (offset by <code>--peak-sticky-offset</code>; under a sticky header, set it to the header's
   height). It applies from a layout width of 45rem, where the default aside stops wrapping: a
   wrapped aside scrolls with the page instead of sliding over the content.
@@ -245,14 +258,40 @@ description: Layouts that adapt to the space they get, not to the viewport. None
   <code>.peak-with-sidebar</code> or <code>.peak-media</code> puts the last item first once the
   layout stacks: alternating image-and-text rows whose image should always come first on a phone,
   or a sidebar that goes below the content. Side by side nothing changes. The flex layouts reverse
-  their wrapped lines; the grid reverses its last twelve items while it has one column (below
-  31rem, with the default minimum).
+  their wrapped lines; the grid reverses its last twelve items while it has one column: below
+  31rem with the default minimum, and where <code>--peak-cols-md: 1</code> or
+  <code>--peak-cols-sm: 1</code> stacks it (read with style queries, so write the value as
+  <code>1</code>; browsers without them go by the width alone).
 </p>
 <peak-example>
-  <div class="peak-grid reverse-stacked" style="--peak-cols: 2">
+  <div class="peak-grid reverse-stacked" style="--peak-cols: 2; --peak-cols-md: 1">
     <div class="docs-box">Text first on wide screens</div>
     <div class="docs-box">Image first on phones</div>
   </div>
+</peak-example>
+
+<h2 id="logos">Logo wall</h2>
+<p>
+  <code>.peak-logos</code> on a list lays out logos (customers, partners, sponsors) in even cells,
+  each scaled to the same height and centered, as many to a row as fit and at least two on a phone.
+  <code>--peak-logo-height</code> sets the height (2.5rem), <code>--peak-logos-min</code> the
+  narrowest cell (8rem). <code>.muted</code> turns them gray and lighter, so a row of brand colors
+  reads as one block; a logo that is a link takes its colors back on hover and focus.
+  <code>.boxed</code> puts each in a bordered tile. Give every logo its company's name as its
+  <code>alt</code>.
+</p>
+<peak-example>
+  <ul class="peak-logos muted" role="list">
+    <li><a href="#logos"><img src="assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-brightline.svg" alt="Brightline" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-tidewater.svg" alt="Tidewater" width="160" height="48"></a></li>
+    <li><a href="#logos"><img src="assets/logo-copperleaf.svg" alt="Copperleaf" width="160" height="48"></a></li>
+  </ul>
+  <ul class="peak-logos boxed" role="list" style="--peak-logo-height: 2rem">
+    <li><img src="assets/logo-halcyon.svg" alt="Halcyon" width="160" height="48"></li>
+    <li><img src="assets/logo-mosaic.svg" alt="Mosaic" width="160" height="48"></li>
+    <li><img src="assets/logo-fennick.svg" alt="Fennick" width="160" height="48"></li>
+  </ul>
 </peak-example>
 
 <h2 id="masonry">Masonry</h2>

@@ -32,6 +32,45 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   </ul>
 </peak-example>
 
+<h3 id="list">Lists with lines</h3>
+<p>
+  <code>.peak-list</code> on a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> is a list of
+  items separated by lines, without bullets or indent: events, search results, files. Add
+  <code>role="list"</code>, as Safari drops a list's semantics without markers. An item can hold
+  anything, a <a href="grids.html#media-object">media object</a> with a <a href="badges.html#date">date badge</a> too.
+</p>
+<p>
+  <code>.files</code> makes it a list of downloads: each item starts with a document icon in the
+  link color, and a <code>&lt;small&gt;</code> after the link, the file type and size, goes on the
+  line below. <code>.checks</code> makes it a list of features: each item starts with a check mark
+  in the link color, a little closer together, and an item with <code>.muted</code> (not included)
+  is muted and starts with a dash. The marks are decoration: say "not included" in words too, for
+  example in a <code>.peak-visually-hidden</code> span. <code>--peak-list-icon</code> sets another
+  icon for both (an SVG <code>url()</code>, drawn as a mask).
+</p>
+<peak-example>
+  <div class="grid">
+    <ul class="peak-list" role="list">
+      <li><strong>Junior swim gala</strong><br><small class="peak-text-muted">Sat 23 January, leisure centre pool</small></li>
+      <li><strong>Indoor football cup</strong><br><small class="peak-text-muted">Sat 30 January, sports hall</small></li>
+      <li><strong>First aid course</strong><br><small class="peak-text-muted">Thu 4 February, clubhouse</small></li>
+    </ul>
+    <ul class="peak-list files" role="list">
+      <li><a href="#list">Statutes</a> <small>PDF, 180 KB</small></li>
+      <li><a href="#list">Fee table 2027</a> <small>PDF, 64 KB</small></li>
+      <li><a href="#list">Gift Aid declaration</a> <small>Word, 38 KB</small></li>
+    </ul>
+  </div>
+</peak-example>
+<peak-example>
+  <ul class="peak-list checks" role="list">
+    <li>10 seats</li>
+    <li>1 million events a month</li>
+    <li>2 years of history</li>
+    <li class="muted"><span class="peak-visually-hidden">Not included: </span>Experiments</li>
+  </ul>
+</peak-example>
+
 <h2>Timeline</h2>
 <p>
   Blades styles <code>dl.timeline</code> (or a <code>&lt;dl&gt;</code> inside
@@ -46,13 +85,46 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     <dd>Peak's documentation goes online.</dd>
   </dl>
 </peak-example>
+<p id="timeline-compact">
+  <code>.compact</code> is a dense timeline for a CV or a sidebar, where each entry holds a heading,
+  a meta line and a few lines or a list: the entry's blocks a quarter line apart, its heading
+  without space above, the entries closer and a smaller dot. Printed, a date stays on the page of
+  its entry.
+</p>
+<peak-example>
+  <dl class="timeline compact">
+    <dt><time datetime="2023-04">April 2023</time> – today</dt>
+    <dd>
+      <h3 class="peak-h6">Freelance product designer</h3>
+      <p class="peak-meta"><span>Self-employed</span><span>Remote</span></p>
+      <ul>
+        <li>Design systems and accessibility audits for eleven clients.</li>
+        <li>A component library for a bookkeeping app.</li>
+      </ul>
+    </dd>
+    <dt><time datetime="2018-02">2018</time> – <time datetime="2023-03">2023</time></dt>
+    <dd>
+      <h3 class="peak-h6">Lead designer, design system</h3>
+      <p>Six product teams on web and mobile.</p>
+    </dd>
+  </dl>
+</peak-example>
 
 <h2>Blockquote</h2>
+<p>
+  The source goes in the quote's <code>&lt;footer&gt;</code>, or, as the HTML specification
+  suggests, in a <code>&lt;figcaption&gt;</code> of a <code>&lt;figure&gt;</code> around the quote:
+  the caption then follows the quote closely, lined up with its text.
+</p>
 <peak-example>
   <blockquote>
     “Good defaults make well-structured content easier to read.”
     <footer><cite>— A CSS principle</cite></footer>
   </blockquote>
+  <figure>
+    <blockquote><p>Set up before lunch, first insight before the end of the day.</p></blockquote>
+    <figcaption>Aiko Tanaka, product lead</figcaption>
+  </figure>
 </peak-example>
 
 <h2>Horizontal rule</h2>
@@ -142,7 +214,19 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     <code>--peak-table-max-height</code> tall (70vh) and the table scrolls inside it: a box that
     scrolls sideways can't let its header stick to the page.
   </li>
+  <li><code>.align-start</code>: cells start at the top, for rows whose cells hold several lines (a schedule, a comparison with notes).</li>
+  <li>
+    <code>.sticky-column</code>: the first column, the row headers, stays in view while the table
+    scrolls sideways (a comparison of plans, a timetable). Its cells get a solid background, the
+    page's, and a line at their end; inside a card, set <code>--peak-table-sticky-background</code>
+    to the card's color.
+  </li>
+  <li><code>.stacked</code>: below 40rem of width, each row becomes a block; see below.</li>
 </ul>
+<p>
+  A row takes <code>.muted</code>: a break in a schedule, a note or a subtotal, in muted text on the
+  sunken surface.
+</p>
 <peak-example>
   <div class="peak-table compact striped numeric sticky-header" style="--peak-table-max-height: 14rem">
     <table>
@@ -160,6 +244,62 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
     </table>
   </div>
 </peak-example>
+
+<h3 id="comparison">Comparison tables</h3>
+<p>
+  With <code>.sticky-column</code>, the names of the rows stay beside their values while a wide
+  comparison scrolls on a phone. Narrow this page, or scroll the table sideways. Add
+  <code>.sticky-header</code> and the plan names stay at the top too, while the table scrolls inside
+  its own box (<code>--peak-table-max-height</code>). Group the rows by category with a
+  <code>&lt;th scope="rowgroup" colspan="…"&gt;</code> row in each <code>&lt;tbody&gt;</code>: a
+  label that spans the row scrolls with the table. Mark included and not included with the
+  <a href="icons.html#check-and-minus">check and minus icons</a>.
+</p>
+<peak-example>
+  <div class="peak-table sticky-column striped">
+    <table style="min-inline-size: 40rem">
+      <thead><tr><th scope="col">Included</th><th scope="col">Day ticket</th><th scope="col">Conference pass</th><th scope="col">Full pass</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Talks on both days</th><td>One day</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">A workshop seat</th><td>–</td><td>–</td><td>Yes</td></tr>
+        <tr><th scope="row">Recordings</th><td>–</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Reserved seat</th><td>–</td><td>–</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</peak-example>
+
+<h3 id="stacked">Tables that stack</h3>
+<p>
+  A table whose cells hold more than a word (a schedule with rooms side by side, an order list)
+  can't scroll its way to being readable on a phone. With <code>.stacked</code>, below 40rem of the
+  wrapper's width each row becomes a block: the row header on top, then one cell per line,
+  labelled by its <code>data-label</code>. Narrow the page to see it. The width is the wrapper's,
+  not the screen's, so a table in a narrow column stacks too. The header row is hidden then, but
+  stays in the page for screen readers; a cell without <code>data-label</code> has no label, as a
+  break that spans the row. A <code>.muted</code> row keeps its cells side by side.
+</p>
+<peak-example>
+  <div class="peak-table stacked align-start">
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Main stage</th><th scope="col">Hall B</th></tr></thead>
+      <tbody>
+        <tr class="muted"><th scope="row">08:30</th><td colspan="2">Doors and coffee</td></tr>
+        <tr>
+          <th scope="row">09:30</th>
+          <td data-label="Main stage"><strong>Tokens that survive a rebrand</strong><br><span class="peak-badge accent">Design</span></td>
+          <td data-label="Hall B"><strong>Container queries in production</strong><br><span class="peak-badge info">Engineering</span></td>
+        </tr>
+        <tr class="muted"><th scope="row">10:30</th><td colspan="2">Coffee break</td></tr>
+      </tbody>
+    </table>
+  </div>
+</peak-example>
+<p>
+  Display changes take a table's semantics away in some browsers (Safari reads a stacked table
+  as text). The labels and the row headers keep every value understandable, but where the
+  table matters for navigation, test it with a screen reader.
+</p>
 
 <h3 id="csv">Tables from CSV</h3>
 <p>
@@ -193,7 +333,7 @@ Team,"1,290.00",100</pre></div>
 </peak-code>
 
 <h2>Details</h2>
-<p>Every <code>&lt;details&gt;</code> is an accordion item; see <a href="accordion.html">Accordions and tabs</a>.</p>
+<p>Every <code>&lt;details&gt;</code> is an accordion item; see <a href="accordion.html">Accordions and tabs</a>. A long summary wraps with the text's line height, its chevron at the end of the first line.</p>
 <peak-example>
   <details>
     <summary>What does Peak add to details?</summary>
@@ -204,14 +344,48 @@ Team,"1,290.00",100</pre></div>
 <h2>Progress and meter</h2>
 <p>
   <code>&lt;progress&gt;</code> shows how far a task is, or that it's running (without a value).
-  <code>&lt;meter&gt;</code> shows a measurement in a known range, colored by the browser when it's
-  outside <code>low</code>/<code>high</code>; Peak gives it the same width and spacing as the progress bar.
+  <code>&lt;meter&gt;</code> shows a measurement in a known range. Peak draws it like the progress
+  bar, in the theme's colors and in both schemes: the primary color in the optimum range (always,
+  for a meter without <code>low</code>, <code>high</code> and <code>optimum</code>, such as a skill
+  level), warning when it's suboptimal and danger when it's worse.
 </p>
 <peak-example>
   <progress value="40" max="100"></progress>
   <progress></progress>
   <label for="meter-disk">Disk space</label>
   <meter id="meter-disk" value="0.3" low="0.25" high="0.75" optimum="1">30%</meter>
+  <label for="meter-quota">Storage used</label>
+  <meter id="meter-quota" value="0.9" low="0.6" high="0.8" optimum="0">90%</meter>
+</peak-example>
+
+<h2 id="meters">Meters</h2>
+<p>
+  <code>.peak-meters</code> on a <code>&lt;ul&gt;</code> (with <code>role="list"</code>) is a list of
+  labelled bars: skill levels, ratings by category, the parts of a budget. Each item holds a label,
+  an optional value at the end of its line in a <code>&lt;small&gt;</code>, and a
+  <code>&lt;meter&gt;</code> or <code>&lt;progress&gt;</code> on the line below. Write the level in
+  words too (the bar is a picture of it), and in the meter's own text for browsers that can't draw
+  it. <code>.thin</code> draws hairline bars, closer together, for a quiet page or print.
+  <code>--peak-meters-min</code> sets the bars in as many columns of at least that width as fit.
+</p>
+<peak-example>
+  <ul class="peak-meters" role="list" style="--peak-meters-min: 14rem">
+    <li><label for="skill-1">Interface design</label> <small>Expert</small> <meter id="skill-1" min="0" max="5" value="5">5 of 5</meter></li>
+    <li><label for="skill-2">Accessibility</label> <small>Advanced</small> <meter id="skill-2" min="0" max="5" value="4">4 of 5</meter></li>
+    <li><label for="skill-3">TypeScript</label> <small>Advanced</small> <meter id="skill-3" min="0" max="5" value="3.5">3.5 of 5</meter></li>
+    <li><label for="skill-4">User research</label> <small>Good</small> <meter id="skill-4" min="0" max="5" value="3">3 of 5</meter></li>
+  </ul>
+  <ul class="peak-meters thin" role="list">
+    <li><label for="budget-1">Design</label> <small>€12,000 of €15,000</small> <progress id="budget-1" value="12000" max="15000"></progress></li>
+    <li><label for="budget-2">Development</label> <small>€9,500 of €30,000</small> <progress id="budget-2" value="9500" max="30000"></progress></li>
+  </ul>
+</peak-example>
+<p>On a primary or contrast <a href="layout.html#band">band</a> a progress bar takes the band's text color, as the raised amount of a donation band:</p>
+<peak-example>
+  <section class="peak-band primary">
+    <p class="peak-mb-0"><strong>€38,400</strong> of €60,000</p>
+    <progress value="38400" max="60000" aria-label="Raised so far"></progress>
+  </section>
 </peak-example>
 
 <h2>Loading</h2>

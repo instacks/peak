@@ -1,8 +1,8 @@
 ---
-title: Stats and steps
+title: Stats, leaders and steps
 group: Components
 order: 8
-description: Big numbers with labels, and a numbered sequence of steps with the current one marked.
+description: Big numbers with labels (and a countdown), names and values joined by a dotted line (a menu, opening hours, a price list), and a numbered sequence of steps with the current one marked.
 ---
 
 <h2>Stats</h2>
@@ -27,12 +27,103 @@ description: Big numbers with labels, and a numbered sequence of steps with the 
     <div class="peak-card"><dt>Refunds</dt><dd>3</dd></div>
   </dl>
 </peak-example>
+<p>
+  <code>.facts</code> shows short facts instead of numbers, such as a project's client, year and
+  role, or a spec sheet: the label above, the value in body text.
+</p>
+<peak-example>
+  <dl class="peak-stats facts">
+    <div><dt>Client</dt><dd>Northgate City Library</dd></div>
+    <div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Our role</dt><dd>Identity and wayfinding</dd></div>
+    <div><dt>Team</dt><dd>Four designers</dd></div>
+  </dl>
+</peak-example>
+
+<h3 id="countdown">Countdown</h3>
+<p>
+  <code>peak-countdown.js</code> (<code>@instacks/peak/countdown</code>, also in <code>peak.js</code>)
+  counts down to a date and time. <code>data-peak-countdown</code> holds the moment as an ISO date
+  and time; give it an offset (<code>+01:00</code>) or <code>Z</code>, so it is the same moment for
+  every visitor (without one it is each visitor's own clock time). The elements inside with
+  <code>data-peak-countdown-unit</code> (<code>days</code>, <code>hours</code>, <code>minutes</code>,
+  <code>seconds</code>) get the number of that unit left; write only the number in them.
+</p>
+<peak-example>
+  <p id="countdown-title">The launch starts on 1 January 2030 at midnight UTC.</p>
+  <dl class="peak-stats" id="party" data-peak-countdown="2030-01-01T00:00:00Z" aria-describedby="countdown-title">
+    <div><dt>Days</dt><dd data-peak-countdown-unit="days">1000</dd></div>
+    <div><dt>Hours</dt><dd data-peak-countdown-unit="hours">00</dd></div>
+    <div><dt>Minutes</dt><dd data-peak-countdown-unit="minutes">00</dd></div>
+    <div><dt>Seconds</dt><dd data-peak-countdown-unit="seconds">00</dd></div>
+  </dl>
+  <p data-peak-countdown-after="party" hidden>We have launched.</p>
+</peak-example>
+<ul>
+  <li>
+    The largest unit shown takes all that is left: without days, hours go past 24. Units below it
+    get two digits (<code>06</code>), in the digits of the page's language.
+  </li>
+  <li>
+    The smallest unit shown is rounded up, so the countdown reaches 0 at the moment itself. It
+    changes when that unit does: every second with seconds, else every minute or less often. It
+    stops while the tab is hidden and catches up when the visitor comes back.
+  </li>
+  <li>
+    At the moment the units read 0 and the countdown gets <code>data-peak-countdown-done</code>.
+    Elements with <code>data-peak-countdown-after</code> show and those with
+    <code>data-peak-countdown-before</code> hide. Both work on the countdown itself or inside it
+    (no value), or anywhere with the countdown's id as their value. Write an "after" element with
+    <code>hidden</code>. A page opened later shows the after state at once.
+  </li>
+  <li>
+    Screen readers aren't told every change. Say in the text what is counted down to and when, as
+    above. That date is also what visitors without the script read: the numbers stay as written.
+  </li>
+</ul>
 
 <p>
   Peak has no chart component: for a trend or a comparison, draw an inline SVG (it takes
   <code>currentColor</code> and the <code>--peak-*</code> colors) or use a chart library next to Peak.
   For a single figure against a target, <a href="elements.html#progress-and-meter"><code>&lt;progress&gt;</code>
   and <code>&lt;meter&gt;</code></a> are enough.
+</p>
+
+<h2>Leaders</h2>
+<p>
+  <code>.peak-leaders</code> on a description list: each name and its value on one line, joined by
+  a dotted line, the values lined up at the end, as in a menu, opening hours or a price list. Wrap
+  each entry in a <code>&lt;div&gt;</code>: the <code>&lt;dt&gt;</code> is the name, the first
+  <code>&lt;dd&gt;</code> the value (in tabular figures), and any further <code>&lt;dd&gt;</code> a
+  description on a line of its own below, smaller and muted.
+</p>
+<peak-example>
+  <dl class="peak-leaders">
+    <div><dt>Soup of the day</dt><dd>€7</dd><dd>With bread from our oven.</dd></div>
+    <div><dt>Slow-roasted shoulder of lamb with white beans and rosemary</dt><dd>€24.50</dd></div>
+    <div><dt>Lemon tart</dt><dd>€8</dd></div>
+  </dl>
+</peak-example>
+<p>
+  A long name wraps beside its value instead of pushing it onto a line of its own, so the list
+  works on a phone too; the value and the line sit on the name's last line. In print, an entry
+  isn't split across pages.
+</p>
+<p>
+  <code>--peak-leader-style</code> sets the line: <code>dotted</code> (the default),
+  <code>dashed</code>, <code>solid</code>, or <code>none</code> for just the space. Set it on the
+  list or on one entry. Opening hours:
+</p>
+<peak-example>
+  <dl class="peak-leaders" style="--peak-leader-style: dashed">
+    <div><dt>Monday</dt><dd>Closed</dd></div>
+    <div><dt>Tuesday – Friday</dt><dd><time>12:00</time>–<time>22:00</time></dd></div>
+    <div><dt>Saturday, Sunday</dt><dd><time>10:00</time>–<time>23:00</time></dd><dd>Brunch until 14:00</dd></div>
+  </dl>
+</peak-example>
+<p>
+  Two values per entry (a glass and a bottle) go in one <code>&lt;dd&gt;</code>:
+  <code>&lt;dd&gt;€6 · €29&lt;/dd&gt;</code>.
 </p>
 
 <h2>Steps</h2>

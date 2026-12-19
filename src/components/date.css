@@ -1,0 +1,72 @@
+/*
+ * Date badge (docs: site/pages/badges.html#date): a calendar leaf for an event in a list, a card
+ * or a dialog. The first child is the month on a filled band, the second the day, large, an
+ * optional third the weekday or the time, small and muted. Write it on a <time> with datetime, so
+ * the date is also machine-readable; the spaces between the parts keep "Jun 12 Sat" readable
+ * when the styles are missing.
+ *   <time class="peak-date" datetime="2027-06-12"><span>Jun</span> <span>12</span> <span>Sat</span></time>
+ * .secondary, .accent and .contrast color the band; --peak-date-size (3.5rem) is the narrowest
+ * it gets, so dates in a list line up.
+ */
+.peak-date {
+  --_peak-date-fg: var(--peak-on-primary);
+  --_peak-date-bg: var(--peak-primary-fill);
+  display: inline-grid;
+  align-content: start;
+  min-inline-size: var(--peak-date-size, 3.5rem);
+  overflow: hidden;
+  border: var(--pico-border-width) solid var(--_peak-date-bg);
+  border-radius: var(--pico-border-radius);
+  background-color: var(--peak-surface);
+  color: var(--peak-heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  text-align: center;
+  vertical-align: top;
+}
+
+.peak-date > * {
+  /* In rem: in em the large day took wider padding, and a two-digit day widened its badge */
+  padding-inline: 0.375rem;
+}
+
+.peak-date > :first-child {
+  padding-block: 0.25em;
+  background-color: var(--_peak-date-bg);
+  color: var(--_peak-date-fg);
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.peak-date > :nth-child(2) {
+  padding-block-start: 0.15em;
+  font-family: var(--peak-font-family-heading, inherit);
+  font-size: 1.5em;
+  font-weight: var(--peak-heading-font-weight, 700);
+}
+
+.peak-date > :nth-child(3) {
+  color: var(--peak-muted);
+  font-size: 0.7em;
+}
+
+.peak-date > :last-child {
+  padding-block-end: 0.3em;
+}
+
+.peak-date.secondary {
+  --_peak-date-fg: var(--peak-on-secondary);
+  --_peak-date-bg: var(--peak-secondary-fill);
+}
+
+.peak-date.accent {
+  --_peak-date-fg: var(--peak-on-accent);
+  --_peak-date-bg: var(--peak-accent-fill);
+}
+
+.peak-date.contrast {
+  --_peak-date-fg: var(--peak-on-contrast);
+  --_peak-date-bg: var(--peak-contrast);
+}

@@ -102,6 +102,22 @@ hgroup > :first-child:not(h1, h2, h3, h4, h5, h6):has(+ :is(h1, h2, h3, h4, h5, 
   text-wrap: balance;
 }
 
+/*
+ * 1rem + 4vw runs from the default minimum at 31.25rem of viewport width to the default maximum at
+ * 62.5rem (about 515px and 1270px with Peak's fluid root size), but a larger maximum was reached
+ * only on very wide screens, and 5rem was the most the input allowed (B64). Where progress() is
+ * supported the size runs from the minimum to the maximum over that same range, whatever the two
+ * inputs are; the defaults come out exactly as before.
+ */
+@supports (width: calc(1px * progress(1px, 0px, 2px))) {
+  .peak-display {
+    --pico-font-size: calc(
+      var(--peak-display-size-min) +
+        (var(--peak-display-size-max) - var(--peak-display-size-min)) * progress(100vw, 31.25rem, 62.5rem)
+    );
+  }
+}
+
 /* Lead paragraph: one step of the type scale up, muted, at a readable width */
 .peak-lead {
   max-inline-size: var(--peak-measure);
@@ -112,6 +128,34 @@ hgroup > :first-child:not(h1, h2, h3, h4, h5, h6):has(+ :is(h1, h2, h3, h4, h5, 
 
 section {
   margin-block-end: var(--peak-section-spacing, var(--pico-block-spacing-vertical));
+}
+
+/*
+ * Paper is denser than a screen: a section's space (up to 8rem with --peak-section-spacing)
+ * printed as several centimetres of white between a CV's sections (B83). In print it is at most
+ * twice the block spacing, about 2.5rem (also .peak-section and a band's padding, layout.css).
+ */
+@media print {
+  section {
+    margin-block-end: min(var(--peak-section-spacing, var(--pico-block-spacing-vertical)), calc(var(--pico-block-spacing-vertical) * 2));
+  }
+}
+
+/*
+ * A key combination, written as HTML specifies it: <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>. The
+ * outer kbd is the combination, not a key: it drew a box of its own around the keys (B58). The
+ * keys keep the size the combination already set (not 0.875 of 0.875em).
+ */
+kbd:has(> kbd) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
+
+kbd > kbd {
+  margin-inline: 0.125em;
+  font-size: 1em;
 }
 
 /* Blades already scrolls pre; this caps its height when the input is set */
@@ -141,6 +185,25 @@ pre {
 
 figure figcaption {
   font-size: 0.75em;
+}
+
+/*
+ * A quote with its source in a figcaption, the markup the HTML spec suggests for an attribution:
+ * the quote's bottom margin put a paragraph of space between them, and the caption started left
+ * of the quote's text, so in a row of quotes it read as belonging to nothing (B78). The caption
+ * follows the quote, lined up with its text (past Blades' 0.25rem border and the padding). The
+ * quote's last paragraph kept its margin inside the padding too, more space below than above.
+ */
+blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+figure > blockquote:has(+ figcaption) {
+  margin-block-end: 0;
+}
+
+figure > blockquote + figcaption {
+  padding-inline-start: calc(var(--pico-spacing) + 0.25rem);
 }
 
 /*
@@ -187,6 +250,31 @@ figure figcaption {
   overflow-x: auto;
 }
 
+/*
+ * Breakout: a child of .peak-prose (a figure, an image, a grid of images) wider than the text
+ * column, as wide as the prose's parent. The parent becomes a size container (named, so no
+ * other query resolves against it) and the child takes its width, 100cqi; centered prose pulls
+ * it out on both sides, start-aligned prose toward the end. No 100vw, so no sideways scroll.
+ * The parent then gets its width from its own parent, not from its content.
+ */
+:has(> .peak-prose > .peak-breakout) {
+  container: peak-breakout / inline-size;
+}
+
+.peak-prose > .peak-breakout {
+  inline-size: 100cqi;
+  max-inline-size: none;
+}
+
+.peak-prose.center > .peak-breakout {
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+/* A breakout figure's image fills it instead of stopping at its own width attribute */
+.peak-prose > .peak-breakout > :is(img, video, picture, svg) {
+  inline-size: 100%;
+}
+
 .peak-prose li > :is(ul, ol) {
   margin-block: 0.25em 0;
 }
@@ -215,7 +303,15 @@ figure figcaption {
   }
 }
 
-/* A target jumped to stays clear of the theme's sticky header */
+/*
+ * A target jumped to stays clear of the theme's sticky header. A header with a second row, a tab
+ * navigation of the page's sections under the site nav, is taller and gets more room (B69);
+ * --peak-scroll-offset sets it for a header of another height.
+ */
 :scope:has(.nav-sticky) [id] {
-  scroll-margin-block-start: 5rem;
+  scroll-margin-block-start: var(--peak-scroll-offset, 5rem);
+}
+
+:scope:has(.nav-sticky .peak-tab-nav) [id] {
+  scroll-margin-block-start: var(--peak-scroll-offset, 8.5rem);
 }

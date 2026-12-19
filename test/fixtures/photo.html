@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak on a photographer's site: a header over a full-screen slider, image backdrops, a gallery</title>
+<!-- helpers.mjs serve() fills in peak.css or peak.scoped.css (?build=scoped) -->
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+<script src="/dist/peak-slider.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-nav-style="overlay" id="header">
+  <nav class="site-nav container" aria-label="Site">
+    <ul><li><a class="site-title contrast" href="#" id="title">Studio</a></li></ul>
+    <ul>
+      <li><a href="#" class="secondary" id="nav-link">Work</a></li>
+      <li><select class="peak-scheme" aria-label="Color scheme" id="scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <!-- A full-screen slider under the header, outside .container -->
+  <div class="peak-slider cover" id="cover" data-peak-slider data-autoplay aria-label="Work">
+    <div class="peak-slider-track" id="cover-track">
+      <img src="/site/assets/photo-fjord.svg" width="1600" height="1000" alt="Fjord">
+      <img src="/site/assets/photo-ridge.svg" width="1600" height="1000" alt="Ridge">
+    </div>
+  </div>
+
+  <div class="container" id="container" style="--peak-section-spacing: 4rem">
+    <p id="text">Text</p>
+
+    <!-- A band whose image is a picture element, the text over it at the bottom -->
+    <section class="peak-band peak-backdrop fade peak-cover" id="band" style="--peak-cover-offset: 400px">
+      <picture id="band-picture">
+        <source media="(orientation: portrait)" srcset="/site/assets/photo-fjord-tall.svg">
+        <img src="/site/assets/photo-fjord.svg" width="1600" height="1000" alt="" id="band-img">
+      </picture>
+      <h2 id="band-title">Northern Coast</h2>
+    </section>
+
+    <!-- Image cards: the image an img element, a ratio, the title at the bottom -->
+    <div class="peak-grid" id="cards" style="--peak-cols: 2">
+      <article class="peak-card peak-backdrop fade" id="card" style="--peak-backdrop-ratio: 4 / 5">
+        <img src="/site/assets/photo-dunes.svg" width="1600" height="1000" alt="" id="card-img">
+        <h3 id="card-title"><a class="peak-card-link" href="#" id="card-link">Dry Country</a></h3>
+      </article>
+      <article class="peak-card peak-backdrop" id="card-flat" style="--peak-backdrop-ratio: 4 / 5">
+        <img src="/site/assets/photo-lake.svg" width="1600" height="1000" alt="" id="card-flat-img">
+        <h3>Still Water</h3>
+      </article>
+    </div>
+
+    <!-- A background-image backdrop with the fade, and one without -->
+    <section class="peak-backdrop fade" id="bg-fade" style="background-image: url(/site/assets/photo-shore.svg); --peak-backdrop-ratio: 3 / 1"><p id="bg-fade-text">Shore</p></section>
+    <section class="peak-backdrop" id="bg-plain" style="background-image: url(/site/assets/photo-shore.svg)"><p>Shore</p></section>
+
+    <!-- A section that is a grid, a cluster and a masonry wall, each followed by a section (B81) -->
+    <section class="peak-grid" id="section-grid" style="--peak-cols: 2"><p>One</p><p>Two</p></section>
+    <section id="after-grid"><p>After</p></section>
+    <section class="peak-cluster" id="section-cluster"><span>One</span><span>Two</span></section>
+    <section id="after-cluster"><p>After</p></section>
+    <div class="peak-grid" id="div-grid" style="--peak-cols: 2"><p>One</p><p>Two</p></div>
+    <p id="after-div-grid">After</p>
+
+    <!-- A gallery of picture elements with responsive sources, in a masonry wall (B79, B80, B82) -->
+    <section>
+      <div class="peak-masonry" id="gallery" data-peak-gallery aria-label="Coast" style="--peak-cols: 3; --peak-grid-min: 10rem; --peak-lightbox-thumb-ratio: auto">
+        <picture data-caption="Fjord">
+          <source type="image/svg+xml" srcset="/site/assets/photo-fjord-s.svg 800w, /site/assets/photo-fjord.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-fjord.svg" width="1600" height="1000" alt="Fjord" id="g1">
+        </picture>
+        <picture data-caption="Cliffs">
+          <source type="image/svg+xml" srcset="/site/assets/photo-cliffs-s.svg 800w, /site/assets/photo-cliffs.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-cliffs.svg" width="1600" height="1000" alt="Cliffs" id="g2">
+        </picture>
+        <picture data-caption="Shore">
+          <source type="image/svg+xml" srcset="/site/assets/photo-shore-s.svg 800w, /site/assets/photo-shore.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-shore.svg" width="1600" height="1000" alt="Shore" id="g3">
+        </picture>
+        <picture data-caption="Lake">
+          <source type="image/svg+xml" srcset="/site/assets/photo-lake-s.svg 800w, /site/assets/photo-lake.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-lake.svg" width="1600" height="1000" alt="Lake" id="g4">
+        </picture>
+        <picture data-caption="Ridge">
+          <source type="image/svg+xml" srcset="/site/assets/photo-ridge-s.svg 800w, /site/assets/photo-ridge.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-ridge.svg" width="1600" height="1000" alt="Ridge" id="g5">
+        </picture>
+        <picture data-caption="Harbour">
+          <source type="image/svg+xml" srcset="/site/assets/photo-harbour-s.svg 800w, /site/assets/photo-harbour.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
+          <img src="/site/assets/photo-harbour.svg" width="1600" height="1000" alt="Harbour" id="g6">
+        </picture>
+      </div>
+    </section>
+
+    <!-- A lightbox thumbnail written by hand, its image in a picture (B79) -->
+    <div class="peak-grid" style="--peak-cols: 4">
+      <button class="peak-lightbox-thumb" id="thumb" type="button"><picture><img src="/site/assets/photo-lake.svg" width="1600" height="1000" alt="" id="thumb-img"></picture></button>
+      <button class="peak-lightbox-thumb" id="thumb-plain" type="button"><img src="/site/assets/photo-lake.svg" width="1600" height="1000" alt="" id="thumb-plain-img"></button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

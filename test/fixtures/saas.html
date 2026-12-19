@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak on a SaaS site: a period switch, raised plans, check marks, a comparison table, a logo wall</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p id="text">Text</p>
+
+      <!-- A segmented control that switches the prices of every plan -->
+      <div class="peak-choice" id="choice">
+        <fieldset class="peak-segmented" id="segmented">
+          <legend class="peak-visually-hidden">Billing period</legend>
+          <label id="seg-month"><input type="radio" name="period" value="month" id="radio-month" checked> Monthly</label>
+          <label id="seg-year"><input type="radio" name="period" value="year" id="radio-year"> Yearly</label>
+          <label id="seg-off"><input type="radio" name="period" value="off" disabled> Never</label>
+        </fieldset>
+        <div class="peak-grid" id="plans" style="--peak-cols: 3">
+          <article class="peak-card" id="plan-1"><p><span data-peak-choice="1" id="price-1-month">€10</span><span data-peak-choice="2" id="price-1-year">€8</span></p></article>
+          <article class="peak-card featured raised" id="plan-2"><p><span data-peak-choice="1">€20</span><span data-peak-choice="2">€16</span></p></article>
+          <article class="peak-card" id="plan-3"><div data-peak-choice="2" class="peak-grid" id="year-grid">Yearly block</div><p>Always</p></article>
+        </div>
+      </div>
+      <div class="peak-grid" id="plain-plans" style="--peak-cols: 3">
+        <article class="peak-card" id="plain-1">One</article>
+        <article class="peak-card" id="plain-2">Two</article>
+      </div>
+
+      <!-- Marks -->
+      <p><span class="peak-icon check" id="icon-check" role="img" aria-label="Included"></span> <span class="peak-icon minus" id="icon-minus" role="img" aria-label="Not included"></span> <span class="peak-icon" id="icon-none"></span></p>
+      <ul class="peak-list checks" role="list" id="checks">
+        <li id="check-1">Included</li>
+        <li id="check-2" class="muted">Not included</li>
+      </ul>
+      <ul class="peak-list files" role="list"><li id="file-1"><a href="#">Statutes</a> <small>PDF</small></li></ul>
+      <a href="#" id="link">Link</a>
+
+      <!-- A logo wall -->
+      <ul class="peak-logos muted" role="list" id="logos">
+        <li id="logo-cell-1"><img src="../../site/assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48" id="logo-1"></li>
+        <li><img src="../../site/assets/logo-mosaic.svg" alt="Mosaic" width="160" height="48"></li>
+        <li><a href="#" id="logo-link"><img src="../../site/assets/logo-halcyon.svg" alt="Halcyon" width="160" height="48" id="logo-linked"></a></li>
+        <li><img src="../../site/assets/logo-tidewater.svg" alt="Tidewater" width="160" height="48"></li>
+      </ul>
+      <ul class="peak-logos boxed" role="list" id="logos-boxed">
+        <li id="boxed-cell"><img src="../../site/assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48"></li>
+      </ul>
+
+      <!-- B75: a group label in a table whose first column stays -->
+      <div class="peak-table sticky-column" id="table" style="max-inline-size: 20rem">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Starter plan</th><th scope="col">Team plan</th><th scope="col">Growth plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4" id="group">Analytics</th></tr>
+            <tr><th scope="row" id="row-head">Dashboards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- B76: a question that wraps -->
+      <div class="peak-accordion" style="max-inline-size: 14rem">
+        <details id="faq"><summary id="question">What happens when I go over my event limit this month?</summary><p>Nothing breaks.</p></details>
+        <details id="faq-short"><summary id="question-short">Short</summary><p>Answer</p></details>
+      </div>
+      <details class="dropdown" id="dropdown"><summary id="dropdown-summary">Menu</summary><ul><li><a href="#">One</a></li></ul></details>
+
+      <!-- B77: an image and text pair stacked by --peak-cols-md: 1 -->
+      <div class="peak-grid reverse-stacked" id="pair" style="--peak-cols: 2; --peak-cols-md: 1">
+        <div id="pair-text">Text first in the markup</div>
+        <img id="pair-image" src="../../site/assets/saas-paths.svg" alt="" width="960" height="600">
+      </div>
+      <div class="peak-grid reverse-stacked" id="pair-sm" style="--peak-cols: 2; --peak-cols-sm: 1">
+        <div id="pair-sm-text">Text</div>
+        <div id="pair-sm-image">Image</div>
+      </div>
+
+      <!-- B78: a quote with its source in a figcaption -->
+      <figure id="quote-figure">
+        <blockquote id="quote"><p id="quote-text">Set up before lunch.</p></blockquote>
+        <figcaption id="quote-caption">Aiko Tanaka</figcaption>
+      </figure>
+      <figure><img src="../../site/assets/saas-paths.svg" alt="" width="960" height="600"><figcaption id="image-caption">An image's caption</figcaption></figure>
+    </main>
+  </body>
+</html>

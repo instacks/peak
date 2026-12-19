@@ -23,10 +23,44 @@ description: A modern CSS layer on top of Blades CSS. A few inputs generate the 
       <a href="getting-started.html" role="button">Get started</a>
       <a href="examples.html" role="button" class="secondary outline">See the examples</a>
     </div>
-    <div class="docs-home-install">
+  </div>
+  <div class="peak-grid docs-home-start" style="--peak-cols: 2; --peak-cols-md: 1; --peak-grid-min: 18rem">
+    <form class="peak-card docs-playground" id="playground" aria-labelledby="playground-title">
+      <p class="peak-eyebrow" id="playground-title">Try it: this page follows</p>
+      <label>
+        Hue <output for="playground-hue">250</output>
+        <input type="range" class="docs-hue" id="playground-hue" min="0" max="360" step="1" value="250" data-token="--peak-hue">
+      </label>
+      <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 2; --peak-gap: 1rem; --peak-grid-min: 6rem">
+        <label>
+          Chroma <output for="playground-chroma">0.16</output>
+          <input type="range" id="playground-chroma" min="0" max="0.3" step="0.005" value="0.16" data-token="--peak-chroma">
+        </label>
+        <label>
+          Radius <output for="playground-radius">0.375rem</output>
+          <input type="range" id="playground-radius" min="0" max="1.5" step="0.0625" value="0.375" data-token="--peak-radius" data-unit="rem">
+        </label>
+      </div>
+      <p class="docs-playground-swatches" aria-hidden="true">
+        <span style="background-color: var(--peak-primary)"></span><span style="background-color: var(--peak-primary-subtle)"></span><span style="background-color: var(--peak-secondary)"></span><span style="background-color: var(--peak-accent)"></span><span style="background-color: var(--peak-success)"></span><span style="background-color: var(--peak-warning)"></span><span style="background-color: var(--peak-danger)"></span><span style="background-color: var(--peak-info)"></span>
+      </p>
+      <div class="docs-code" data-lang="css"><pre data-peak-copy><code id="playground-css">:root { --peak-hue: 250; }</code></pre></div>
+      <footer class="peak-cluster justify-between align-center">
+        <button type="reset" class="secondary outline">Reset</button>
+        <a href="customize.html" id="playground-more">All inputs in the customizer</a>
+      </footer>
+    </form>
+    <div class="peak-card docs-cdn">
+      <p class="peak-eyebrow">Start in five seconds</p>
+      <p>Paste one line into any HTML file, or into CodePen. No build step, no JavaScript required.</p>
+      <peak-code lang="html">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@1/dist/peak.min.css">
+      </peak-code>
+      <p>Or install it from npm:</p>
       <peak-code lang="bash">
         npm install @instacks/peak
       </peak-code>
+      <p class="peak-mb-0"><small><a href="getting-started.html">The guide</a> has a starter page, the scoped build and the optional scripts.</small></p>
     </div>
   </div>
 </section>
@@ -113,6 +147,10 @@ description: A modern CSS layer on top of Blades CSS. A few inputs generate the 
       <p>Every input and class is described in <code>tokens.json</code> and <code>classes.json</code>; the docs come as <code>llms.txt</code>.</p>
     </article>
   </div>
+  <p class="peak-text-center">
+    <a href="why.html">Why Peak exists</a> · Compare it with <a href="vs-pico.html">Pico</a>,
+    <a href="vs-bootstrap.html">Bootstrap</a> and <a href="vs-tailwind.html">Tailwind</a>
+  </p>
 </section>
 
 <section class="peak-band surface">
@@ -173,7 +211,7 @@ description: A modern CSS layer on top of Blades CSS. A few inputs generate the 
     <div>
       <h3>Built on Blades and Pico</h3>
       <p>
-        Peak imports <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of
+        Peak started as <a href="why.html">a modernized Pico with OKLCH colors</a>. It imports <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of
         <a href="https://picocss.com/">Pico CSS</a>, into a layer of its own and never patches it.
         Everything Blades and Pico document still works: their classes, attributes and
         <code>--pico-*</code> variables.

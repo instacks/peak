@@ -1,5 +1,5 @@
-// Documentation helpers: copy buttons, the customizer and the table of contents highlight
-// (command/commandfor in older browsers: Peak's peak-commands.js). Nothing here is part of Peak.
+// Documentation helpers: the customizer and the custom-theme badge (copy buttons, the table of
+// contents and command/commandfor in older browsers: Peak's scripts). Nothing here is part of Peak.
 (() => {
   const KEY = "peak-docs-theme";
   const root = document.documentElement;
@@ -22,27 +22,6 @@
   };
 
   // ---------------------------------------------------------------------------------------------
-  // Copy buttons
-  // ---------------------------------------------------------------------------------------------
-  document.addEventListener("click", async (event) => {
-    const button = event.target.closest(".docs-copy");
-    if (!button) return;
-    const code = button.parentElement.querySelector("code");
-    try {
-      await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ""));
-      button.textContent = "Copied";
-    } catch {
-      button.textContent = "Press Ctrl+C";
-      getSelection().selectAllChildren(code);
-    }
-    button.dataset.copied = "";
-    setTimeout(() => {
-      button.textContent = "Copy";
-      delete button.dataset.copied;
-    }, 1600);
-  });
-
-  // ---------------------------------------------------------------------------------------------
   // A theme made in the customizer applies to every page (it's saved in this browser only)
   // ---------------------------------------------------------------------------------------------
   const theme = load();
@@ -53,6 +32,50 @@
     const li = document.createElement("li");
     li.innerHTML = '<a class="peak-badge accent docs-custom-theme" href="customize.html">Custom theme</a>';
     headerList.prepend(li);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The home page's playground: a few inputs that re-theme the page while they move. Nothing is
+  // saved until "All inputs in the customizer" takes the values along.
+  // ---------------------------------------------------------------------------------------------
+  const playground = document.getElementById("playground");
+  if (playground) {
+    const inputs = [...playground.querySelectorAll("[data-token]")];
+    const code = document.getElementById("playground-css");
+    // Start from what the page uses: the defaults, or a theme saved in the customizer
+    const start = new Map(
+      inputs.map((input) => {
+        const raw = getComputedStyle(root).getPropertyValue(input.dataset.token).trim();
+        // A length in px (a theme written by hand) becomes rem, the slider's unit
+        const value = parseFloat(raw) / (raw.endsWith("px") ? parseFloat(getComputedStyle(root).fontSize) : 1);
+        if (!Number.isNaN(value)) input.value = value;
+        return [input, input.value];
+      }),
+    );
+    const changed = () => inputs.filter((input) => input.value !== start.get(input));
+    const css = (input) => `${input.value}${input.dataset.unit ?? ""}`;
+    const render = () => {
+      for (const input of inputs) {
+        input.closest("label").querySelector("output").textContent = css(input);
+        if (input.value === start.get(input) && !(input.dataset.token in theme)) root.style.removeProperty(input.dataset.token);
+        else root.style.setProperty(input.dataset.token, css(input));
+      }
+      const lines = (changed().length ? changed() : inputs.slice(0, 1)).map((input) => `${input.dataset.token}: ${css(input)};`);
+      code.textContent = `:root {\n  ${lines.join("\n  ")}\n}`;
+    };
+    playground.addEventListener("input", render);
+    playground.addEventListener("submit", (event) => event.preventDefault());
+    playground.addEventListener("reset", (event) => {
+      event.preventDefault();
+      for (const input of inputs) input.value = start.get(input);
+      render();
+    });
+    // Take the values to the customizer, which keeps them in this browser
+    document.getElementById("playground-more")?.addEventListener("click", () => {
+      const values = Object.fromEntries(changed().map((input) => [input.dataset.token, css(input)]));
+      if (Object.keys(values).length) save({ ...theme, ...values });
+    });
+    render();
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -143,24 +166,5 @@
     }
 
     render();
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Table of contents: mark the section being read
-  // ---------------------------------------------------------------------------------------------
-  const tocLinks = [...document.querySelectorAll(".docs-toc a")];
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    const headings = tocLinks.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
-    const mark = () => {
-      const offset = 120;
-      let current = headings[0];
-      for (const h of headings) if (h.getBoundingClientRect().top - offset <= 0) current = h;
-      for (const a of tocLinks) {
-        if (a.hash === `#${current.id}`) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      }
-    };
-    addEventListener("scroll", mark, { passive: true });
-    mark();
   }
 })();

@@ -1,7 +1,8 @@
 /*!
  * peak-commands.js: command/commandfor and closedby="any" for browsers that don't have them yet
  * (docs: site/pages/dialogs.html), and Peak's own commands --peak-dismiss (callouts.html#banner),
- * --peak-collapse (navigation.html#collapsible-sidebar) and --peak-load (elements.html#load-on-request).
+ * --peak-collapse (navigation.html#collapsible-sidebar), --peak-load (elements.html#load-on-request)
+ * and --peak-print (utilities.html#print).
  *
  * Peak's dialogs and drawers open and close with attributes only (Invoker Commands,
  * <button command="show-modal" commandfor="id">), which reached the major browsers during 2025,
@@ -24,6 +25,10 @@
  * [data-peak-remember] checkbox in it remembers the host of the template's first src
  * (localStorage "peak-loaded-hosts"), and from then on embeds from that host load at once.
  * Removing that key withdraws the consent.
+ *
+ * <button command="--peak-print" commandfor="id"> opens the browser's print dialog, where a visitor
+ * can also save the page as a PDF (a "Download CV" button). The page is printed whole; commandfor
+ * names any element (Invoker Commands need a target), e.g. the part the button belongs to.
  */
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
@@ -142,6 +147,7 @@
       if (event.command === "--peak-dismiss") dismiss(event.target);
       else if (event.command === "--peak-collapse") collapse(event.target);
       else if (event.command === "--peak-load") load(event.target);
+      else if (event.command === "--peak-print") print();
     },
     true,
   );
@@ -156,6 +162,7 @@
       if (command === "--peak-dismiss") dismiss(target);
       else if (command === "--peak-collapse") collapse(target);
       else if (command === "--peak-load") load(target);
+      else if (command === "--peak-print") print();
       else if (command === "show-modal") target.showModal();
       else if (command === "close") target.close(button.value || undefined);
       else if (command === "request-close") (target.requestClose ?? target.close).call(target);

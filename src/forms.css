@@ -10,6 +10,64 @@ meter {
 }
 
 /*
+ * A meter in the theme's colors, like the progress bar (B85): the browser drew it green, yellow
+ * or red in its own colors, light on a dark page too. The value in the optimum range is the
+ * progress color (the primary), a suboptimal one warning, a bad one danger. A meter without
+ * low/high/optimum (a skill level, a rating) is always optimum, so always the primary.
+ * Chromium and Safari draw it from ::-webkit-meter-* parts, Firefox from ::-moz-meter-bar.
+ */
+meter {
+  --_peak-meter-value: var(--pico-progress-color);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-progress-background-color);
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
+meter:-moz-meter-sub-optimum {
+  --_peak-meter-value: var(--peak-warning);
+}
+
+meter:-moz-meter-sub-sub-optimum {
+  --_peak-meter-value: var(--peak-danger);
+}
+
+/* As a block (or the default box), Chromium draws the value as a strip at the top of the bar */
+meter::-webkit-meter-inner-element {
+  display: flex;
+  block-size: 100%;
+}
+
+meter::-webkit-meter-bar {
+  block-size: 100%;
+  border: 0;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-progress-background-color);
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--pico-progress-color);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: var(--peak-warning);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: var(--peak-danger);
+}
+
+meter::-moz-meter-bar {
+  border-radius: var(--pico-border-radius);
+  background: var(--_peak-meter-value);
+}
+
+/*
  * In a group, Pico lets every child shrink, and a text field is 100% wide, so the field and its
  * button share the shortfall: a <button> label wraps onto two lines (Pico's own examples use
  * <input type="submit">, whose label can't wrap). With a field in the group, the field gives up
@@ -96,6 +154,12 @@ a[aria-disabled="true"] {
   box-shadow: none;
 }
 
+/* Pico draws a magnifier into a search field, under the text here (the input has no padding):
+   the wrapper's prefix is the place for an icon (B59) */
+.peak-input > input[type="search"] {
+  background-image: none;
+}
+
 .peak-input > :not(input, select) {
   flex: none;
   margin: 0;
@@ -117,4 +181,85 @@ a[aria-disabled="true"] {
 
 .peak-input:has(> :disabled) {
   opacity: var(--pico-form-element-disabled-opacity);
+}
+
+/*
+ * Blades' classless float label takes any span in a label that holds a field, wherever the span
+ * is. A hint before the field ("Phone <span>(optional)</span>") was lifted onto the field's
+ * corner, over the label's text, and the field's placeholder was hidden (B57). The float label
+ * is the span after the field, as the docs show it; a label whose spans all come first is an
+ * ordinary label with Pico's spacing.
+ */
+label:has(> span):has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):not(
+    .has-float-label,
+    :has(> :is(input, textarea, select) ~ span)
+  ) {
+  > span {
+    position: static;
+    padding: 0;
+    cursor: auto;
+    font-size: inherit;
+    opacity: 1;
+    transition: none;
+  }
+
+  > :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select) {
+    margin-block-start: calc(var(--pico-spacing) * 0.25);
+    padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+  }
+
+  ::placeholder {
+    opacity: 1;
+  }
+}
+
+/*
+ * A long form in sections: a <fieldset> per section, its <legend> with a heading size
+ * (.peak-h3 to .peak-h6) as the section's title. Pico draws a legend as a label, so a heading
+ * class only made it larger: it takes the heading font, weight and color, and the section ends
+ * with more space before the next.
+ */
+legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6) {
+  margin-block-end: var(--pico-typography-spacing-vertical);
+  color: var(--peak-heading);
+  font-family: var(--peak-font-family-heading, var(--peak-font-family, var(--pico-font-family-sans-serif)));
+  font-weight: var(--peak-heading-font-weight);
+  line-height: var(--peak-heading-line-height);
+}
+
+fieldset:has(> legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6)) {
+  margin-block-end: calc(var(--pico-spacing) * 2.5);
+}
+
+/*
+ * A field with an error and a hint: the first <small> after it is the message (in the danger
+ * color when the field is aria-invalid), a second one the hint. Pico spaced only the first, so
+ * the hint hung a line below it (B72); it follows closely, muted.
+ */
+:where(input, select, textarea, fieldset) + small + small {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
+  color: var(--pico-muted-color);
+}
+
+/*
+ * A checkbox or a radio sits inside its label, so a message after it follows the label, not the
+ * field: Pico's rule for a field's <small> missed it, and an invalid checkbox's message was
+ * neither colored nor spaced (B73). It goes under the label's text, in the danger (or success)
+ * color when the input is aria-invalid.
+ */
+label:has(> input:is([type="checkbox"], [type="radio"])) + small {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.25) var(--pico-spacing);
+  /* The box (1.25em) and its gap (0.5em) in the label's size, which is the root's: the small is smaller */
+  padding-inline-start: 1.75rem;
+  color: var(--pico-muted-color);
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]) + small {
+  color: var(--pico-del-color);
+}
+
+label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="false"]) + small {
+  color: var(--pico-ins-color);
 }

@@ -103,6 +103,32 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   schemes' page backgrounds.
 </p>
 
+<h3 id="cover">Full screen</h3>
+<p>
+  <code>.cover</code> makes the slider fill the screen: as tall as the viewport less
+  <code>--peak-cover-offset</code> (the height of a sticky header above it, as on
+  <a href="layout.html#cover"><code>.peak-cover</code></a>), with square corners and a section's
+  space below it. Put it outside <code>.container</code> for the full width. A header with
+  <a href="navigation.html#overlay"><code>data-nav-style="overlay"</code></a> can lie over its top,
+  so the autoplay toggle sits in the bottom corner. A <code>&lt;picture&gt;</code> slide can bring
+  a portrait crop for phones.
+</p>
+<peak-code lang="html">
+<div class="peak-slider cover" data-peak-slider data-autoplay aria-label="Recent work">
+  <div class="peak-slider-track">
+    <figure>
+      <picture>
+        <source media="(orientation: portrait)" srcset="fjord-tall.jpg">
+        <img src="fjord.jpg" srcset="fjord-800.jpg 800w, fjord.jpg 1600w" sizes="100vw" width="1600" height="1000" alt="A fjord at first light">
+      </picture>
+      <figcaption>First light, Varne Fjord</figcaption>
+    </figure>
+    …
+  </div>
+</div>
+</peak-code>
+<p>See it under an overlay header in the <a href="examples/photo.html">photographer example</a>.</p>
+
 <h2>Lightbox</h2>
 <p>
   <code>dialog.peak-lightbox</code> is a slider in a modal dialog that fills the viewport over a dark
@@ -295,6 +321,13 @@ el.addEventListener("peak-slider:change", (e) => {
   <code>&lt;picture&gt;</code> or hold one (a <code>&lt;figure&gt;</code>); others stay as they are.
   An image inside a link isn't an item: the thumbnail is a button, and a button can't be in a link.
   The gallery's data attributes are its lightbox slider's (<code>data-loop="false"</code>…).
+</p>
+<p>
+  Responsive images work as they are: a <code>&lt;picture&gt;</code> item stays a picture inside its
+  thumbnail, and its lightbox slide is a copy whose <code>sizes</code> is <code>100vw</code>, so a
+  thumbnail takes the small file of a <code>srcset</code> and the lightbox the large one. A masonry
+  wall (<a href="grids.html#masonry"><code>.peak-masonry</code></a>) with
+  <code>--peak-lightbox-thumb-ratio: auto</code> keeps each photograph's own shape.
 </p>
 <p>
   <code>data-thumbnails="1"</code> keeps only the first image as a thumbnail; the others are hidden

@@ -1,0 +1,242 @@
+---
+title: SaaS: pricing
+description: The pricing page of an invented analytics product: a monthly and yearly switch without a script that changes every price on the page, three plans with the recommended one raised, check-mark feature lists, a full comparison grouped by category whose plan header and first column stay in view, an enterprise card, FAQ and a money-back guarantee.
+order: 26
+uses: forms.html cards.html grids.html data.html icons.html elements.html accordion.html callouts.html badges.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pricing · Pathline · SaaS example</title>
+<meta name="description" content="Plans and prices of Pathline, an invented product analytics tool: monthly or yearly, every feature compared.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-neutral-chroma: 0.008;
+    --peak-accent-hue: 170;
+    --peak-accent-chroma: 0.12;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.02em;
+    --peak-radius: 0.5rem;
+    --peak-shadow-strength: 0.5;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="saas-features.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Pathline</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="saas-features.html" class="secondary">Features</a></li>
+          <li><a href="saas-pricing.html" aria-current="page" class="secondary">Pricing</a></li>
+          <li><a href="saas-customers.html" class="secondary">Customers</a></li>
+          <li><a href="saas-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="saas-pricing.html#plans" role="button">Start free trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <hgroup class="peak-text-center">
+    <p>Pricing</p>
+    <h1>Pricing that grows with your product</h1>
+  </hgroup>
+  <p class="peak-lead peak-text-center">Start free, upgrade when your team needs more. Every plan includes the SDKs, funnels and retention, and data stored in the EU.</p>
+
+  <div class="peak-choice" id="plans">
+    <div class="peak-text-center">
+      <fieldset class="peak-segmented">
+        <legend class="peak-visually-hidden">Billing period: changes the prices below</legend>
+        <label><input type="radio" name="period" value="month" checked> Monthly</label>
+        <label><input type="radio" name="period" value="year"> Yearly <span class="peak-badge success">Save 16 %</span></label>
+      </fieldset>
+    </div>
+
+    <section aria-label="Plans">
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1">
+      <article class="peak-card">
+        <header><h3 class="peak-h4 peak-mb-0">Starter</h3></header>
+        <p>For a side project or a first look at your numbers.</p>
+        <p class="peak-mb-0"><span class="peak-h1 peak-tabular">€0</span> <span class="peak-text-muted">forever</span></p>
+        <p><small class="peak-text-muted">No card needed</small></p>
+        <ul class="peak-list checks" role="list">
+          <li>2 seats</li>
+          <li>10,000 events a month</li>
+          <li>90 days of history</li>
+          <li>Funnels and retention</li>
+          <li class="muted"><span class="peak-visually-hidden">Not included: </span>User paths</li>
+          <li class="muted"><span class="peak-visually-hidden">Not included: </span>Raw data export</li>
+        </ul>
+        <footer><a href="#trial" role="button" class="secondary outline">Start free</a></footer>
+      </article>
+      <article class="peak-card featured raised">
+        <header><h3 class="peak-h4 peak-mb-0">Team <span class="peak-badge accent solid">Most popular</span></h3></header>
+        <p>For a product team that ships every week.</p>
+        <p class="peak-mb-0"><span class="peak-h1 peak-tabular" data-peak-choice="1">€49</span><span class="peak-h1 peak-tabular" data-peak-choice="2">€41</span> <span class="peak-text-muted">per month</span></p>
+        <p><small class="peak-text-muted"><span data-peak-choice="1">Billed monthly, cancel any time</span><span data-peak-choice="2">€492 billed once a year</span></small></p>
+        <ul class="peak-list checks" role="list">
+          <li>10 seats</li>
+          <li>1 million events a month</li>
+          <li>2 years of history</li>
+          <li>User paths and shared reports</li>
+          <li>All integrations, raw export</li>
+          <li class="muted"><span class="peak-visually-hidden">Not included: </span>Experiments</li>
+        </ul>
+        <footer><a href="#trial" role="button">Try Team free for 14 days</a></footer>
+      </article>
+      <article class="peak-card">
+        <header><h3 class="peak-h4 peak-mb-0">Growth</h3></header>
+        <p>For companies with several products and a data team.</p>
+        <p class="peak-mb-0"><span class="peak-h1 peak-tabular" data-peak-choice="1">€129</span><span class="peak-h1 peak-tabular" data-peak-choice="2">€108</span> <span class="peak-text-muted">per month</span></p>
+        <p><small class="peak-text-muted"><span data-peak-choice="1">Billed monthly, cancel any time</span><span data-peak-choice="2">€1,296 billed once a year</span></small></p>
+        <ul class="peak-list checks" role="list">
+          <li>Unlimited seats</li>
+          <li>10 million events a month</li>
+          <li>Unlimited history</li>
+          <li>Experiments and warehouse sync</li>
+          <li>Single sign-on, audit log, SLA</li>
+        </ul>
+        <footer><a href="#trial" role="button" class="secondary outline">Try Growth free for 14 days</a></footer>
+      </article>
+    </div>
+    <p class="peak-text-center"><small class="peak-text-muted">Prices in euros, plus VAT where it applies. Yearly prices are per month, billed once a year.</small></p>
+    </section>
+
+    <article class="peak-card outline">
+      <div class="peak-media center end" style="--peak-media-min: 16rem">
+        <a href="mailto:sales@example.com" role="button" class="contrast">Talk to sales</a>
+        <div>
+          <h2 class="peak-h4 peak-mb-0">Enterprise</h2>
+          <p class="peak-mb-0 peak-text-muted">More than 10 million events, your own contract and data processing terms, a named contact and onboarding for your team.</p>
+        </div>
+      </div>
+    </article>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">Compare every feature</h2>
+      <p>The plan names stay at the top while the table scrolls, and the feature names stay at the start when it scrolls sideways on a narrow screen.</p>
+      <div class="peak-table sticky-header sticky-column" style="--peak-table-max-height: 32rem">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="peak-visually-hidden">Feature</span></th>
+              <th scope="col">Starter<br><small class="peak-text-muted">€0</small></th>
+              <th scope="col">Team<br><small class="peak-text-muted"><span class="peak-tabular" data-peak-choice="1">€49</span><span class="peak-tabular" data-peak-choice="2">€41</span> / month</small></th>
+              <th scope="col">Growth<br><small class="peak-text-muted"><span class="peak-tabular" data-peak-choice="1">€129</span><span class="peak-tabular" data-peak-choice="2">€108</span> / month</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4" id="cmp-analytics">Analytics</th></tr>
+            <tr><th scope="row">Tracked events per month</th><td>10,000</td><td>1 million</td><td>10 million</td></tr>
+            <tr><th scope="row">Data history</th><td>90 days</td><td>2 years</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Dashboards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Funnels and retention</th><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">User paths</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Experiments (A/B tests)</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4" id="cmp-collaboration">Collaboration</th></tr>
+            <tr><th scope="row">Seats</th><td>2</td><td>10</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Shared reports and comments</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Scheduled e-mail reports</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td>Weekly</td><td>Daily</td></tr>
+            <tr><th scope="row">Guest viewers</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4" id="cmp-data-and-integrations">Data and integrations</th></tr>
+            <tr><th scope="row">SDKs for web, iOS and Android</th><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Integrations</th><td>3</td><td>All <a href="saas-features.html#integrations">40+</a></td><td>All 40+</td></tr>
+            <tr><th scope="row">Raw data export (CSV, Parquet)</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Warehouse sync</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">API rate limit</th><td>60 / min</td><td>600 / min</td><td>3,000 / min</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4" id="cmp-security-and-support">Security and support</th></tr>
+            <tr><th scope="row">Data stored in the EU</th><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Single sign-on (SAML)</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Audit log</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon check peak-text-success" role="img" aria-label="Included"></span></td></tr>
+            <tr><th scope="row">Support</th><td>Community</td><td>E-mail, 1 business day</td><td>Chat, 4 hours</td></tr>
+            <tr><th scope="row">Uptime guarantee (SLA)</th><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td><span class="peak-icon minus peak-text-muted" role="img" aria-label="Not included"></span></td><td>99.9 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <aside class="peak-callout success" id="trial">
+    <strong>30-day money-back guarantee</strong>
+    <p>Try any paid plan free for 14 days. If Pathline isn't right for you in your first 30 days as a paying customer, write to us and we refund the full amount, no questions asked.</p>
+  </aside>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Questions about pricing</h2>
+    <div class="peak-accordion">
+      <details name="faq" open>
+        <summary>What counts as an event?</summary>
+        <p>Anything you track: a page view, a click on "Sign up", a purchase. Identifying a user or updating their properties is free.</p>
+      </details>
+      <details name="faq">
+        <summary>What happens when I go over my event limit?</summary>
+        <p>Nothing breaks. We keep collecting, tell you by e-mail and suggest a plan. After three months over the limit we ask you to upgrade.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I switch between monthly and yearly billing?</summary>
+        <p>Yes, at any time in the billing settings. Moving to yearly takes effect at once and the unused part of your month is credited.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you offer discounts for non-profits and education?</summary>
+        <p>Yes: 50 % off any plan for registered non-profits, schools and universities. Write to us from your organization's address.</p>
+      </details>
+      <details name="faq">
+        <summary>Which payment methods do you accept?</summary>
+        <p>Credit and debit cards, SEPA direct debit and, on yearly plans, invoices paid by bank transfer.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Pathline</p>
+      <p><small class="peak-text-muted">Product analytics for small teams. An invented product by Pathline Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-product">
+      <p id="footer-product"><strong>Product</strong></p>
+      <ul>
+        <li><a href="saas-features.html">Features</a></li>
+        <li><a href="saas-features.html#integrations">Integrations</a></li>
+        <li><a href="saas-pricing.html">Pricing</a></li>
+        <li><a href="saas-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-company">
+      <p id="footer-company"><strong>Company</strong></p>
+      <ul>
+        <li><a href="saas-customers.html">Customers</a></li>
+        <li><a href="saas-features.html#security">Security</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Pathline Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

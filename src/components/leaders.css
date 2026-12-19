@@ -1,0 +1,61 @@
+/*
+ * Leaders (docs: site/pages/data.html): names and values joined by a dotted line, the values
+ * lined up at the end: a menu with prices, opening hours, a price list.
+ *   <dl class="peak-leaders">
+ *     <div><dt>Soup of the day</dt><dd>€7</dd><dd>With bread from our oven.</dd></div>
+ *   </dl>
+ * The first dd is the value; any dd after it is a description on its own line below. The line's
+ * style is --peak-leader-style (dotted; dashed, solid, or none for just the space).
+ *
+ * Each row is a grid of three columns: the name, the leader (the row's ::after) and the value.
+ * Name and value are as wide as their text, and never narrower than their longest word; short of
+ * room they share it and wrap inside themselves, so the value stays on the name's line (a
+ * wrapping flex row would drop it onto a line of its own first). Last-baseline alignment puts the
+ * leader and the value on the name's last line. The leader is a bottom border, which sits on that
+ * baseline: lifted a little, so the dots meet the letters rather than their feet.
+ */
+.peak-leaders {
+  margin-block: 0 var(--pico-typography-spacing-vertical);
+  padding: 0;
+}
+
+.peak-leaders > div {
+  display: grid;
+  grid-template-columns: minmax(min-content, max-content) minmax(1.5rem, 1fr) minmax(min-content, max-content);
+  align-items: last baseline;
+  column-gap: 0.5em;
+  break-inside: avoid;
+}
+
+.peak-leaders > div + div {
+  margin-block-start: calc(var(--pico-typography-spacing-vertical) * 0.5);
+}
+
+.peak-leaders > div::after {
+  content: "";
+  grid-area: 1 / 2;
+  border-block-end: max(var(--pico-border-width), 0.125rem) var(--peak-leader-style, dotted) var(--peak-muted);
+  translate: 0 -0.3em;
+}
+
+.peak-leaders dt {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-weight: var(--peak-subheading-font-weight, 600);
+}
+
+.peak-leaders dd {
+  margin: 0;
+}
+
+.peak-leaders dt + dd {
+  grid-area: 1 / 3;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.peak-leaders dd + dd {
+  grid-column: 1 / -1;
+  color: var(--peak-muted);
+  font-size: 0.875em;
+}

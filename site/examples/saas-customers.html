@@ -1,0 +1,212 @@
+---
+title: SaaS: customers
+description: The customer page of the same product: a wall of customer logos in gray that take their colors on hover, a featured story with a quote and its results as big numbers on a band, the other stories as cards with logos, industry badges and a result each, quotes and a call to action.
+order: 29
+uses: grids.html cards.html data.html badges.html typography.html layout.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Customers · Pathline · SaaS example</title>
+<meta name="description" content="Stories of teams who use Pathline, an invented product analytics tool.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-neutral-chroma: 0.008;
+    --peak-accent-hue: 170;
+    --peak-accent-chroma: 0.12;
+    --peak-heading-font-weight: 650;
+    --peak-heading-tracking: -0.02em;
+    --peak-radius: 0.5rem;
+    --peak-shadow-strength: 0.5;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="saas-features.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Pathline</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="saas-features.html" class="secondary">Features</a></li>
+          <li><a href="saas-pricing.html" class="secondary">Pricing</a></li>
+          <li><a href="saas-customers.html" aria-current="page" class="secondary">Customers</a></li>
+          <li><a href="saas-changelog.html" class="secondary">Changelog</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="saas-pricing.html#plans" role="button">Start free trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <div class="peak-hero center">
+    <hgroup>
+      <p>Customers</p>
+      <h1>Teams that know what their users do</h1>
+    </hgroup>
+    <p class="peak-lead">More than 2,000 product teams use Pathline, from two-person startups to companies with a dozen products.</p>
+  </div>
+
+  <section aria-labelledby="logos">
+    <h2 id="logos" class="peak-visually-hidden">Some of our customers</h2>
+    <ul class="peak-logos muted" role="list">
+      <li><a href="#kestrel"><img src="../assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48"></a></li>
+      <li><a href="#brightline"><img src="../assets/logo-brightline.svg" alt="Brightline" width="160" height="48"></a></li>
+      <li><a href="#tidewater"><img src="../assets/logo-tidewater.svg" alt="Tidewater" width="160" height="48"></a></li>
+      <li><a href="#copperleaf"><img src="../assets/logo-copperleaf.svg" alt="Copperleaf" width="160" height="48"></a></li>
+      <li><a href="#halcyon"><img src="../assets/logo-halcyon.svg" alt="Halcyon" width="160" height="48"></a></li>
+      <li><a href="#mosaic"><img src="../assets/logo-mosaic.svg" alt="Mosaic" width="160" height="48"></a></li>
+    </ul>
+  </section>
+
+  <section id="kestrel" class="peak-band surface" aria-labelledby="featured">
+    <div class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem">
+      <div>
+        <p><img src="../assets/logo-kestrel.svg" alt="Kestrel" width="160" height="48"></p>
+        <h2 id="featured">How Kestrel halved the drop-off in its onboarding</h2>
+        <p>Kestrel makes scheduling software for clinics. Half of the clinics that signed up never booked a first appointment. A funnel in Pathline showed where they stopped: the calendar import.</p>
+        <blockquote>
+          <p>We had argued about onboarding for a year. The funnel ended the argument in an afternoon, and the fix took a week.</p>
+          <footer>
+            <div class="peak-media center" style="--peak-media-min: 10rem">
+              <span class="peak-avatar" role="img" aria-label="Ines Barros">IB</span>
+              <div><strong>Ines Barros</strong><br><small class="peak-text-muted">Head of Product, Kestrel</small></div>
+            </div>
+          </footer>
+        </blockquote>
+        <p><a href="#" role="button">Read the Kestrel story</a></p>
+      </div>
+      <div>
+        <dl class="peak-stats">
+          <div><dt>Drop-off in onboarding</dt><dd>−52 %</dd></div>
+          <div><dt>Clinics active after a week</dt><dd>3,400</dd></div>
+          <div><dt>Time to the first chart</dt><dd>9 min</dd></div>
+          <div><dt>Revenue from activated clinics</dt><dd>+24 %</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="stories">
+    <h2 id="stories">More customer stories</h2>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1">
+      <article class="peak-card" id="brightline">
+        <p><img src="../assets/logo-brightline.svg" alt="Brightline" width="160" height="48"></p>
+        <p class="peak-mb-0"><span class="peak-badge secondary">Fintech</span></p>
+        <h3 class="peak-h4">Brightline found the step that lost a third of new accounts</h3>
+        <p>A bank-connection screen asked for too much too soon. Moving it after the first transfer lifted activation by 31 %.</p>
+        <p class="peak-h5 peak-text-primary">31 % more accounts activated</p>
+        <footer><a class="peak-card-link" href="#">Read the Brightline story</a></footer>
+      </article>
+      <article class="peak-card" id="tidewater">
+        <p><img src="../assets/logo-tidewater.svg" alt="Tidewater" width="160" height="48"></p>
+        <p class="peak-mb-0"><span class="peak-badge secondary">Travel</span></p>
+        <h3 class="peak-h4">Tidewater moved its roadmap from opinions to numbers</h3>
+        <p>The product team checks one dashboard every Monday and plans the sprint from what people actually used.</p>
+        <p class="peak-h5 peak-text-primary">2 weeks saved per quarter</p>
+        <footer><a class="peak-card-link" href="#">Read the Tidewater story</a></footer>
+      </article>
+      <article class="peak-card" id="copperleaf">
+        <p><img src="../assets/logo-copperleaf.svg" alt="Copperleaf" width="160" height="48"></p>
+        <p class="peak-mb-0"><span class="peak-badge secondary">E-commerce</span></p>
+        <h3 class="peak-h4">Copperleaf learned why repeat customers came back</h3>
+        <p>User paths showed that saved lists, not discounts, brought people back. The team doubled down on lists.</p>
+        <p class="peak-h5 peak-text-primary">18 % more repeat orders</p>
+        <footer><a class="peak-card-link" href="#">Read the Copperleaf story</a></footer>
+      </article>
+      <article class="peak-card" id="halcyon">
+        <p><img src="../assets/logo-halcyon.svg" alt="Halcyon" width="160" height="48"></p>
+        <p class="peak-mb-0"><span class="peak-badge secondary">Health</span></p>
+        <h3 class="peak-h4">Halcyon tracks usage without tracking patients</h3>
+        <p>Events without personal data, stored in the EU, with deletion by API: what their compliance team asked for.</p>
+        <p class="peak-h5 peak-text-primary">0 personal data in events</p>
+        <footer><a class="peak-card-link" href="#">Read the Halcyon story</a></footer>
+      </article>
+      <article class="peak-card" id="mosaic">
+        <p><img src="../assets/logo-mosaic.svg" alt="Mosaic" width="160" height="48"></p>
+        <p class="peak-mb-0"><span class="peak-badge secondary">Education</span></p>
+        <h3 class="peak-h4">Mosaic runs an experiment every week</h3>
+        <p>With experiments on retention instead of clicks, the team stopped shipping changes that only looked good.</p>
+        <p class="peak-h5 peak-text-primary">40 experiments a year</p>
+        <footer><a class="peak-card-link" href="#">Read the Mosaic story</a></footer>
+      </article>
+      <article class="peak-card flat">
+        <h3 class="peak-h4">Your story here?</h3>
+        <p>Tell us what you found with Pathline. We write it up with you, and you get a year of the Team plan.</p>
+        <footer><a href="mailto:stories@example.com" role="button" class="secondary outline">Share your story</a></footer>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="quotes">
+    <h2 id="quotes">In a sentence</h2>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1">
+      <figure>
+        <blockquote><p>The only analytics tool our designers open without being asked.</p></blockquote>
+        <figcaption>Tomás Reyes, Brightline</figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>Set up before lunch, first insight before the end of the day.</p></blockquote>
+        <figcaption>Aiko Tanaka, Mosaic</figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>Our legal team read the data processing terms and said yes. That never happens.</p></blockquote>
+        <figcaption>Femi Adeyemi, Halcyon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="peak-band primary peak-text-center" aria-labelledby="cta">
+    <h2 id="cta">Find your own story</h2>
+    <p>Free for small projects. No card needed to start.</p>
+    <p class="peak-cluster justify-center">
+      <a href="saas-pricing.html#plans" role="button" class="contrast">Start free trial</a>
+      <a href="saas-features.html" role="button" class="contrast outline">See the features</a>
+    </p>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Pathline</p>
+      <p><small class="peak-text-muted">Product analytics for small teams. An invented product by Pathline Labs.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-product">
+      <p id="footer-product"><strong>Product</strong></p>
+      <ul>
+        <li><a href="saas-features.html">Features</a></li>
+        <li><a href="saas-features.html#integrations">Integrations</a></li>
+        <li><a href="saas-pricing.html">Pricing</a></li>
+        <li><a href="saas-changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-company">
+      <p id="footer-company"><strong>Company</strong></p>
+      <ul>
+        <li><a href="saas-customers.html">Customers</a></li>
+        <li><a href="saas-features.html#security">Security</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Pathline Labs, an invented company. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

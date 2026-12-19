@@ -49,6 +49,18 @@
       <input id="plain-input" aria-label="Plain" />
       <div class="peak-input" id="adorned"><span id="prefix">€</span><input type="number" id="adorned-input" aria-label="Price" /><span id="suffix">EUR</span></div>
       <div class="peak-input" id="invalid"><span>@</span><input id="invalid-input" aria-invalid="true" aria-label="User" /></div>
+
+      <!-- A hint in a label, before the field (B57), and a float label (the span after the field) -->
+      <label id="hint-label">Phone <span id="hint">(optional)</span>
+        <input type="tel" id="hint-input" placeholder="+1 555 0100" />
+      </label>
+      <label id="hint-label2">Note <span id="hint2">(optional)</span>
+        <textarea id="hint-textarea" rows="2"></textarea>
+      </label>
+      <label id="float-label">
+        <input type="email" id="float-input" placeholder="ada@example.com" />
+        <span id="float">Email</span>
+      </label>
     </main>
   </body>
 </html>

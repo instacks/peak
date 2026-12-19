@@ -1,0 +1,101 @@
+---
+title: Peak vs Pico CSS
+group: About
+order: 2
+description: Peak is built on Blades, a maintained fork of Pico, so Pico pages work as they are. What Peak adds, what changes, and how to move a Pico site over in a few steps.
+---
+
+<h2>At a glance</h2>
+<div class="peak-table stacked striped">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Pico CSS 2.1</th><th scope="col">Peak 1.9</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Idea</th><td data-label="Pico CSS 2.1">Semantic HTML, styled without classes</td><td data-label="Peak 1.9">The same, plus classes for layouts and components</td></tr>
+      <tr><th scope="row">Base</th><td data-label="Pico CSS 2.1">Pico</td><td data-label="Peak 1.9"><a href="https://blades.dev/">Blades</a> (a maintained fork of Pico), untouched, in a cascade layer</td></tr>
+      <tr><th scope="row">Colors</th><td data-label="Pico CSS 2.1">20 color themes, one stylesheet each</td><td data-label="Peak 1.9">Any hue (<code>--peak-hue</code>, or any color in <code>--peak-brand</code>), with tested contrast in light and dark</td></tr>
+      <tr><th scope="row">Customizing</th><td data-label="Pico CSS 2.1"><code>--pico-*</code> variables, or Sass</td><td data-label="Peak 1.9">About seventy <code>--peak-*</code> inputs, or the <a href="customize.html">customizer</a>; <code>--pico-*</code> still work</td></tr>
+      <tr><th scope="row">Layout</th><td data-label="Pico CSS 2.1">Container, <code>.grid</code></td><td data-label="Peak 1.9">Container, <code>.grid</code>, and auto grids, switcher, sidebars, cluster, masonry, bands, hero</td></tr>
+      <tr><th scope="row">Components</th><td data-label="Pico CSS 2.1">Accordion, card, dropdown, group, loading, modal, nav, progress, tooltip</td><td data-label="Peak 1.9">All of Pico's, plus cards with images and links, callouts, banners, toasts, badges, chips, tabs, drawers, a slider and lightbox, stats, steps, a timeline and more</td></tr>
+      <tr><th scope="row">Only part of a page</th><td data-label="Pico CSS 2.1"><code>pico.conditional.css</code> (inside <code>.pico</code>)</td><td data-label="Peak 1.9"><a href="scoped.html"><code>peak.scoped.min.css</code></a> (inside <code>.peak</code>, stops at <code>.peak-ignore</code>)</td></tr>
+      <tr><th scope="row">Your CSS vs the framework</th><td data-label="Pico CSS 2.1">Specificity</td><td data-label="Peak 1.9">Cascade layers: your CSS always wins</td></tr>
+      <tr><th scope="row">JavaScript</th><td data-label="Pico CSS 2.1">None</td><td data-label="Peak 1.9">None required; optional small scripts</td></tr>
+      <tr><th scope="row">Size (min + gzip)</th><td data-label="Pico CSS 2.1">11.6 KB</td><td data-label="Peak 1.9">30.6 KB</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><small class="peak-text-muted">Sizes of <code>pico.min.css</code> 2.1.1 and <code>peak.min.css</code> 1.9.2 from npm, compressed with gzip -9 (December 2026). Your CDN may use Brotli, which is smaller.</small></p>
+
+<h2>When Pico is enough</h2>
+<p>
+  For a document, a small form or a prototype that only needs good-looking HTML, Pico is smaller
+  and simpler. Pick one of its color themes and you're done. Peak is worth its extra size when a
+  site needs layouts, components or its own colors.
+</p>
+
+<h2>Moving from Pico to Peak</h2>
+<ol>
+  <li>
+    <strong>Swap the stylesheet.</strong> Everything Pico documents keeps working: its classes
+    (<code>.container</code>, <code>.grid</code>, <code>.secondary</code>, <code>.contrast</code>,
+    <code>.outline</code>, <code>.striped</code>), its attributes (<code>role="button"</code>,
+    <code>aria-busy</code>, <code>aria-invalid</code>, <code>data-tooltip</code>,
+    <code>data-theme</code>) and <code>details.dropdown</code>.
+    <peak-code lang="html">
+      <!-- Before -->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+      <!-- After -->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@1/dist/peak.min.css">
+    </peak-code>
+  </li>
+  <li>
+    <strong>Replace the color theme with a hue.</strong> Instead of <code>pico.amber.min.css</code>,
+    set the hue that is closest. Move the slider in the <a href="customize.html">customizer</a> until
+    it matches, and copy the CSS.
+    <peak-code lang="css">
+      :root {
+        --peak-hue: 84;       /* Pico's amber */
+        --peak-chroma: 0.17;
+      }
+    </peak-code>
+    For an exact brand color, give it to <code>--peak-brand</code>. Peak takes the hue and chroma
+    from it and sets the lightness for each scheme, so text on it stays readable
+    (<a href="colors.html">Colors</a>).
+  </li>
+  <li>
+    <strong>Check your <code>--pico-*</code> overrides.</strong> They still apply, but Peak sets
+    them from its inputs, so most can go. Font, spacing and radius have inputs of their own
+    (<code>--peak-font-family</code>, <code>--peak-spacing</code>, <code>--peak-radius</code>). See
+    <a href="theming.html">Theming</a>.
+  </li>
+  <li>
+    <strong>Scoped pages:</strong> <code>pico.conditional.css</code> and <code>class="pico"</code>
+    become <code>peak.scoped.min.css</code> and <code>class="peak"</code>
+    (<a href="scoped.html">Scoped build</a>).
+  </li>
+  <li>
+    <strong>Then use what Pico didn't have:</strong> a <a href="grids.html">grid with exact columns
+    per width</a> instead of nested <code>.grid</code>s, <a href="cards.html">cards</a>,
+    <a href="callouts.html">callouts</a>, <a href="accordion.html">tabs</a>,
+    <a href="navigation.html">a site header with a mobile menu</a>.
+  </li>
+</ol>
+
+<h2>Differences to know</h2>
+<ul>
+  <li>
+    <strong>Classless build:</strong> Pico has <code>pico.classless.css</code>, which also centers
+    the page's <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code>
+    like containers. Peak has no classless build: its global build styles every element as Pico
+    does, and Peak's own classes are opt-in. Add <code>class="container"</code> where the
+    classless build centered the page.
+  </li>
+  <li>
+    <strong>No Sass:</strong> Peak's settings are custom properties, read at runtime. There are no
+    Sass variables or maps to compile; <code>npm run build</code> is only for working on Peak
+    itself.
+  </li>
+  <li>
+    <strong>Browsers:</strong> Peak needs newer browsers than Pico: Chrome and Edge 123+,
+    Firefox 128+, Safari 18+.
+  </li>
+</ul>

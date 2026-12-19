@@ -680,6 +680,13 @@ class PeakGallery {
             const slide = media.cloneNode(true);
             slide.removeAttribute("id");
             slide.removeAttribute("class");
+            /*
+             * The thumbnail's sizes describe a column of the grid ("33vw"): kept on the copy, the
+             * browser picked the same small file from srcset for the full-screen slide (B80).
+             */
+            for (const el of [slide, ...slide.querySelectorAll("source, img")]) {
+                if (el.matches("source, img") && el.hasAttribute("srcset")) el.setAttribute("sizes", "100vw");
+            }
             const caption = item.querySelector(":scope > figcaption")?.textContent.trim();
             if (caption) slide.dataset.caption = caption;
             track.append(slide);

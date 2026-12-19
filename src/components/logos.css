@@ -1,0 +1,54 @@
+/*
+ * Logo wall (docs: site/pages/grids.html#logos): customers', partners' or sponsors' logos in even
+ * cells, each scaled to the same height and centered, as many to a row as fit (two on a phone).
+ *   <ul class="peak-logos" role="list">
+ *     <li><img src="acme.svg" alt="Acme" width="160" height="48"></li> …
+ *   </ul>
+ * Knobs: --peak-logo-height (2.5rem), --peak-logos-min (the narrowest cell, 8rem), --peak-gap.
+ * .muted: gray and lighter, so a row of brand colors reads as one block; a logo that is a link
+ * takes its colors back on hover and focus. .boxed: each logo in a bordered tile.
+ */
+:is(ul, ol).peak-logos {
+  padding-inline-start: 0;
+}
+
+.peak-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--peak-logos-min, 8rem), calc(50% - var(--peak-gap, var(--pico-spacing)) / 2)), 1fr));
+  gap: var(--peak-gap, var(--pico-spacing));
+  align-items: stretch;
+  margin-block-end: var(--pico-typography-spacing-vertical);
+}
+
+.peak-logos > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.peak-logos :is(img, svg) {
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: var(--peak-logo-height, 2.5rem);
+  object-fit: contain;
+}
+
+.peak-logos.muted :is(img, svg) {
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter var(--pico-transition), opacity var(--pico-transition);
+}
+
+.peak-logos.muted a:is(:hover, :focus-visible) :is(img, svg) {
+  filter: none;
+  opacity: 1;
+}
+
+.peak-logos.boxed > * {
+  padding: var(--pico-spacing);
+  border-radius: var(--pico-border-radius);
+  box-shadow: inset 0 0 0 var(--pico-border-width) var(--peak-border);
+}

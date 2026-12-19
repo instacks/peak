@@ -109,6 +109,50 @@ description: Containers, sections, full-width bands and heroes. The building blo
   color runs to the edges.
 </p>
 
+<h3 id="backdrop-picture">Backdrop from an image element</h3>
+<p>
+  An <code>&lt;img&gt;</code> or a <code>&lt;picture&gt;</code> as the backdrop's first child is its
+  image, with what a background image can't have: <code>srcset</code> and <code>sizes</code> for
+  phones and high-density screens, a <code>&lt;source media&gt;</code> with a different crop for
+  portrait screens, lazy loading and alt text (leave it empty if the picture only sets the mood). It
+  fills the backdrop behind the content, under the same scrim, and on a band runs to the viewport
+  edges too.
+</p>
+<p>
+  <code>.fade</code> makes the scrim darkest at the bottom and fade out toward the top, so more of
+  the picture shows, and puts the content at the bottom, where the scrim is: a title over a photo.
+  <code>--peak-backdrop-ratio</code> gives a backdrop an aspect ratio, so a card with only a title
+  still shows its picture; it grows if its content needs more room. It works with a background
+  image too.
+</p>
+<peak-example>
+  <div class="peak-grid" style="--peak-cols: 2">
+    <article class="peak-card peak-backdrop fade" style="--peak-backdrop-ratio: 4 / 5">
+      <img src="assets/photo-dunes.svg" srcset="assets/photo-dunes-s.svg 800w, assets/photo-dunes.svg 1600w" sizes="(width >= 576px) 50vw, 100vw" width="1600" height="1000" alt="" loading="lazy">
+      <p class="peak-eyebrow">2024 · 18 photographs</p>
+      <h3><a class="peak-card-link" href="#backdrop-picture">Dry Country</a></h3>
+    </article>
+    <article class="peak-card peak-backdrop" style="--peak-backdrop-ratio: 4 / 5">
+      <img src="assets/photo-lake.svg" width="1600" height="1000" alt="" loading="lazy">
+      <h3>Still Water</h3>
+      <p>The flat scrim, with the text where it falls.</p>
+    </article>
+  </div>
+</peak-example>
+<peak-code lang="html">
+<section class="peak-band peak-backdrop fade peak-cover">
+  <picture>
+    <source media="(orientation: portrait)" srcset="coast-tall.jpg">
+    <img src="coast.jpg" srcset="coast-800.jpg 800w, coast.jpg 1600w" sizes="100vw" width="1600" height="1000" alt="">
+  </picture>
+  <h1 class="peak-display">Northern Coast</h1>
+</section>
+</peak-code>
+<p>
+  A <code>&lt;source media&gt;</code> follows the viewport, not the box: use a portrait crop for a
+  backdrop that is portrait on a phone (a full-screen band), not for a wide card.
+</p>
+
 <h3 id="cover">Cover</h3>
 <p>
   <code>.peak-cover</code> makes a section at least as tall as the screen, with its content

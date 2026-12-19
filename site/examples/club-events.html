@@ -1,0 +1,514 @@
+---
+title: Club: events
+description: The events page of an invented sports club: events by month with date badges, filter chips for the sport that hide months with nothing left, each event's details in a dialog, and past events as an archive table with pagination.
+order: 23
+uses: badges.html elements.html dialogs.html data.html navigation.html grids.html callouts.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Events · Alderbrook Sports Club · Club example</title>
+<meta name="description" content="Runs, galas, tournaments, courses and the club day at an invented community sports club.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 215;
+    --peak-chroma: 0.12;
+    --peak-accent-hue: 150;
+    --peak-accent-chroma: 0.13;
+    --peak-neutral-hue: 215;
+    --peak-neutral-chroma: 0.012;
+    --peak-font-family: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+    --peak-heading-font-weight: 700;
+    --peak-radius: 0.625rem;
+    --peak-outline-width: 0.1875rem;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+
+<header class="site-header nav-sticky" data-nav-style="bordered">
+  <nav class="site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="club.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Alderbrook SC</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="club.html" class="secondary">Club</a></li>
+          <li><a href="club-events.html" aria-current="page" class="secondary">Events</a></li>
+          <li><a href="club-team.html" class="secondary">Team</a></li>
+          <li><a href="club.html#news" class="secondary">News</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li><a href="club-join.html" role="button">Join the club</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <nav class="site-breadcrumb" aria-label="Breadcrumb">
+    <ul>
+      <li><a href="club.html">Alderbrook SC</a></li>
+      <li>Events</li>
+    </ul>
+  </nav>
+  <hgroup>
+    <p>What's on</p>
+    <h1>Events</h1>
+  </hgroup>
+  <p class="peak-lead">Competitions, courses and get-togethers for members, families and anyone who wants to try. Times are when the doors open.</p>
+
+  <p class="peak-cluster" style="--peak-gap: 0.5rem" role="group" aria-label="Show events for" data-peak-filter="calendar" data-peak-filter-url data-peak-filter-status="{shown} of {total} events">
+    <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Athletics" aria-pressed="false">Athletics</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Swimming" aria-pressed="false">Swimming</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Football" aria-pressed="false">Football</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Gymnastics" aria-pressed="false">Gymnastics</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Cycling" aria-pressed="false">Cycling</button>
+    <button type="button" class="peak-chip" data-peak-filter-value="Club" aria-pressed="false">Club</button>
+  </p>
+
+  <div id="calendar">
+    <section aria-labelledby="january" data-peak-filter-group>
+      <h2 id="january" class="peak-h3">January 2027</h2>
+      <ul class="peak-list" role="list">
+        <li id="new-year-run" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Athletics">
+          <time class="peak-date" datetime="2027-01-10"><span>Jan</span> <span>10</span> <span>Sun</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">New Year 5 km run</h3>
+              <p class="peak-meta peak-mb-0"><span>10:00–12:00</span> <span>Alderbrook Park, main gate</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Athletics</span> <span class="peak-badge secondary outline">Open to all</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="new-year-run-details" aria-label="Details: New Year 5 km run">Details</button>
+          </div>
+        </li>
+        <li id="swim-gala" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Swimming">
+          <time class="peak-date" datetime="2027-01-23"><span>Jan</span> <span>23</span> <span>Sat</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Junior swim gala</h3>
+              <p class="peak-meta peak-mb-0"><span>14:00–17:00</span> <span>Leisure centre pool</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Swimming</span> <span class="peak-badge secondary outline">Members aged 8–16</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="swim-gala-details" aria-label="Details: Junior swim gala">Details</button>
+          </div>
+        </li>
+        <li id="football-cup" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Football">
+          <time class="peak-date" datetime="2027-01-30"><span>Jan</span> <span>30</span> <span>Sat</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Indoor football cup</h3>
+              <p class="peak-meta peak-mb-0"><span>9:00–15:00</span> <span>Sports hall, Meadow Lane</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Football</span> <span class="peak-badge secondary outline">Under-10 to under-14</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="football-cup-details" aria-label="Details: Indoor football cup">Details</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="february" data-peak-filter-group>
+      <h2 id="february" class="peak-h3">February 2027</h2>
+      <ul class="peak-list" role="list">
+        <li id="first-aid" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Club">
+          <time class="peak-date accent" datetime="2027-02-04"><span>Feb</span> <span>4</span> <span>Thu</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">First aid course for coaches</h3>
+              <p class="peak-meta peak-mb-0"><span>18:30–21:30</span> <span>Clubhouse, upstairs room</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Club</span> <span class="peak-badge secondary outline">Coaches and volunteers</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="first-aid-details" aria-label="Details: First aid course for coaches">Details</button>
+          </div>
+        </li>
+        <li id="gym-show" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Gymnastics">
+          <time class="peak-date" datetime="2027-02-20"><span>Feb</span> <span>20</span> <span>Sat</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Gymnastics show</h3>
+              <p class="peak-meta peak-mb-0"><span>15:00–16:30</span> <span>Sports hall, Meadow Lane</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Gymnastics</span> <span class="peak-badge secondary outline">Families and friends</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="gym-show-details" aria-label="Details: Gymnastics show">Details</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="march" data-peak-filter-group>
+      <h2 id="march" class="peak-h3">March 2027</h2>
+      <ul class="peak-list" role="list">
+        <li id="spring-ride" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Cycling">
+          <time class="peak-date" datetime="2027-03-07"><span>Mar</span> <span>7</span> <span>Sun</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Spring ride to Hollow Bridge</h3>
+              <p class="peak-meta peak-mb-0"><span>8:00–13:00</span> <span>Clubhouse car park</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Cycling</span> <span class="peak-badge secondary outline">Riders who can do 60 km</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="spring-ride-details" aria-label="Details: Spring ride to Hollow Bridge">Details</button>
+          </div>
+        </li>
+        <li id="agm" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Club">
+          <time class="peak-date accent" datetime="2027-03-18"><span>Mar</span> <span>18</span> <span>Thu</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Annual general meeting</h3>
+              <p class="peak-meta peak-mb-0"><span>19:00–21:00</span> <span>Clubhouse, main room</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Club</span> <span class="peak-badge secondary outline">Members; voting from age 16</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="agm-details" aria-label="Details: Annual general meeting">Details</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="june" data-peak-filter-group>
+      <h2 id="june" class="peak-h3">June 2027</h2>
+      <ul class="peak-list" role="list">
+        <li id="club-day" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Club">
+          <time class="peak-date accent" datetime="2027-06-12"><span>Jun</span> <span>12</span> <span>Sat</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Club day and summer fête</h3>
+              <p class="peak-meta peak-mb-0"><span>11:00–18:00</span> <span>Clubhouse and grounds</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Club</span> <span class="peak-badge secondary outline">Everyone</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="club-day-details" aria-label="Details: Club day and summer fête">Details</button>
+          </div>
+        </li>
+        <li id="track-meet" class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 14rem" data-peak-tags="Athletics">
+          <time class="peak-date" datetime="2027-06-26"><span>Jun</span> <span>26</span> <span>Sat</span></time>
+          <div class="peak-cluster justify-between" style="--peak-gap: 0.75rem">
+            <div>
+              <h3 class="peak-h5 peak-mb-0">Midsummer track meet</h3>
+              <p class="peak-meta peak-mb-0"><span>10:00–17:00</span> <span>Alderbrook stadium</span></p>
+              <p class="peak-cluster peak-mb-0" style="--peak-gap: 0.375rem"><span class="peak-badge secondary">Athletics</span> <span class="peak-badge secondary outline">Members aged 10 and up</span></p>
+            </div>
+            <button type="button" class="secondary outline" command="show-modal" commandfor="track-meet-details" aria-label="Details: Midsummer track meet">Details</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <div class="peak-empty" data-peak-filter-empty hidden>
+      <p class="peak-h4">Nothing planned for this sport yet</p>
+      <p>New dates go up every month. <a href="?">Show all events</a></p>
+    </div>
+  </div>
+
+  <section aria-labelledby="archive">
+    <h2 id="archive">Past events</h2>
+    <div class="peak-table striped stacked">
+      <table>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Sport</th><th scope="col">Report</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Date"><time datetime="2026-12-13">13 Dec 2026</time></td><td data-label="Event">County swimming championships</td><td data-label="Sport">Swimming</td><td data-label="Report"><a href="#archive">Four club records</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-12-05">5 Dec 2026</time></td><td data-label="Event">Christmas party</td><td data-label="Sport">Club</td><td data-label="Report"><a href="#archive">Photos</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-11-22">22 Nov 2026</time></td><td data-label="Event">Cross-country league, round 3</td><td data-label="Sport">Athletics</td><td data-label="Report"><a href="#archive">Results</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-11-14">14 Nov 2026</time></td><td data-label="Event">Volunteers' dinner</td><td data-label="Sport">Club</td><td data-label="Report"><a href="#archive">Thank-you speech</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-11-01">1 Nov 2026</time></td><td data-label="Event">Autumn ride to Kestrel Hill</td><td data-label="Sport">Cycling</td><td data-label="Report"><a href="#archive">Route and photos</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-10-18">18 Oct 2026</time></td><td data-label="Event">Under-12 football tournament</td><td data-label="Sport">Football</td><td data-label="Report"><a href="#archive">Results</a></td></tr>
+          <tr><td data-label="Date"><time datetime="2026-10-03">3 Oct 2026</time></td><td data-label="Event">Open day</td><td data-label="Sport">Club</td><td data-label="Report"><a href="#archive">42 new members</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <nav class="peak-pagination" aria-label="Past events, pages">
+      <ul>
+        <li><span aria-disabled="true" rel="prev">Newer</span></li>
+        <li><a aria-current="page">1</a></li>
+        <li><a href="#archive">2</a></li>
+        <li><a href="#archive">3</a></li>
+        <li><span aria-disabled="true">…</span></li>
+        <li><a href="#archive">9</a></li>
+        <li><a href="#archive" rel="next">Older</a></li>
+      </ul>
+    </nav>
+  </section>
+
+
+  <dialog id="new-year-run-details" closedby="any" aria-labelledby="new-year-run-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="new-year-run-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-01-10"><span>Jan</span> <span>10</span> <span>Sun</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Athletics</p>
+            <h2 id="new-year-run-title" class="peak-h4 peak-mb-0">New Year 5 km run</h2>
+          </div>
+        </div>
+      </header>
+      <p>A relaxed run (or walk) of one or two laps around the park to start the year. Hot soup at the clubhouse afterwards.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>10:00–12:00</dd></div>
+        <div><dt>Where</dt><dd>Alderbrook Park, main gate</dd></div>
+        <div><dt>For</dt><dd>Open to all</dd></div>
+        <div><dt>Cost</dt><dd>Free for members, €5 for guests</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Running shoes, layers, a hat.</p>
+      <footer>
+        <a href="#new-year-run" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="new-year-run-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="swim-gala-details" closedby="any" aria-labelledby="swim-gala-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="swim-gala-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-01-23"><span>Jan</span> <span>23</span> <span>Sat</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Swimming</p>
+            <h2 id="swim-gala-title" class="peak-h4 peak-mb-0">Junior swim gala</h2>
+          </div>
+        </div>
+      </header>
+      <p>Our winter gala with races for every level, from first-time 25 m swimmers to the county squad. Parents help as timekeepers.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>14:00–17:00</dd></div>
+        <div><dt>Where</dt><dd>Leisure centre pool</dd></div>
+        <div><dt>For</dt><dd>Members aged 8–16</dd></div>
+        <div><dt>Cost</dt><dd>Free; spectators welcome</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Swimsuit, cap, goggles, a towel.</p>
+      <footer>
+        <a href="#swim-gala" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="swim-gala-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="football-cup-details" closedby="any" aria-labelledby="football-cup-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="football-cup-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-01-30"><span>Jan</span> <span>30</span> <span>Sat</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Football</p>
+            <h2 id="football-cup-title" class="peak-h4 peak-mb-0">Indoor football cup</h2>
+          </div>
+        </div>
+      </header>
+      <p>Twelve teams from four clubs play five-a-side in the big hall. The café sells soup, rolls and cake all day.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>9:00–15:00</dd></div>
+        <div><dt>Where</dt><dd>Sports hall, Meadow Lane</dd></div>
+        <div><dt>For</dt><dd>Under-10 to under-14</dd></div>
+        <div><dt>Cost</dt><dd>Free</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Indoor shoes, shin pads.</p>
+      <footer>
+        <a href="#football-cup" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="football-cup-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="first-aid-details" closedby="any" aria-labelledby="first-aid-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="first-aid-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date accent" datetime="2027-02-04"><span>Feb</span> <span>4</span> <span>Thu</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Club</p>
+            <h2 id="first-aid-title" class="peak-h4 peak-mb-0">First aid course for coaches</h2>
+          </div>
+        </div>
+      </header>
+      <p>A three-hour refresher with the Red Cross: CPR, the defibrillator, sprains and head knocks. Counts towards your coaching licence.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>18:30–21:30</dd></div>
+        <div><dt>Where</dt><dd>Clubhouse, upstairs room</dd></div>
+        <div><dt>For</dt><dd>Coaches and volunteers</dd></div>
+        <div><dt>Cost</dt><dd>Free; places limited to 16</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Nothing; we provide the course book.</p>
+      <footer>
+        <a href="#first-aid" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="first-aid-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="gym-show-details" closedby="any" aria-labelledby="gym-show-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="gym-show-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-02-20"><span>Feb</span> <span>20</span> <span>Sat</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Gymnastics</p>
+            <h2 id="gym-show-title" class="peak-h4 peak-mb-0">Gymnastics show</h2>
+          </div>
+        </div>
+      </header>
+      <p>Every gymnastics group shows what it practised this winter, from the toddlers to the competition squad.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>15:00–16:30</dd></div>
+        <div><dt>Where</dt><dd>Sports hall, Meadow Lane</dd></div>
+        <div><dt>For</dt><dd>Families and friends</dd></div>
+        <div><dt>Cost</dt><dd>€3, under-12s free</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> A cushion: the benches are hard.</p>
+      <footer>
+        <a href="#gym-show" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="gym-show-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="spring-ride-details" closedby="any" aria-labelledby="spring-ride-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="spring-ride-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-03-07"><span>Mar</span> <span>7</span> <span>Sun</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Cycling</p>
+            <h2 id="spring-ride-title" class="peak-h4 peak-mb-0">Spring ride to Hollow Bridge</h2>
+          </div>
+        </div>
+      </header>
+      <p>A 62 km loop on quiet lanes with a coffee stop at Hollow Bridge. Two groups, at 22 and 27 km/h.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>8:00–13:00</dd></div>
+        <div><dt>Where</dt><dd>Clubhouse car park</dd></div>
+        <div><dt>For</dt><dd>Riders who can do 60 km</dd></div>
+        <div><dt>Cost</dt><dd>Free</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Helmet, lights, a spare tube, water.</p>
+      <footer>
+        <a href="#spring-ride" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="spring-ride-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="agm-details" closedby="any" aria-labelledby="agm-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="agm-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date accent" datetime="2027-03-18"><span>Mar</span> <span>18</span> <span>Thu</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Club</p>
+            <h2 id="agm-title" class="peak-h4 peak-mb-0">Annual general meeting</h2>
+          </div>
+        </div>
+      </header>
+      <p>The board's report, the accounts, the vote on the new changing rooms and elections for two board seats. Papers go out four weeks before.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>19:00–21:00</dd></div>
+        <div><dt>Where</dt><dd>Clubhouse, main room</dd></div>
+        <div><dt>For</dt><dd>Members; voting from age 16</dd></div>
+        <div><dt>Cost</dt><dd>Free</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Your membership number.</p>
+      <footer>
+        <a href="#agm" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="agm-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="club-day-details" closedby="any" aria-labelledby="club-day-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="club-day-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date accent" datetime="2027-06-12"><span>Jun</span> <span>12</span> <span>Sat</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Club</p>
+            <h2 id="club-day-title" class="peak-h4 peak-mb-0">Club day and summer fête</h2>
+          </div>
+        </div>
+      </header>
+      <p>Try every sport, watch the relay, meet the coaches. With a barbecue, a cake stall, face painting and the tug of war between the board and the juniors.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>11:00–18:00</dd></div>
+        <div><dt>Where</dt><dd>Clubhouse and grounds</dd></div>
+        <div><dt>For</dt><dd>Everyone</dd></div>
+        <div><dt>Cost</dt><dd>Free entry</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Sun cream and a good appetite.</p>
+      <footer>
+        <a href="#club-day" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="club-day-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="track-meet-details" closedby="any" aria-labelledby="track-meet-title">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" command="close" commandfor="track-meet-details"></button>
+        <div class="peak-media center" style="--peak-gap: 1rem; --peak-media-min: 10rem">
+          <time class="peak-date" datetime="2027-06-26"><span>Jun</span> <span>26</span> <span>Sat</span></time>
+          <div>
+            <p class="peak-eyebrow peak-mb-0">Athletics</p>
+            <h2 id="track-meet-title" class="peak-h4 peak-mb-0">Midsummer track meet</h2>
+          </div>
+        </div>
+      </header>
+      <p>Sprints, jumps and throws with electronic timing, open to athletes from other clubs. Entries close a week before.</p>
+      <dl class="peak-leaders">
+        <div><dt>When</dt><dd>10:00–17:00</dd></div>
+        <div><dt>Where</dt><dd>Alderbrook stadium</dd></div>
+        <div><dt>For</dt><dd>Members aged 10 and up</dd></div>
+        <div><dt>Cost</dt><dd>€4 per event</dd></div>
+      </dl>
+      <p><strong>Bring:</strong> Spikes, your club vest, an entry number.</p>
+      <footer>
+        <a href="#track-meet" role="button" class="secondary outline">Add to calendar</a>
+        <button command="close" commandfor="track-meet-details">Close</button>
+      </footer>
+    </article>
+  </dialog>
+</main>
+
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Alderbrook SC</p>
+      <p><small class="peak-text-muted">Sport for everyone since 1921.<br>Clubhouse: Meadow Lane 12, Alderbrook<br>Office hours Tue and Thu, 17:00–19:00</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-club">
+      <p id="footer-club"><strong>Club</strong></p>
+      <ul>
+        <li><a href="club-events.html">Events</a></li>
+        <li><a href="club-team.html">Board and coaches</a></li>
+        <li><a href="club-team.html#history">History</a></li>
+        <li><a href="club.html#news">News</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer-nav stacked" aria-labelledby="footer-members">
+      <p id="footer-members"><strong>Members</strong></p>
+      <ul>
+        <li><a href="club-join.html">Join the club</a></li>
+        <li><a href="club-join.html#downloads">Statutes and fees</a></li>
+        <li><a href="club.html#donate">Donate</a></li>
+        <li><a href="mailto:office@example.com">office@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">© 2026 Alderbrook Sports Club, an invented club. Registered charity no. 000000. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>
