@@ -105,6 +105,22 @@ neutral chroma, a medium radius, light shadows, tight heading tracking, antialia
 `.peak-segmented` with `.peak-choice`, `.peak-card.raised`, the `.check` and `.minus` icons,
 `.peak-list.checks` and `.peak-logos` (§7.3), and found B75–B78.
 
+Photographer (19 Dec 2026): an invented landscape and portrait photographer on three pages, dark
+by default (`data-theme="dark"` on `<html>`, the switch's dark option selected; a saved choice
+wins), `photo.html` (a full-screen slider of recent photographs with captions under a header that
+lies over it, each slide a `<picture>` with a portrait crop for phones and a `srcset`; the series
+as large image cards with their titles over the photographs; a short about with a portrait; a
+contact link), `photo-series.html` (a cover image under the header with the series title over
+it, the series text beside its facts, the photographs as a masonry gallery of `<picture>`s that
+opens a lightbox with captions and the large files, the next series as an image card) and
+`photo-about.html` (a portrait beside the story, services and prices with leaders, clients as a
+grey logo wall with light logos on the dark page, a booking form with the kind of shoot as a
+segmented control). Image first: a thin heading font (weight 300, 200 for display type), square
+corners, no shadows, near-black pages, set only through inputs. It added
+`data-nav-style="overlay"`, `.peak-slider.cover`, a `.peak-backdrop` from an image element with
+`.fade` and `--peak-backdrop-ratio`, and the wider heading-weight range (§7.3), documented the dark
+default, and found B79–B82.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -130,6 +146,7 @@ not single components:
 | 8 | Conference | `event.html`, `event-schedule.html`, `event-speaker.html`, `event-tickets.html` |
 | 9 | Club | `club.html`, `club-events.html`, `club-team.html`, `club-join.html` |
 | 10 | SaaS | `saas-pricing.html`, `saas-features.html`, `saas-changelog.html`, `saas-customers.html` |
+| 11 | Photographer | `photo.html`, `photo-series.html`, `photo-about.html` |
 
 Decided with the maintainer: the landing page is in scope (Peak's downstream users build themes
 for page builders, so a marketing page is the most common real use); blog and shop get two pages

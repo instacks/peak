@@ -31,7 +31,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <li><code>.site-header</code> around the navigation; <code>.nav-sticky</code> keeps it at the top while scrolling.</li>
   <li><code>.site-nav</code> on the <code>&lt;nav&gt;</code>: wrapping lists, the current page in bold.</li>
   <li><code>.site-title</code> for the brand link, with an optional logo image or SVG (height <code>--peak-logo-size</code>) and <code>.site-subtitle</code> after it.</li>
-  <li><code>data-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges.</li>
+  <li><code>data-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges; <code>"overlay"</code> lays it <a href="#overlay">over a picture</a>.</li>
   <li><code>data-nav-align="start"</code> on the nav puts the links right after the title.</li>
 </ul>
 <peak-example>
@@ -55,6 +55,27 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   The header of these docs uses <code>data-nav-style="bordered"</code>. An <code>&lt;i&gt;</code> before
   a link's text holds an icon: an emoji, an image, an SVG or an icon-font glyph.
 </p>
+
+<h3 id="overlay">Over a picture</h3>
+<p>
+  <code>data-nav-style="overlay"</code> lays the header over the top of what follows instead of
+  above it: a <a href="slider.html#cover">full-screen slider</a>, a
+  <a href="layout.html#backdrop">backdrop</a> band or a cover image. It leaves the flow, spans the
+  viewport and is drawn in the dark scheme's colors on a dark fade, so the title and the links read
+  on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page
+  (<code>.nav-sticky</code> doesn't apply): further down it would have no background of its own.
+  Use it on pages that start with a picture; see the
+  <a href="examples/photo.html">photographer example</a>.
+</p>
+<peak-code lang="html">
+<header class="site-header" data-nav-style="overlay">
+  <nav class="site-nav container">…</nav>
+</header>
+<main>
+  <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
+  <div class="container">…</div>
+</main>
+</peak-code>
 
 <h2>Mobile menu</h2>
 <p>

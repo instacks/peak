@@ -206,6 +206,23 @@
 }
 
 /*
+ * Overlay: the header lies over the top of what follows (a full-screen slider, a backdrop band, a
+ * cover image) instead of above it. It leaves the flow, so the picture starts at the top of the
+ * page and the header spans the viewport. It is drawn in the dark scheme's colors on a dark fade,
+ * so the title and links read on any picture.
+ * The menus it opens are dark too. It scrolls away with the page: .nav-sticky doesn't apply, since
+ * over the content further down it would have no background of its own.
+ */
+:is(.site-header, :scope.site-header)[data-nav-style="overlay"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--peak-z-sticky);
+  color-scheme: dark;
+  background: linear-gradient(oklch(0.12 0 0 / 0.6), oklch(0.12 0 0 / 0));
+}
+
+/*
  * Footer links and the back-to-top link. Blades lays out every nav as a row; a footer nav is a
  * block, so a heading above its links (a footer column) stays above them. .stacked puts one link
  * per line, for columns side by side in a grid.

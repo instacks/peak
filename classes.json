@@ -9,7 +9,7 @@
           "summary": "The site's header around the nav; a scope root of its own in the scoped build.",
           "on": "header",
           "attributes": {
-            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges"
+            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
           },
           "docs": "navigation.html#site-header"
         },
@@ -188,12 +188,14 @@
           "docs": "layout.html#band"
         },
         "peak-backdrop": {
-          "summary": "Covers a section, band or card with its background-image (set in a style attribute) under a scrim; text turns white.",
+          "summary": "Covers a section, band or card with its background-image (set in a style attribute), or with an img or picture as its first child (responsive sources), under a scrim; text turns white.",
           "modifiers": {
-            "light": "a white scrim under dark text"
+            "light": "a white scrim under dark text",
+            "fade": "the scrim fades out toward the top, the content at the bottom"
           },
           "knobs": [
-            "--peak-backdrop-overlay"
+            "--peak-backdrop-overlay",
+            "--peak-backdrop-ratio"
           ],
           "docs": "layout.html#backdrop"
         },
@@ -781,7 +783,8 @@
         "peak-slider": {
           "summary": "A slider: a track of slides with optional buttons and dots.",
           "modifiers": {
-            "below": "the buttons and dots below the slides"
+            "below": "the buttons and dots below the slides",
+            "cover": "fills the screen (less `--peak-cover-offset`), square corners; full width outside `.container`"
           },
           "attributes": {
             "data-peak-slider": "start it with the script (options: `data-loop`, `data-autoplay`, `data-interval`, `data-label-*`)"

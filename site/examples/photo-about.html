@@ -1,0 +1,153 @@
+---
+title: Photographer · about
+description: The about page of the invented photographer: a portrait beside the story, services and prices as a short list with leaders, clients as a wall of grey logos, and a booking form with the kind of shoot as a segmented control.
+order: 32
+uses: data.html grids.html forms.html layout.html navigation.html
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>About, prices and booking · Ada Morrow · Photographer example</title>
+<meta name="description" content="About Ada Morrow, her services and prices, and how to book a shoot.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 70;
+    --peak-chroma: 0.03;
+    --peak-neutral-chroma: 0;
+    --peak-bg-light: #f6f5f2;
+    --peak-bg-dark: #0e0e0e;
+    --peak-surface-dark: #171717;
+    --peak-font-family-heading: "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+    --peak-heading-font-weight: 300;
+    --peak-display-weight: 200;
+    --peak-heading-tracking: -0.01em;
+    --peak-display-size-max: 5rem;
+    --peak-radius: 0;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 5rem;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header nav-sticky">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="photo.html">Ada Morrow</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="photo.html#series" class="secondary">Work</a></li>
+          <li><a href="photo-series.html" class="secondary">Northern Coast</a></li>
+          <li><a href="photo-about.html" aria-current="page" class="secondary">About</a></li>
+          <li><a href="photo-about.html#booking" class="secondary">Book a shoot</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark" selected>Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container site-main" tabindex="-1">
+  <section class="peak-grid align-center" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="about-title">
+    <div>
+      <p class="peak-eyebrow">About</p>
+      <h1 id="about-title" class="peak-display">I make pictures slowly.</h1>
+      <p class="peak-lead">I grew up in Orrin, left for ten years of newspaper work in the city, and came back with a tripod and a lot of patience.</p>
+      <p>My landscapes are made before sunrise and after the last ferry, often as exposures of several minutes. My portraits are made where people live and work, by the light of their own windows, without a studio flash. I print everything myself on cotton paper.</p>
+      <p>I work for magazines, tourism boards, architects and anyone who wants a portrait that looks like them on a good day.</p>
+    </div>
+    <img src="../assets/photo-self.svg" srcset="../assets/photo-self-s.svg 500w, ../assets/photo-self.svg 1000w" sizes="(width >= 1024px) 50vw, 100vw" width="1000" height="1250" alt="Ada Morrow, a photographer with short grey hair, in soft side light">
+  </section>
+
+  <section class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="services-title">
+    <div>
+      <h2 id="services-title">Services and prices</h2>
+      <p class="peak-text-muted">Prices include VAT and travel up to 50 km from Orrin. Farther away, I charge the train fare and a night's stay.</p>
+    </div>
+    <dl class="peak-leaders peak-span-2">
+      <div><dt>Portrait session, one hour</dt><dd>€280</dd><dd>At your home, your workplace or outdoors; twelve edited photographs.</dd></div>
+      <div><dt>Family or team portraits, half a day</dt><dd>€650</dd><dd>Up to fifteen people; forty edited photographs.</dd></div>
+      <div><dt>Landscape commission</dt><dd>from €900</dd><dd>A place of your choice, three mornings, ten photographs with the rights to use them in print and online.</dd></div>
+      <div><dt>Print, 30 × 40 cm</dt><dd>€180</dd><dd>Any photograph from a series, signed and numbered.</dd></div>
+      <div><dt>Print, 60 × 80 cm</dt><dd>€420</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="clients-title">
+    <h2 id="clients-title">Clients</h2>
+    <p class="peak-text-muted">Magazines, boards and studios I have worked for in the last five years.</p>
+    <ul class="peak-logos muted" style="--peak-logo-height: 2rem">
+      <li><img class="peak-only-light" src="../assets/logo-kestrel.svg" width="160" height="48" alt="Kestrel"><img class="peak-only-dark" src="../assets/logo-kestrel-white.svg" width="160" height="48" alt="Kestrel"></li>
+      <li><img class="peak-only-light" src="../assets/logo-brightline.svg" width="160" height="48" alt="Brightline"><img class="peak-only-dark" src="../assets/logo-brightline-white.svg" width="160" height="48" alt="Brightline"></li>
+      <li><img class="peak-only-light" src="../assets/logo-tidewater.svg" width="160" height="48" alt="Tidewater"><img class="peak-only-dark" src="../assets/logo-tidewater-white.svg" width="160" height="48" alt="Tidewater"></li>
+      <li><img class="peak-only-light" src="../assets/logo-copperleaf.svg" width="160" height="48" alt="Copperleaf"><img class="peak-only-dark" src="../assets/logo-copperleaf-white.svg" width="160" height="48" alt="Copperleaf"></li>
+      <li><img class="peak-only-light" src="../assets/logo-halcyon.svg" width="160" height="48" alt="Halcyon"><img class="peak-only-dark" src="../assets/logo-halcyon-white.svg" width="160" height="48" alt="Halcyon"></li>
+      <li><img class="peak-only-light" src="../assets/logo-mosaic.svg" width="160" height="48" alt="Mosaic"><img class="peak-only-dark" src="../assets/logo-mosaic-white.svg" width="160" height="48" alt="Mosaic"></li>
+    </ul>
+  </section>
+
+  <section id="booking" class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="booking-title">
+    <div>
+      <h2 id="booking-title">Book a shoot</h2>
+      <p>Tell me what you have in mind. I answer within two working days, usually with a few questions and a date.</p>
+      <dl class="peak-leaders">
+        <div><dt>E-mail</dt><dd><a href="mailto:studio@example.com">studio@example.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+000000000">+00 000 000 000</a></dd></div>
+        <div><dt>Studio</dt><dd>Harbour Lane 4, Orrin</dd></div>
+      </dl>
+    </div>
+    <form class="peak-span-2" action="#" method="post">
+      <p id="kind-label" class="peak-mb-0">Kind of shoot</p>
+      <div class="peak-segmented" role="radiogroup" aria-labelledby="kind-label">
+        <label><input type="radio" name="kind" value="portrait" checked> Portrait</label>
+        <label><input type="radio" name="kind" value="group"> Family or team</label>
+        <label><input type="radio" name="kind" value="landscape"> Landscape</label>
+        <label><input type="radio" name="kind" value="prints"> Prints</label>
+      </div>
+      <div class="grid">
+        <label>Name <input type="text" name="name" autocomplete="name" required></label>
+        <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <div class="grid">
+        <label>Preferred date <input type="date" name="date"></label>
+        <label>Place <input type="text" name="place" placeholder="Town, or “at the studio”"></label>
+      </div>
+      <label>What do you have in mind? <textarea name="message" rows="5"></textarea></label>
+      <label><input type="checkbox" role="switch" name="prints"> Send me the print price list too</label>
+      <button type="submit">Send the request</button>
+    </form>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Ada Morrow</p>
+      <p><small class="peak-text-muted">Landscape and portrait photography from the northern coast. An invented photographer.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-label="Footer">
+      <ul>
+        <li><a href="photo.html#series">Series</a></li>
+        <li><a href="photo-about.html">About and prices</a></li>
+        <li><a href="photo-about.html#booking">Book a shoot</a></li>
+        <li><a href="mailto:studio@example.com">studio@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">Photographs © 2026 Ada Morrow, an invented name. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

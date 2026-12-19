@@ -1,0 +1,161 @@
+---
+title: Photographer · series
+description: One series of the invented photographer: a cover image under the header with the title over it, the series text beside its facts, the photographs as a masonry gallery that opens a lightbox with captions (responsive sources, the full-size file in the lightbox), and the next series as an image card.
+order: 31
+uses: slider.html layout.html grids.html cards.html data.html navigation.html
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Northern Coast · Ada Morrow · Photographer example</title>
+<meta name="description" content="Northern Coast: 24 photographs of fjords, sea stacks and harbours.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  :root {
+    --peak-hue: 70;
+    --peak-chroma: 0.03;
+    --peak-neutral-chroma: 0;
+    --peak-bg-light: #f6f5f2;
+    --peak-bg-dark: #0e0e0e;
+    --peak-surface-dark: #171717;
+    --peak-font-family-heading: "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+    --peak-heading-font-weight: 300;
+    --peak-display-weight: 200;
+    --peak-heading-tracking: -0.01em;
+    --peak-display-size-max: 5rem;
+    --peak-radius: 0;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 5rem;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="site-header" data-nav-style="overlay">
+  <nav class="site-nav container" data-peak-menu="768" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="site-title contrast" href="photo.html">Ada Morrow</a></li>
+    </ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="site-menu-popover" id="site-menu" popover>
+        <button type="button" class="site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="photo.html#series" class="secondary">Work</a></li>
+          <li><a href="photo-series.html" aria-current="page" class="secondary">Northern Coast</a></li>
+          <li><a href="photo-about.html" class="secondary">About</a></li>
+          <li><a href="photo-about.html#booking" class="secondary">Book a shoot</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark" selected>Dark</option></select></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-band peak-backdrop fade peak-cover" aria-labelledby="series-title" style="--peak-cover-offset: 20svh">
+    <picture>
+      <source media="(orientation: portrait)" srcset="../assets/photo-fjord-tall.svg" width="900" height="1400">
+      <img src="../assets/photo-fjord.svg" srcset="../assets/photo-fjord-s.svg 800w, ../assets/photo-fjord.svg 1600w" sizes="100vw" width="1600" height="1000" alt="">
+    </picture>
+    <p class="peak-eyebrow">Series · 2025</p>
+    <h1 id="series-title" class="peak-display">Northern Coast</h1>
+    <p class="peak-lead">Twenty-four photographs between October and March, when the light stays low all day.</p>
+  </section>
+
+  <section class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="about-series">
+    <div class="peak-span-2">
+      <h2 id="about-series" class="peak-visually-hidden">About the series</h2>
+      <p class="peak-lead">The coast north of Orrin has no beaches to speak of: cliffs, fjords cut deep into the hills, and a handful of harbours that work all year.</p>
+      <p>I went back every month for one winter, mostly before sunrise and after the last ferry. The pictures are long exposures on a tripod, a few of them several minutes long, and two portraits of people I met on the way: a net mender and the woman who keeps the ferry café open when nobody else does.</p>
+      <p>Prints of every photograph are available in two sizes, on cotton paper, signed and numbered in editions of fifteen.</p>
+    </div>
+    <dl class="peak-stats facts" style="--peak-gap: 1.25rem">
+      <div><dt>Photographs</dt><dd>24</dd></div>
+      <div><dt>Made</dt><dd><time datetime="2024-10">October 2024</time> to <time datetime="2025-03">March 2025</time></dd></div>
+      <div><dt>Place</dt><dd>Varne Fjord to Orrin Bay</dd></div>
+      <div><dt>Prints</dt><dd>30 × 40 cm and 60 × 80 cm, editions of 15</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="photos-title">
+    <h2 id="photos-title">Photographs</h2>
+    <p class="peak-text-muted">Select a photograph to see it full screen, with its caption.</p>
+    <div id="northern-coast" class="peak-masonry" data-peak-gallery aria-label="Northern Coast" style="--peak-grid-min: 18rem; --peak-cols: 3; --peak-lightbox-thumb-ratio: auto">
+      <picture data-caption="First light, Varne Fjord. 30 seconds at f/11.">
+        <source type="image/svg+xml" srcset="../assets/photo-fjord-s.svg 800w, ../assets/photo-fjord.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-fjord.svg" width="1600" height="1000" alt="A fjord at first light, the sun low over dark ridges" loading="lazy">
+      </picture>
+      <picture data-caption="The Hesk cliffs at low tide.">
+        <source type="image/svg+xml" srcset="../assets/photo-cliffs-s.svg 800w, ../assets/photo-cliffs.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-cliffs.svg" width="1600" height="1000" alt="Grey sea cliffs falling into calm water under a pale sky" loading="lazy">
+      </picture>
+      <picture data-caption="Mist on the slopes above Orrin Bay.">
+        <source type="image/svg+xml" srcset="../assets/photo-forest-s.svg 500w, ../assets/photo-forest.svg 1000w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-forest.svg" width="1000" height="1500" alt="Steep wooded slopes above the coast in green mist" loading="lazy">
+      </picture>
+      <picture data-caption="Orrin harbour, two hours after midnight.">
+        <source type="image/svg+xml" srcset="../assets/photo-harbour-s.svg 800w, ../assets/photo-harbour.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-harbour.svg" width="1600" height="1000" alt="A dark harbour at night under a small moon" loading="lazy">
+      </picture>
+      <picture data-caption="The long shore at Selby, January.">
+        <source type="image/svg+xml" srcset="../assets/photo-shore-s.svg 800w, ../assets/photo-shore.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-shore.svg" width="1600" height="1000" alt="A flat grey shore with a low line of hills" loading="lazy">
+      </picture>
+      <picture data-caption="Tomas, who mends nets in the harbour shed.">
+        <source type="image/svg+xml" srcset="../assets/photo-portrait-2-s.svg 500w, ../assets/photo-portrait-2.svg 1000w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-portrait-2.svg" width="1000" height="1250" alt="Portrait of a fisherman in blue window light" loading="lazy">
+      </picture>
+      <picture data-caption="Blue hour over the Hollin ridges.">
+        <source type="image/svg+xml" srcset="../assets/photo-ridge-s.svg 800w, ../assets/photo-ridge.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-ridge.svg" width="1600" height="1000" alt="Layered ridges in blue dusk with a pale moon" loading="lazy">
+      </picture>
+      <picture data-caption="Tarn above the coast road, no wind.">
+        <source type="image/svg+xml" srcset="../assets/photo-lake-s.svg 800w, ../assets/photo-lake.svg 1600w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-lake.svg" width="1600" height="1000" alt="A still lake below low green hills" loading="lazy">
+      </picture>
+      <picture data-caption="Maren, who keeps the ferry café open all winter.">
+        <source type="image/svg+xml" srcset="../assets/photo-portrait-3-s.svg 500w, ../assets/photo-portrait-3.svg 1000w" sizes="(width >= 1024px) 33vw, (width >= 576px) 50vw, 100vw">
+        <img src="../assets/photo-portrait-3.svg" width="1000" height="1250" alt="Portrait of a woman in warm evening light by a window" loading="lazy">
+      </picture>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <h2 id="next-title" class="peak-visually-hidden">Next series</h2>
+    <article class="peak-card peak-backdrop fade" style="--peak-backdrop-ratio: 3 / 1">
+      <img src="../assets/photo-dunes.svg" srcset="../assets/photo-dunes-s.svg 800w, ../assets/photo-dunes.svg 1600w" sizes="(width >= 1280px) 1200px, 100vw" width="1600" height="1000" alt="" loading="lazy">
+      <p class="peak-eyebrow">Next series</p>
+      <h3><a class="peak-card-link" href="#">Dry Country →</a></h3>
+    </article>
+    <p><a href="photo.html#series" class="secondary">← All series</a></p>
+  </section>
+</main>
+<footer class="site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Ada Morrow</p>
+      <p><small class="peak-text-muted">Landscape and portrait photography from the northern coast. An invented photographer.</small></p>
+    </div>
+    <nav class="site-footer-nav stacked" aria-label="Footer">
+      <ul>
+        <li><a href="photo.html#series">Series</a></li>
+        <li><a href="photo-about.html">About and prices</a></li>
+        <li><a href="photo-about.html#booking">Book a shoot</a></li>
+        <li><a href="mailto:studio@example.com">studio@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer-text">Photographs © 2026 Ada Morrow, an invented name. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

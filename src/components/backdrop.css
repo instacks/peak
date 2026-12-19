@@ -8,10 +8,13 @@
  * image path would break. The scrim is an inset shadow (painted over the background, under the
  * content), near-black at --peak-backdrop-overlay (0.6): white text over the worst case, a white
  * image, still has 5.7:1 (4.5:1 down to 0.55). .light makes it a white scrim under dark text.
+ * --peak-backdrop-ratio (auto) gives it an aspect ratio, so a card or a section with little text
+ * still shows its picture; it still grows with its content.
  */
 .peak-backdrop {
   --_peak-band-fg: oklch(0.99 0 0);
   --_peak-scrim: oklch(0.12 0 0 / var(--peak-backdrop-overlay, 0.6));
+  aspect-ratio: var(--peak-backdrop-ratio, auto);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -74,5 +77,83 @@ article.peak-backdrop:not(.peak-prose) {
     background-size: cover;
     background-repeat: no-repeat;
     box-shadow: inset 0 0 0 100vmax var(--_peak-scrim);
+  }
+}
+
+/*
+ * The picture as an element: an <img> or a <picture> first in the backdrop is its image, with what
+ * a background image can't have: responsive sources (srcset and sizes, a <source media> crop for
+ * phones), lazy loading and alt text. It fills the backdrop behind the content. The image would
+ * cover the inset-shadow scrim, so the scrim becomes a layer over it (::after). The doubled class
+ * outweighs a card's bleeding first image (card.css).
+ *
+ * .fade: the scrim is darkest at the bottom and fades out toward the top, so the picture shows,
+ * and the content moves to the bottom, where the scrim is (a title over a photo).
+ */
+.peak-backdrop:is(:has(> :is(img, picture):first-child), .fade) {
+  position: relative;
+  box-shadow: none;
+}
+
+:is(.peak-card, article:not(.peak-prose)).peak-backdrop:is(:has(> :is(img, picture):first-child), .fade) {
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.peak-backdrop.peak-backdrop > img:first-child,
+.peak-backdrop.peak-backdrop > picture:first-child > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.peak-backdrop.peak-backdrop > picture:first-child {
+  display: contents;
+}
+
+.peak-backdrop:is(:has(> :is(img, picture):first-child), .fade)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--_peak-scrim-layer, linear-gradient(var(--_peak-scrim), var(--_peak-scrim)));
+  pointer-events: none;
+}
+
+.peak-backdrop.fade {
+  --_peak-scrim-layer: linear-gradient(to top, var(--_peak-scrim) 30%, transparent 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+/*
+ * A band's image element and scrim layer span the viewport like its background image above: the
+ * band stays unpositioned, both take their top and bottom from it, and the image its height.
+ */
+@supports (anchor-scope: all) and (top: anchor(top)) {
+  .peak-band.peak-backdrop:is(:has(> :is(img, picture):first-child), .fade) {
+    position: static;
+  }
+
+  .peak-band.peak-backdrop.peak-backdrop > img:first-child,
+  .peak-band.peak-backdrop.peak-backdrop > picture:first-child > img,
+  .peak-band.peak-backdrop:is(:has(> :is(img, picture):first-child), .fade)::after {
+    position-anchor: --peak-backdrop;
+    inset-inline: 0;
+    inset-block: anchor(top) anchor(bottom);
+    border-radius: 0;
+  }
+
+  .peak-band.peak-backdrop.peak-backdrop > img:first-child,
+  .peak-band.peak-backdrop.peak-backdrop > picture:first-child > img {
+    block-size: anchor-size(height);
   }
 }

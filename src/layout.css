@@ -240,7 +240,7 @@
  * on a <div> (a Stacks Row stack writes one). Zero specificity, so a grid's or another cluster's
  * margin reset on its children still wins.
  */
-:where(.peak-cluster) {
+:where(.peak-cluster):where(:not(section)) {
   margin-block-end: var(--pico-typography-spacing-vertical);
 }
 
@@ -248,8 +248,10 @@
  * A grid of cards is spaced like a card: the cards drop their own margins inside it, so without
  * this the next block (pagination, a heading) touched the last row. Not when it's the last child,
  * where the section or card around it already spaces it. Zero specificity, like the cluster.
+ * A <section> that is a grid or a cluster keeps a section's space (base layer), which this later
+ * layer replaced with a card's: the next section touched it (B81).
  */
-:where(.peak-grid-auto, .peak-grid, .peak-switcher):where(:not(:last-child)) {
+:where(.peak-grid-auto, .peak-grid, .peak-switcher):where(:not(:last-child, section)) {
   margin-block-end: var(--pico-block-spacing-vertical);
 }
 
@@ -470,7 +472,7 @@
   }
 }
 
-:where(.peak-masonry):where(:not(:last-child)) {
+:where(.peak-masonry):where(:not(:last-child, section)) {
   margin-block-end: var(--pico-block-spacing-vertical);
 }
 

@@ -258,6 +258,26 @@
 }
 
 /*
+ * .cover: the slider fills the screen, as tall as the viewport less --peak-cover-offset (a sticky
+ * header above it), like .peak-cover, with square corners and a section's space below. For the
+ * full width put it outside .container. A header with data-nav-style="overlay" may lie over its
+ * top, so the autoplay toggle moves to the bottom corner.
+ */
+.peak-slider.cover {
+  margin-block-end: var(--peak-section-spacing, var(--pico-block-spacing-vertical));
+}
+
+.peak-slider.cover > .peak-slider-track {
+  aspect-ratio: auto;
+  block-size: calc(100svh - var(--peak-cover-offset, 0px));
+  border-radius: 0;
+}
+
+.peak-slider.cover > .peak-slider-play {
+  inset-block: auto var(--peak-space-2xs);
+}
+
+/*
  * .below: buttons and dots in a row under the track, not on the slides. On the page they need
  * 3:1 against both schemes' backgrounds (WCAG 1.4.11), and the white icons 3:1 against them: a
  * mid grey does both.
@@ -520,7 +540,17 @@ dialog.peak-lightbox > .peak-slider > .peak-slider-play {
   background: none;
 }
 
-.peak-lightbox-thumb > img {
+/*
+ * The image, also inside a <picture> (responsive sources; peak-slider.js keeps a gallery item's
+ * picture in its thumbnail): only a direct img was sized, so a picture's image kept its own
+ * height, rounded corners and no zoom (B79).
+ */
+.peak-lightbox-thumb > picture {
+  display: contents;
+}
+
+.peak-lightbox-thumb > img,
+.peak-lightbox-thumb > picture > img {
   display: block;
   inline-size: 100%;
   aspect-ratio: var(--peak-lightbox-thumb-ratio, 1);
@@ -529,6 +559,22 @@ dialog.peak-lightbox > .peak-slider > .peak-slider-play {
   transition: scale var(--pico-transition);
 }
 
-.peak-lightbox-thumb:is(:hover, :focus-visible) > img {
+.peak-lightbox-thumb:is(:hover, :focus-visible) > img,
+.peak-lightbox-thumb:is(:hover, :focus-visible) > picture > img {
   scale: 1.04;
+}
+
+/*
+ * In a masonry wall the thumbnail's margin reset (above, for Blades' button margin) took away the
+ * wall's gap under each item, a later layer than layout.css: in CSS columns the thumbnails
+ * touched (B82). grid-lanes spaces them with its gap instead.
+ */
+.peak-masonry > .peak-lightbox-thumb {
+  margin-block-end: var(--peak-gap, var(--pico-grid-row-gap));
+}
+
+@supports (display: grid-lanes) {
+  .peak-masonry > .peak-lightbox-thumb {
+    margin-block-end: 0;
+  }
 }

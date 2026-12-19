@@ -119,9 +119,9 @@ the contrast guarantee:
 | `--peak-line-height` | `1.5` | 1.2–1.9 | Line height |
 | `--peak-heading-line-height` | `1.2` | 1–1.5 | Heading line height. Line height of `h4`; each level up is 0.025 tighter, each level down 0.025 looser, as in Blades |
 | `--peak-font-weight` | `400` | 300–500 | Font weight |
-| `--peak-heading-font-weight` | `700` | 400–900 | Heading weight |
-| `--peak-display-weight` | unset | 300–900 | H1 weight. Weight of `h1` and `.peak-display`; unset follows `--peak-heading-font-weight` |
-| `--peak-subheading-font-weight` | unset | 300–900 | H4–h6 weight. Weight of `h4`–`h6`; unset follows `--peak-heading-font-weight` |
+| `--peak-heading-font-weight` | `700` | 100–900 | Heading weight |
+| `--peak-display-weight` | unset | 100–900 | H1 weight. Weight of `h1` and `.peak-display`; unset follows `--peak-heading-font-weight` |
+| `--peak-subheading-font-weight` | unset | 100–900 | H4–h6 weight. Weight of `h4`–`h6`; unset follows `--peak-heading-font-weight` |
 | `--peak-heading-tracking` | `0em` | -0.05–0.05em | Heading letter-spacing. Letter-spacing of `h2`–`h4` and the site title; `h1` gets 4/3 of it and `.peak-display` 5/3, `h5`/`h6` none |
 | `--peak-display-size-min` | `2.25rem` | 1.5–3rem | Display size, small screens. Lower bound of `.peak-display`'s fluid size, on narrow screens (up to about 515px) |
 | `--peak-display-size-max` | `3.5rem` | 2.5–8rem | Display size, large screens. Upper bound of `.peak-display`'s fluid size, on wide screens (from about 1270px) |
