@@ -27,6 +27,8 @@
 //       Peak in numbers (inputs, classes, gzipped size, dependencies), counted at build time
 //   <peak-showcase></peak-showcase>
 //       a card per example: a live thumbnail, its title and the start of its description
+// Front matter `group: Legal` (the imprint and the privacy policy) keeps a page out of the page list,
+// the pager, llms.txt and llms-full.txt; every footer links to them.
 // Front matter `layout: home` gives a page the home layout: full width, no page list, table of
 // contents, page header or pager (its body brings its own h1), and a footer with link columns.
 // h2 and h3 outside examples get an id (from their text) and a .peak-anchor link; the h2s make
@@ -63,6 +65,9 @@ const searchBox = (where) => `<div class="docs-search docs-search-${where}" data
 
 // Sidebar groups, in order. A page's `group` must be one of these.
 const GROUPS = ["Getting started", "About", "Foundations", "Layout", "Components", "Examples", "Reference"];
+// Pages outside the page list, linked from every footer instead
+const LEGAL = "Legal";
+const legalLinks = `<a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy</a>`;
 
 // A theme saved by the customizer, applied before the first paint (docs pages and examples)
 const THEME_SCRIPT =
@@ -365,7 +370,7 @@ function frontMatter(source, file) {
 
 function parsePage(file) {
   const page = { file, ...frontMatter(read("site", "pages", file), file) };
-  if (!GROUPS.includes(page.group)) throw new Error(`${file}: unknown group "${page.group}"`);
+  if (!GROUPS.includes(page.group) && page.group !== LEGAL) throw new Error(`${file}: unknown group "${page.group}"`);
   return page;
 }
 
@@ -544,7 +549,7 @@ ${column("project", "Project", [[repoUrl, "GitHub"], [`https://www.npmjs.com/pac
 ${column("about", "About", [["why.html", "Why Peak"], ["vs-pico.html", "Peak vs Pico"], ["vs-bootstrap.html", "Peak vs Bootstrap"], ["vs-tailwind.html", "Peak vs Tailwind"]])}
 ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llms-full.txt"], ["tokens.json", "tokens.json"], ["classes.json", "classes.json"]])}
 </div>
-<p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself.</p>
+<p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself. ${legalLinks}</p>
 </div>
 </footer>
 `;
@@ -552,8 +557,8 @@ ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llm
 
 function layout(page, pages, { body, toc }) {
   const index = pages.indexOf(page);
-  const prev = pages[index - 1];
-  const next = pages[index + 1];
+  const prev = index > -1 && pages[index - 1];
+  const next = index > -1 && pages[index + 1];
   const nav = sidebarNav(pages, page);
   const pager = [
     prev ? `<article class="docs-pager-prev"><small>Previous</small><a class="peak-card-link" href="${prev.file}">${esc(prev.title)}</a></article>` : "",
@@ -624,6 +629,7 @@ ${body}
 <footer class="docs-footer">
 <p>Peak ${esc(pkg.version)} · MIT licensed · built on <a href="https://blades.dev/">Blades CSS</a>, a fork of <a href="https://picocss.com/">Pico CSS</a>.
 <a href="${repoUrl}/edit/main/site/pages/${page.file}">Edit this page</a></p>
+<p>${legalLinks}</p>
 </footer>
 </main>
 ${tocHtml ? `<aside class="docs-aside">${tocHtml}</aside>` : ""}
@@ -814,10 +820,14 @@ if (!existsSync(css)) {
   process.exit(1);
 }
 
-const pages = readdirSync(path.join(root, "site", "pages"))
+const allPages = readdirSync(path.join(root, "site", "pages"))
   .filter((f) => f.endsWith(".html"))
-  .map(parsePage)
+  .map(parsePage);
+// The documentation, in page-list order; the legal pages are built but listed nowhere
+const pages = allPages
+  .filter((p) => p.group !== LEGAL)
   .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.order - b.order);
+const legalPages = allPages.filter((p) => p.group === LEGAL);
 
 const examples = readdirSync(path.join(root, "site", "examples"))
   .filter((f) => f.endsWith(".html"))
@@ -828,7 +838,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(path.join(out, "assets"), { recursive: true });
 mkdirSync(path.join(out, "examples"), { recursive: true });
 
-for (const page of pages) writeFileSync(path.join(out, page.file), layout(page, pages, renderBody(page, pages, examples)));
+for (const page of [...pages, ...legalPages]) writeFileSync(path.join(out, page.file), layout(page, pages, renderBody(page, pages, examples)));
 for (const example of examples) writeFileSync(path.join(out, "examples", example.file), renderExample(example));
 
 copyFileSync(css, path.join(out, "assets", "peak.min.css"));
@@ -850,4 +860,4 @@ writeFileSync(
 // GitHub Pages: serve files as they are (no Jekyll, which would skip paths starting with _)
 writeFileSync(path.join(out, ".nojekyll"), "");
 
-console.log(`docs: ${pages.length} pages, ${examples.length} examples → ${path.relative(root, out) || out}`);
+console.log(`docs: ${pages.length} pages (+${legalPages.length} legal), ${examples.length} examples → ${path.relative(root, out) || out}`);
