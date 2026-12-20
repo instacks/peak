@@ -173,6 +173,34 @@ description: Containers, sections, full-width bands and heroes. The building blo
   </section>
 </peak-code>
 
+<h3 id="full-width">Full width</h3>
+<p>
+  A page whose content sits in a centered <code>.container</code> (a theme's <code>body</code>, for
+  instance) can still have a part from edge to edge: <code>.peak-full-width</code> makes an element
+  as wide as the page, a <a href="slider.html#cover">full-screen slider</a>, a section with a
+  picture behind it, a wide figure. With <code>.contained</code> the background or the backdrop
+  picture runs to the edges while the content stays in line with the container. A
+  <a href="#band">band</a> needs neither: its background reaches the edges already.
+</p>
+<p>
+  It takes the page's width without <code>100vw</code>, which counts a classic scrollbar (Windows)
+  and scrolls the page sideways: the page root becomes a size container. Its parent must be
+  centered on the page, like <code>main</code> or a section in the container; inside a
+  <a href="grids.html">grid</a> or a <a href="grids.html#sidebar-layout">sidebar layout</a> it is
+  only as wide as that. In the <a href="scoped.html">scoped build</a> the page root must be in the
+  scope (<code>class="peak"</code> on <code>&lt;html&gt;</code>).
+</p>
+<peak-code lang="html">
+  <body class="container">
+    <main>
+      <div class="peak-slider cover peak-full-width" data-peak-slider aria-label="Recent work">…</div>
+      <section class="peak-backdrop peak-full-width contained" style="background-image: url(hall.jpg)">
+        <div class="peak-hero">…</div>
+      </section>
+    </main>
+  </body>
+</peak-code>
+
 <h3 id="seams">Seams</h3>
 <p>
   <code>.peak-seam-slant</code>, <code>.peak-seam-curve</code> and <code>.peak-seam-wave</code>

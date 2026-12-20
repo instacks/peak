@@ -41,7 +41,7 @@ export async function serve() {
   return { server, url: (p) => `http://127.0.0.1:${server.address().port}${p}` };
 }
 
-export async function launch() {
+export async function launch(options = {}) {
   let playwright;
   try {
     playwright = require("playwright");
@@ -51,7 +51,7 @@ export async function launch() {
         "and make sure NODE_PATH includes your global node_modules.",
     );
   }
-  return playwright.chromium.launch();
+  return playwright.chromium.launch(options);
 }
 
 // Resolve any CSS color (oklch, light-dark, var()) to 8-bit sRGBA the way the page paints it.

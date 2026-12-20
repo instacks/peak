@@ -133,6 +133,33 @@
 }
 
 /*
+ * Full width: as wide as the page, out of a centered container (a theme's body.container), for a
+ * full-screen slider, a section with a picture from edge to edge, a wide figure. The page root
+ * becomes a size container and the element takes its width (100cqi) with negative margins: unlike
+ * 100vw that leaves out a classic scrollbar, so no sideways scroll. Its parent must be centered on
+ * the page (main or a section in a centered container); the nearest size container sets the width,
+ * so inside a grid or a sidebar layout it is as wide as that. .contained keeps the content in line
+ * with the container. In the scoped build the page root
+ * must be in the scope (class peak on <html>); in a scope root of its own it stays as it was.
+ * A size container's width doesn't come from its content: for the root it never did.
+ */
+:scope:has(.peak-full-width) {
+  container: peak-page / inline-size;
+}
+
+.peak-full-width {
+  inline-size: 100cqi;
+  max-inline-size: none;
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+/* .contained: the background or backdrop picture runs to the edges, the content stays in line with
+   the container (padding as wide as the margins pulled out) */
+.peak-full-width.contained {
+  padding-inline: calc((100cqi - 100%) / 2);
+}
+
+/*
  * Seams: the bottom edge of a section slanted, curved or wavy, --peak-seam-size (3rem) deep. A
  * mask, not a clip-path, so it can reach past the box: mask-clip: no-clip, the shape is sized to
  * the viewport (100vw) around the section's center, and a solid layer keeps the rest, the band's

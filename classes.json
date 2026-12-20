@@ -206,6 +206,13 @@
           ],
           "docs": "layout.html#backdrop"
         },
+        "peak-full-width": {
+          "summary": "As wide as the page out of a centered container, without `100vw`: a full-screen slider, a picture from edge to edge. Its parent must be centered on the page.",
+          "modifiers": {
+            "contained": "the background or backdrop runs to the edges, the content stays in line with the container"
+          },
+          "docs": "layout.html#full-width"
+        },
         "peak-cover": {
           "summary": "At least as tall as the screen, its content centered: a first screen.",
           "modifiers": {
