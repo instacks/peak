@@ -24,7 +24,7 @@ const scripts = [
 ];
 
 export default scripts.map(({ name, global }) => {
-  const banner = `/*! @instacks/peak ${version} · ${name}.js · ${license} License · https://instacks.github.io/peak/ */`;
+  const banner = `/*! @instacks/peak ${version} · ${name}.js · ${license} License · https://peakcss.com/ */`;
   // Rollup drops a header comment that sits on an import (peak.js): put it back as the banner
   const source = readFileSync(`src/js/${name}.js`, "utf8");
   const lost = /^\/\*![\s\S]*?\*\/(?=\s*import )/.exec(source);

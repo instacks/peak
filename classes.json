@@ -1,5 +1,5 @@
 {
-  "$comment": "Every class Peak defines (peak-*, site-*), with its modifiers, attributes and knobs, plus Peak's data attributes and commands: the source of the docs' class reference (site/pages/classes.html) and llms.txt. Ships in the npm package next to tokens.json. `docs` is a page of the documentation site (https://instacks.github.io/peak/). A modifier only means something together with its class. Code is in backticks, as in tokens.json. `script`: needs that script (or peak.js, which has them all). test/docs.test.mjs checks it against src/.",
+  "$comment": "Every class Peak defines (peak-*, site-*), with its modifiers, attributes and knobs, plus Peak's data attributes and commands: the source of the docs' class reference (site/pages/classes.html) and llms.txt. Ships in the npm package next to tokens.json. `docs` is a page of the documentation site (https://peakcss.com/). A modifier only means something together with its class. Code is in backticks, as in tokens.json. `script`: needs that script (or peak.js, which has them all). test/docs.test.mjs checks it against src/.",
   "groups": [
     {
       "title": "Page chrome",
