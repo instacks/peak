@@ -60,7 +60,7 @@ const repoUrl = "https://github.com/instacks/peak";
 const siteUrl = pkg.homepage.endsWith("/") ? pkg.homepage : `${pkg.homepage}/`;
 // Site search (Siteweiser): one script per page sets up every [data-siteweiser-search] box, in
 // its own shadow DOM. The key is the site's public one; it is sent with every query.
-const SEARCH_SCRIPT = `<script src="https://api.siteweiser.com/widget/search.js" data-site="pk_8z4cidzkgj5vn77s7mxzs6je" defer></script>`;
+const SEARCH_SCRIPT = `<script src="https://api.siteweiser.com/widget/search.js" data-site="pk_dsum6dvfxkey4z1ddkgnajyn" defer></script>`;
 const searchBox = (where) => `<div class="docs-search docs-search-${where}" data-siteweiser-search data-mode="dropdown"></div>`;
 
 // Sidebar groups, in order. A page's `group` must be one of these.
