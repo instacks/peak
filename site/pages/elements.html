@@ -313,7 +313,15 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   <li><code>data-peak-csv-delimiter</code>: <code>,</code>, <code>;</code> or <code>tab</code>. By default the one the first line has most of; a tie between comma and semicolon goes to the semicolon (a spreadsheet saved with decimal commas).</li>
   <li><code>data-peak-csv-header="none"</code>: the first row is data (by default it's the header row).</li>
   <li><code>data-peak-csv-row-headers</code>: the first column as row headers.</li>
+  <li><code>data-peak-csv-groups</code>: a row with only its first field filled is a group label, a <a href="#table-options">header cell across the row</a> (<code>&lt;th scope="rowgroup"&gt;</code>).</li>
+  <li><code>data-peak-csv-marks</code>: yes/no fields become the <a href="icons.html">check and minus marks</a> of a comparison table. Yes is <code>yes</code>, <code>y</code>, <code>true</code>, <code>x</code>, ✓ or ✔; no is <code>no</code>, <code>n</code>, <code>false</code>, a dash, ✗ or ✕ (any case). <code>data-peak-csv-yes</code> and <code>data-peak-csv-no</code> name the words a screen reader says (<code>Yes</code>, <code>No</code>), and those words count too (<code>Ja</code>, <code>Nein</code>).</li>
 </ul>
+<p id="table-labels">
+  Each body cell gets <code>data-label</code> from the header row, so a <a href="#table-options"><code>.stacked</code></a>
+  table labels its values on a phone. A table written in the page, in HTML or from Markdown, gets
+  those labels from the same script: <code>data-peak-labels</code> on its <code>.peak-table</code>
+  (the header's last row; a <code>colspan</code> counts as many columns).
+</p>
 <p>
   Quoted fields (commas, quotes as <code>""</code>, line breaks) follow RFC 4180; the cells are
   text, never HTML. A file must be UTF-8 and on the same site, or allow other sites to read it
@@ -326,9 +334,21 @@ Basic,9.00,1
 Pro,129.00,10
 Team,"1,290.00",100</pre></div>
 </peak-example>
+<peak-example>
+  <div class="peak-table stacked" data-peak-csv data-peak-csv-groups data-peak-csv-marks data-peak-csv-row-headers><pre>Feature,Basic,Pro
+Sharing,,
+Public links,yes,yes
+Passwords,no,yes
+Support,,
+Email,yes,yes
+Phone,-,x</pre></div>
+</peak-example>
 <peak-code lang="html">
   <div class="peak-table numeric" data-peak-csv><pre>Plan,Price,Users
   Basic,9.00,1</pre></div>
+  <div class="peak-table stacked" data-peak-labels>
+    <table>…</table>
+  </div>
   <div class="peak-table" data-peak-csv="prices.csv"><a href="prices.csv">Prices (CSV)</a></div>
 </peak-code>
 

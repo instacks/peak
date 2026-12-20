@@ -11,6 +11,9 @@
           "attributes": {
             "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
           },
+          "knobs": [
+            "--peak-header-height"
+          ],
           "docs": "navigation.html#site-header"
         },
         "site-nav": {
@@ -162,9 +165,13 @@
         "peak-tab-nav": {
           "summary": "A row of links that looks like tabs, one page per tab; scrolls sideways when it doesn't fit.",
           "on": "nav",
+          "modifiers": {
+            "sticky": "stays in view below a sticky header (`--peak-header-height`) while the page scrolls; a child of main"
+          },
           "docs": "accordion.html#tab-navigation",
           "knobs": [
-            "--peak-scroll-offset"
+            "--peak-scroll-offset",
+            "--peak-header-height"
           ]
         }
       }
@@ -199,6 +206,13 @@
           ],
           "docs": "layout.html#backdrop"
         },
+        "peak-full-width": {
+          "summary": "As wide as the page out of a centered container, without `100vw`: a full-screen slider, a picture from edge to edge. Its parent must be centered on the page.",
+          "modifiers": {
+            "contained": "the background or backdrop runs to the edges, the content stays in line with the container"
+          },
+          "docs": "layout.html#full-width"
+        },
         "peak-cover": {
           "summary": "At least as tall as the screen, its content centered: a first screen.",
           "modifiers": {
@@ -206,7 +220,8 @@
             "align-end": "content at the bottom"
           },
           "knobs": [
-            "--peak-cover-offset"
+            "--peak-cover-offset",
+            "--peak-header-height"
           ],
           "docs": "layout.html#cover"
         },
@@ -350,6 +365,7 @@
             "--peak-sidebar-width",
             "--peak-content-min",
             "--peak-sticky-offset",
+            "--peak-header-height",
             "--peak-gap"
           ],
           "docs": "grids.html#sidebar-layout"
@@ -447,7 +463,8 @@
           },
           "attributes": {
             "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table",
-            "data-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks"
+            "data-peak-labels": "peak-csv.js gives the body cells of the table inside their `data-label` from the header row",
+            "data-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks (peak-csv.js writes it)"
           },
           "knobs": [
             "--peak-table-max-height",
@@ -1194,7 +1211,12 @@
       "script": "peak-countdown.js"
     },
     "data-peak-csv": {
-      "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside.",
+      "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside. Options: `data-peak-csv-groups` (rows with only a first field become group labels), `data-peak-csv-marks` (yes/no fields become check and minus marks, labelled by `data-peak-csv-yes`/`-no`).",
+      "docs": "elements.html#csv",
+      "script": "peak-csv.js"
+    },
+    "data-peak-labels": {
+      "summary": "On a `.peak-table` (or a table) written in the page: each body cell gets `data-label` from the header row, for `.stacked`.",
       "docs": "elements.html#csv",
       "script": "peak-csv.js"
     },

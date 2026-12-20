@@ -305,13 +305,18 @@ figure > blockquote + figcaption {
 
 /*
  * A target jumped to stays clear of the theme's sticky header. A header with a second row, a tab
- * navigation of the page's sections under the site nav, is taller and gets more room (B69);
- * --peak-scroll-offset sets it for a header of another height.
+ * navigation of the page's sections under the site nav, is taller and gets more room (B69). The
+ * room follows --peak-header-height (site.css); --peak-scroll-offset sets it outright. A sticky tab
+ * navigation in the page (.peak-tab-nav.sticky) adds its row.
  */
 :scope:has(.nav-sticky) [id] {
-  scroll-margin-block-start: var(--peak-scroll-offset, 5rem);
+  scroll-margin-block-start: var(--peak-scroll-offset, calc(var(--peak-header-height, 4rem) + 1rem));
 }
 
 :scope:has(.nav-sticky .peak-tab-nav) [id] {
-  scroll-margin-block-start: var(--peak-scroll-offset, 8.5rem);
+  scroll-margin-block-start: var(--peak-scroll-offset, calc(var(--peak-header-height, 7rem) + 1.5rem));
+}
+
+:scope:has(.peak-tab-nav.sticky) [id] {
+  scroll-margin-block-start: var(--peak-scroll-offset, calc(var(--_peak-header, var(--peak-header-height, 0px)) + 4rem));
 }

@@ -63,3 +63,37 @@ test("peak-csv.js: a file is fetched (byte order mark and CRLF), the link replac
   assert.ok(await page.evaluate(() => !!document.getElementById("missing-link")), "the link stays");
   await page.close();
 });
+
+test("peak-csv.js: group rows, yes/no marks with their labels, data-label from the header row", async () => {
+  const page = await open();
+  const cells = (id) =>
+    page.evaluate((id) =>
+      [...document.querySelectorAll(`#${id} tbody tr`)].map((tr) =>
+        [...tr.children].map((c) => {
+          const icon = c.querySelector(".peak-icon");
+          const what = icon ? `${icon.className}(${icon.getAttribute("role")}:${icon.getAttribute("aria-label")})` : c.textContent;
+          return `${c.tagName.toLowerCase()}${c.scope ? `[${c.scope}]` : ""}${c.colSpan > 1 ? `*${c.colSpan}` : ""}${c.dataset.label ? `{${c.dataset.label}}` : ""}:${what}`;
+        }),
+      ),
+    id);
+  assert.deepEqual(await cells("compare"), [
+    ["th[rowgroup]*4:Sharing"],
+    ["th[row]:Links", "td{Basic}:peak-icon check(img:Ja)", "td{Pro}:peak-icon check(img:Ja)", "td{Note}:"],
+    ["th[row]:Passwords", "td{Basic}:peak-icon minus(img:Nein)", "td{Pro}:peak-icon check(img:Ja)", "td{Note}:maybe"],
+    ["th[rowgroup]*4:Support"],
+    ["th[row]:Phone", "td{Basic}:peak-icon minus(img:Nein)", "td{Pro}:peak-icon check(img:Ja)", "td{Note}:"],
+  ]);
+  // Without the options the same CSV keeps its words and empty rows; the labels come anyway
+  assert.deepEqual((await cells("pasted"))[0], ["td{Plan}:Basic", "td{Price}:9.00", "td{Note}:Small, simple"]);
+  // A table in the page: labels from the header's last row, colspan counted, a label of its own kept
+  assert.deepEqual(await cells("labelled"), [
+    ["th[row]:9:00", "td{Talk}:Opening", "td{Where}:Hall"],
+    ["th[rowgroup]*3:Afternoon"],
+    ["td*2{Time}:Lunch", "td{Room}:Foyer"],
+  ]);
+  // Stacked on a phone: each value shows its label above it
+  await page.setViewportSize({ width: 390, height: 800 });
+  const before = await page.evaluate(() => getComputedStyle(document.querySelector("#compare tbody tr:nth-child(2) td"), "::before").content);
+  assert.equal(before, '"Basic"');
+  await page.close();
+});

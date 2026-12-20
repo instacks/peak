@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak: what stays clear of a sticky header, an overlay header, a sticky tab nav</title>
+    <link rel="stylesheet" href="../../dist/peak.css" />
+  </head>
+  <body>
+    <header class="site-header nav-sticky" id="header">
+      <nav class="site-nav container">
+        <ul><li><a href="#x" class="site-title contrast">Brand</a></li></ul>
+        <ul><li><a href="#one">One</a></li></ul>
+      </nav>
+    </header>
+    <main class="site-main" id="main">
+      <section class="peak-cover" id="cover"><h1>Cover</h1></section>
+      <nav class="peak-tab-nav sticky container" id="tabs" aria-label="On this page">
+        <ul><li><a href="#one" id="tab-one">One</a></li><li><a href="#two">Two</a></li></ul>
+      </nav>
+      <div class="container peak-with-sidebar sticky" id="layout">
+        <aside id="aside"><p>Aside</p></aside>
+        <div>
+          <h2 id="one">One</h2>
+          <div style="block-size: 150vh"></div>
+          <h2 id="two">Two</h2>
+          <div style="block-size: 150vh"></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

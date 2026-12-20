@@ -113,14 +113,15 @@
 
 /*
  * Cover: at least as tall as the screen (svh: the height with the browser's bars shown, so it
- * doesn't jump), less --peak-cover-offset for a sticky header; the content centered in it, or at
- * .align-start/.align-end.
+ * doesn't jump), less --peak-cover-offset: by default the height of a sticky header
+ * (--peak-header-height, site.css), so the cover fits the screen below it (B93); the content
+ * centered in it, or at .align-start/.align-end.
  */
 .peak-cover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: calc(100svh - var(--peak-cover-offset, 0px));
+  min-block-size: calc(100svh - var(--peak-cover-offset, var(--_peak-header, var(--peak-header-height, 0px))));
 }
 
 .peak-cover.align-start {
@@ -129,6 +130,33 @@
 
 .peak-cover.align-end {
   justify-content: end;
+}
+
+/*
+ * Full width: as wide as the page, out of a centered container (a theme's body.container), for a
+ * full-screen slider, a section with a picture from edge to edge, a wide figure. The page root
+ * becomes a size container and the element takes its width (100cqi) with negative margins: unlike
+ * 100vw that leaves out a classic scrollbar, so no sideways scroll. Its parent must be centered on
+ * the page (main or a section in a centered container); the nearest size container sets the width,
+ * so inside a grid or a sidebar layout it is as wide as that. .contained keeps the content in line
+ * with the container. In the scoped build the page root
+ * must be in the scope (class peak on <html>); in a scope root of its own it stays as it was.
+ * A size container's width doesn't come from its content: for the root it never did.
+ */
+:scope:has(.peak-full-width) {
+  container: peak-page / inline-size;
+}
+
+.peak-full-width {
+  inline-size: 100cqi;
+  max-inline-size: none;
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+/* .contained: the background or backdrop picture runs to the edges, the content stays in line with
+   the container (padding as wide as the margins pulled out) */
+.peak-full-width.contained {
+  padding-inline: calc((100cqi - 100%) / 2);
 }
 
 /*
@@ -549,12 +577,13 @@
  * Sticky only while the aside is beside the content: wrapped above it, a sticky aside would slide
  * over the text the whole way down. A container query can't read --peak-sidebar-width, so it
  * switches at 45rem, where the default 16rem aside and its gap stop wrapping (like the grid spans).
+ * It sticks below a sticky header (--peak-header-height), not under it (B93).
  */
 @container peak-sidebar (width >= 45rem) {
   .peak-with-sidebar:is(.sticky, .shell) > :is(aside, .peak-sidebar),
   .peak-with-sidebar:is(.sticky, .shell) > .out:has(> .peak-sidebar) {
     position: sticky;
-    inset-block-start: var(--peak-sticky-offset, var(--pico-spacing));
+    inset-block-start: var(--peak-sticky-offset, calc(var(--_peak-header, var(--peak-header-height, 0px)) + var(--pico-spacing)));
     align-self: start;
   }
 
@@ -565,7 +594,7 @@
    */
   .peak-with-sidebar.shell > :is(aside, .peak-sidebar),
   .peak-with-sidebar.shell > .out:has(> .peak-sidebar) {
-    max-block-size: calc(100dvh - var(--peak-sticky-offset, var(--pico-spacing)));
+    max-block-size: calc(100dvh - var(--peak-sticky-offset, calc(var(--_peak-header, var(--peak-header-height, 0px)) + var(--pico-spacing))));
     overflow-y: auto;
     overscroll-behavior: contain;
   }

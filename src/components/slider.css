@@ -269,7 +269,7 @@
 
 .peak-slider.cover > .peak-slider-track {
   aspect-ratio: auto;
-  block-size: calc(100svh - var(--peak-cover-offset, 0px));
+  block-size: calc(100svh - var(--peak-cover-offset, var(--_peak-header, var(--peak-header-height, 0px))));
   border-radius: 0;
 }
 
