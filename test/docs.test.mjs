@@ -162,6 +162,21 @@ test("on a phone: the page list button centers its icon; the Copy button covers 
   await context.close();
 });
 
+test("imprint and privacy policy: linked from every docs footer, listed nowhere else", () => {
+  for (const file of ["imprint.html", "privacy.html"]) {
+    assert.ok(docs.includes(file), `${file} is built`);
+    assert.ok(!html["index.html"].match(/class="peak-sidebar-nav[\s\S]*?<\/nav>/)[0].includes(`href="${file}"`), `${file}: not in the page list`);
+    assert.ok(!readFileSync(path.join(out, "llms.txt"), "utf8").includes(file), `${file}: not in llms.txt`);
+  }
+  for (const file of docs) {
+    const footer = html[file].match(/<footer class="(?:docs-footer|site-footer docs-home-footer)">[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, `${file}: a footer`);
+    for (const link of ["imprint.html", "privacy.html"]) assert.ok(footer.includes(`href="${link}"`), `${file}: footer links ${link}`);
+  }
+  assert.match(html["imprint.html"], /§ 5 DDG/);
+  assert.ok(!html["imprint.html"].includes("docs-pager-next"), "no pager on legal pages");
+});
+
 test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
   for (const file of docs) {
     assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
@@ -389,11 +404,13 @@ test("for tools and language models: tokens.json, classes.json, llms.txt, llms-f
   }
   const llms = readFileSync(path.join(out, "llms.txt"), "utf8");
   assert.match(llms, /^# Peak\n\n> .+\n/, "llmstxt.org: a title and a summary first");
-  for (const f of docs) assert.ok(llms.includes(`](${site}${f})`), `llms.txt links ${f}`);
+  // The imprint and the privacy policy are no documentation
+  const documentation = docs.filter((f) => !["imprint.html", "privacy.html"].includes(f));
+  for (const f of documentation) assert.ok(llms.includes(`](${site}${f})`), `llms.txt links ${f}`);
   for (const f of examples) assert.ok(llms.includes(`](${site}${f})`), `llms.txt links ${f}`);
   for (const f of ["llms-full.txt", "classes.json", "tokens.json"]) assert.ok(llms.includes(`${site}${f}`), `llms.txt links ${f}`);
   const full = readFileSync(path.join(out, "llms-full.txt"), "utf8");
-  for (const f of docs) assert.ok(full.includes(`Source: ${site}${f}\n`), `llms-full.txt has ${f}`);
+  for (const f of documentation) assert.ok(full.includes(`Source: ${site}${f}\n`), `llms-full.txt has ${f}`);
   const prose = full.replace(/^```[\s\S]*?^```$/gm, "").replace(/`[^`\n]*`/g, "");
   assert.doesNotMatch(prose, /<peak-|\u0000|<\/?[a-z][a-z0-9-]*[\s>]/, "Markdown, no HTML outside code");
   // Every fence closes, and examples come as HTML code
