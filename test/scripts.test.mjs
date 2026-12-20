@@ -30,7 +30,7 @@ test("every script in src/js is built the same way: .js, .min.js and .mjs, each 
       assert.match(readFileSync(dist(f), "utf8"), new RegExp(`//# sourceMappingURL=${f.replace(".", "\\.")}\\.map\\n?$`), `${f} points to its map`);
       assert.ok(existsSync(dist(`${f}.map`)), `dist/${f}.map`);
     }
-    const banner = `/*! @instacks/peak ${pkg.version} · ${name}.js · MIT License · https://instacks.github.io/peak/ */\n`;
+    const banner = `/*! @instacks/peak ${pkg.version} · ${name}.js · MIT License · https://peakcss.com/ */\n`;
     for (const f of [`${name}.js`, `${name}.min.js`, `${name}.mjs`]) assert.ok(readFileSync(dist(f), "utf8").startsWith(banner), `${f}: the banner`);
     const min = readFileSync(dist(`${name}.min.js`), "utf8");
     assert.equal(min.match(/\/\*/g).length, 1, `${name}.min.js: no comment but the banner`);

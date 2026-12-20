@@ -13,9 +13,9 @@ positioning and entry/exit transitions.
 or `npm install @instacks/peak` and import `@instacks/peak` (minified) or
 `@instacks/peak/unminified`.
 
-**Documentation:** <https://instacks.github.io/peak/>, with live examples of every component, a
+**Documentation:** <https://peakcss.com/>, with live examples of every component, a
 token reference, a customizer that writes your theme's CSS, and
-[example pages](https://instacks.github.io/peak/examples.html) (a landing page, an admin
+[example pages](https://peakcss.com/examples.html) (a landing page, an admin
 dashboard, a blog and a shop) built with Peak's classes alone. Build it locally with
 `npm run build && npm run docs` (output in `_site/`, `npm run docs:serve` to browse it).
 
@@ -343,7 +343,7 @@ npm run docs    # the documentation site, in _site/ (sources in site/)
 
 For tools and AI assistants: `tokens.json` (every input) and `classes.json` (every class with its
 modifiers, attributes and knobs) ship in the npm package, and the docs site serves them next to
-[`llms.txt`](https://instacks.github.io/peak/llms.txt) and `llms-full.txt` (all pages as Markdown).
+[`llms.txt`](https://peakcss.com/llms.txt) and `llms-full.txt` (all pages as Markdown).
 
 See `docs/PLAN.md` for the design and roadmap.
 
