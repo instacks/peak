@@ -583,7 +583,7 @@ function layout(page, pages, { body, toc }) {
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description ?? "")}">
-<og:title content="${esc(title)}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(page.description ?? "")}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${siteUrl}${page.file}">
