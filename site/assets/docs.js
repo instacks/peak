@@ -36,7 +36,8 @@
 
   // ---------------------------------------------------------------------------------------------
   // The home page's playground: a few inputs that re-theme the page while they move. Nothing is
-  // saved until "All inputs in the customizer" takes the values along.
+  // saved until "All inputs in the customizer" takes the values along. Reset goes back to Peak's
+  // defaults: it also clears a theme saved in the customizer, all of its inputs.
   // ---------------------------------------------------------------------------------------------
   const playground = document.getElementById("playground");
   if (playground) {
@@ -67,7 +68,17 @@
     playground.addEventListener("submit", (event) => event.preventDefault());
     playground.addEventListener("reset", (event) => {
       event.preventDefault();
-      for (const input of inputs) input.value = start.get(input);
+      for (const name of Object.keys(theme)) {
+        root.style.removeProperty(name);
+        delete theme[name];
+      }
+      save(theme);
+      document.querySelector(".docs-custom-theme")?.closest("li").remove();
+      // The defaults are the inputs' value attributes
+      for (const input of inputs) {
+        input.value = input.defaultValue;
+        start.set(input, input.value);
+      }
       render();
     });
     // Take the values to the customizer, which keeps them in this browser
