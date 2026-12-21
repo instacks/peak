@@ -573,7 +573,7 @@ function layout(page, pages, { body, toc }) {
         .join("")}</ul></nav>`
     : "";
   const home = page.layout === "home";
-  const title = home ? `Peak · ${page.tagline ?? page.title}` : `${page.title} · Peak`;
+  const title = home ? `Peak CSS · ${page.tagline ?? page.title}` : `${page.title} · Peak CSS`;
 
   return `<!doctype html>
 <html lang="en">
@@ -583,6 +583,15 @@ function layout(page, pages, { body, toc }) {
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description ?? "")}">
+<og:title content="${esc(title)}">
+<meta property="og:description" content="${esc(page.description ?? "")}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${siteUrl}${page.file}">
+<meta property="og:image" content="${siteUrl}assets/peak-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(page.description ?? "")}">
+<meta name="twitter:image" content="${siteUrl}assets/peak-og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/peak.min.css">
 <link rel="stylesheet" href="assets/docs.css">
