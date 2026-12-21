@@ -652,6 +652,8 @@ ${tocHtml ? `<aside class="docs-aside">${tocHtml}</aside>` : ""}
 
 // schema.org SoftwareSourceCode, from package.json. `<` is escaped so no value can end the script.
 function jsonLd() {
+  const author = { "@type": "Organization", name: pkg.author, url: siteUrl };
+  const license = `https://spdx.org/licenses/${pkg.license}.html`;
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -662,18 +664,18 @@ function jsonLd() {
     codeRepository: repoUrl,
     downloadUrl: `https://www.npmjs.com/package/${pkg.name}`,
     version: pkg.version,
-    license: `https://spdx.org/licenses/${pkg.license}.html`,
+    license: license,
     programmingLanguage: [
       { "@type": "ComputerLanguage", name: "CSS" },
       { "@type": "ComputerLanguage", name: "JavaScript" },
     ],
     runtimePlatform: "Web browsers",
     keywords: pkg.keywords,
-    author: { "@type": "Organization", name: pkg.author },
-    isBasedOn: { "@type": "SoftwareSourceCode", name: "Blades CSS", url: "https://blades.dev/" },
+    author: author,
+    isBasedOn: { "@type": "SoftwareSourceCode", name: "Blades CSS", url: "https://blades.dev/", "codeRepository": "https://github.com/open-sveti/blades" },
     hasPart: [
-      { "@type": "Dataset", name: "Peak inputs (tokens.json)", url: `${siteUrl}tokens.json`, encodingFormat: "application/json" },
-      { "@type": "Dataset", name: "Peak classes (classes.json)", url: `${siteUrl}classes.json`, encodingFormat: "application/json" },
+      { "@type": "Dataset", name: "Peak inputs (tokens.json)", url: `${siteUrl}tokens.json`, encodingFormat: "application/json", "description": "Machine-readable JSON specification of all --peak-* CSS custom property inputs for Peak CSS, including types, default values, ranges, units, and documentation.", "license": license, creator: author },
+      { "@type": "Dataset", name: "Peak classes (classes.json)", url: `${siteUrl}classes.json`, encodingFormat: "application/json", "description": "Machine-readable JSON reference of all Peak CSS utility and component classes (peak-*, site-*), including modifiers, data attributes, custom property knobs, and scripts.", "license": license, creator: author },
     ],
   };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n`;
