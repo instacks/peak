@@ -265,7 +265,25 @@ test("home page: the hero's playground re-themes the page without saving; the CD
   // and the playground starts from a saved theme
   await page.goto(url("index.html"));
   assert.equal(await page.inputValue("#playground-hue"), "140");
-  await page.evaluate(() => localStorage.clear());
+
+  // Reset clears the whole saved theme, inputs the playground doesn't show included
+  await page.evaluate(() =>
+    localStorage.setItem("peak-docs-theme", JSON.stringify({ "--peak-hue": "140", "--peak-font-size-max": "1.25rem", "--peak-section-spacing": "6rem" })),
+  );
+  await page.reload();
+  assert.equal(await page.locator(".docs-custom-theme").count(), 1, "the custom theme badge");
+  await page.click("#playground button[type=reset]");
+  assert.equal(await page.evaluate(() => localStorage.getItem("peak-docs-theme")), null, "the saved theme is gone");
+  assert.equal(await page.evaluate(() => document.documentElement.style.length), 0, "no input left on the page");
+  assert.equal(await page.inputValue("#playground-hue"), "250", "the playground is back at the defaults");
+  assert.equal(await hue(), "250");
+  assert.equal(await page.locator(".docs-custom-theme").count(), 0, "no badge");
+  await page.locator("#playground-hue").fill("60");
+  await page.click("#playground button[type=reset]");
+  assert.equal(await hue(), "250", "a second reset still works");
+  await page.goto(url("customize.html"));
+  assert.equal(await page.textContent("#customizer-css"), "/* All inputs are at their defaults */", "the customizer starts over");
+  await page.goto(url("index.html"));
 
   // The hero's first code is the stylesheet link from the CDN, pinned to the major version
   const first = await page.textContent(".docs-home-start .docs-cdn pre");
