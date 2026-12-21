@@ -182,8 +182,9 @@ settings or Stacks add-on internals. `scripts/docs.mjs` has no dependencies; its
 custom elements a page can use (`<peak-example>` renders a live preview plus the escaped,
 highlighted source; `<peak-inputs>` and the customizer are generated from `tokens.json`,
 `<peak-classes>` (the class reference) from `classes.json`). The build also writes `llms.txt`,
-`llms-full.txt` (every page as Markdown), copies of `tokens.json` and `classes.json`, and JSON-LD
-(SoftwareSourceCode) on the home page.
+`llms-full.txt` (every page as Markdown), copies of `tokens.json` and `classes.json`, JSON-LD
+(SoftwareSourceCode) on the home page, and `sitemap.xml` (every page and example) with a
+`robots.txt` that names it.
 The home page (`site/pages/index.html`, front matter `layout: home`) is a landing page of
 full-width Peak sections with no page list or table of contents; `<peak-facts>` and
 `<peak-showcase>` fill in numbers and example thumbnails at build time.

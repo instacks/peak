@@ -34,6 +34,9 @@
 // h2 and h3 outside examples get an id (from their text) and a .peak-anchor link; the h2s make
 // the page's table of contents.
 //
+// For search engines the site gets sitemap.xml (every docs page, the legal pages and the examples,
+// at their absolute addresses; the home page as the site's root) and a robots.txt that names it.
+//
 // For language models and other tools the site also gets llms.txt (llmstxt.org: the pages, linked
 // and described, by sidebar group), llms-full.txt (every page as Markdown, examples as code),
 // tokens.json and classes.json (copies of the package's), and a schema.org SoftwareSourceCode
@@ -857,6 +860,17 @@ writeFileSync(
   path.join(out, "llms-full.txt"),
   `# Peak ${pkg.version}: the documentation\n\n> ${pkg.description}\n\n` + pages.map((p) => pageMarkdown(p, examples)).join("\n\n---\n\n"),
 );
+// For search engines: no <lastmod>, since the Pages build checks out one commit, which would give
+// every page the same date
+const pageUrl = (file) => (file === "index.html" ? siteUrl : `${siteUrl}${file}`);
+const sitemapUrls = [...pages.map((p) => p.file), ...legalPages.map((p) => p.file), ...examples.map((x) => `examples/${x.file}`)];
+writeFileSync(
+  path.join(out, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    sitemapUrls.map((file) => `  <url><loc>${esc(pageUrl(file))}</loc></url>\n`).join("") +
+    `</urlset>\n`,
+);
+writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 // GitHub Pages: serve files as they are (no Jekyll, which would skip paths starting with _)
 writeFileSync(path.join(out, ".nojekyll"), "");
 
