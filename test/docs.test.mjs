@@ -438,6 +438,21 @@ test("for tools and language models: tokens.json, classes.json, llms.txt, llms-f
   assert.match(full, /\| `--peak-hue` \| `250` \|/, "the inputs as a table");
 });
 
+test("for search engines: sitemap.xml lists every page once, robots.txt names it", () => {
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  const site = pkg.homepage.replace(/\/?$/, "/");
+  const xml = readFileSync(path.join(out, "sitemap.xml"), "utf8");
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\n/);
+  assert.match(xml, /<\/urlset>\n$/);
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal((xml.match(/<url>/g) ?? []).length, locs.length, "one <loc> per <url>");
+  // Every built page, the home page as the root, and nothing else
+  const expected = pages.map((f) => (f === "index.html" ? site : `${site}${f}`));
+  assert.deepEqual([...locs].sort(), [...expected].sort());
+  assert.equal(new Set(locs).size, locs.length, "no page twice");
+  assert.equal(readFileSync(path.join(out, "robots.txt"), "utf8"), `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
+});
+
 test("JSON-LD: the introduction describes Peak as SoftwareSourceCode", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   const blocks = docs.filter((f) => html[f].includes("application/ld+json"));
