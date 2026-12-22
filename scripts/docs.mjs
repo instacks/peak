@@ -545,7 +545,7 @@ ${body}
 <footer class="site-footer docs-home-footer">
 <div class="container">
 <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
-<div class="docs-home-brand"><p><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a></p><p><small class="peak-text-muted">Modern CSS for semantic HTML. Version ${esc(pkg.version)}, MIT licensed.</small></p></div>
+<div class="docs-home-brand"><p><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak CSS</a></p><p><small class="peak-text-muted">Modern CSS for semantic HTML. Version ${esc(pkg.version)}, MIT licensed.</small></p></div>
 ${column("docs", "Docs", [["getting-started.html", "Getting started"], ["theming.html", "Theming"], ["cards.html", "Components"], ["customize.html", "Customizer"]])}
 ${column("reference", "Reference", [["tokens.html", "Tokens"], ["classes.html", "Class reference"], ["examples.html", "Examples"], ["accessibility.html", "Accessibility"]])}
 ${column("project", "Project", [[repoUrl, "GitHub"], [`https://www.npmjs.com/package/${pkg.name}`, "npm"], [`${repoUrl}/releases`, "Releases"], [`${repoUrl}/issues`, "Issues"]])}
@@ -553,6 +553,8 @@ ${column("about", "About", [["why.html", "Why Peak"], ["vs-pico.html", "Peak vs 
 ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llms-full.txt"], ["tokens.json", "tokens.json"], ["classes.json", "classes.json"]])}
 </div>
 <p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself. ${legalLinks}</p>
+<hr>
+<p><a href="https://devhunt.org/tool/peak-css" target="_blank" title="Peak CSS on DevHunt"><img src="https://devhunt.org/badge/peak-css.svg" alt="Peak CSS - Featured on DevHunt" width="220" height="54" /></a></p>
 </div>
 </footer>
 `;
