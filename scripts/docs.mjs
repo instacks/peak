@@ -555,6 +555,7 @@ ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llm
 <p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself. ${legalLinks}</p>
 <hr>
 <p><a href="https://devhunt.org/tool/peak-css" target="_blank" title="Peak CSS on DevHunt"><img src="https://devhunt.org/badge/peak-css.svg" alt="Peak CSS - Featured on DevHunt" width="220" height="54" /></a></p>
+<p><a href="https://launchnest.io/p/peak-css" target="_blank"><img src="https://launchnest.io/badge/peak-css.svg?variant=featured" alt="Peak CSS on LaunchNest" width="220" height="56" /></a></p>
 </div>
 </footer>
 `;
@@ -594,6 +595,7 @@ function layout(page, pages, { body, toc }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(page.description ?? "")}">
 <meta name="twitter:image" content="${siteUrl}assets/peak-og.png">
+<meta name="evershipped-verify" content="ev-82d6f36a71e421f400c5cd84" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/peak.min.css">
 <link rel="stylesheet" href="assets/docs.css">
