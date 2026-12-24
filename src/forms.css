@@ -183,18 +183,20 @@ a[aria-disabled="true"] {
   opacity: var(--pico-form-element-disabled-opacity);
 }
 
-/* A message or a hint after the wrapper: spaced and colored as Blades does it after a field */
-.peak-input + small {
+/* A message or a hint after the wrapper, or after a field joined with its button
+   (role="group", role="search"; peak-form.js puts a message there): spaced and colored as Blades
+   does it after a field */
+:is(.peak-input, [role="group"], [role="search"]) + small {
   display: block;
   margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
   color: var(--pico-muted-color);
 }
 
-.peak-input:has(> [aria-invalid="true"]) + small {
+:is(.peak-input, [role="group"], [role="search"]):has(> [aria-invalid="true"]) + small {
   color: var(--pico-del-color);
 }
 
-.peak-input:has(> [aria-invalid="false"]) + small {
+:is(.peak-input, [role="group"], [role="search"]):has(> [aria-invalid="false"]) + small {
   color: var(--pico-ins-color);
 }
 
@@ -251,7 +253,7 @@ fieldset:has(> legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak
  * color when the field is aria-invalid), a second one the hint. Pico spaced only the first, so
  * the hint hung a line below it (B72); it follows closely, muted.
  */
-:where(input, select, textarea, fieldset, .peak-input) + small + small {
+:where(input, select, textarea, fieldset, .peak-input, [role="group"], [role="search"]) + small + small {
   display: block;
   margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
   color: var(--pico-muted-color);

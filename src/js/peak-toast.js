@@ -11,7 +11,10 @@
  *   PeakToast.show({ message: "Saved.", variant: "success" });
  *
  * data-peak-toast="<id>" on a button shows that toast when clicked, whatever else the button does:
- * a button with command="close" closes its dialog and shows the toast. data-peak-toast-open on a
+ * a button with command="close" closes its dialog and shows the toast. On a form, it shows the
+ * toast when the form is sent, so only once it's valid (an invalid form is never sent, by the
+ * browser or by peak-form.js): for a form that stays on the page (method="dialog", or sent by a
+ * script); after a form that loads another page, use data-peak-toast-open there. data-peak-toast-open on a
  * toast shows it when the page opens; with a value, only when the address has that parameter
  * (data-peak-toast-open="sent" for /contact/?sent, where a form's service sends the visitor
  * back), which is then taken out of the address so a reload doesn't show it again.
@@ -228,9 +231,14 @@ function create() {
     },
     true,
   );
+  // A form's data-peak-toast is for its submit, not for every click inside it
   document.addEventListener("click", (event) => {
-    const button = event.target.closest?.("[data-peak-toast]");
+    const button = event.target.closest?.("[data-peak-toast]:not(form)");
     if (button) show(button.getAttribute("data-peak-toast"));
+  });
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (form.matches?.("form[data-peak-toast]")) show(form.getAttribute("data-peak-toast"));
   });
   document.addEventListener("pointerover", (event) => {
     const toast = event.target.closest?.(TOAST);

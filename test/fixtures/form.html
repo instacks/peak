@@ -47,6 +47,22 @@
         <button type="submit" id="plain-send">Search</button>
       </form>
 
+      <form id="joined" method="dialog" data-peak-validate>
+        <div role="group">
+          <input type="email" name="email" id="joined-email" required aria-label="Email address">
+          <button type="submit" id="joined-send">Subscribe</button>
+        </div>
+      </form>
+
+      <section class="peak-band primary" id="band">
+        <form id="band-form" method="dialog" data-peak-validate>
+          <div role="group">
+            <input type="email" name="email" id="band-email" required aria-label="Email address">
+            <button type="submit" class="contrast" id="band-send">Sign up</button>
+          </div>
+        </form>
+      </section>
+
       <form id="scripted" data-peak-validate data-peak-submit-once>
         <input type="text" name="x" id="x" required aria-label="X">
         <button type="submit" id="scripted-send">Send</button>

@@ -85,7 +85,8 @@ uses: forms.html grids.html elements.html badges.html cards.html layout.html
         <h2 class="peak-h4">Elsewhere</h2>
         <p class="peak-cluster" style="--peak-gap: 0.5rem"><a class="peak-chip" href="#">Newsletter</a> <a class="peak-chip" href="#">Instagram</a> <a class="peak-chip" href="#">Jobs</a></p>
       </aside>
-      <form aria-labelledby="form-title">
+      <!-- The example sends nothing: method="dialog" outside a dialog goes nowhere. A real site posts the form to its form service and shows the toast on the page it comes back to, with data-peak-toast-open. -->
+      <form aria-labelledby="form-title" method="dialog" data-peak-validate data-peak-toast="sent">
         <h2 id="form-title">Start a project</h2>
         <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
           <label>Your name
@@ -117,7 +118,7 @@ uses: forms.html grids.html elements.html badges.html cards.html layout.html
           </div>
         </fieldset>
         <label>About the project
-          <textarea name="message" rows="5" placeholder="What are you making, for whom, and by when?" required></textarea>
+          <textarea name="message" rows="5" maxlength="2000" data-peak-count placeholder="What are you making, for whom, and by when?" required></textarea>
         </label>
         <label><input type="checkbox" name="privacy" required> I agree that you keep my message to answer it.</label>
         <button type="submit">Send the message</button>
@@ -188,6 +189,10 @@ uses: forms.html grids.html elements.html badges.html cards.html layout.html
     </div>
   </section>
 </main>
+<div id="sent" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="8000">
+  <strong>Thanks, we got it.</strong> This is an example page, so nothing was sent; a real studio would answer within two working days.
+  <button rel="prev" aria-label="Close" popovertarget="sent" popovertargetaction="hide"></button>
+</div>
 
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 10rem">

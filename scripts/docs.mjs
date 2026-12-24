@@ -407,10 +407,20 @@ function renderExample(example) {
   return example.body.replace(/<\/head>/i, `${THEME_SCRIPT}\n</head>`);
 }
 
-// The gallery; `hold` keeps the generated markup out of the heading pass, the h2s go through it
+// The site an example belongs to: front matter `site`, or its title up to a colon ("Club: team").
+// The gallery gives each site one h2, the first page's, named after the site in the table of
+// contents; the site's other pages get h3s, so the table of contents lists sites, not pages.
+const siteOf = (x) => x.site ?? x.title.split(":")[0].trim();
+
+// The gallery; `hold` keeps the generated markup out of the heading pass, the headings go through it
 function gallery(examples, pages, hold) {
+  const sites = new Set();
   return examples
     .map((x) => {
+      const site = siteOf(x);
+      const first = !sites.has(site);
+      sites.add(site);
+      const heading = first ? `<h2 data-toc="${esc(site)}">${esc(x.title)}</h2>` : `<h3>${esc(x.title)}</h3>`;
       const href = `examples/${x.file}`;
       const uses = x.uses
         .map((file) => {
@@ -420,7 +430,7 @@ function gallery(examples, pages, hold) {
         })
         .join(", ");
       return (
-        `<h2>${esc(x.title)}</h2>\n` +
+        `${heading}\n` +
         hold(
           `<p>${esc(x.description)}</p>\n` +
             `<div class="docs-frame"><iframe src="${href}" loading="lazy" title="${esc(x.title)} (example)"></iframe></div>\n` +
@@ -509,7 +519,10 @@ function renderBody(page, pages, examples) {
     }
     if (seen.has(id)) throw new Error(`${page.file}: duplicate heading id "${id}"`);
     seen.add(id);
-    if (level === "h2") toc.push({ id, text: text.replace(/<[^>]*>/g, "") });
+    // data-toc: a shorter name in the table of contents (the example gallery's sites)
+    const tocText = attrSource.match(/\sdata-toc="([^"]*)"/)?.[1];
+    attrSource = attrSource.replace(/\sdata-toc="[^"]*"/, "");
+    if (level === "h2") toc.push({ id, text: tocText ?? text.replace(/<[^>]*>/g, "") });
     // The home page is a landing page: ids, but no # links
     if (page.layout === "home") return `<${level}${attrSource}>${text}</${level}>`;
     return `<${level}${attrSource}>${text} <a class="peak-anchor" href="#${id}" aria-label="Link to this section">#</a></${level}>`;

@@ -159,7 +159,8 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <code>min</code> and <code>max</code>), but instead of its bubbles each invalid field gets
   <code>aria-invalid="true"</code> and its message in a <code>&lt;small&gt;</code> after it, named
   first in its <code>aria-describedby</code> (a hint already there stays, second). A checkbox's
-  message goes after its label, a group of radios' after their <code>&lt;fieldset&gt;</code>. On a
+  message goes after its label, a group of radios' after their <code>&lt;fieldset&gt;</code>, and a
+  field joined with its button (<code>role="group"</code> or <code>"search"</code>) after the group. On a
   send with errors the first invalid field takes the focus; after that each field is checked again as
   it changes, and its message goes as soon as it's valid. Without the script the browser's own
   validation stays.
@@ -212,7 +213,8 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   with <code>maxlength</code> (<code>peak-form.js</code>, no <code>data-peak-validate</code> needed):
   a <code>small.peak-count</code> after the field and its hint, "12 / 280", or the words of
   <code>data-peak-count</code> (<code>{count}</code>, <code>{max}</code>, <code>{left}</code>). Its
-  figures don't jitter while typing, and it turns red at the limit. Screen readers find it in the
+  figures don't jitter while typing, and it turns red at the limit (the script sets
+  <code>data-peak-count-full</code> on it then). Screen readers find it in the
   field's description, and hear how many are left at a pause in typing near the limit
   (<code>data-peak-count-left</code>, "{left} characters left").
 </p>

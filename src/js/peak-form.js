@@ -17,7 +17,8 @@
  * data-peak-validate: the browser still decides what is valid (required, type, minlength, pattern,
  * min/max, setCustomValidity()), but instead of its bubbles each invalid field gets
  * aria-invalid="true" and its message in a <small> after it, which Peak colors (after the label
- * for a checkbox, after the fieldset for a group of radios, after a .peak-input). The message is
+ * for a checkbox, after the fieldset for a group of radios, after a .peak-input or a field joined
+ * with its button, role="group" or "search"). The message is
  * named first in the field's aria-describedby; a hint already there stays, second. A <small
  * data-peak-error> the field names in aria-describedby is used instead of a new one (a message the
  * server wrote). On a send the first invalid field takes the focus, or the summary if there is
@@ -108,7 +109,9 @@
   const anchorOf = (field) => {
     if (field.type === "radio") return field.closest("fieldset") ?? field.closest("label") ?? field;
     if (field.type === "checkbox") return field.closest("label") ?? field;
-    return field.closest(".peak-input") ?? field;
+    // A field joined with its button (role="group" or "search"): after the group, not between them
+    const joined = field.parentElement?.matches('[role="group"], [role="search"]') ? field.parentElement : null;
+    return field.closest(".peak-input") ?? joined ?? field;
   };
   const describedBy = (field) => (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
   // A message stays the field's once found: hidden, it leaves aria-describedby (hidden text there

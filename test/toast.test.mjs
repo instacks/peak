@@ -20,13 +20,16 @@ after(async () => {
 
 async function open(build, query = "") {
   const page = await browser.newPage();
-  await page.clock.install();
+  // Time moves only with runFor(): the steps between take real time. Paused before the page
+  // loads, a second ahead of the start, so the target is never in the past (pausing at "now + 1 ms"
+  // after the load failed under a full test run's load) and no page timer is skipped
+  const start = Date.now();
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(start + 1000);
   const params = new URLSearchParams(query);
   if (build === "scoped") params.set("build", "scoped");
   await page.goto(site.url(`/test/fixtures/toast.html${params.size ? `?${params}` : ""}`));
   await page.waitForLoadState("load");
-  // Time moves only with runFor(): the steps between take real time
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1));
   return page;
 }
 const isOpen = (page, id) => page.$eval(`#${id}`, (t) => t.matches(":popover-open"));
@@ -111,6 +114,21 @@ for (const build of ["global", "scoped"]) {
     await page.clock.runFor(100);
     assert.equal(await said(page, "alert"), "Couldn't save.", 'role="alert": read out as an alert');
     assert.equal(await page.$eval("#failed", (t) => t.hasAttribute("role")), false);
+    await page.close();
+  });
+
+  test(`${build}: a form's toast shows when it's sent, not for clicks in it nor while invalid`, async () => {
+    const page = await open(build);
+    await page.click("#open-rename");
+    await page.click("#new-name");
+    assert.equal(await isOpen(page, "renamed"), false, "a click inside the form");
+    await page.click("#rename-save");
+    assert.equal(await isOpen(page, "renamed"), false, "invalid: the browser doesn't send it");
+    assert.equal(await page.$eval("#rename", (d) => d.open), true);
+    await page.fill("#new-name", "Ada");
+    await page.click("#rename-save");
+    assert.equal(await page.$eval("#rename", (d) => d.open), false, "sent: method=dialog closes the dialog");
+    assert.equal(await isOpen(page, "renamed"), true, "and the toast is shown");
     await page.close();
   });
 

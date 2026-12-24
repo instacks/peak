@@ -145,6 +145,22 @@ got the home page's footer; pages that start with a breadcrumb or text use `main
 pages that open with a full-width band or slider leave its padding out); a speaker page marks
 "Speakers" as its section (`aria-current="true"`); the conference's announcement banner sits above the header, as on the club and landing pages and in the docs. It found B90.
 
+Forms and toasts (24 Dec 2026, Peak 1.11.0): the sites' forms use `peak-form.js` and
+`peak-toast.js`. The restaurant's booking, the conference's tickets, the studio's contact form and
+the photographer's request form check themselves on sending (`data-peak-validate`: messages under
+the fields; the tickets add an error summary at the top), count the characters of their message
+fields (`data-peak-count` with a `maxlength`), and on a valid send show a thank-you toast that
+closes by itself (`data-peak-toast` on the form, which takes the place of the confirmation dialogs
+of the booking and the tickets); the blog's and SaaS changelog's newsletter forms and the landing
+page's sign-up do the same. They send nothing (`method="dialog"`, with a comment saying how a real
+site posts the form and shows the toast after it with `data-peak-toast-open`). The dashboard's
+export button and new-customer dialog and the product page's "Add to cart" show their toasts with
+`data-peak-toast`, and the toasts without an action of their own close by themselves. The club's
+membership form stays as it was: it shows the errors a server sent back after a first try, which
+the script would reuse but can't produce (the IBAN's length). They found B96 (a message on a filled
+band) and two additions: a form's `data-peak-toast` shows the toast when it is sent, and a message
+goes after a field joined with its button (`role="group"`), not between them.
+
 Decided in step 1: examples are not counted as documentation by the class/input coverage tests
 (`all` in `test/docs.test.mjs` holds the docs pages only). Besides `<style data-peak-theme>`, the
 builder allows inline `style` attributes that only set `--peak-*` knobs (e.g. `--peak-grid-min`)
@@ -314,7 +330,7 @@ Theme: lower `--peak-density`, neutral/low chroma, smaller radius.
 - Side column (`.peak-grid` with `.peak-span-*`, or a second `.peak-with-sidebar`): activity list
   with `.peak-avatar` / `.peak-avatar-group`; onboarding `.peak-steps`; a `.peak-callout warning`.
 - "New customer" button → `<dialog closedby="any">` with a form (`.peak-wide` maybe); its submit
-  button shows a `.peak-toast success` (`popovertarget`).
+  button shows a `.peak-toast success` (since 1.11.0 with `data-peak-toast` on the form).
 - Filters above the table: `.peak-chip`s.
 
 ### 3a. Blog index (`blog.html`)

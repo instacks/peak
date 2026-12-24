@@ -188,7 +188,8 @@ uses: layout.html grids.html cards.html badges.html typography.html navigation.h
     <div class="peak-hero center">
       <h2>One letter a month</h2>
       <p class="peak-lead">The new articles, one tool we liked and one mistake we made. No tracking, unsubscribe in one click.</p>
-      <form action="#" aria-label="Newsletter">
+      <!-- An example: method="dialog" outside a dialog sends nothing. A real site posts to its newsletter service and shows the toast on the page it comes back to (data-peak-toast-open). -->
+      <form method="dialog" data-peak-validate data-peak-toast="subscribed" aria-label="Newsletter">
         <div role="group">
           <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
           <button type="submit">Subscribe</button>
@@ -197,6 +198,10 @@ uses: layout.html grids.html cards.html badges.html typography.html navigation.h
     </div>
   </section>
 </main>
+<div id="subscribed" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="6000">
+  <strong>Almost done.</strong> On a real site, a link to confirm would now be in your inbox.
+  <button rel="prev" aria-label="Close" popovertarget="subscribed" popovertargetaction="hide"></button>
+</div>
 
 <footer class="site-footer container">
   <nav class="site-footer-nav" aria-label="Footer">

@@ -60,6 +60,7 @@ site/assets/            docs chrome only (docs.css, docs.js, images); the pages 
 scripts/docs.mjs        builds the docs into _site/ (gitignored); .github/workflows/docs.yml
                         publishes it on GitHub Pages from main
 docs/PLAN.md            plan, known issues (B1…B20), implementation notes (§8)
+docs/IDEAS.md           ideas not built yet (scripts and CSS), with sizes and why not now
 .github/workflows/      ci.yml (tests), release.yml (npm publish on a v* tag), docs.yml (Pages)
 dist/                   build output (gitignored; published to npm with tokens.json)
 ```

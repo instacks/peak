@@ -145,8 +145,8 @@
  * Unregistered inputs. These have no default here and are read with a var() fallback, so leaving
  * them unset keeps a derived default (and, in the scoped build, a default that can refer to
  * Blades variables that only exist inside the scope):
- *   --peak-brand                Picker path: takes hue and chroma from any color and overrides the
- *                               two above. Lightness is still set per scheme
+ *   --peak-brand                Takes hue and chroma from any color, in place of the two above;
+ *                               lightness is still set per scheme
  *   --peak-neutral-hue          Hue of the neutral tint (surfaces, text, borders, contrast); unset
  *                               follows the brand hue
  *   --peak-neutral-hue-dark     Hue of the dark scheme's surfaces and borders, e.g. warm paper in
@@ -156,8 +156,9 @@
  *                               follows the neutral ramp
  *   --peak-secondary-hue        Makes secondary a color of its own; unset, secondary is the neutral
  *                               ramp tinted four times as strongly
- *   --peak-accent-color         Picker path for the accent, like `--peak-brand`: hue and chroma come
- *                               from the color (chroma capped at 0.25), lightness is set per use
+ *   --peak-accent-color         Takes hue and chroma from any color (chroma capped at 0.25), in
+ *                               place of the two above, like `--peak-brand`; lightness is set per
+ *                               use
  *   --peak-bg-light             Exact light-scheme color for `--peak-bg`, the page background;
  *                               outside the contrast guarantee. Unset: derived
  *   --peak-bg-dark              Exact dark-scheme color for `--peak-bg`, the page background;

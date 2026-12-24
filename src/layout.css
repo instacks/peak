@@ -112,6 +112,17 @@
 }
 
 /*
+ * A field's message, hint or counter on a fill: the danger (or success) color was unreadable on
+ * a primary band, red on blue (B96). It takes the band's text color; the field itself, on its own
+ * background, keeps its red border and icon.
+ */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
+  :is(input, select, textarea, fieldset, label, .peak-input, [role="group"], [role="search"], small)
+  + small {
+  color: var(--_peak-band-fg);
+}
+
+/*
  * Cover: at least as tall as the screen (svh: the height with the browser's bars shown, so it
  * doesn't jump), less --peak-cover-offset: by default the height of a sticky header
  * (--peak-header-height, site.css), so the cover fits the screen below it (B93); the content

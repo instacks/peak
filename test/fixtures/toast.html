@@ -19,6 +19,14 @@
         <button type="button" id="apply" command="close" commandfor="settings" data-peak-toast="applied">Apply</button>
       </dialog>
 
+      <button type="button" id="open-rename" command="show-modal" commandfor="rename">Rename</button>
+      <dialog id="rename">
+        <form method="dialog" data-peak-toast="renamed">
+          <label>Name <input id="new-name" name="name" required></label>
+          <button type="submit" id="rename-save">Save</button>
+        </form>
+      </dialog>
+
       <div id="saved" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="2500">
         Saved.
         <button rel="prev" aria-label="Close" popovertarget="saved" popovertargetaction="hide"></button>
@@ -30,6 +38,7 @@
         Item removed. <button type="button" id="undo" popovertarget="removed" popovertargetaction="hide">Undo</button>
         <button rel="prev" aria-label="Close" popovertarget="removed" popovertargetaction="hide"></button>
       </div>
+      <div id="renamed" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="3000">Renamed.</div>
       <div id="applied" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="3000">Settings applied.</div>
       <div id="failed" class="peak-toast danger" popover="manual" role="alert">Couldn't save.</div>
       <div id="welcome" class="peak-toast info" popover="manual" role="status" data-peak-toast-open="sent">Thanks, we got it.</div>

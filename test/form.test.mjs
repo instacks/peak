@@ -123,6 +123,34 @@ for (const build of ["global", "scoped"]) {
     await page.close();
   });
 
+  test(`${build}: a field joined with its button (role="group"): the message after the group, spaced and red`, async () => {
+    const page = await open(build);
+    await page.click("#joined-send");
+    const m = await message(page, "joined-email");
+    assert.ok(m, "a message");
+    const where = await page.$eval("#joined-email", (field) => {
+      const first = document.getElementById(field.getAttribute("aria-describedby").split(/\s+/)[0]);
+      const group = field.parentElement;
+      return { sibling: first.previousElementSibling === group, inGroup: group.contains(first), gap: first.getBoundingClientRect().top - group.getBoundingClientRect().bottom, display: getComputedStyle(first).display };
+    });
+    assert.equal(where.sibling, true, "right after the group");
+    assert.equal(where.inGroup, false, "not between the field and its button");
+    assert.equal(where.display, "block");
+    assert.ok(where.gap > -20 && where.gap < 8, `close under the group (${where.gap})`);
+    assert.equal(m.color, await rgb(page, await danger(page)), "in the danger color");
+    await page.close();
+  });
+
+  test(`${build}: on a primary band the message takes the band's text color (B96)`, async () => {
+    const page = await open(build);
+    await page.click("#band-send");
+    const m = await message(page, "band-email");
+    assert.ok(m, "a message");
+    assert.equal(m.color, await page.$eval("#band", (b) => getComputedStyle(b).color), "not red on the fill");
+    assert.notEqual(m.color, await rgb(page, await danger(page)));
+    await page.close();
+  });
+
   test(`${build}: sent once: the buttons are held while it goes, a second send does nothing`, async () => {
     const page = await open(build);
     let requests = 0;

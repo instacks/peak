@@ -295,7 +295,8 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
     <div class="peak-hero center">
       <h2>Start your team's notebook today</h2>
       <p class="peak-lead">Free for three people. Upgrade when the team grows.</p>
-      <form action="#" aria-label="Sign up">
+      <!-- An example: method="dialog" outside a dialog sends nothing. A real site posts to its newsletter service and shows the toast on the page it comes back to (data-peak-toast-open). -->
+      <form method="dialog" data-peak-validate data-peak-toast="signed-up" aria-label="Sign up">
         <div role="group">
           <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
           <button type="submit" class="contrast">Sign up</button>
@@ -304,6 +305,10 @@ uses: layout.html grids.html navigation.html typography.html cards.html badges.h
     </div>
   </section>
 </main>
+<div id="signed-up" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="6000">
+  <strong>You're on the list.</strong> This is an example page, so nothing was sent.
+  <button rel="prev" aria-label="Close" popovertarget="signed-up" popovertargetaction="hide"></button>
+</div>
 
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 9rem">

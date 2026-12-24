@@ -63,13 +63,25 @@ test("every Peak and site class in src is documented", () => {
 test("every input in tokens.json and every component knob is documented", () => {
   const tokens = JSON.parse(readFileSync(path.join(root, "tokens.json"), "utf8"));
   const inputs = tokens.groups.flatMap((g) => Object.keys(g.tokens)).map((n) => `--peak-${n}`);
+  // Without comments: "--peak-x: set by a script" in one isn't a declaration
   const source = cssFiles(path.join(root, "src"))
-    .map((f) => readFileSync(f, "utf8"))
+    .map((f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""))
     .join("\n");
   // Read with a fallback but declared nowhere: a knob set per element
   const declared = new Set(source.match(/--peak-[a-z0-9-]+(?=\s*:)/g));
   const knobs = [...new Set(source.match(/var\(--peak-[a-z0-9-]+(?=,)/g).map((v) => v.slice(4)))].filter((k) => !declared.has(k));
   const missing = [...inputs, ...knobs].filter((t) => !mentioned(t));
+  assert.deepEqual(missing, [], `undocumented: ${missing.join(", ")}`);
+});
+
+test("every data attribute and command in classes.json is documented", () => {
+  const data = JSON.parse(readFileSync(path.join(root, "classes.json"), "utf8"));
+  const names = [
+    ...Object.keys(data.attributes),
+    ...Object.keys(data.commands),
+    ...data.groups.flatMap((g) => Object.values(g.classes).flatMap((e) => Object.keys(e.attributes ?? {}))),
+  ];
+  const missing = [...new Set(names)].filter((n) => !mentioned(n));
   assert.deepEqual(missing, [], `undocumented: ${missing.join(", ")}`);
 });
 
@@ -325,18 +337,26 @@ test("dialogs in examples open centered, whatever the docs' example styles do", 
   await page.close();
 });
 
-test("the example gallery: one live preview per example, links to the full pages", async () => {
+test("the example gallery: one live preview per example, links to the full pages; one table of contents entry per site", async () => {
   assert.ok(examples.length > 0);
   const page = await newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(url("examples.html"));
   const gallery = await page.evaluate(() => ({
     frames: [...document.querySelectorAll(".docs-frame iframe")].map((f) => f.getAttribute("src")),
     open: [...document.querySelectorAll("a")].filter((a) => a.textContent === "Open full page").map((a) => a.getAttribute("href")),
-    toc: [...document.querySelectorAll(".docs-toc a")].length,
+    toc: [...document.querySelectorAll(".docs-toc a")].map((a) => a.textContent),
   }));
   assert.deepEqual(gallery.frames.toSorted(), examples.toSorted());
   assert.deepEqual(gallery.open.toSorted(), examples.toSorted());
-  assert.equal(gallery.toc, examples.length, "one table of contents entry per example");
+  // A site's sub-pages ("Club: team", or front matter site:) are h3s under its first page
+  const sites = new Set(
+    examples.map((f) => {
+      const front = readFileSync(path.join(root, "site", f), "utf8").split("\n---")[0];
+      return front.match(/^site: (.+)$/m)?.[1] ?? front.match(/^title: (.+)$/m)[1].split(":")[0].trim();
+    }),
+  );
+  assert.deepEqual(gallery.toc.toSorted(), [...sites].toSorted(), "one table of contents entry per site, named after it");
+  assert.ok(gallery.toc.length < examples.length);
   // The preview renders the page, styled by Peak
   await page.locator(".docs-frame iframe").first().scrollIntoViewIfNeeded();
   const styled = await page.frameLocator(".docs-frame iframe").first().locator("body").evaluate((b) => getComputedStyle(b).getPropertyValue("--peak-hue").trim());

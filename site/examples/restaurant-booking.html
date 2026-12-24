@@ -66,7 +66,8 @@ uses: forms.html badges.html grids.html data.html callouts.html dialogs.html nav
   <div class="peak-with-sidebar end" style="--peak-sidebar-width: 20rem; --peak-gap: 3rem">
     <div>
       <article>
-        <form id="booking" aria-labelledby="booking-title">
+        <!-- The example sends nothing: method="dialog" outside a dialog goes nowhere. A real site posts the form to its form service and shows the toast on the page it comes back to, with data-peak-toast-open. -->
+        <form id="booking" aria-labelledby="booking-title" method="dialog" data-peak-validate data-peak-toast="booked">
           <h2 id="booking-title" class="peak-h4">Your table</h2>
           <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1; --peak-gap: 1rem">
             <label>Date
@@ -121,10 +122,10 @@ uses: forms.html badges.html grids.html data.html callouts.html dialogs.html nav
             </label>
           </div>
           <label>A note for us <span class="peak-text-muted">(optional)</span>
-            <textarea name="note" rows="3" placeholder="Allergies, a birthday, a high chair…"></textarea>
+            <textarea name="note" rows="3" maxlength="300" data-peak-count placeholder="Allergies, a birthday, a high chair…"></textarea>
           </label>
           <label><input type="checkbox" name="reminder" role="switch" checked> Remind me by e-mail the day before</label>
-          <button type="button" command="show-modal" commandfor="booked">Request the table</button>
+          <button type="submit">Request the table</button>
           <p><small class="peak-text-muted">We use your details only for this booking. A table is held for fifteen minutes.</small></p>
         </form>
       </article>
@@ -148,19 +149,11 @@ uses: forms.html badges.html grids.html data.html callouts.html dialogs.html nav
     </aside>
   </div>
 
-  <dialog id="booked" closedby="any" aria-labelledby="booked-title">
-    <article>
-      <header>
-        <button aria-label="Close" rel="prev" command="close" commandfor="booked"></button>
-        <h2 id="booked-title" class="peak-h4 peak-mb-0">Thank you</h2>
-      </header>
-      <p>This is an example page, so nothing was sent. On a real site you would now get an e-mail confirming your table.</p>
-      <footer>
-        <button command="close" commandfor="booked">Close</button>
-      </footer>
-    </article>
-  </dialog>
 </main>
+<div id="booked" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="8000">
+  <strong>Thank you.</strong> This is an example page, so nothing was sent; on a real site an e-mail would now confirm your table.
+  <button rel="prev" aria-label="Close" popovertarget="booked" popovertargetaction="hide"></button>
+</div>
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
     <div>

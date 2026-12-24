@@ -126,7 +126,7 @@ uses: navigation.html grids.html utilities.html accordion.html data.html badges.
       <div class="peak-cluster justify-between">
         <h1 class="peak-mb-0">Orders</h1>
         <div class="peak-cluster">
-          <button type="button" class="secondary outline" popovertarget="toast-export" popovertargetaction="show">Export CSV</button>
+          <button type="button" class="secondary outline" data-peak-toast="toast-export">Export CSV</button>
           <button type="button" command="show-modal" commandfor="new-customer">New customer</button>
         </div>
       </div>
@@ -363,7 +363,7 @@ uses: navigation.html grids.html utilities.html accordion.html data.html badges.
       <button aria-label="Close" rel="prev" command="close" commandfor="new-customer"></button>
       <h2 class="peak-h3">New customer</h2>
     </header>
-    <form method="dialog" id="new-customer-form">
+    <form method="dialog" id="new-customer-form" data-peak-validate data-peak-toast="toast-customer">
       <div class="grid">
         <label>First name <input name="first" autocomplete="given-name" required></label>
         <label>Last name <input name="last" autocomplete="family-name" required></label>
@@ -384,9 +384,13 @@ uses: navigation.html grids.html utilities.html accordion.html data.html badges.
   </article>
 </dialog>
 
-<div id="toast-export" class="peak-toast success" popover="manual" role="status">
+<div id="toast-export" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="5000">
   Export started: we'll email you the CSV.
-  <button class="secondary outline" popovertarget="toast-export" popovertargetaction="hide">Close</button>
+  <button rel="prev" aria-label="Close" popovertarget="toast-export" popovertargetaction="hide"></button>
+</div>
+<div id="toast-customer" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="4000">
+  Customer saved.
+  <button rel="prev" aria-label="Close" popovertarget="toast-customer" popovertargetaction="hide"></button>
 </div>
 
 <footer class="site-footer container-fluid">

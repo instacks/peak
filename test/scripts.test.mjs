@@ -93,9 +93,10 @@ Basic,9.00</pre></div>
 <p id="chips" data-peak-filter="items"><button type="button" id="chip-a" data-peak-filter-value="a" aria-pressed="false">A</button></p>
 <ul id="items"><li id="item-a" data-peak-tags="a">A</li><li id="item-b" data-peak-tags="b">B</li></ul>
 <p id="countdown" data-peak-countdown="2000-01-01T00:00Z"><span data-peak-countdown-unit="days">9</span></p>
-<form id="form" data-peak-validate onsubmit="return false"><input id="field" required aria-label="Field"><textarea id="text" maxlength="9" data-peak-count aria-label="Text"></textarea><button id="form-send">Send</button></form>
+<form id="form" data-peak-validate data-peak-toast="form-toast" onsubmit="return false"><input id="field" required aria-label="Field"><textarea id="text" maxlength="9" data-peak-count aria-label="Text"></textarea><button id="form-send">Send</button></form>
 <button type="button" id="toast-button" data-peak-toast="toast">Toast</button>
 <div id="toast" class="peak-toast" popover="manual" role="status">Saved.</div>
+<div id="form-toast" class="peak-toast" popover="manual" role="status">Sent.</div>
 <div class="peak-slider" id="slider" data-peak-slider aria-label="Slides"><div class="peak-slider-track"><div>1</div><div>2</div><div>3</div></div></div>
 </body>
 </html>`;
@@ -135,7 +136,8 @@ const formAndToast = async (p) => {
   await p.click("#form-send");
   await p.click("#toast-button");
   await p.waitForFunction(() => [...document.querySelectorAll('body > [role="status"]')].some((s) => s.textContent === "Saved."));
-  return p.evaluate(() => [document.querySelectorAll("small[data-peak-error]").length, document.getElementById("toast").matches(":popover-open"), [...document.querySelectorAll('body > [role="status"]')].filter((s) => s.textContent === "Saved.").length].join());
+  // The invalid form isn't sent: its toast stays closed (peak-form.js stops the submit first)
+  return p.evaluate(() => [document.querySelectorAll("small[data-peak-error]").length, document.getElementById("toast").matches(":popover-open"), [...document.querySelectorAll('body > [role="status"]')].filter((s) => s.textContent === "Saved.").length, document.getElementById("form-toast").matches(":popover-open")].join());
 };
 // One click on a filter chip filters once (twice would choose and unchoose it)
 const filterOnce = async (p) => {
@@ -156,7 +158,7 @@ for (const file of ["peak.js", "peak.min.js"]) {
     await p.click("#side-toggle");
     assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
     assert.equal(await filterOnce(p), "true,true");
-    assert.equal(await formAndToast(p), "1,true,1");
+    assert.equal(await formAndToast(p), "1,true,1,false");
     await p.close();
   });
 }
@@ -184,7 +186,7 @@ test("each script on its own, minified, still works; with an AMD loader on the p
 <script src="/dist/peak-toast.min.js" defer></script>`);
   const s = await state(p);
   assert.deepEqual([s.early, s.select, s.banner, s.table, s.copy, s.spy, s.countdown, s.form, s.counters, s.toast], [all.early, "dark", true, ["Basic", "9.00"], 1, "true", "0", true, 1, true]);
-  assert.equal(await formAndToast(p), "1,true,1");
+  assert.equal(await formAndToast(p), "1,true,1,false");
   assert.equal(await filterOnce(p), "true,true");
   await p.click("#side-toggle");
   assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
@@ -206,7 +208,7 @@ test("a script that comes twice (on its own and in peak.js) runs once: one toggl
   const s = await state(p);
   assert.equal(s.next, 1, "one next button");
   assert.equal(s.counters, 1, "one counter");
-  assert.equal(await formAndToast(p), "1,true,1", "one message, one toast");
+  assert.equal(await formAndToast(p), "1,true,1,false", "one message, one toast");
   assert.equal(await filterOnce(p), "true,true", "one click chooses the chip once");
   assert.equal(s.copy, 1, "one copy button");
   assert.equal(s.spy, "true");

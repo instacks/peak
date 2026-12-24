@@ -1258,7 +1258,7 @@
       "script": "peak-form.js"
     },
     "data-peak-toast": {
-      "summary": "On a button: shows the toast with this id when clicked, whatever else the button does (closing a dialog).",
+      "summary": "On a button: shows the toast with this id when clicked, whatever else the button does (closing a dialog). On a form: when the form is sent, so only once it's valid.",
       "docs": "callouts.html#toast-script",
       "script": "peak-toast.js"
     },
