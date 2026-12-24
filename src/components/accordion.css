@@ -24,9 +24,13 @@
   }
 }
 
-/* Blades' reduced-motion rule covers *, ::before and ::after, not ::details-content */
+/*
+ * Blades' reduced-motion rule covers *, ::before and ::after, not ::details-content. The same :not()
+ * as above, for its specificity: a plain details::details-content lost to the transition, so an
+ * accordion still moved once a theme set --peak-duration (B98).
+ */
 @media (prefers-reduced-motion: reduce) {
-  details::details-content {
+  details:not(.dropdown, .peak-tabs > details)::details-content {
     transition: none;
   }
 }

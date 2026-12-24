@@ -559,9 +559,12 @@ dialog.peak-lightbox > .peak-slider > .peak-slider-play {
   transition: scale var(--pico-transition);
 }
 
-.peak-lightbox-thumb:is(:hover, :focus-visible) > img,
-.peak-lightbox-thumb:is(:hover, :focus-visible) > picture > img {
-  scale: 1.04;
+/* Not with reduced motion: Blades' rule would only make the zoom a jump (B98) */
+@media (prefers-reduced-motion: no-preference) {
+  .peak-lightbox-thumb:is(:hover, :focus-visible) > img,
+  .peak-lightbox-thumb:is(:hover, :focus-visible) > picture > img {
+    scale: 1.04;
+  }
 }
 
 /*

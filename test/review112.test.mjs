@@ -58,4 +58,24 @@ for (const build of ["global", "scoped"]) {
       await page.close();
     });
   }
+
+  test(`${build}: reduced motion: accordions open at once and thumbnails don't zoom, also with a theme's --peak-duration (B98)`, async () => {
+    for (const reducedMotion of ["reduce", "no-preference"]) {
+      const page = await open(build, { reducedMotion });
+      await page.addStyleTag({ content: ":root { --peak-duration: 300ms }" });
+      await page.hover("#thumb");
+      const r = await page.evaluate(() => ({
+        accordion: getComputedStyle(document.getElementById("accordion"), "::details-content").transitionDuration,
+        scale: getComputedStyle(document.getElementById("thumb-img")).scale,
+      }));
+      if (reducedMotion === "reduce") {
+        assert.equal(parseFloat(r.accordion), 0, "accordion");
+        assert.equal(r.scale, "none", "thumbnail");
+      } else {
+        assert.equal(parseFloat(r.accordion), 0.3, "accordion moves without the setting");
+        assert.notEqual(r.scale, "none", "and the thumbnail zooms");
+      }
+      await page.close();
+    }
+  });
 }
