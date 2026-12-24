@@ -16,7 +16,7 @@ const near = (a, b, msg, tol = 1) => assert.ok(Math.abs(a - b) <= tol, `${msg}: 
 
 for (const file of ["peak.css", "peak.scoped.css"]) {
   for (const width of [1280, 390]) {
-    test(`${file} at ${width}px: a full-width section and figure span the page, the text stays in the container, no sideways scroll`, async () => {
+    test(`${file} at ${width}px: a full-width section, figure and embed span the page, the text stays in the container, no sideways scroll`, async () => {
       const page = await openFixture(browser, "fullwidth.html", file, { width });
       const page_ = await page.evaluate(() => ({ inner: innerWidth, client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
       assert.ok(page_.inner > page_.client, "a classic scrollbar takes room");
@@ -30,6 +30,13 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       const figure = await rect(page, "figure");
       near(figure.left, 0, "the figure too");
       near(figure.width, page_.client, "the figure's width");
+      // A component that sets its own width, as .peak-embed does (inline-size: 100%), still goes
+      // full width (B94)
+      for (const id of ["video", "iframe"]) {
+        const embed = await rect(page, id);
+        near(embed.left, 0, `a full-width ${id} at the edge`);
+        near(embed.width, page_.client, `a full-width ${id} as wide as the page`);
+      }
       const text = await rect(page, "text");
       near((await rect(page, "full-text")).left, 0, "its content spans the page too");
       const contained = await rect(page, "contained");

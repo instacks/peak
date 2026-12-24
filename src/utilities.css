@@ -4,6 +4,23 @@
  * them.
  */
 
+/*
+ * Full width (layout.css has the page root's size container): in this layer so that it wins over a
+ * component's own width and margins, as .peak-embed's inline-size: 100% on a video or an iframe
+ * (B94). The element takes the page root's width (100cqi) with negative margins.
+ */
+.peak-full-width {
+  inline-size: 100cqi;
+  max-inline-size: none;
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+/* .contained: the background or backdrop picture runs to the edges, the content stays in line with
+   the container (padding as wide as the margins pulled out) */
+.peak-full-width.contained {
+  padding-inline: calc((100cqi - 100%) / 2);
+}
+
 /* Text colors. Warning is left out: it is a fill color and too light for text (tokens.css). */
 .peak-text-primary {
   color: var(--peak-primary);

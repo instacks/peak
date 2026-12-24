@@ -164,7 +164,8 @@ for (const build of ["global", "scoped"]) {
     assert.ok(gap > 0.5 * (await rem(page)), `a gap between thumbnails in a column (${gap}px)`);
     assert.ok(Math.abs(thumbs[0].height - (thumbs[0].width * 1000) / 1600) < 1, "the image's own ratio (--peak-lightbox-thumb-ratio: auto)");
     await page.click("#gallery .peak-lightbox-thumb >> nth=1");
-    await page.waitForFunction(() => document.querySelector("dialog.peak-lightbox[open]"));
+    // The dialog opens on the click; the script moves it to the clicked picture a frame later
+    await page.waitForFunction(() => document.querySelector("dialog.peak-lightbox[open] .peak-slider-caption")?.textContent === "Cliffs", null, { timeout: 5000 }).catch(() => {});
     const lightbox = await page.evaluate(() => {
       const d = document.querySelector("dialog.peak-lightbox[open]");
       return { sizes: [...d.querySelectorAll("source")].map((s) => s.getAttribute("sizes")), caption: d.querySelector(".peak-slider-caption")?.textContent };
