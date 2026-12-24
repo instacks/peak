@@ -217,4 +217,16 @@ for (const build of ["global", "scoped"]) {
     assert.notEqual(nested, band);
     await page.close();
   });
+
+  test(`${build}: printed, text on a filled band is dark on the paper (B104)`, async () => {
+    const page = await open(build, { colorScheme: "dark" });
+    await page.emulateMedia({ media: "print", colorScheme: "dark" });
+    for (const id of ["print-primary", "print-contrast", "print-banner"]) {
+      const { fg } = await page.evaluate((id) => pair(document.getElementById(id)), id);
+      assert.ok(contrast(fg, { r: 255, g: 255, b: 255 }) >= 7, `${id} on white: ${contrast(fg, { r: 255, g: 255, b: 255 }).toFixed(2)}`);
+      assert.equal(await page.evaluate((id) => getComputedStyle(document.getElementById(id).parentElement).borderImageSource, id), "none", `${id}: no fill`);
+    }
+    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("print-backdrop")).printColorAdjust), "exact", "a backdrop prints as it is");
+    await page.close();
+  });
 }

@@ -675,6 +675,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B101 | Low | The icons of `.peak-list.files`/`.checks` weren't printed where the browser leaves backgrounds out, its default. | both | **Fixed** in 1.12.0 (`media.css`). |
 | B102 | Medium | A float label at rest was Blades' text at half opacity, 3.2:1 on the field; on a filled band it was the band's color, white on a light field. | both | **Fixed** in 1.12.0: the placeholder's color, 4.5:1 or more (`forms.css`). |
 | B103 | Low | In a `.striped` table a `tr.muted` on an odd row had the stripe instead of its own surface. | both | **Fixed** in 1.12.0 (`table.css`). |
+| B104 | Medium | Printed, a filled band lost its background but kept its light text: invisible with background graphics on, pale gray with them off. A banner and a backdrop had pale text on their fill with background graphics off. | both | **Fixed** in 1.12.0 (`media.css`): text on a filled band or a banner prints dark, without a fill; a backdrop prints as it looks. |
 
 ---
 

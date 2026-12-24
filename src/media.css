@@ -165,9 +165,22 @@
     border: 1px solid var(--peak-border);
   }
 
-  .peak-band {
+  .peak-band,
+  .peak-banner {
     background: none;
     border-image-source: none;
+  }
+
+  /* Without its fill, a band's light text was white on white paper, or pale gray (B104) */
+  .peak-band:is(.primary, .contrast):not(.peak-backdrop),
+  .peak-banner {
+    --_peak-band-bg: transparent;
+    --_peak-band-fg: var(--peak-text);
+  }
+
+  /* A backdrop's scrim, a shadow, prints in any case: its image and light text with it (B104) */
+  .peak-backdrop {
+    print-color-adjust: exact;
   }
 
   :is(article:not(.peak-prose), .peak-card, .peak-callout, figure, pre, blockquote, tr, img) {
