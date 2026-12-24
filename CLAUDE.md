@@ -52,6 +52,7 @@ src/site.css            site chrome classes (.site-nav, .site-main…), stable n
 index.html              manual test page (loads dist/peak.css)
 test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/
 scripts/tokens.mjs      generates src/inputs.css and the README table
+scripts/banner.mjs      puts Peak's banner (version, license) first in the built stylesheets
 scripts/build-scoped.mjs  wraps the scoped bundle in @scope (.peak) to (.peak-ignore)
 scripts/watch.mjs       dev rebuild, driven by `node --watch-path=src`
 site/pages/*.html       documentation pages: front matter + HTML with <peak-example>, <peak-code>…
