@@ -117,11 +117,13 @@
   }
 
   /*
-   * The same for marks that are only a background: a timeline's dots, and the value of a progress
-   * bar or a meter (a skill level). Browsers print without backgrounds by default, so the dots
-   * vanished and every bar printed empty (B84).
+   * The same for marks that are only a background: a timeline's dots, the value of a progress
+   * bar or a meter (a skill level), and the icon of a list of files or features, where a dash
+   * says "not included". Browsers print without backgrounds by default, so the dots and icons
+   * vanished and every bar printed empty (B84, B101).
    */
   :is(dl.timeline, .has-timeline > dl) > dt::before,
+  :is(.peak-list.files, .peak-list.checks) > li::before,
   :is(progress, meter) {
     print-color-adjust: exact;
   }
