@@ -98,7 +98,9 @@ tbody th[scope="rowgroup"] {
   vertical-align: top;
 }
 
-.peak-table tr.muted > :is(th, td) {
+/* Also in a striped table, where the odd rows' stripe was more specific and took its place (B103) */
+.peak-table tr.muted > :is(th, td),
+.peak-table.striped tbody tr.muted:where(:nth-child(odd)) > :is(th, td) {
   background-color: var(--peak-surface-sunken);
   color: var(--peak-muted);
 }
@@ -121,7 +123,8 @@ tbody th[scope="rowgroup"] {
   background-image: linear-gradient(var(--pico-table-row-stripped-background-color), var(--pico-table-row-stripped-background-color));
 }
 
-.peak-table.sticky-column tr.muted > :first-child {
+.peak-table.sticky-column tr.muted > :first-child,
+.peak-table.sticky-column.striped tbody tr.muted > :first-child {
   background-image: linear-gradient(var(--peak-surface-sunken), var(--peak-surface-sunken));
 }
 
@@ -193,7 +196,8 @@ tbody th[scope="rowgroup"] {
     color: var(--peak-muted);
   }
 
-  .peak-table.stacked tr.muted > :is(th, td) {
+  .peak-table.stacked tr.muted > :is(th, td),
+  .peak-table.stacked.striped tbody tr.muted > :is(th, td) {
     background-color: transparent;
     font-weight: normal;
   }

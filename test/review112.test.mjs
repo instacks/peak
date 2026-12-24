@@ -78,4 +78,57 @@ for (const build of ["global", "scoped"]) {
       await page.close();
     }
   });
+
+  test(`${build}: list icons print also where the browser leaves backgrounds out (B101)`, async () => {
+    const page = await open(build);
+    await page.emulateMedia({ media: "print" });
+    for (const id of ["check", "dash", "file"]) {
+      assert.equal(await page.evaluate((id) => getComputedStyle(document.getElementById(id), "::before").printColorAdjust, id), "exact", id);
+    }
+    await page.close();
+  });
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`${build}, ${colorScheme}: a float label is readable on its field, at rest and lifted, on a band too (B102)`, async () => {
+      const page = await open(build, { colorScheme, reducedMotion: "reduce" });
+      const onField = (id) =>
+        page.evaluate((id) => {
+          const label = document.getElementById(id);
+          const s = getComputedStyle(label);
+          const under = behind(document.getElementById(`${id}-input`));
+          const [r, g, b, a = 1] = s.color.startsWith("rgb") ? s.color.match(/[\d.]+/g) : [];
+          const color = r ? `rgb(${r} ${g} ${b} / ${a * s.opacity})` : `color-mix(in srgb, ${s.color} ${s.opacity * 100}%, transparent)`;
+          return { fg: paint([...under, color]), bg: paint(under) };
+        }, id);
+      for (const id of ["float", "band-float"]) {
+        for (const state of ["rest", "lifted"]) {
+          if (state === "lifted") await page.fill(`#${id}-input`, "x");
+          const { fg, bg } = await onField(id);
+          assert.ok(contrast(fg, bg) >= 4.5, `${id} ${state}: ${contrast(fg, bg).toFixed(2)}`);
+        }
+      }
+      await page.close();
+    });
+  }
+
+  test(`${build}: a muted row keeps its surface in a striped table (B103)`, async () => {
+    const page = await open(build);
+    const look = (classes) =>
+      page.evaluate((classes) => {
+        document.getElementById("muted-table").className = `peak-table striped ${classes}`;
+        return ["muted-odd", "muted-even"].map((id) => {
+          const s = getComputedStyle(document.getElementById(id));
+          return `${s.backgroundColor} ${s.backgroundImage}`;
+        });
+      }, classes);
+    await page.setViewportSize({ width: 1400, height: 800 });
+    for (const classes of ["", "sticky-column", "stacked", "stacked sticky-column"]) {
+      const [odd, even] = await look(classes);
+      assert.equal(odd, even, `odd and even rows: ${classes || "plain"}`);
+    }
+    await page.setViewportSize({ width: 390, height: 800 });
+    const [stacked] = await look("stacked");
+    assert.equal(stacked, "rgba(0, 0, 0, 0) none", "stacked, the row is the surface");
+    await page.close();
+  });
 }
