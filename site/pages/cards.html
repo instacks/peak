@@ -120,6 +120,31 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
   </div>
 </peak-example>
 
+<h2>Clear card</h2>
+<p>
+  <code>.peak-card.clear</code> has no background and no shadow: a page background, a
+  <a href="layout.html#band">filled band</a> or a backdrop picture shows through, and on a band its
+  text, headings and links take the band's text color. With <code>.outline</code> it is a frame.
+  Use it instead of making a card transparent with CSS of your own, whose text would keep the
+  page's color.
+</p>
+<peak-example preview-class="flush">
+  <section class="peak-band primary">
+    <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
+      <div class="peak-card clear outline">
+        <h3>Clear</h3>
+        <p>The band shows through. <a href="#clear-card">A link</a></p>
+        <button>Button</button>
+      </div>
+      <div class="peak-card">
+        <h3>Card</h3>
+        <p>The page's colors. <a href="#clear-card">A link</a></p>
+        <button>Button</button>
+      </div>
+    </div>
+  </section>
+</peak-example>
+
 <h2>Cards in grids</h2>
 <p>
   In <code>.peak-grid-auto</code>, <code>.peak-grid</code>, <code>.peak-switcher</code> and
@@ -130,7 +155,7 @@ description: An article is a card. Peak adds linked cards, full-bleed images, ho
 
 <h2>Tokens</h2>
 <ul>
-  <li><code>--peak-card-bg</code>: the card background (the surface).</li>
+  <li><code>--peak-surface</code>: the card background, shared with other surfaces.</li>
   <li><code>--peak-shadow</code>: the card shadow, shared with menus and dialogs.</li>
   <li><code>--peak-radius</code> and <code>--peak-spacing</code> set the corners and padding.</li>
 </ul>

@@ -60,12 +60,27 @@
 }
 
 /*
- * On a filled band (or over a backdrop image), everything that takes the page's text, muted or
- * primary color would be dark on the fill, or the fill's own color: headings, lead text, eyebrows, links and the focus ring take
- * the band's text color instead. The bridge resolves at the theme root, so the --pico-* colors
- * are set here too. Filled buttons keep theirs (a primary button needs .contrast or .secondary).
+ * On a filled band (or over a backdrop image), everything that takes the page's text, muted,
+ * primary, secondary or contrast color would be dark on the fill, or the fill's own color:
+ * headings, lead text, eyebrows, links, outline buttons (B55), progress bars (B71), a field's
+ * message (B96) and every focus ring take the band's text color instead. The bridge resolves at
+ * the theme root, so the --pico-* colors are set here too. Filled buttons keep theirs, except one
+ * in the band's own color, which is inverted (below).
+ * --pico-background-color is what table cells and sticky parts are filled with: the band, not the
+ * page (B99).
  */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) {
+  --_peak-fill-fg: var(--_peak-band-fg);
+  --_peak-fill-bg: transparent;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
+  --_peak-fill-underline: color-mix(in srgb, var(--_peak-band-fg) 60%, transparent);
+  --peak-heading: var(--_peak-band-fg);
+  --peak-muted: var(--_peak-band-fg);
+  --peak-primary: var(--_peak-band-fg);
+  --pico-background-color: var(--_peak-band-bg);
   --pico-color: var(--_peak-band-fg);
   --pico-h1-color: var(--_peak-band-fg);
   --pico-h2-color: var(--_peak-band-fg);
@@ -73,53 +88,205 @@
   --pico-h4-color: var(--_peak-band-fg);
   --pico-h5-color: var(--_peak-band-fg);
   --pico-h6-color: var(--_peak-band-fg);
-  --peak-heading: var(--_peak-band-fg);
-  --peak-muted: var(--_peak-band-fg);
   --pico-muted-color: var(--_peak-band-fg);
-  --peak-primary: var(--_peak-band-fg);
   --pico-primary: var(--_peak-band-fg);
+  --pico-primary-underline: var(--_peak-fill-underline);
   --pico-primary-hover: var(--_peak-band-fg);
-  --pico-primary-underline: color-mix(in srgb, var(--_peak-band-fg) 60%, transparent);
   --pico-primary-hover-underline: var(--_peak-band-fg);
   --pico-primary-focus: var(--_peak-band-fg);
-  color: var(--_peak-band-fg);
-}
-
-/*
- * A progress bar resolves its colors at the theme root: on a primary band its bar was the band's
- * own fill, so the raised amount of a donation band didn't show (B71). It takes the band's text
- * color, on a track of a tint of it; a meter's optimum value too.
- */
-:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) :is(progress, meter) {
+  --pico-secondary: var(--_peak-band-fg);
+  --pico-secondary-underline: var(--_peak-fill-underline);
+  --pico-secondary-hover: var(--_peak-band-fg);
+  --pico-secondary-hover-underline: var(--_peak-band-fg);
+  --pico-secondary-focus: var(--_peak-band-fg);
+  --pico-contrast: var(--_peak-band-fg);
+  --pico-contrast-underline: var(--_peak-fill-underline);
+  --pico-contrast-hover: var(--_peak-band-fg);
+  --pico-contrast-hover-underline: var(--_peak-band-fg);
+  --pico-contrast-focus: var(--_peak-band-fg);
+  --pico-form-element-focus-color: var(--_peak-band-fg);
+  --pico-group-box-shadow-focus-with-button: 0 0 0 var(--peak-outline-width) var(--_peak-band-fg);
+  --pico-accordion-active-summary-color: var(--_peak-band-fg);
+  --pico-accordion-close-summary-color: var(--_peak-band-fg);
+  --pico-accordion-open-summary-color: var(--_peak-band-fg);
+  --pico-blockquote-footer-color: var(--_peak-band-fg);
+  --pico-ins-color: var(--_peak-band-fg);
+  --pico-del-color: var(--_peak-band-fg);
   --pico-progress-color: var(--_peak-band-fg);
   --pico-progress-background-color: color-mix(in srgb, var(--_peak-band-fg) 25%, transparent);
+  color: var(--_peak-band-fg);
+}
+
+/* A filled band with a scheme of its own (data-theme) is also the theme root its cards go back to */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner):is([data-theme], [data-peak-scope]) {
+  --_peak-page-heading: var(--_peak-base-heading);
+  --_peak-page-muted: var(--_peak-base-muted);
+  --_peak-page-primary: var(--_peak-base-primary);
+  --peak-primary-focus: var(--_peak-base-primary);
 }
 
 /*
- * Outline buttons draw text and border in their own color: a .secondary one was dim on the fill
- * and a .contrast one vanished on a contrast band (B55). On a fill all of them take the band's
- * text color, and a tint of it on hover.
+ * A surface on the band has a background of its own, so the band's text color doesn't belong on
+ * it: a card on a primary band was white on white (B99). Everything set above goes back to the
+ * page's colors.
+ * Not a surface that is a theme root: it has the page's colors already. Nor a .peak-card.clear,
+ * which has no background: it stays in the band's colors.
  */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
-  :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]).outline {
-  --pico-color: var(--_peak-band-fg);
-  --pico-border-color: var(--_peak-band-fg);
+  :is(
+    article:not(.peak-prose),
+    .peak-card,
+    .peak-callout,
+    .peak-date,
+    .peak-segmented,
+    .peak-embed-cover,
+    pre,
+    code,
+    [popover],
+    dialog,
+    details.dropdown > summary + ul
+  ):not(.peak-band, .peak-backdrop, .peak-banner, .peak-card.clear, [data-theme], [data-peak-scope]) {
+  --_peak-fill-fg: initial;
+  --_peak-fill-bg: initial;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
+  --peak-heading: var(--_peak-page-heading);
+  --peak-muted: var(--_peak-page-muted);
+  --peak-primary: var(--_peak-page-primary);
+  --pico-background-color: var(--peak-bg);
+  --pico-color: var(--peak-text);
+  --pico-h1-color: var(--_peak-page-heading);
+  --pico-h2-color: var(--_peak-page-heading);
+  --pico-h3-color: var(--_peak-page-h3);
+  --pico-h4-color: var(--_peak-page-h4);
+  --pico-h5-color: var(--_peak-page-h5);
+  --pico-h6-color: var(--_peak-page-h6);
+  --pico-muted-color: var(--_peak-page-muted);
+  --pico-primary: var(--_peak-page-primary);
+  --pico-primary-underline: var(--peak-primary-underline);
+  --pico-primary-hover: var(--peak-primary-hover);
+  --pico-primary-hover-underline: var(--peak-primary-hover);
+  --pico-primary-focus: var(--peak-primary-focus);
+  --pico-secondary: var(--peak-secondary);
+  --pico-secondary-underline: var(--peak-secondary-underline);
+  --pico-secondary-hover: var(--peak-secondary-hover);
+  --pico-secondary-hover-underline: var(--peak-secondary-hover);
+  --pico-secondary-focus: var(--peak-secondary-focus);
+  --pico-contrast: var(--peak-contrast);
+  --pico-contrast-underline: var(--peak-contrast-underline);
+  --pico-contrast-hover: var(--peak-contrast-hover);
+  --pico-contrast-hover-underline: var(--peak-contrast-hover);
+  --pico-contrast-focus: var(--peak-contrast-focus);
+  --pico-form-element-focus-color: var(--peak-primary-focus);
+  --pico-group-box-shadow-focus-with-button: 0 0 0 var(--peak-outline-width) var(--peak-primary-focus);
+  --pico-accordion-active-summary-color: var(--peak-primary-hover);
+  --pico-accordion-close-summary-color: var(--peak-text);
+  --pico-accordion-open-summary-color: var(--_peak-page-muted);
+  --pico-blockquote-footer-color: var(--_peak-page-muted);
+  --pico-ins-color: var(--peak-success);
+  --pico-del-color: var(--peak-danger);
+  --pico-progress-color: var(--_peak-page-primary);
+  --pico-progress-background-color: var(--peak-border);
 }
 
+/*
+ * The surfaces that don't set a text color themselves inherit the band's. The focus ring around a
+ * whole card (a stretched link, card.css) lies on the band and keeps the band's color.
+ */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
+  :is(article:not(.peak-prose), .peak-card, .peak-segmented, .peak-embed-cover, dialog):not(.peak-band, .peak-backdrop, .peak-banner, .peak-card.clear) {
+  --_peak-outer-ring: var(--_peak-band-fg);
+  color: var(--pico-color);
+}
+
+/* A card in a card is on the card */
+:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
+  :is(article:not(.peak-prose), .peak-card):not(.clear)
+  :is(article, .peak-card):not(.peak-prose, .peak-backdrop) {
+  --_peak-outer-ring: initial;
+}
+
+/*
+ * A button in the band's own color, a primary one on a primary band or a .contrast one on a contrast
+ * band, was a label without a shape (B106). It is inverted: filled with the band's text color. On
+ * hover it takes a little of the band, and its label the stronger hover fill.
+ */
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop) {
+  --_peak-button-hover-fg: var(--peak-primary-hover-bg);
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop) {
+  --_peak-button-hover-fg: var(--_peak-band-bg);
+}
+
+:is(.peak-band:is(.primary, .contrast), .peak-banner:not(.accent, .surface)):not(.peak-backdrop) {
+  --_peak-button-bg: var(--_peak-band-fg);
+  --_peak-button-fg: var(--_peak-band-bg);
+  --_peak-button-hover-bg: color-mix(in oklab, var(--_peak-band-fg) 90%, var(--_peak-band-bg));
+}
+
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]):not(.secondary, .contrast, .outline) {
+  --pico-background-color: var(--_peak-button-bg, var(--pico-primary-background));
+  --pico-border-color: var(--_peak-button-bg, var(--pico-primary-border));
+  --pico-color: var(--_peak-button-fg, var(--pico-primary-inverse));
+}
+
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]):not(.secondary, .contrast, .outline):is(
+    :hover,
+    :active,
+    :focus,
+    [aria-pressed="true"],
+    [aria-current]:not([aria-current="false"])
+  ) {
+  --pico-background-color: var(--_peak-button-hover-bg, var(--pico-primary-hover-background));
+  --pico-border-color: var(--_peak-button-hover-bg, var(--pico-primary-hover-border));
+  --pico-color: var(--_peak-button-hover-fg, var(--pico-primary-inverse));
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast:not(.outline) {
+  --pico-background-color: var(--_peak-button-bg, var(--pico-contrast-background));
+  --pico-border-color: var(--_peak-button-bg, var(--pico-contrast-border));
+  --pico-color: var(--_peak-button-fg, var(--pico-contrast-inverse));
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast:not(.outline):is(
+    :hover,
+    :active,
+    :focus,
+    [aria-pressed="true"],
+    [aria-current]:not([aria-current="false"])
+  ) {
+  --pico-background-color: var(--_peak-button-hover-bg, var(--pico-contrast-hover-background));
+  --pico-border-color: var(--_peak-button-hover-bg, var(--pico-contrast-hover-border));
+  --pico-color: var(--_peak-button-hover-fg, var(--pico-contrast-inverse));
+}
+
+/* Its spinner (aria-busy) is white on every filled button (black on .contrast in the dark scheme) */
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"])[aria-busy="true"]:not(
+    .secondary,
+    .contrast,
+    .outline,
+    :is(article, .peak-card:not(.clear), [popover], dialog) *
+  )::before,
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast[aria-busy="true"]:not(
+    .outline,
+    :is(article, .peak-card:not(.clear), [popover], dialog) *
+  )::before {
+  filter: none;
+}
+
+/* An outline button is tinted on hover, in the text color it has on the band */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
   :is(button, [type="submit"], [type="reset"], [type="button"], [role="button"]).outline:is(:hover, :active, :focus-visible) {
-  --pico-background-color: color-mix(in srgb, var(--_peak-band-fg) 14%, transparent);
-}
-
-/*
- * A field's message, hint or counter on a fill: the danger (or success) color was unreadable on
- * a primary band, red on blue (B96). It takes the band's text color; the field itself, on its own
- * background, keeps its red border and icon.
- */
-:is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
-  :is(input, select, textarea, fieldset, label, .peak-input, [role="group"], [role="search"], small)
-  + small {
-  color: var(--_peak-band-fg);
+  --pico-background-color: color-mix(in srgb, var(--_peak-fill-fg, transparent) 14%, transparent);
 }
 
 /*

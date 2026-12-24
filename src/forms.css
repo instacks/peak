@@ -135,7 +135,8 @@ a[aria-disabled="true"] {
   border: var(--pico-border-width) solid var(--pico-form-element-border-color);
   border-radius: var(--pico-border-radius);
   background-color: var(--pico-form-element-background-color);
-  color: var(--pico-muted-color);
+  /* The field's muted color, not the text around it: a filled band changes that one (B99) */
+  color: var(--pico-form-element-placeholder-color);
   transition:
     border-color var(--pico-transition),
     box-shadow var(--pico-transition);
@@ -227,6 +228,26 @@ label:has(> span):has(input:not([type="checkbox"], [type="radio"], [type="range"
 
   ::placeholder {
     opacity: 1;
+  }
+}
+
+/*
+ * A float label's resting state is the field's placeholder, but Blades drew it as the text at half
+ * opacity, 3.2:1: the placeholder's color instead (B102). It lies on the field, so its color is the
+ * field's too: on a filled band it was the band's text, white on a white field.
+ */
+:is(label:has(> :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) ~ span), .has-float-label) {
+  > span,
+  label {
+    color: var(--pico-form-element-color);
+  }
+
+  &:has(:placeholder-shown:not(:focus)) {
+    > span,
+    label {
+      color: var(--pico-form-element-placeholder-color);
+      opacity: 1;
+    }
   }
 }
 

@@ -571,6 +571,18 @@ ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llm
 `;
 }
 
+// Code blocks and wide tables scroll, so they take the keyboard focus (Safari needs the attribute):
+// every one in a page that doesn't say so itself. A table is named after the heading it stands under.
+function focusable(html) {
+  let heading = "";
+  return html.replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>|<pre(?![^>]*tabindex)|<div class="overflow-auto[^>]*>/g, (all, title) => {
+    if (title !== undefined) heading = title.replace(/<a class="peak-anchor"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim();
+    else if (all === "<pre") return '<pre tabindex="0"';
+    else if (!all.includes("tabindex")) return all.replace(/>$/, ` tabindex="0" role="region" aria-label="Table: ${heading.replace(/"/g, "&quot;")}">`);
+    return all;
+  });
+}
+
 function layout(page, pages, { body, toc }) {
   const index = pages.indexOf(page);
   const prev = index > -1 && pages[index - 1];
@@ -865,7 +877,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(path.join(out, "assets"), { recursive: true });
 mkdirSync(path.join(out, "examples"), { recursive: true });
 
-for (const page of [...pages, ...legalPages]) writeFileSync(path.join(out, page.file), layout(page, pages, renderBody(page, pages, examples)));
+for (const page of [...pages, ...legalPages]) writeFileSync(path.join(out, page.file), focusable(layout(page, pages, renderBody(page, pages, examples))));
 for (const example of examples) writeFileSync(path.join(out, "examples", example.file), renderExample(example));
 
 copyFileSync(css, path.join(out, "assets", "peak.min.css"));

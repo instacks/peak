@@ -14,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { banner as peakBanner } from "./banner.mjs";
 
 const SCOPE = "@scope (.peak) to (.peak-ignore)";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -113,6 +114,7 @@ const body = layers.map((s) => {
 if (!inputsPlaced) throw new Error("peak.tokens has no rules; src/inputs.css was not placed");
 
 const css = [
+  peakBanner("peak.scoped.css"),
   "/*! Peak scoped build: applies inside .peak, not inside .peak-ignore */",
   ...banner,
   `@layer ${layerOrder.join(", ")};`,

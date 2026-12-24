@@ -224,12 +224,12 @@ uses: typography.html navigation.html grids.html callouts.html elements.html car
 
             <h2 id="create-the-plugin">Create the plugin <a class="peak-anchor" href="#create-the-plugin" aria-label="Link to this section">#</a></h2>
             <p>Every plugin is a folder with two files: a manifest that describes it and an entry file that runs it. Create the folder in your plugins directory:</p>
-            <pre><code data-caption="Terminal">tallyfox plugin new daily-summary
+            <pre tabindex="0"><code data-caption="Terminal">tallyfox plugin new daily-summary
 cd ~/.tallyfox/plugins/daily-summary</code></pre>
 
             <h3 id="the-manifest">The manifest <a class="peak-anchor" href="#the-manifest" aria-label="Link to this section">#</a></h3>
             <p>The manifest names the plugin, its version and what it may access. Tallyfox reads it before it loads any code:</p>
-            <pre><code data-caption="plugin.json">{
+            <pre tabindex="0"><code data-caption="plugin.json">{
   <span class="hljs-attr">"name"</span>: <span class="hljs-string">"daily-summary"</span>,
   <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
   <span class="hljs-attr">"entry"</span>: <span class="hljs-string">"index.js"</span>,
@@ -239,7 +239,7 @@ cd ~/.tallyfox/plugins/daily-summary</code></pre>
 
             <h3 id="the-entry-file">The entry file <a class="peak-anchor" href="#the-entry-file" aria-label="Link to this section">#</a></h3>
             <p>The entry file exports one function, <code>activate</code>, which receives the plugin context. Register a command with <code>context.commands.add()</code>:</p>
-            <pre><code data-caption="index.js"><span class="hljs-comment">// Adds "Daily summary" to the command palette</span>
+            <pre tabindex="0"><code data-caption="index.js"><span class="hljs-comment">// Adds "Daily summary" to the command palette</span>
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">activate</span>(<span class="hljs-params">context</span>) {
   context.<span class="hljs-property">commands</span>.<span class="hljs-title function_">add</span>({
     <span class="hljs-attr">id</span>: <span class="hljs-string">"daily-summary.show"</span>,
@@ -258,7 +258,7 @@ cd ~/.tallyfox/plugins/daily-summary</code></pre>
 
             <h2 id="options">Options <a class="peak-anchor" href="#options" aria-label="Link to this section">#</a></h2>
             <p>Pass options as the second argument of <code>context.entries.list()</code>. All of them are optional.</p>
-            <div class="peak-table compact">
+            <div class="peak-table compact" tabindex="0" role="region" aria-label="Options">
               <table>
                 <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
                 <tbody>

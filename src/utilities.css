@@ -21,21 +21,24 @@
   padding-inline: calc((100cqi - 100%) / 2);
 }
 
-/* Text colors. Warning is left out: it is a fill color and too light for text (tokens.css). */
+/*
+ * Text colors. Warning is left out: it is a fill color and too light for text (tokens.css). On a
+ * filled band none of them is readable, so all take the band's text color (B105, layout.css).
+ */
 .peak-text-primary {
   color: var(--peak-primary);
 }
 
 .peak-text-secondary {
-  color: var(--peak-secondary);
+  color: var(--_peak-fill-fg, var(--peak-secondary));
 }
 
 .peak-text-contrast {
-  color: var(--peak-contrast);
+  color: var(--_peak-fill-fg, var(--peak-contrast));
 }
 
 .peak-text-accent {
-  color: var(--peak-accent);
+  color: var(--_peak-fill-fg, var(--peak-accent));
 }
 
 .peak-text-muted {
@@ -43,15 +46,15 @@
 }
 
 .peak-text-success {
-  color: var(--peak-success);
+  color: var(--_peak-fill-fg, var(--peak-success));
 }
 
 .peak-text-danger {
-  color: var(--peak-danger);
+  color: var(--_peak-fill-fg, var(--peak-danger));
 }
 
 .peak-text-info {
-  color: var(--peak-info);
+  color: var(--_peak-fill-fg, var(--peak-info));
 }
 
 /*

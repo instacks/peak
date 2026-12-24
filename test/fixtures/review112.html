@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak: what the 1.12.0 review found</title>
+<!-- helpers.mjs serve() fills in peak.css or peak.scoped.css (?build=scoped) -->
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+</head>
+<body>
+<main class="container">
+  <!-- B97 -->
+  <pre id="copy-pre"><span class="peak-copy"><button type="button" id="copy">Copy</button></span><code>npm install</code></pre>
+  <!-- B98 -->
+  <details id="accordion"><summary>Question</summary><p>Answer</p></details>
+  <button class="peak-lightbox-thumb" id="thumb" style="inline-size: 6rem"><img id="thumb-img" alt="A picture" width="96" height="96" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E"></button>
+  <!-- B101 -->
+  <ul class="peak-list checks" role="list"><li id="check">Included</li><li class="muted" id="dash">Not included</li></ul>
+  <ul class="peak-list files" role="list"><li id="file"><a href="#file">Statutes</a> <small>PDF</small></li></ul>
+  <!-- B102 -->
+  <label id="float-label"><input id="float-input" placeholder="Name"><span id="float">Name</span></label>
+  <section class="peak-band primary">
+    <label><input id="band-float-input" placeholder="Name"><span id="band-float">Name</span></label>
+  </section>
+  <!-- B103 -->
+  <div class="peak-table striped" id="muted-table"><table>
+    <thead><tr><th>Time</th><th>Talk</th></tr></thead>
+    <tbody>
+      <tr class="muted"><th id="muted-odd">10:00</th><td>Break</td></tr>
+      <tr class="muted"><th id="muted-even">11:00</th><td>Break</td></tr>
+    </tbody>
+  </table></div>
+  <!-- B100 -->
+  <fieldset class="peak-segmented">
+    <legend class="peak-visually-hidden">Period</legend>
+    <label id="seg-on"><input type="radio" name="period" checked> Monthly</label>
+    <label id="seg-off"><input type="radio" name="period"> Yearly</label>
+  </fieldset>
+  <button class="peak-chip" aria-pressed="true" id="chip-on">All</button>
+  <button class="peak-chip" aria-pressed="false" id="chip-off">News</button>
+  <button aria-pressed="true" id="toggle-on">Bold</button>
+  <nav class="peak-tab-nav" aria-label="Account"><ul>
+    <li><a href="#a" aria-current="page" id="tab-on">Profile</a></li>
+    <li><a href="#b" id="tab-off">Billing</a></li>
+  </ul></nav>
+  <nav class="peak-toc" aria-label="On this page"><ul>
+    <li><a href="#a" aria-current="true" id="toc-on">Setup</a></li>
+    <li><a href="#b" id="toc-off">Use</a></li>
+  </ul></nav>
+  <label><input type="checkbox" id="box" checked> Checkbox</label>
+  <label><input type="checkbox" role="switch" id="switch-on" checked> On</label>
+  <label><input type="checkbox" role="switch" id="switch-off"> Off</label>
+  <progress id="progress" value="60" max="100"></progress>
+  <!-- B99: the test clones this into every filled band; data-check is what has to be readable -->
+  <template id="band-content">
+    <p class="peak-eyebrow secondary" data-check>Eyebrow</p>
+    <p class="peak-eyebrow contrast" data-check>Eyebrow</p>
+    <p><a href="#a" data-check data-ring>Link</a> <a href="#a" class="secondary" data-check data-ring>Link</a> <a href="#a" class="contrast" data-check data-ring>Link</a></p>
+    <p><ins data-check>new</ins> <del data-check>old</del></p>
+    <p><span class="peak-text-secondary" data-check>a</span> <span class="peak-text-contrast" data-check>b</span> <span class="peak-text-accent" data-check>c</span> <span class="peak-text-success" data-check>d</span> <span class="peak-text-danger" data-check>e</span> <span class="peak-text-info" data-check>f</span></p>
+    <p><span class="peak-badge outline" data-check>a</span> <span class="peak-badge accent outline" data-check>b</span> <span class="peak-badge contrast outline" data-check>c</span> <span class="peak-badge danger outline" data-check>d</span></p>
+    <button class="primary-button" data-check data-ring>Button</button>
+    <button class="secondary" data-check data-ring>Button</button>
+    <button class="contrast" data-check data-ring>Button</button>
+    <button class="outline secondary" data-check data-ring>Button</button>
+    <input data-check data-ring aria-label="Name" value="Name">
+    <div class="peak-input"><span data-check>€</span><input aria-label="Price" value="1"></div>
+    <article>
+      <h2 data-check>Card</h2><h4 data-check>Card</h4>
+      <p data-check>Text <a href="#a" data-check data-ring>link</a> <a href="#a" class="secondary" data-check data-ring>link</a> <small class="peak-text-muted" data-check>small</small></p>
+      <button class="outline" data-check data-ring>Button</button>
+    </article>
+    <div class="peak-card"><h3 data-check>Card</h3><p data-check>Text</p></div>
+    <div class="peak-card" data-theme="dark"><h3 data-check>Card</h3><p data-check>Text</p></div>
+    <div class="peak-card clear outline"><h3 data-check>Clear</h3><p data-check>Text <a href="#a" data-check data-ring>link</a></p></div>
+    <aside class="peak-callout"><strong data-check>Note</strong><p data-check>Text <a href="#a" data-check>link</a></p></aside>
+    <aside class="peak-callout warning"><h4 data-check>Note</h4><p data-check>Text</p></aside>
+    <div class="peak-table"><table>
+      <thead><tr><th data-check>Head</th></tr></thead>
+      <tbody><tr><td data-check>Cell</td></tr><tr class="muted"><td data-check>Muted</td></tr></tbody>
+    </table></div>
+    <fieldset class="peak-segmented"><label data-check><input type="radio" checked> One</label><label data-check><input type="radio"> Two</label></fieldset>
+    <details open><summary data-check>Question</summary><p data-check>Answer</p></details>
+    <p><code data-check>code <span class="hljs-keyword" data-check>const</span></code> <time class="peak-date"><span data-check>Jun</span> <span data-check>12</span></time></p>
+    <nav class="peak-pagination" aria-label="Pages"><ul><li><a href="#a" data-check>1</a></li><li><a aria-current="page" data-check>2</a></li></ul></nav>
+    <blockquote>Quote <footer data-check>Someone</footer></blockquote>
+  </template>
+  <section class="peak-band primary" id="fill-primary"></section>
+  <section class="peak-band contrast" id="fill-contrast"></section>
+  <section class="peak-band primary" id="fill-themed" data-theme="dark"></section>
+  <div class="peak-banner accent" id="fill-banner"></div>
+  <article id="page-card"><h2>Card</h2><h4>Card</h4><p>Text</p></article>
+  <!-- B104 -->
+  <section class="peak-band primary"><h2 id="print-primary">Band</h2></section>
+  <section class="peak-band contrast"><h2 id="print-contrast">Band</h2></section>
+  <div class="peak-banner"><p id="print-banner">Banner</p></div>
+  <section class="peak-band peak-backdrop"><h2 id="print-backdrop">Backdrop</h2></section>
+  <!-- B105 to B107 -->
+  <section class="peak-band primary" id="own-primary"><button>Button</button> <button aria-busy="true">Busy</button>
+    <article><button>Button</button> <span class="peak-text-accent">Text</span></article>
+    <div class="peak-card clear"><h3>Clear</h3><button>Button</button></div></section>
+  <section class="peak-band contrast" id="own-contrast"><button class="contrast">Button</button> <button class="contrast" aria-busy="true">Busy</button>
+    <article><button class="contrast">Button</button></article></section>
+  <article id="own-page"><button>Button</button> <button class="contrast">Button</button> <span class="peak-text-accent">Text</span></article>
+  <div class="peak-table stacked numeric" id="figures"><table>
+    <thead><tr><th>Plan</th><th>Price</th></tr></thead>
+    <tbody><tr><th>Basic</th><td data-label="Price" id="figure">12</td></tr></tbody>
+  </table></div>
+  <div style="overflow: hidden"><div class="peak-table" id="scroll" tabindex="0" role="region" aria-label="Table" style="inline-size: 6rem"><table><tbody><tr><td>Longlonglonglonglong</td></tr></tbody></table></div></div>
+</main>
+</body>
+</html>

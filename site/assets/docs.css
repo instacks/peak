@@ -549,8 +549,14 @@ body.docs {
   text-align: end;
 }
 
-.docs-field.is-optional:not(:has(.docs-toggle input:checked)) > :is(label:not(.docs-toggle), .docs-range, select, input) {
+.docs-field.is-optional:not(:has(.docs-toggle input:checked)) > :is(select, input),
+.docs-field.is-optional:not(:has(.docs-toggle input:checked)) > .docs-range > input {
   opacity: 0.45;
+}
+
+/* Dimmed too, but still readable: a label at that opacity was 2.8:1 */
+.docs-field.is-optional:not(:has(.docs-toggle input:checked)) > :is(label:not(.docs-toggle), .docs-range) {
+  color: var(--peak-muted);
 }
 
 .docs-customize-actions {

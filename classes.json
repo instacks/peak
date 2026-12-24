@@ -570,6 +570,7 @@
           "modifiers": {
             "outline": "a border instead of the shadow",
             "flat": "the sunken surface, no shadow",
+            "clear": "no background: what is behind it shows through, and on a filled band it takes the band's text color; with `outline`, a frame",
             "featured": "ringed in the primary color",
             "horizontal": "the image beside the content",
             "unavailable": "can't be chosen now (sold out, booked out): flat and muted, a card link takes no clicks",

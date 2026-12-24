@@ -27,6 +27,9 @@
   :is(
     .peak-pagination li > [aria-current="page"],
     .peak-chip:has(> input:checked),
+    a.peak-chip[aria-current]:not([aria-current="false"]),
+    :is(button, [type="button"], [role="button"])[aria-pressed="true"],
+    .peak-segmented > label:has(> input:checked),
     .peak-badge.solid
   ) {
     border-color: Highlight;
@@ -43,13 +46,77 @@
   }
 
   .peak-tabs > details[open] > summary,
-  .peak-sidebar-nav a[aria-current="page"] {
+  .peak-tab-nav a:is([aria-current="page"], [aria-current="true"]),
+  .peak-toc a:is([aria-current="true"], [aria-current="location"]),
+  .peak-sidebar-nav a:is([aria-current="page"], [aria-current="true"], [aria-current="location"]) {
     border-color: Highlight;
     color: Highlight;
   }
 
-  .peak-badge.dot::before {
+  /* The other tabs' transparent border would be drawn, the same line as the current one's (B100) */
+  .peak-tabs > details:not([open]) > summary {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .peak-tab-nav a:not([aria-current="page"], [aria-current="true"]) {
+    color: LinkText;
+    forced-color-adjust: none;
+  }
+
+  /* The track was a shadow; the focus ring of a hidden input is drawn on its label */
+  .peak-segmented,
+  .peak-counter {
+    border: 1px solid CanvasText;
+  }
+
+  :is(.peak-segmented > label, .peak-chip):has(> input:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* Marks that are only a background */
+  :is(.peak-badge.dot, .peak-list.files > li, .peak-list.checks > li)::before,
+  :is(dl.timeline, .has-timeline > dl) > dt::before {
     background-color: CanvasText;
+  }
+
+  /*
+   * Form controls Pico draws from backgrounds (B100): a checked checkbox was an empty box (its
+   * check mark is white), a switch had no thumb, a progress bar and a range no track. The browser's
+   * own checkbox knows this mode; the others get system colors.
+   */
+  [type="checkbox"]:not([role="switch"]) {
+    appearance: auto;
+  }
+
+  [type="checkbox"][role="switch"] {
+    --pico-background-color: Canvas;
+    --pico-border-color: CanvasText;
+    --pico-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  [type="checkbox"][role="switch"]:checked {
+    --pico-background-color: Highlight;
+    --pico-border-color: Highlight;
+    --pico-color: HighlightText;
+  }
+
+  [type="range"]:not(.peak-compare > input) {
+    --pico-range-border-color: CanvasText;
+    --pico-range-thumb-border-color: Canvas;
+    --pico-range-thumb-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  :is(progress, meter) {
+    --pico-progress-color: Highlight;
+    --pico-progress-background-color: Canvas;
+    --peak-warning: Highlight;
+    --peak-danger: Highlight;
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
   }
 
   .peak-card.featured {
@@ -98,9 +165,27 @@
     border: 1px solid var(--peak-border);
   }
 
-  .peak-band {
+  .peak-band,
+  .peak-banner {
     background: none;
     border-image-source: none;
+  }
+
+  /* Without its fill, a band's light text was white on white paper, or pale gray (B104) */
+  .peak-band:is(.primary, .contrast):not(.peak-backdrop),
+  .peak-banner {
+    --_peak-band-bg: transparent;
+    --_peak-band-fg: var(--peak-text);
+    /* No fill to stand out from: its buttons print as they do elsewhere (B106) */
+    --_peak-button-bg: initial;
+    --_peak-button-fg: initial;
+    --_peak-button-hover-bg: initial;
+    --_peak-button-hover-fg: initial;
+  }
+
+  /* A backdrop's scrim, a shadow, prints in any case: its image and light text with it (B104) */
+  .peak-backdrop {
+    print-color-adjust: exact;
   }
 
   :is(article:not(.peak-prose), .peak-card, .peak-callout, figure, pre, blockquote, tr, img) {
@@ -117,11 +202,13 @@
   }
 
   /*
-   * The same for marks that are only a background: a timeline's dots, and the value of a progress
-   * bar or a meter (a skill level). Browsers print without backgrounds by default, so the dots
-   * vanished and every bar printed empty (B84).
+   * The same for marks that are only a background: a timeline's dots, the value of a progress
+   * bar or a meter (a skill level), and the icon of a list of files or features, where a dash
+   * says "not included". Browsers print without backgrounds by default, so the dots and icons
+   * vanished and every bar printed empty (B84, B101).
    */
   :is(dl.timeline, .has-timeline > dl) > dt::before,
+  :is(.peak-list.files, .peak-list.checks) > li::before,
   :is(progress, meter) {
     print-color-adjust: exact;
   }

@@ -144,6 +144,8 @@ for (const build of ["global", "scoped"]) {
       assert.equal(await style(page, "thumb-img", prop), await style(page, "thumb-plain-img", prop), prop);
     }
     assert.equal(Math.round((await rect(page, "thumb-img")).height), Math.round((await rect(page, "thumb-img")).width), "square by default");
+    // The page opens with reduced motion, where thumbnails don't zoom (B98)
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.hover("#thumb");
     await page.waitForFunction(() => getComputedStyle(document.getElementById("thumb-img")).scale === "1.04");
     await page.done();

@@ -38,12 +38,12 @@
   padding: 0 0.75rem;
   border: var(--pico-border-width) solid var(--peak-border);
   border-radius: var(--pico-border-radius);
-  color: var(--peak-text);
+  color: var(--_peak-fill-fg, var(--peak-text));
   text-decoration: none;
 }
 
 .peak-pagination li > a:hover {
-  background-color: var(--peak-surface-sunken);
+  background-color: var(--_peak-fill-bg, var(--peak-surface-sunken));
 }
 
 .peak-pagination li > [aria-current="page"] {

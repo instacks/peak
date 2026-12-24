@@ -33,6 +33,18 @@ description: Peak follows the visitor's settings for motion, contrast, transpare
 <h2>Reduced transparency</h2>
 <p>With <code>prefers-reduced-transparency: reduce</code>, the backdrop behind dialogs isn't blurred.</p>
 
+<h2>Scrolling boxes</h2>
+<p>
+  A code block or a table that scrolls needs the keyboard focus, so the arrow keys can scroll it.
+  Chrome and Firefox give it to every box that scrolls; Safari needs <code>tabindex="0"</code> in the
+  HTML, which a stylesheet can't add. Give a table's wrapper a role and a name too. Peak draws the
+  focus ring inside the box.
+</p>
+<peak-code lang="html">
+<div class="peak-table" tabindex="0" role="region" aria-label="Prices">…</div>
+<pre tabindex="0"><code>…</code></pre>
+</peak-code>
+
 <h2>Forced colors</h2>
 <p>
   In forced-colors mode (Windows High Contrast), the system replaces every color and removes shadows.
@@ -41,15 +53,18 @@ description: Peak follows the visitor's settings for motion, contrast, transpare
 <ul>
   <li>Cards, popovers, dialogs, badges and avatars get a border where a shadow drew their shape.</li>
   <li>Focus rings become outlines in the <code>Highlight</code> color.</li>
-  <li>The current page, selected chips, solid badges and the current step use the system's highlight colors.</li>
-  <li>The open tab and the current sidebar link are marked with <code>Highlight</code>.</li>
+  <li>The current page, selected chips, pressed buttons, the chosen option of a segmented control, solid badges and the current step use the system's highlight colors.</li>
+  <li>The open tab, the current link of a tab navigation, a table of contents and the sidebar are marked with <code>Highlight</code>.</li>
+  <li>Checkboxes are the browser's own; switches, ranges, progress bars and meters are drawn in system colors.</li>
+  <li>The icons of file and feature lists, a timeline's dots and the slider's dots stay visible.</li>
 </ul>
 
 <h2>Print</h2>
 <ul>
   <li>The light scheme, on white, also for a dark page.</li>
   <li>No header, sidebar, skip link, menu button, scheme switch, footer links or breadcrumb.</li>
-  <li>No shadows or band backgrounds; cards and callouts get a thin border.</li>
+  <li>No shadows, band or banner backgrounds; text on them prints dark. Cards and callouts get a thin border.</li>
+  <li>List icons, timeline dots, bars and rating stars print, also without background graphics.</li>
   <li>Cards, figures, code blocks, quotes and table rows aren't split across pages; headings stay with what follows them.</li>
   <li>External links in <code>.peak-prose</code> print their address.</li>
 </ul>

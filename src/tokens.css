@@ -79,14 +79,16 @@
     var(--peak-text-light, oklch(from var(--_peak-ink) 0.24 c h)),
     var(--peak-text-dark, oklch(from var(--_peak-ink-dark) 0.91 c h))
   );
-  --peak-heading: light-dark(
+  --_peak-base-heading: light-dark(
     var(--peak-heading-light, oklch(from var(--_peak-ink) 0.2 c h)),
     var(--peak-heading-dark, oklch(from var(--_peak-ink-dark) 0.95 c h))
   );
-  --peak-muted: light-dark(
+  --peak-heading: var(--_peak-base-heading);
+  --_peak-base-muted: light-dark(
     var(--peak-muted-light, oklch(from var(--_peak-ink) 0.48 c h)),
     var(--peak-muted-dark, oklch(from var(--_peak-ink-dark) 0.68 c h))
   );
+  --peak-muted: var(--_peak-base-muted);
   --peak-border: light-dark(
     var(--peak-border-light, oklch(from var(--_peak-neutral) 0.88 var(--peak-neutral-chroma) h)),
     var(--peak-border-dark, oklch(from var(--_peak-neutral-dark) 0.3 var(--peak-neutral-chroma) h))
@@ -146,10 +148,11 @@
    * dark), and so does button hover, which keeps the on-primary text readable. Focus stays opaque
    * (WCAG 1.4.11, as in Blades). Every pair passes WCAG 2 for hue 0–360 and chroma 0–0.3.
    */
-  --peak-primary: light-dark(
+  --_peak-base-primary: light-dark(
     oklch(from var(--_peak-brand) calc(0.54 - var(--_peak-gamut-shift)) c h),
     oklch(from var(--_peak-brand) 0.72 min(c, 0.26) h)
   );
+  --peak-primary: var(--_peak-base-primary);
   --peak-primary-hover: light-dark(
     oklch(from var(--_peak-brand) calc(0.47 - var(--_peak-gamut-shift)) c h),
     oklch(from var(--_peak-brand) 0.79 min(c, 0.26) h)
@@ -416,10 +419,6 @@
 
   /* The shade at an edge of a scrolled box (code blocks) */
   --_peak-scroll-shadow: light-dark(oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.55));
-
-  /* Deprecated aliases, kept through 0.x */
-  --peak-card-bg: var(--peak-surface);
-  --peak-primary-inverse: var(--peak-on-primary);
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -432,6 +431,21 @@
 
 /* Colors */
 :where(:scope, :host, [data-theme], [data-peak-scope]) {
+  /*
+   * The page's own colors under names a filled band doesn't change (layout.css): a card on it goes
+   * back to them (B99).
+   */
+  --_peak-page-heading: var(--peak-heading);
+  --_peak-page-muted: var(--peak-muted);
+  --_peak-page-primary: var(--peak-primary);
+  /* Set on a filled band, unset on every surface in it: for components that draw on the band itself */
+  --_peak-fill-fg: initial;
+  --_peak-fill-bg: initial;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
+
   --pico-background-color: var(--peak-bg);
   --pico-color: var(--peak-text);
   --pico-text-selection-color: var(--peak-primary-subtle);
@@ -475,22 +489,26 @@
   /* h3–h6 step from --peak-heading toward --peak-muted by 15/30/45/60% of the lightness gap */
   --pico-h1-color: var(--peak-heading);
   --pico-h2-color: var(--peak-heading);
-  --pico-h3-color: light-dark(
+  --_peak-page-h3: light-dark(
     var(--peak-heading-light, oklch(from var(--_peak-ink) 0.242 c h)),
     var(--peak-heading-dark, oklch(from var(--_peak-ink-dark) 0.9095 c h))
   );
-  --pico-h4-color: light-dark(
+  --_peak-page-h4: light-dark(
     var(--peak-heading-light, oklch(from var(--_peak-ink) 0.284 c h)),
     var(--peak-heading-dark, oklch(from var(--_peak-ink-dark) 0.869 c h))
   );
-  --pico-h5-color: light-dark(
+  --_peak-page-h5: light-dark(
     var(--peak-heading-light, oklch(from var(--_peak-ink) 0.326 c h)),
     var(--peak-heading-dark, oklch(from var(--_peak-ink-dark) 0.8285 c h))
   );
-  --pico-h6-color: light-dark(
+  --_peak-page-h6: light-dark(
     var(--peak-heading-light, oklch(from var(--_peak-ink) 0.368 c h)),
     var(--peak-heading-dark, oklch(from var(--_peak-ink-dark) 0.788 c h))
   );
+  --pico-h3-color: var(--_peak-page-h3);
+  --pico-h4-color: var(--_peak-page-h4);
+  --pico-h5-color: var(--_peak-page-h5);
+  --pico-h6-color: var(--_peak-page-h6);
 
   --pico-mark-background-color: var(--peak-warning-subtle);
   --pico-mark-color: var(--peak-text);
@@ -501,7 +519,7 @@
   --pico-table-border-color: var(--peak-border);
   --pico-table-row-stripped-background-color: oklch(from var(--_peak-secondary) 0.5 c h / 0.04);
   --pico-code-background-color: var(--peak-surface-sunken);
-  --pico-code-color: var(--peak-muted);
+  --pico-code-color: var(--_peak-page-muted);
   --pico-code-kbd-background-color: var(--peak-text);
   --pico-code-kbd-color: var(--peak-bg);
 
@@ -509,9 +527,9 @@
   --pico-form-element-selected-background-color: var(--peak-primary-subtle);
   --pico-form-element-border-color: var(--peak-border-strong);
   --pico-form-element-color: var(--peak-text);
-  --pico-form-element-placeholder-color: var(--peak-muted);
+  --pico-form-element-placeholder-color: var(--_peak-page-muted);
   --pico-form-element-active-background-color: var(--peak-surface);
-  --pico-form-element-active-border-color: var(--peak-primary);
+  --pico-form-element-active-border-color: var(--_peak-page-primary);
   --pico-form-element-focus-color: var(--peak-primary-focus);
   --pico-form-element-invalid-border-color: var(--peak-danger);
   --pico-form-element-invalid-active-border-color: var(--peak-danger-hover);
@@ -521,12 +539,12 @@
   --pico-form-element-valid-focus-color: var(--peak-success);
 
   --pico-switch-background-color: var(--peak-border-strong);
-  --pico-switch-checked-background-color: var(--peak-primary);
+  --pico-switch-checked-background-color: var(--_peak-page-primary);
   --pico-range-border-color: var(--peak-border);
   --pico-range-active-border-color: var(--peak-border-strong);
   --pico-range-thumb-border-color: var(--peak-bg);
   --pico-range-thumb-color: var(--peak-secondary);
-  --pico-range-thumb-active-color: var(--peak-primary);
+  --pico-range-thumb-active-color: var(--_peak-page-primary);
   --pico-progress-background-color: var(--peak-border);
   --pico-progress-color: var(--peak-primary);
 

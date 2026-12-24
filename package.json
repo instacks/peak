@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -105,8 +105,8 @@
   },
   "scripts": {
     "tokens": "node scripts/tokens.mjs",
-    "build:css": "lightningcss --bundle --browserslist src/peak.css -o dist/peak.css",
-    "build:min": "lightningcss --bundle --minify --browserslist src/peak.css -o dist/peak.min.css",
+    "build:css": "lightningcss --bundle --browserslist src/peak.css -o dist/peak.css && node scripts/banner.mjs dist/peak.css",
+    "build:min": "lightningcss --bundle --minify --browserslist src/peak.css -o dist/peak.min.css && node scripts/banner.mjs dist/peak.min.css",
     "build:scoped": "node scripts/build-scoped.mjs",
     "build:js": "rollup -c --silent && node -e \"for (const f of ['peak-slider.d.ts', 'peak-toast.d.ts', 'peak.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\"",
     "build": "npm run tokens && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js",
