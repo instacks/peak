@@ -189,6 +189,15 @@ test("imprint and privacy policy: linked from every docs footer, listed nowhere 
   assert.ok(!html["imprint.html"].includes("docs-pager-next"), "no pager on legal pages");
 });
 
+test("no page loads anything from another host but the search script (the privacy policy names only it)", () => {
+  for (const file of pages) {
+    const external = [...html[file].matchAll(/<(?:img|script|iframe|link|source|video|audio)\b[^>]*?\s(?:src|href|srcset)="(https?:)?\/\/[^"]*"/g)]
+      .map((m) => m[0])
+      .filter((tag) => !tag.includes(SEARCH_WIDGET) && !/<link\b[^>]*rel="(?:canonical|alternate)"/.test(tag));
+    assert.deepEqual(external, [], `${file} loads from another host`);
+  }
+});
+
 test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
   for (const file of docs) {
     assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
