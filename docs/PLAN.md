@@ -740,6 +740,17 @@ jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers ar
 
 **1.11.0 (24 Dec 2026):** two scripts the project templates need: `peak-form.js`, error messages under the fields and an error summary in place of the browser's bubbles, character counters and a form sent only once (`forms.html#validation-script`); `peak-toast.js`, toasts that close by themselves, shown by a button, the address or `window.PeakToast`, several stacked (`callouts.html#toast-script`). `.peak-compare`: a before/after comparison with a line to drag, CSS only (`elements.html#compare`). B95: the scripts' screen-reader messages stay hidden in the scoped build when only parts of the page have the class `peak`. B96: a field's message on a filled band takes the band's text color. A form's `data-peak-toast` shows the toast when the form is sent. `peak-form.js` puts a message after a field joined with its button (`role="group"`). The example sites use both scripts in their forms. New scripts, classes (`.peak-count`, `.peak-compare`) and a knob (`--peak-toast-offset`), nothing renamed: a minor release.
 
+**1.12.0 (24 Dec 2026):** a review of the whole stylesheet (`REVIEW.md`): bug fixes only, no input, class, attribute or file added, renamed or removed; default sizes, spacing and colors are unchanged. A minor release because the fixes change what a page shows. What a visitor can see:
+
+- **On a filled band, a backdrop or a banner** (B99): cards, callouts, tables, segmented controls, dates, popovers, dialogs, dropdown menus and code keep the page's text colors instead of the band's (white on white before); table cells lose their page-colored background; `.secondary` and `.contrast` links, outline buttons and eyebrows, accordion summaries, blockquote footers, `ins`/`del`, pagination links, step numbers and muted table rows take the band's text color; the focus rings of fields, groups and `.secondary`/`.contrast` buttons are visible.
+- **Copy button** (B97): its label stays dark (light in the dark scheme) on hover, on focus and once copied.
+- **Float label** (B102): at rest in the placeholder's color instead of half-transparent text, so a little darker.
+- **Striped table** (B103): a `tr.muted` keeps its surface on odd rows too.
+- **Reduced motion** (B98): accordions open at once also with a `--peak-duration` of the site's own; lightbox thumbnails don't zoom.
+- **Forced colors** (B100): the chosen segment, pressed buttons and chips, current tabs and table of contents links, checkboxes, switches, ranges, progress bars, meters, list icons, timeline dots, counters and the slider's CSS-only dots are visible.
+- **Print** (B101, B104): text on filled bands and banners prints dark, without a fill; a backdrop prints as it looks; the icons of `.peak-list.files`/`.checks` print.
+- **Docs:** the pinned CDN examples name 1.12, the comparison pages give its size (36.6 KB, minified and gzipped); layout, accessibility and print notes match the code.
+
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
 Nothing was renamed after beta.1, so the names below are the released ones.
