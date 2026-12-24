@@ -1,6 +1,7 @@
 // What the review for 1.12.0 found (docs/PLAN.md B97 and following). Both builds.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { launch, serve, colorHelpers, contrast } from "./helpers.mjs";
 
 let browser;
@@ -228,5 +229,106 @@ for (const build of ["global", "scoped"]) {
     }
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("print-backdrop")).printColorAdjust), "exact", "a backdrop prints as it is");
     await page.close();
+  });
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`${build}, ${colorScheme}: a button in a filled band's own color is inverted, in every hue (B106)`, async () => {
+      const page = await open(build, { colorScheme, reducedMotion: "reduce" });
+      const failures = [];
+      for (const [id, selector] of [["own-primary", "button"], ["own-contrast", "button.contrast"]]) {
+        const s = `#${id} > ${selector}`;
+        for (const state of ["rest", "hover", "focus"]) {
+          await page.mouse.move(0, 0);
+          await page.evaluate(() => document.activeElement?.blur());
+          if (state === "hover") await page.hover(s);
+          if (state === "focus") await page.focus(s);
+          const pairs = await page.evaluate(
+            ([s, id]) => {
+              const out = [];
+              const root = document.documentElement.style;
+              for (let hue = 0; hue < 360; hue += 15) {
+                for (const chroma of [0, 0.15, 0.3]) {
+                  root.setProperty("--peak-hue", hue);
+                  root.setProperty("--peak-chroma", chroma);
+                  const button = document.querySelector(s);
+                  const { fg, bg } = pair(button);
+                  out.push({ at: `${id} ${hue}/${chroma}`, fg, bg, band: paint(behind(button.parentElement)) });
+                }
+              }
+              root.removeProperty("--peak-hue");
+              root.removeProperty("--peak-chroma");
+              return out;
+            },
+            [s, id],
+          );
+          for (const p of pairs) {
+            if (contrast(p.fg, p.bg) < 4.5) failures.push(`${state} ${p.at}: label ${contrast(p.fg, p.bg).toFixed(2)}`);
+            if (contrast(p.bg, p.band) < 3) failures.push(`${state} ${p.at}: shape ${contrast(p.bg, p.band).toFixed(2)}`);
+          }
+        }
+      }
+      assert.deepEqual(failures, []);
+      const r = await page.evaluate(() => {
+        const look = (s) => {
+          const c = getComputedStyle(document.querySelector(s));
+          return `${c.backgroundColor} ${c.color}`;
+        };
+        return {
+          cards: [look("#own-primary article button"), look("#own-contrast article button"), look("#own-primary article .peak-text-accent")],
+          page: [look("#own-page button"), look("#own-page button.contrast"), look("#own-page .peak-text-accent")],
+          clear: [look("#own-primary .clear button"), look("#own-primary > button")],
+          spinner: ["#own-primary", "#own-contrast"].map((s) => getComputedStyle(document.querySelector(`${s} [aria-busy]`), "::before").filter),
+        };
+      });
+      assert.deepEqual(r.cards, r.page, "in a card on the band, as on the page (B105, B106)");
+      assert.equal(r.clear[0], r.clear[1], "in a clear card, as on the band");
+      assert.deepEqual(r.spinner, ["none", "none"], "the spinner isn't white on the light button");
+      // Printed, the band has no fill: the label was transparent on the inverted button
+      await page.emulateMedia({ media: "print" });
+      await page.evaluate(() => document.activeElement.blur());
+      const print = await page.evaluate(() =>
+        [["#own-primary > button", "#own-page button"], ["#own-contrast > button", "#own-page button.contrast"]].map((pair) =>
+          pair.map((s) => {
+            const c = getComputedStyle(document.querySelector(s));
+            return `${c.backgroundColor} ${c.color}`;
+          }),
+        ),
+      );
+      for (const [band, plain] of print) assert.equal(band, plain, "in print, as on the page");
+      await page.close();
+    });
+  }
+
+  test(`${build}: stacked, a numeric table's figures start under their label (B107)`, async () => {
+    const page = await open(build, { viewport: { width: 1400, height: 900 } });
+    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("figure")).textAlign), "end");
+    await page.setViewportSize({ width: 390, height: 800 });
+    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("figure")).textAlign), "start");
+    await page.close();
+  });
+
+  test(`${build}: a scrolling table shows its focus ring inside its box`, async () => {
+    const page = await open(build);
+    const s = await page.evaluate(() => {
+      const el = document.getElementById("scroll");
+      el.focus({ focusVisible: true });
+      const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(el);
+      return { outlineStyle, outlineWidth, outlineOffset };
+    });
+    assert.equal(s.outlineStyle, "solid");
+    assert.equal(parseFloat(s.outlineOffset), -parseFloat(s.outlineWidth));
+    await page.close();
+  });
+
+  test(`${build}: the stylesheets start with Peak's version, and the old aliases are gone`, () => {
+    const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const name = build === "scoped" ? "peak.scoped" : "peak";
+    for (const file of [`${name}.css`, `${name}.min.css`]) {
+      const css = readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8");
+      assert.ok(css.startsWith(`/*! @instacks/peak ${version} · ${name}.css · MIT License`), file);
+      assert.equal(css.match(/@instacks\/peak /g).length, 1, `${file}: once`);
+      assert.match(css, /Copyright 2019-2025 \(https:\/\/picocss\.com\)/, "Pico's notice stays");
+      assert.doesNotMatch(css, /--peak-card-bg|--peak-primary-inverse/);
+    }
   });
 }
