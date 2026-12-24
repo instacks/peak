@@ -419,10 +419,6 @@
 
   /* The shade at an edge of a scrolled box (code blocks) */
   --_peak-scroll-shadow: light-dark(oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.55));
-
-  /* Deprecated aliases, kept through 0.x */
-  --peak-card-bg: var(--peak-surface);
-  --peak-primary-inverse: var(--peak-on-primary);
 }
 
 /* -------------------------------------------------------------------------------------------------
