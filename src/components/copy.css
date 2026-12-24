@@ -43,10 +43,12 @@ pre > .peak-copy > button {
   white-space: nowrap;
 }
 
+/* --peak-text, not --pico-color: Pico sets that to the primary inverse on every button, light text on
+   the light code background (B97, as B51) */
 pre > .peak-copy > button:is(:hover, :focus-visible, [data-copied]) {
   border-color: currentcolor;
   background-color: var(--pico-code-background-color);
-  color: var(--pico-color);
+  color: var(--peak-text);
 }
 
 /* With a mouse it shows on hover and focus, out of the code's way. Without hover (phones) always,
