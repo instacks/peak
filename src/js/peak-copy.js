@@ -35,7 +35,9 @@
   const announce = (text) => {
     if (!status) {
       status = document.createElement("span");
-      status.className = "peak-visually-hidden";
+      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes may not
+      // reach <body> (B95)
+      status.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
       status.setAttribute("role", "status");
       document.body.append(status);
     }

@@ -214,7 +214,11 @@ uses: cards.html badges.html elements.html forms.html data.html grids.html callo
     <h2 id="order-title">Order</h2>
     <div class="peak-with-sidebar end sticky" style="--peak-sidebar-width: 20rem; --peak-gap: 3rem">
       <div>
-        <form id="order-form" aria-labelledby="order-title">
+        <!-- The example sends nothing: method="dialog" outside a dialog goes nowhere. A real site posts the form to its form service and shows the toast on the page it comes back to, with data-peak-toast-open. -->
+        <form id="order-form" aria-labelledby="order-title" method="dialog" data-peak-validate data-peak-toast="ordered">
+          <div class="peak-callout danger" data-peak-summary hidden data-peak-summary-one="One field needs another look" data-peak-summary-other="{n} fields need another look">
+            <p><strong data-peak-summary-title></strong></p>
+          </div>
           <fieldset>
             <legend>Ticket</legend>
             <label><input type="radio" name="ticket" value="day" disabled> Day ticket, €249 <span class="peak-badge danger">Sold out</span></label>
@@ -266,7 +270,7 @@ uses: cards.html badges.html elements.html forms.html data.html grids.html callo
             </label>
           </div>
           <label>Anything we should know? <span class="peak-text-muted">(optional)</span>
-            <textarea name="access" rows="3" placeholder="Access needs, a quiet room, a companion ticket…"></textarea>
+            <textarea name="access" rows="3" maxlength="500" data-peak-count placeholder="Access needs, a quiet room, a companion ticket…"></textarea>
           </label>
 
           <h3 class="peak-h4">Invoice</h3>
@@ -275,7 +279,7 @@ uses: cards.html badges.html elements.html forms.html data.html grids.html callo
             <textarea name="company" rows="2" autocomplete="organization"></textarea>
           </label>
           <label><input type="checkbox" name="terms" required> I agree to the <a href="#">terms</a> and the <a href="#">code of conduct</a></label>
-          <button type="button" command="show-modal" commandfor="ordered">Pay €349</button>
+          <button type="submit">Pay €349</button>
         </form>
       </div>
       <aside>
@@ -297,19 +301,11 @@ uses: cards.html badges.html elements.html forms.html data.html grids.html callo
     </div>
   </section>
 
-  <dialog id="ordered" closedby="any" aria-labelledby="ordered-title">
-    <article>
-      <header>
-        <button aria-label="Close" rel="prev" command="close" commandfor="ordered"></button>
-        <h2 id="ordered-title" class="peak-h4 peak-mb-0">See you in June</h2>
-      </header>
-      <p>This is an example page, so nothing was paid or sent. On a real site your tickets would now be on their way by e-mail.</p>
-      <footer>
-        <button command="close" commandfor="ordered">Close</button>
-      </footer>
-    </article>
-  </dialog>
 </main>
+<div id="ordered" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="8000">
+  <strong>See you in June.</strong> This is an example page, so nothing was paid or sent; on a real site your tickets would now be on their way.
+  <button rel="prev" aria-label="Close" popovertarget="ordered" popovertargetaction="hide"></button>
+</div>
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 10rem">
     <div>

@@ -1,0 +1,283 @@
+/*!
+ * peak-toast.js: toasts that close by themselves, shown by a button, by the page's address or by a
+ * script, several at once stacked in the corner (docs: site/pages/callouts.html#toast-script).
+ * Load it anywhere on the page (defer is fine).
+ *
+ *   <button type="button" data-peak-toast="saved">Save</button>
+ *   <div id="saved" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="4000">
+ *     Saved. <button rel="prev" aria-label="Close" popovertarget="saved" popovertargetaction="hide"></button>
+ *   </div>
+ *
+ *   PeakToast.show({ message: "Saved.", variant: "success" });
+ *
+ * data-peak-toast="<id>" on a button shows that toast when clicked, whatever else the button does:
+ * a button with command="close" closes its dialog and shows the toast. On a form, it shows the
+ * toast when the form is sent, so only once it's valid (an invalid form is never sent, by the
+ * browser or by peak-form.js): for a form that stays on the page (method="dialog", or sent by a
+ * script); after a form that loads another page, use data-peak-toast-open there. data-peak-toast-open on a
+ * toast shows it when the page opens; with a value, only when the address has that parameter
+ * (data-peak-toast-open="sent" for /contact/?sent, where a form's service sends the visitor
+ * back), which is then taken out of the address so a reload doesn't show it again.
+ *
+ * data-peak-toast-duration="<milliseconds>" closes the toast after that time, at least 2 seconds.
+ * The time stops while the pointer is over the toast, while the focus is in it, and while the
+ * tab is in the background. A toast with a link or a button of its own, other than its × close
+ * button (rel="prev" or .close), never closes by itself, even an Undo that also closes the
+ * toast: a visitor must be able to take as long as they need (WCAG 2.2.1).
+ *
+ * PeakToast.show({ message, variant, duration, close }) makes a toast and shows it, and removes it
+ * once it closes: message is text (or a node), variant one of Peak's colors (success, danger,
+ * ...), duration in milliseconds (5000 by default; 0 keeps it open), close the close button's
+ * label ("Close"). PeakToast.show(element or id) shows a toast already in the page, and
+ * PeakToast.hide(element or id) closes one. Both return the toast.
+ *
+ * Every toast that opens, however it was opened, is read out: the script says its text in a
+ * status message of its own (or an alert, for a toast with role="alert"), since screen readers
+ * don't reliably read a popover's live region as it appears; it takes the role off the toasts, so
+ * nothing is read twice. Toasts open at the same time stack in their corner, the newest nearest
+ * to it (--peak-toast-offset, set by the script).
+ */
+
+// Once per page, also when the script comes twice (on its own and in peak.js): one click would
+// show a toast twice and start two timers; a second copy hands out the first one's methods
+const once = Symbol.for("@instacks/peak/toast");
+const PeakToast = globalThis[once] ?? (globalThis[once] = create());
+// peak.js carries it without being its export (that is the slider): the global is set here too
+if (typeof window !== "undefined") window.PeakToast ??= PeakToast;
+export default PeakToast;
+
+function create() {
+  if (typeof document === "undefined") return { show: () => null, hide: () => null };
+
+  const MIN = 2000;
+  const DEFAULT = 5000;
+  const GAP = 8;
+  const TOAST = ".peak-toast[popover]";
+  // Only the × close button: an Undo that also closes the toast is still an action of its own
+  const CLOSE = ':is(button, a):is([rel="prev"], .close)';
+
+  const toastOf = (target) => (typeof target === "string" ? document.getElementById(target) : target);
+  const isOpen = (toast) => toast.matches(":popover-open");
+  const hasAction = (toast) =>
+    [...toast.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].some((el) => !el.matches(CLOSE));
+
+  // ---------------------------------------------------------------------------------------------
+  // Read out: a status message and an alert of the script's own, hidden by their own style (in the
+  // scoped build Peak's classes don't reach <body>)
+
+  const regions = {};
+  const region = (role) => {
+    if (regions[role]?.isConnected) return regions[role];
+    const el = document.createElement("span");
+    el.setAttribute("role", role);
+    el.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+    document.body.append(el);
+    return (regions[role] = el);
+  };
+  const textOf = (toast) => {
+    const copy = toast.cloneNode(true);
+    copy.querySelectorAll('button, [aria-hidden="true"]').forEach((el) => el.remove());
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  };
+  const roles = new WeakMap();
+  // The role comes off once the script looks after the toast: its own region reads it
+  const adopt = (toast) => {
+    if (roles.has(toast)) return;
+    const role = toast.getAttribute("role");
+    roles.set(toast, role === "alert" ? "alert" : "status");
+    if (role === "status" || role === "alert") toast.removeAttribute("role");
+  };
+  const announce = (toast) => {
+    const text = textOf(toast);
+    if (!text) return;
+    const el = region(roles.get(toast));
+    el.textContent = "";
+    setTimeout(() => (el.textContent = text), 50);
+  };
+
+  // ---------------------------------------------------------------------------------------------
+  // Closing by itself
+
+  const timers = new Map();
+  const durationOf = (toast) => {
+    const value = toast.getAttribute("data-peak-toast-duration");
+    if (value === null || value.trim() === "") return 0;
+    const ms = Number(value);
+    return ms > 0 ? Math.max(MIN, ms) : 0;
+  };
+  const run = (toast) => {
+    const t = timers.get(toast);
+    if (!t || t.holds.size || t.timer) return;
+    t.since = Date.now();
+    t.timer = setTimeout(() => hide(toast), t.left);
+  };
+  const hold = (toast, reason) => {
+    const t = timers.get(toast);
+    if (!t) return;
+    t.holds.add(reason);
+    if (!t.timer) return;
+    clearTimeout(t.timer);
+    t.timer = null;
+    t.left = Math.max(0, t.left - (Date.now() - t.since));
+  };
+  const release = (toast, reason) => {
+    const t = timers.get(toast);
+    if (!t) return;
+    t.holds.delete(reason);
+    run(toast);
+  };
+  const schedule = (toast) => {
+    clearTimeout(timers.get(toast)?.timer);
+    timers.delete(toast);
+    const ms = durationOf(toast);
+    if (!ms || hasAction(toast)) return;
+    const holds = new Set();
+    if (toast.matches(":hover")) holds.add("pointer");
+    if (toast.matches(":focus-within")) holds.add("focus");
+    if (document.hidden) holds.add("hidden");
+    timers.set(toast, { left: ms, since: 0, timer: null, holds });
+    run(toast);
+  };
+
+  // ---------------------------------------------------------------------------------------------
+  // Stacking: the open toasts of a corner, the newest nearest to it
+
+  let opened = 0;
+  const order = new WeakMap();
+  const cornerOf = (toast) => {
+    const style = getComputedStyle(toast);
+    return `${style.insetBlockEnd === "auto" ? "top" : "bottom"} ${style.insetInlineEnd === "auto" ? "start" : "end"}`;
+  };
+  const restack = () => {
+    const open = [...document.querySelectorAll(TOAST)].filter(isOpen);
+    const corners = new Map();
+    for (const toast of open) {
+      const corner = cornerOf(toast);
+      if (!corners.has(corner)) corners.set(corner, []);
+      corners.get(corner).push(toast);
+    }
+    for (const toasts of corners.values()) {
+      toasts.sort((a, b) => (order.get(b) ?? 0) - (order.get(a) ?? 0));
+      let offset = 0;
+      for (const toast of toasts) {
+        toast.style.setProperty("--peak-toast-offset", `${offset}px`);
+        offset += toast.offsetHeight + GAP;
+      }
+    }
+  };
+
+  // ---------------------------------------------------------------------------------------------
+
+  const made = new WeakSet();
+  const show = (target) => {
+    if (target && typeof target === "object" && !(target instanceof Element)) return make(target);
+    const toast = toastOf(target);
+    if (!toast?.matches?.(TOAST)) return null;
+    adopt(toast);
+    // Shown again while it is open: read out and timed anew
+    if (isOpen(toast)) opening(toast);
+    else toast.showPopover();
+    return toast;
+  };
+  const hide = (target) => {
+    const toast = toastOf(target);
+    if (toast?.matches?.(TOAST) && isOpen(toast)) toast.hidePopover();
+    return toast ?? null;
+  };
+  const make = ({ message = "", variant = "", duration = DEFAULT, close = "Close" } = {}) => {
+    const toast = document.createElement("div");
+    toast.className = `peak-toast ${variant}`.trim();
+    toast.setAttribute("popover", "manual");
+    if (duration > 0) toast.setAttribute("data-peak-toast-duration", String(duration));
+    toast.append(message instanceof Node ? message : document.createTextNode(String(message)));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("rel", "prev");
+    button.setAttribute("aria-label", close);
+    button.addEventListener("click", () => hide(toast));
+    toast.append(" ", button);
+    roles.set(toast, variant === "danger" ? "alert" : "status");
+    made.add(toast);
+    document.body.append(toast);
+    toast.showPopover();
+    return toast;
+  };
+
+  const opening = (toast) => {
+    adopt(toast);
+    order.set(toast, ++opened);
+    announce(toast);
+    schedule(toast);
+    restack();
+  };
+  const closing = (toast) => {
+    clearTimeout(timers.get(toast)?.timer);
+    timers.delete(toast);
+    restack();
+    if (!made.has(toast)) return;
+    // After its exit transition (starting-style.css)
+    const done = () => !isOpen(toast) && toast.remove();
+    Promise.all(toast.getAnimations().map((a) => a.finished)).then(done, done);
+  };
+
+  // toggle doesn't bubble: caught on the way down
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const toast = event.target;
+      if (!toast.matches?.(TOAST)) return;
+      if (event.newState === "open") opening(toast);
+      else closing(toast);
+    },
+    true,
+  );
+  // A form's data-peak-toast is for its submit, not for every click inside it
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-peak-toast]:not(form)");
+    if (button) show(button.getAttribute("data-peak-toast"));
+  });
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (form.matches?.("form[data-peak-toast]")) show(form.getAttribute("data-peak-toast"));
+  });
+  document.addEventListener("pointerover", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (toast) hold(toast, "pointer");
+  });
+  document.addEventListener("pointerout", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (toast && !toast.contains(event.relatedTarget)) release(toast, "pointer");
+  });
+  document.addEventListener("focusin", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (toast) hold(toast, "focus");
+  });
+  document.addEventListener("focusout", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (toast && !toast.contains(event.relatedTarget)) release(toast, "focus");
+  });
+  document.addEventListener("visibilitychange", () => {
+    for (const toast of timers.keys()) document.hidden ? hold(toast, "hidden") : release(toast, "hidden");
+  });
+  addEventListener("resize", () => restack());
+
+  const start = () => {
+    for (const toast of document.querySelectorAll(TOAST)) adopt(toast);
+    const address = new URL(location.href);
+    let changed = false;
+    for (const toast of document.querySelectorAll(`${TOAST}[data-peak-toast-open]`)) {
+      const param = toast.getAttribute("data-peak-toast-open").trim();
+      if (param && !address.searchParams.has(param)) continue;
+      if (param) {
+        address.searchParams.delete(param);
+        changed = true;
+      }
+      show(toast);
+    }
+    if (changed) history.replaceState(history.state, "", address);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+
+  return { show, hide };
+}

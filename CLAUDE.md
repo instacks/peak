@@ -27,7 +27,7 @@ src/stacks.css          peak.layout: Peak classes on Stacks 6 wrappers (.stacks_
 src/components/*.css    peak.components: card, badge, table, accordion, tabs, chip, callout,
                         pagination, dialog (drawer), toast, stats, steps, avatar, rating, icon,
                         slider (and the lightbox), copy (peak-copy.js's button), date, list,
-                        segmented (and .peak-choice), logos
+                        segmented (and .peak-choice), logos, compare (before/after, CSS only)
 src/js/peak-scheme.js   remembers the light/dark switch
 src/js/peak-commands.js command/commandfor and closedby="any" where the browser lacks them
 src/js/peak-csv.js      tables from CSV
@@ -35,6 +35,10 @@ src/js/peak-copy.js     copy buttons (code blocks, --peak-copy)
 src/js/peak-scrollspy.js  marks the section being read in a nav of the page's sections
 src/js/peak-filter.js   chips that filter a list, a grid or a masonry by tags
 src/js/peak-countdown.js  a countdown to a date and time (data-peak-countdown)
+src/js/peak-form.js     error messages and a summary in place of the browser's bubbles
+                        (data-peak-validate), counters (data-peak-count), data-peak-submit-once
+src/js/peak-toast.js    toasts that close by themselves, stacked (exports PeakToast; an IIFE
+                        that sets window.PeakToast, never UMD: an AMD loader would take it)
 src/js/peak-slider.js   the slider's and the lightbox's optional script (exports PeakSlider)
 src/js/peak.js          all of them in one file (imports the others, exports the slider)
                         rollup.config.mjs builds each script the same way: dist/<name>.js,
@@ -56,6 +60,7 @@ site/assets/            docs chrome only (docs.css, docs.js, images); the pages 
 scripts/docs.mjs        builds the docs into _site/ (gitignored); .github/workflows/docs.yml
                         publishes it on GitHub Pages from main
 docs/PLAN.md            plan, known issues (B1…B20), implementation notes (§8)
+docs/IDEAS.md           ideas not built yet (scripts and CSS), with sizes and why not now
 .github/workflows/      ci.yml (tests), release.yml (npm publish on a v* tag), docs.yml (Pages)
 dist/                   build output (gitignored; published to npm with tokens.json)
 ```

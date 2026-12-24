@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak toast</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-toast.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <button type="button" id="save" data-peak-toast="saved">Save</button>
+      <button type="button" id="native" popovertarget="plain" popovertargetaction="show">Open without the script's button</button>
+      <button type="button" id="remove" data-peak-toast="removed">Remove</button>
+      <button type="button" id="open-dialog" command="show-modal" commandfor="settings">Settings</button>
+
+      <dialog id="settings">
+        <p>Settings</p>
+        <button type="button" id="apply" command="close" commandfor="settings" data-peak-toast="applied">Apply</button>
+      </dialog>
+
+      <button type="button" id="open-rename" command="show-modal" commandfor="rename">Rename</button>
+      <dialog id="rename">
+        <form method="dialog" data-peak-toast="renamed">
+          <label>Name <input id="new-name" name="name" required></label>
+          <button type="submit" id="rename-save">Save</button>
+        </form>
+      </dialog>
+
+      <div id="saved" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="2500">
+        Saved.
+        <button rel="prev" aria-label="Close" popovertarget="saved" popovertargetaction="hide"></button>
+      </div>
+      <div id="plain" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="500">
+        Too short: two seconds at least.
+      </div>
+      <div id="removed" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="2500">
+        Item removed. <button type="button" id="undo" popovertarget="removed" popovertargetaction="hide">Undo</button>
+        <button rel="prev" aria-label="Close" popovertarget="removed" popovertargetaction="hide"></button>
+      </div>
+      <div id="renamed" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="3000">Renamed.</div>
+      <div id="applied" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="3000">Settings applied.</div>
+      <div id="failed" class="peak-toast danger" popover="manual" role="alert">Couldn't save.</div>
+      <div id="welcome" class="peak-toast info" popover="manual" role="status" data-peak-toast-open="sent">Thanks, we got it.</div>
+      <div id="always" class="peak-toast" popover="manual" data-peak-toast-open data-peak-toast-duration="2000">Shown on every visit.</div>
+    </main>
+  </body>
+</html>

@@ -79,7 +79,7 @@ the contrast guarantee:
 | `--peak-logo-size` | `2rem` | 1–4rem | Logo size. Height of the logo image in the site title |
 | `--peak-hue` | `250` | 0–360 | Brand hue. OKLCH hue of the brand color |
 | `--peak-chroma` | `0.16` | 0–0.3 | Brand saturation. OKLCH chroma of the brand color |
-| `--peak-brand` | unset | any color | Brand color. Picker path: takes hue and chroma from any color and overrides the two above. Lightness is still set per scheme |
+| `--peak-brand` | unset | any color | Brand color. Takes hue and chroma from any color, in place of the two above; lightness is still set per scheme |
 | `--peak-neutral-chroma` | `0.012` | 0–0.04 | Neutral tint. Tints surfaces, text and borders toward the brand hue (or the neutral hue) |
 | `--peak-neutral-hue` | unset | 0–360 | Neutral hue. Hue of the neutral tint (surfaces, text, borders, contrast); unset follows the brand hue |
 | `--peak-neutral-hue-dark` | unset | 0–360 | Dark neutral hue. Hue of the dark scheme's surfaces and borders, e.g. warm paper in light mode and a cool night in dark mode; unset follows the neutral hue |
@@ -89,13 +89,13 @@ the contrast guarantee:
 | `--peak-secondary-chroma` | `0.05` | 0–0.3 | Secondary saturation. OKLCH chroma of the secondary color; applies only with `--peak-secondary-hue` |
 | `--peak-accent-hue` | `40` | 0–360 | Accent hue. Hue of the accent color, for highlights used sparingly (badges, icons) |
 | `--peak-accent-chroma` | `0.18` | 0–0.25 | Accent saturation. OKLCH chroma of the accent color |
-| `--peak-accent-color` | unset | any color | Accent color. Picker path for the accent, like `--peak-brand`: hue and chroma come from the color (chroma capped at 0.25), lightness is set per use |
+| `--peak-accent-color` | unset | any color | Accent color. Takes hue and chroma from any color (chroma capped at 0.25), in place of the two above, like `--peak-brand`; lightness is set per use |
 | `--peak-success-hue` | `150` | 0–360 | Success hue. Valid fields, `<ins>` |
 | `--peak-warning-hue` | `80` | 0–360 | Warning hue. `<mark>` |
 | `--peak-danger-hue` | `27` | 0–360 | Danger hue. Invalid fields, `<del>` |
 | `--peak-info-hue` | `235` | 0–360 | Info hue |
 | `--peak-status-chroma` | `0.15` | 0–0.25 | Status saturation. Shared by the four status colors |
-| `--peak-dark-fills` | `0` | 0 or 1 | Deep fills in dark mode. 1: primary and secondary buttons keep the light scheme's deep fill with white text in dark mode, instead of a light fill with dark text |
+| `--peak-dark-fills` | `0` | 0 or 1 | Deep fills in dark mode. On: primary and secondary buttons keep the light scheme's deep fill with white text in dark mode, instead of a light fill with dark text |
 | `--peak-bg-light` | unset | any color | Page background, light. Exact light-scheme color for `--peak-bg`, the page background; outside the contrast guarantee. Unset: derived |
 | `--peak-bg-dark` | unset | any color | Page background, dark. Exact dark-scheme color for `--peak-bg`, the page background; outside the contrast guarantee. Unset: derived |
 | `--peak-surface-light` | unset | any color | Surface, light. Exact light-scheme color for `--peak-surface`: cards, inputs, menus; outside the contrast guarantee. Unset: derived |
@@ -301,7 +301,12 @@ commands, such as `--peak-load` for an embed that loads only when asked (privacy
 (`peak-scrollspy.js`) marks the section being read in a table of contents or any nav of the page's
 sections (`data-peak-scrollspy`). `@instacks/peak/filter` (`peak-filter.js`) makes chips filter
 a list, a grid or a masonry by tags (`data-peak-filter`, `data-peak-tags`). `@instacks/peak/countdown`
-(`peak-countdown.js`) counts down to a date and time (`data-peak-countdown`). `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
+(`peak-countdown.js`) counts down to a date and time (`data-peak-countdown`).
+`@instacks/peak/form` (`peak-form.js`) writes error messages under the fields and an error summary
+in place of the browser's bubbles (`data-peak-validate`), character counters (`data-peak-count`)
+and sends a form only once (`data-peak-submit-once`). `@instacks/peak/toast` (`peak-toast.js`,
+with types) closes toasts by themselves, shows them from a button, the address or
+`PeakToast.show()`, and stacks several. `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
 lightbox's optional script: buttons and dots in every browser, autoplay, dragging, commands and
 events, and galleries built from one list of images; the slider and the lightbox work with CSS
 only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.

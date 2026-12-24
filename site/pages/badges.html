@@ -177,7 +177,8 @@ description: Small labels for status and counts, interactive chips for tags and 
 <ul>
   <li>Checkbox chips choose several at once, radio chips one; an input's tag is its
     <code>value</code> (or <code>data-peak-filter-value</code>), and <code>""</code> is "All".</li>
-  <li>Hidden items get the <code>hidden</code> attribute; an item its author hid stays hidden and
+  <li>Hidden items get the <code>hidden</code> attribute and <code>data-peak-filtered</code> (so a
+    style can tell them from items hidden for other reasons); an item its author hid stays hidden and
     isn't counted. Items without tags aren't filtered.</li>
   <li>An element with <code>data-peak-filter-empty</code> inside the list (or
     <code>data-peak-filter-empty="id"</code> anywhere) shows when no item matches: write it with

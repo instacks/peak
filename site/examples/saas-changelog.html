@@ -134,7 +134,8 @@ uses: badges.html typography.html elements.html grids.html forms.html navigation
     <aside aria-label="Subscribe and releases">
       <article class="peak-card" id="subscribe">
         <h2 class="peak-h5">Get the changelog by e-mail</h2>
-        <form action="#">
+        <!-- An example: method="dialog" outside a dialog sends nothing. A real site posts to its newsletter service and shows the toast on the page it comes back to (data-peak-toast-open). -->
+        <form method="dialog" data-peak-validate data-peak-toast="subscribed">
           <label for="email">E-mail address</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <fieldset>
@@ -158,6 +159,10 @@ uses: badges.html typography.html elements.html grids.html forms.html navigation
     </aside>
   </div>
 </main>
+<div id="subscribed" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="6000">
+  <strong>Subscribed.</strong> This is an example page, so nothing was sent.
+  <button rel="prev" aria-label="Close" popovertarget="subscribed" popovertargetaction="hide"></button>
+</div>
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
     <div>

@@ -517,6 +517,11 @@
           "script": "peak-commands.js",
           "docs": "elements.html#load-on-request"
         },
+        "peak-compare": {
+          "summary": "A before/after pair: the first image, a range input, the second image in a `<picture>`; the range moves the line between them, without a script (anchor positioning; in the middle without it).",
+          "on": "div",
+          "docs": "elements.html#compare"
+        },
         "peak-only-light": {
           "summary": "Shows only in the light scheme (a figure's light image).",
           "docs": "elements.html#figure-schemes"
@@ -535,6 +540,15 @@
           "summary": "A text or icon prefix and suffix inside a field: a currency, a unit, an @.",
           "on": "div",
           "docs": "forms.html#adornments"
+        },
+        "peak-count": {
+          "summary": "A character counter after a field, written by peak-form.js for `data-peak-count`: tabular figures at the end of the line, red at the limit.",
+          "on": "small",
+          "attributes": {
+            "data-peak-count-full": "Set by the script when no characters are left."
+          },
+          "script": "peak-form.js",
+          "docs": "forms.html#counter"
         },
         "peak-segmented": {
           "summary": "Radio buttons as one row of joined buttons, the chosen one raised on a sunken track: a billing period, a view, a unit.",
@@ -681,7 +695,7 @@
           "docs": "callouts.html#banner"
         },
         "peak-toast": {
-          "summary": "A popover message in the bottom corner (`popover=\"manual\"` stays until closed).",
+          "summary": "A popover message in the bottom corner (`popover=\"manual\"` stays until closed); peak-toast.js closes it by itself and stacks several.",
           "on": "div[popover]",
           "modifiers": {
             "secondary": "Secondary color",
@@ -691,7 +705,10 @@
             "danger": "Danger color",
             "info": "Info color"
           },
-          "docs": "callouts.html#toasts"
+          "docs": "callouts.html#toasts",
+          "knobs": [
+            "--peak-toast-offset"
+          ]
         },
         "peak-accordion": {
           "summary": "Groups `<details>` into one box, separated by rules.",
@@ -1209,6 +1226,51 @@
       "summary": "Set by peak-countdown.js on a countdown whose moment has passed.",
       "docs": "data.html#countdown",
       "script": "peak-countdown.js"
+    },
+    "data-peak-validate": {
+      "summary": "On a form: error messages under the invalid fields (`aria-invalid`, a `<small>` named in `aria-describedby`) in place of the browser's bubbles, and the focus on the first; checked again as they change (peak-form.js).",
+      "docs": "forms.html#validation-script",
+      "script": "peak-form.js"
+    },
+    "data-peak-error": {
+      "summary": "On a field: its words for any error; `data-peak-error-value-missing`, `-type-mismatch`, `-pattern-mismatch`, `-too-short`, `-too-long`, `-range-underflow`, `-range-overflow`, `-step-mismatch` or `-bad-input` on a field or the form, for one kind. On a `<small>` the field names in `aria-describedby`: its message (one from the server).",
+      "docs": "forms.html#validation-script",
+      "script": "peak-form.js"
+    },
+    "data-peak-summary": {
+      "summary": "Inside a form with `data-peak-validate` (or with the form's id, anywhere): the error summary, shown after a send with errors with a link to each field, and focused. Its `[data-peak-summary-title]` gets `data-peak-summary-one` or `data-peak-summary-other` (`{n}`, plural rules of the page's language).",
+      "docs": "forms.html#validation-script",
+      "script": "peak-form.js"
+    },
+    "data-peak-label": {
+      "summary": "On a field: its name in the error summary, in place of its label's text.",
+      "docs": "forms.html#validation-script",
+      "script": "peak-form.js"
+    },
+    "data-peak-count": {
+      "summary": "On an input or a textarea with `maxlength`: a counter after it, \"12 / 280\", or these words (`{count}`, `{max}`, `{left}`); `data-peak-count-left` is what screen readers hear near the limit (peak-form.js).",
+      "docs": "forms.html#counter",
+      "script": "peak-form.js"
+    },
+    "data-peak-submit-once": {
+      "summary": "On a form: once it is sent, its submit buttons are `aria-disabled` and the sending one `aria-busy`, and a second send does nothing; until the visitor comes back, or 10 seconds (peak-form.js).",
+      "docs": "forms.html#validation-script",
+      "script": "peak-form.js"
+    },
+    "data-peak-toast": {
+      "summary": "On a button: shows the toast with this id when clicked, whatever else the button does (closing a dialog). On a form: when the form is sent, so only once it's valid.",
+      "docs": "callouts.html#toast-script",
+      "script": "peak-toast.js"
+    },
+    "data-peak-toast-duration": {
+      "summary": "On a toast: closes it after this many milliseconds, at least 2000; held while pointed at, focused or in a background tab. A toast with an action of its own stays.",
+      "docs": "callouts.html#toast-script",
+      "script": "peak-toast.js"
+    },
+    "data-peak-toast-open": {
+      "summary": "On a toast: shown when the page opens; with a value, only when the address has that parameter, which is then taken out.",
+      "docs": "callouts.html#toast-script",
+      "script": "peak-toast.js"
     },
     "data-peak-csv": {
       "summary": "On a `.peak-table`: builds the table from a CSV file (its address) or from a `<pre>` inside. Options: `data-peak-csv-groups` (rows with only a first field become group labels), `data-peak-csv-marks` (yes/no fields become check and minus marks, labelled by `data-peak-csv-yes`/`-no`).",

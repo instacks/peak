@@ -105,16 +105,14 @@ uses: layout.html typography.html grids.html slider.html elements.html badges.ht
       <li><strong>The same on screen:</strong> the library's app and catalog use the signs' arrows and colors.</li>
     </ul>
 
-    <div class="peak-grid peak-breakout" style="--peak-cols: 2; --peak-cols-sm: 1">
-      <figure>
+    <figure class="peak-breakout">
+      <div class="peak-compare">
         <img src="../assets/case-before.svg" alt="Before: a brown board crowded with small lines of text" width="640" height="400">
-        <figcaption><strong>Before.</strong> The old directory at the main entrance: eleven lines nobody read.</figcaption>
-      </figure>
-      <figure>
-        <img src="../assets/case-after.svg" alt="After: a black sign with a large floor number on yellow and a yellow arrow" width="640" height="400">
-        <figcaption><strong>After.</strong> One floor, one number, one arrow.</figcaption>
-      </figure>
-    </div>
+        <input type="range" aria-label="Before and after">
+        <picture><img src="../assets/case-after.svg" alt="After: a black sign with a large floor number on yellow and a yellow arrow" width="640" height="400"></picture>
+      </div>
+      <figcaption><strong>Before and after.</strong> The old directory at the main entrance, eleven lines nobody read, and its replacement: one floor, one number, one arrow.</figcaption>
+    </figure>
 
     <h2 id="result">The result</h2>
     <p>Six months after the opening, questions at the front desk about finding things fell by two thirds. The staff now spend that time on what they're there for: recommending books.</p>

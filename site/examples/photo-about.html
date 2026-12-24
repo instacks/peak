@@ -109,7 +109,8 @@ uses: data.html grids.html forms.html layout.html navigation.html
         <div><dt>Studio</dt><dd>Harbour Lane 4, Orrin</dd></div>
       </dl>
     </div>
-    <form class="peak-span-2" action="#" method="post">
+    <!-- The example sends nothing: method="dialog" outside a dialog goes nowhere. A real site posts the form to its form service and shows the toast on the page it comes back to, with data-peak-toast-open. -->
+    <form class="peak-span-2" method="dialog" data-peak-validate data-peak-toast="requested">
       <p id="kind-label" class="peak-mb-0">Kind of shoot</p>
       <div class="peak-segmented" role="radiogroup" aria-labelledby="kind-label">
         <label><input type="radio" name="kind" value="portrait" checked> Portrait</label>
@@ -125,12 +126,16 @@ uses: data.html grids.html forms.html layout.html navigation.html
         <label>Preferred date <input type="date" name="date"></label>
         <label>Place <input type="text" name="place" placeholder="Town, or “at the studio”"></label>
       </div>
-      <label>What do you have in mind? <textarea name="message" rows="5"></textarea></label>
+      <label>What do you have in mind? <textarea name="message" rows="5" maxlength="1000" data-peak-count></textarea></label>
       <label><input type="checkbox" role="switch" name="prints"> Send me the print price list too</label>
       <button type="submit">Send the request</button>
     </form>
   </section>
 </main>
+<div id="requested" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="8000">
+  <strong>Thank you.</strong> This is an example page, so nothing was sent; on a real site you'd hear back within a week.
+  <button rel="prev" aria-label="Close" popovertarget="requested" popovertargetaction="hide"></button>
+</div>
 <footer class="site-footer container">
   <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
     <div>

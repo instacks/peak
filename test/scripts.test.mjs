@@ -23,7 +23,7 @@ after(async () => {
 });
 
 test("every script in src/js is built the same way: .js, .min.js and .mjs, each with a source map", () => {
-  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-countdown", "peak-csv", "peak-filter", "peak-scheme", "peak-scrollspy", "peak-slider"]);
+  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-countdown", "peak-csv", "peak-filter", "peak-form", "peak-scheme", "peak-scrollspy", "peak-slider", "peak-toast"]);
   for (const name of sources) {
     for (const f of [`${name}.js`, `${name}.min.js`, `${name}.mjs`]) {
       assert.ok(existsSync(dist(f)), `dist/${f}`);
@@ -39,8 +39,8 @@ test("every script in src/js is built the same way: .js, .min.js and .mjs, each 
   }
 });
 
-test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow them); the slider and peak.js are UMD", () => {
-  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy", "peak-filter", "peak-countdown"]) {
+test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow them); the slider and peak.js are UMD; the toasts an IIFE with a global", () => {
+  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy", "peak-filter", "peak-countdown", "peak-form"]) {
     for (const f of [`${name}.js`, `${name}.min.js`]) assert.doesNotMatch(readFileSync(dist(f), "utf8"), /define\.amd/, f);
     assert.doesNotMatch(readFileSync(dist(`${name}.mjs`), "utf8"), /^export /m, `${name}.mjs has no exports`);
   }
@@ -48,18 +48,24 @@ test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow 
     for (const f of [`${name}.js`, `${name}.min.js`]) assert.match(readFileSync(dist(f), "utf8"), /define\.amd/, f);
     assert.match(readFileSync(dist(`${name}.mjs`), "utf8"), /^export \{ PeakSlider as default \};$/m, `${name}.mjs`);
   }
+  for (const f of ["peak-toast.js", "peak-toast.min.js"]) {
+    assert.doesNotMatch(readFileSync(dist(f), "utf8"), /define\.amd/, f);
+    assert.match(readFileSync(dist(f), "utf8"), /var PeakToast\s*=/, `${f} sets window.PeakToast`);
+  }
+  assert.match(readFileSync(dist("peak-toast.mjs"), "utf8"), /^export \{ PeakToast as default \};$/m, "peak-toast.mjs");
 });
 
 test("package exports: every script and peak.js resolve to built files; the types are there", () => {
   const files = [];
   const walk = (v) => (typeof v === "string" ? files.push(v) : Object.values(v).forEach(walk));
-  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./filter", "./countdown", "./slider"]) {
+  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./filter", "./countdown", "./form", "./toast", "./slider"]) {
     assert.ok(pkg.exports[key], key);
     walk(pkg.exports[key]);
   }
   for (const f of files) assert.ok(existsSync(path.join(root, f)), f);
   assert.equal(pkg.exports["./js"].import, "./dist/peak.mjs");
   assert.equal(pkg.exports["./js"].types, "./dist/peak.d.ts");
+  assert.equal(pkg.exports["./toast"].types, "./dist/peak-toast.d.ts");
   assert.equal(pkg.exports["./csv"].default, "./dist/peak-csv.js", "a <script> or require() gets the classic script, as before");
   assert.deepEqual(pkg.sideEffects, ["*.css", "./dist/*.js", "./dist/*.mjs"]);
 });
@@ -87,6 +93,10 @@ Basic,9.00</pre></div>
 <p id="chips" data-peak-filter="items"><button type="button" id="chip-a" data-peak-filter-value="a" aria-pressed="false">A</button></p>
 <ul id="items"><li id="item-a" data-peak-tags="a">A</li><li id="item-b" data-peak-tags="b">B</li></ul>
 <p id="countdown" data-peak-countdown="2000-01-01T00:00Z"><span data-peak-countdown-unit="days">9</span></p>
+<form id="form" data-peak-validate data-peak-toast="form-toast" onsubmit="return false"><input id="field" required aria-label="Field"><textarea id="text" maxlength="9" data-peak-count aria-label="Text"></textarea><button id="form-send">Send</button></form>
+<button type="button" id="toast-button" data-peak-toast="toast">Toast</button>
+<div id="toast" class="peak-toast" popover="manual" role="status">Saved.</div>
+<div id="form-toast" class="peak-toast" popover="manual" role="status">Sent.</div>
 <div class="peak-slider" id="slider" data-peak-slider aria-label="Slides"><div class="peak-slider-track"><div>1</div><div>2</div><div>3</div></div></div>
 </body>
 </html>`;
@@ -117,14 +127,25 @@ const state = (p) =>
     copy: document.querySelectorAll("#code > .peak-copy > button").length,
     spy: document.querySelector("#spy a").getAttribute("aria-current"),
     countdown: document.getElementById("countdown").textContent,
+    form: document.getElementById("form").noValidate,
+    counters: document.querySelectorAll(".peak-count").length,
+    toast: typeof window.PeakToast?.show === "function",
   }));
+// One send with an error: one message (two copies would write two); one click: one toast, timed once
+const formAndToast = async (p) => {
+  await p.click("#form-send");
+  await p.click("#toast-button");
+  await p.waitForFunction(() => [...document.querySelectorAll('body > [role="status"]')].some((s) => s.textContent === "Saved."));
+  // The invalid form isn't sent: its toast stays closed (peak-form.js stops the submit first)
+  return p.evaluate(() => [document.querySelectorAll("small[data-peak-error]").length, document.getElementById("toast").matches(":popover-open"), [...document.querySelectorAll('body > [role="status"]')].filter((s) => s.textContent === "Saved.").length, document.getElementById("form-toast").matches(":popover-open")].join());
+};
 // One click on a filter chip filters once (twice would choose and unchoose it)
 const filterOnce = async (p) => {
   await p.click("#chip-a");
   return p.evaluate(() => [document.getElementById("chip-a").getAttribute("aria-pressed"), document.getElementById("item-b").hidden].join());
 };
 
-const all = { early: { theme: "dark", banner: "none" }, select: "dark", banner: true, table: ["Basic", "9.00"], next: 1, global: true, copy: 1, spy: "true", countdown: "0" };
+const all = { early: { theme: "dark", banner: "none" }, select: "dark", banner: true, table: ["Basic", "9.00"], next: 1, global: true, copy: 1, spy: "true", countdown: "0", form: true, counters: 1, toast: true };
 
 for (const file of ["peak.js", "peak.min.js"]) {
   test(`${file} in <head> without defer: every script runs, the scheme and a closed banner before the first paint`, async () => {
@@ -137,6 +158,7 @@ for (const file of ["peak.js", "peak.min.js"]) {
     await p.click("#side-toggle");
     assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
     assert.equal(await filterOnce(p), "true,true");
+    assert.equal(await formAndToast(p), "1,true,1,false");
     await p.close();
   });
 }
@@ -159,9 +181,12 @@ test("each script on its own, minified, still works; with an AMD loader on the p
 <script src="/dist/peak-copy.min.js" defer></script>
 <script src="/dist/peak-scrollspy.min.js" defer></script>
 <script src="/dist/peak-filter.min.js" defer></script>
-<script src="/dist/peak-countdown.min.js" defer></script>`);
+<script src="/dist/peak-countdown.min.js" defer></script>
+<script src="/dist/peak-form.min.js" defer></script>
+<script src="/dist/peak-toast.min.js" defer></script>`);
   const s = await state(p);
-  assert.deepEqual([s.early, s.select, s.banner, s.table, s.copy, s.spy, s.countdown], [all.early, "dark", true, ["Basic", "9.00"], 1, "true", "0"]);
+  assert.deepEqual([s.early, s.select, s.banner, s.table, s.copy, s.spy, s.countdown, s.form, s.counters, s.toast], [all.early, "dark", true, ["Basic", "9.00"], 1, "true", "0", true, 1, true]);
+  assert.equal(await formAndToast(p), "1,true,1,false");
   assert.equal(await filterOnce(p), "true,true");
   await p.click("#side-toggle");
   assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
@@ -177,9 +202,13 @@ test("a script that comes twice (on its own and in peak.js) runs once: one toggl
 <script src="/dist/peak-copy.js" defer></script>
 <script src="/dist/peak-scrollspy.min.js" defer></script>
 <script src="/dist/peak-filter.js" defer></script>
-<script src="/dist/peak-countdown.js" defer></script>`);
+<script src="/dist/peak-countdown.js" defer></script>
+<script src="/dist/peak-form.js" defer></script>
+<script src="/dist/peak-toast.min.js" defer></script>`);
   const s = await state(p);
   assert.equal(s.next, 1, "one next button");
+  assert.equal(s.counters, 1, "one counter");
+  assert.equal(await formAndToast(p), "1,true,1,false", "one message, one toast");
   assert.equal(await filterOnce(p), "true,true", "one click chooses the chip once");
   assert.equal(s.copy, 1, "one copy button");
   assert.equal(s.spy, "true");

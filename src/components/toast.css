@@ -6,9 +6,9 @@
  * A close button with rel="prev" (or .close) is an × in the corner, as in Blades' dialogs; any
  * other button stays a small text button beside the message.
  * popover="manual" stays until it's closed (a plain popover closes on the next click elsewhere).
- * Showing it after an action, or hiding it after a delay, needs script: showPopover()/hidePopover().
- * Variants as the callout, as a colored start edge. One toast at a time: a second one in the same
- * corner covers the first.
+ * Showing it after an action, or hiding it after a delay, needs script: peak-toast.js (which also
+ * stacks toasts open at the same time), or showPopover()/hidePopover(). Variants as the callout,
+ * as a colored start edge. Without peak-toast.js a second toast in the same corner covers the first.
  */
 [popover].peak-toast {
   --_peak-toast-edge: var(--peak-primary);
@@ -16,11 +16,24 @@
   --peak-popover-offset: -0.5rem;
   position: fixed;
   inset: auto;
-  inset-block-end: var(--pico-spacing);
+  /* --peak-toast-offset: set by peak-toast.js, which stacks the toasts open at the same time */
+  inset-block-end: calc(var(--pico-spacing) + var(--peak-toast-offset, 0px));
   inset-inline-end: var(--pico-spacing);
   max-inline-size: min(24rem, 100vw - 2 * var(--pico-spacing));
   margin: 0;
   border-inline-start: 0.25rem solid var(--_peak-toast-edge);
+}
+
+/* A toast above a newer one moves up smoothly; the rest as starting-style.css's popovers */
+@media (prefers-reduced-motion: no-preference) {
+  [popover].peak-toast {
+    transition:
+      opacity var(--pico-transition),
+      translate var(--pico-transition),
+      inset-block-end var(--pico-transition),
+      overlay var(--pico-transition) allow-discrete,
+      display var(--pico-transition) allow-discrete;
+  }
 }
 
 [popover].peak-toast.secondary {

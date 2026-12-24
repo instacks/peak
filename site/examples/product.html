@@ -1,6 +1,7 @@
 ---
 title: Product page
 description: A product from the same shop: images beside the details that open in a lightbox, a price with the old one struck through, variants as chips, size and quantity, "Add to cart" with a toast, a shipping note, tabs for description, specifications and reviews with meta lines, related products that lift and the cart drawer; the phone menu is a sheet from the bottom.
+site: Shop
 order: 6
 uses: grids.html accordion.html badges.html forms.html callouts.html dialogs.html cards.html elements.html slider.html navigation.html typography.html utilities.html
 ---
@@ -130,7 +131,7 @@ uses: grids.html accordion.html badges.html forms.html callouts.html dialogs.htm
         </label>
         <div role="group">
           <input type="number" name="qty" value="1" min="1" max="9" aria-label="Quantity">
-          <button type="button" popovertarget="toast-added" popovertargetaction="show">Add to cart</button>
+          <button type="button" data-peak-toast="toast-added">Add to cart</button>
         </div>
       </form>
 

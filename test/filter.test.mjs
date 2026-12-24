@@ -149,3 +149,16 @@ test("B66: a .peak-cluster with role=\"group\" stays a row of separate items: no
   assert.deepEqual(r, { grow: "0", roomLeft: true, padding: true, ring: "none" });
   await page.close();
 });
+
+test("B95: the status message stays hidden when only a part of the page has the class peak (scoped build)", async () => {
+  const page = await open("scoped");
+  await page.evaluate(() => {
+    document.documentElement.classList.remove("peak");
+    document.getElementById("main").classList.add("peak");
+  });
+  await page.click("#chips >> text=Identity");
+  await page.waitForFunction(() => document.querySelector('body > [role="status"]')?.textContent);
+  const box = await page.$eval('body > [role="status"]', (s) => s.getBoundingClientRect().toJSON());
+  assert.ok(box.width <= 1 && box.height <= 1, `hidden: ${box.width}×${box.height}`);
+  await page.close();
+});
