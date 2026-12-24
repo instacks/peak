@@ -114,7 +114,7 @@ blue in dark)**. Re-check this in Safari 18+ and Firefox 128+ before publishing 
 ```
 
 Renames from the current `tokens.css`: `--peak-card-bg` → `--peak-surface` and
-`--peak-primary-inverse` → `--peak-on-primary`. Keep the old names as aliases through 0.x.
+`--peak-primary-inverse` → `--peak-on-primary`. The old names were aliases until 1.11 and are gone since 1.12.0.
 
 Neutrals keep today's formulas: `oklch(L var(--peak-neutral-chroma) var(--peak-hue))` inside
 `light-dark()`. Add:
@@ -676,6 +676,9 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B102 | Medium | A float label at rest was Blades' text at half opacity, 3.2:1 on the field; on a filled band it was the band's color, white on a light field. | both | **Fixed** in 1.12.0: the placeholder's color, 4.5:1 or more (`forms.css`). |
 | B103 | Low | In a `.striped` table a `tr.muted` on an odd row had the stripe instead of its own surface. | both | **Fixed** in 1.12.0 (`table.css`). |
 | B104 | Medium | Printed, a filled band lost its background but kept its light text: invisible with background graphics on, pale gray with them off. A banner and a backdrop had pale text on their fill with background graphics off. | both | **Fixed** in 1.12.0 (`media.css`): text on a filled band or a banner prints dark, without a fill; a backdrop prints as it looks. |
+| B105 | Medium | On a filled band the `.peak-text-*` colors and outline badges kept the color they name, with little contrast on the fill. | both | **Fixed** in 1.12.0: they take the band's text color; in a card on the band they keep their own (`utilities.css`, `badge.css`). |
+| B106 | Medium | A plain button on a primary band, and a `.contrast` one on a contrast band, had the band's own color: a label without a shape. | both | **Fixed** in 1.12.0: inverted, filled with the band's text color (`layout.css`). |
+| B107 | Low | On a phone the figures of a `.peak-table.numeric.stacked` stayed at the end, away from their label. | both | **Fixed** in 1.12.0 (`table.css`). |
 
 ---
 
@@ -740,7 +743,18 @@ jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers ar
 
 **1.11.0 (24 Dec 2026):** two scripts the project templates need: `peak-form.js`, error messages under the fields and an error summary in place of the browser's bubbles, character counters and a form sent only once (`forms.html#validation-script`); `peak-toast.js`, toasts that close by themselves, shown by a button, the address or `window.PeakToast`, several stacked (`callouts.html#toast-script`). `.peak-compare`: a before/after comparison with a line to drag, CSS only (`elements.html#compare`). B95: the scripts' screen-reader messages stay hidden in the scoped build when only parts of the page have the class `peak`. B96: a field's message on a filled band takes the band's text color. A form's `data-peak-toast` shows the toast when the form is sent. `peak-form.js` puts a message after a field joined with its button (`role="group"`). The example sites use both scripts in their forms. New scripts, classes (`.peak-count`, `.peak-compare`) and a knob (`--peak-toast-offset`), nothing renamed: a minor release.
 
-**1.12.0 (24 Dec 2026):** a review of the whole stylesheet (`REVIEW.md`): bug fixes only, no input, class, attribute or file added, renamed or removed; default sizes, spacing and colors are unchanged. A minor release because the fixes change what a page shows. What a visitor can see:
+**1.12.0 (24 Dec 2026):** a review of the whole stylesheet (`REVIEW.md`): bug fixes, and four breaking changes. They would need a major version by the rules in `CLAUDE.md`; they are in a minor one because no site in production uses Peak yet. Default sizes, spacing and colors are unchanged.
+
+**Breaking:**
+
+- **Removed:** `--peak-card-bg` (use `--peak-surface`) and `--peak-primary-inverse` (use `--peak-on-primary`), the aliases kept from before 1.0.
+- **Buttons on a filled band** (B106): a plain button on `.peak-band.primary` or the default `.peak-banner`, and a `.contrast` one on `.peak-band.contrast` or `.peak-banner.contrast`, is inverted, filled with the band's text color. For the old look: `.outline`, or `.contrast`/`.secondary` for another fill.
+- **`.peak-text-*` and outline badges on a filled band** (B105) take the band's text color.
+- **`.peak-table.numeric.stacked`** (B107): once stacked, figures start under their label.
+
+**New:** `.peak-card.clear`, a card without a background, which takes a filled band's text color (with `.outline`, a frame). A card made transparent with a site's own CSS keeps the page's color (B99), so use this instead.
+
+What else a visitor can see:
 
 - **On a filled band, a backdrop or a banner** (B99): cards, callouts, tables, segmented controls, dates, popovers, dialogs, dropdown menus and code keep the page's text colors instead of the band's (white on white before); table cells lose their page-colored background; `.secondary` and `.contrast` links, outline buttons and eyebrows, accordion summaries, blockquote footers, `ins`/`del`, pagination links, step numbers and muted table rows take the band's text color; the focus rings of fields, groups and `.secondary`/`.contrast` buttons are visible.
 - **Copy button** (B97): its label stays dark (light in the dark scheme) on hover, on focus and once copied.
@@ -749,7 +763,9 @@ jrondorf/peak-stack `docs/STACKS-PLAN.md` §9.10–§9.11, whose item numbers ar
 - **Reduced motion** (B98): accordions open at once also with a `--peak-duration` of the site's own; lightbox thumbnails don't zoom.
 - **Forced colors** (B100): the chosen segment, pressed buttons and chips, current tabs and table of contents links, checkboxes, switches, ranges, progress bars, meters, list icons, timeline dots, counters and the slider's CSS-only dots are visible.
 - **Print** (B101, B104): text on filled bands and banners prints dark, without a fill; a backdrop prints as it looks; the icons of `.peak-list.files`/`.checks` print.
-- **Docs:** the pinned CDN examples name 1.12, the comparison pages give its size (36.6 KB, minified and gzipped); layout, accessibility and print notes match the code.
+- **Focus ring** of a scrolling `pre`, `.peak-table` or `.overflow-auto`: Peak's, inside the box, instead of the browser's.
+- **The stylesheets** start with Peak's version and license, before Blades' and Pico's notices (`scripts/banner.mjs`).
+- **Docs:** the pinned CDN examples name 1.12, the comparison pages give its size (37.2 KB, minified and gzipped); layout, accessibility and print notes match the code; scrolling tables and code take the keyboard focus in Safari too (`tabindex`).
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
