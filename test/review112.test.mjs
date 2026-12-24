@@ -131,4 +131,40 @@ for (const build of ["global", "scoped"]) {
     assert.equal(stacked, "rgba(0, 0, 0, 0) none", "stacked, the row is the surface");
     await page.close();
   });
+
+  test(`${build}: forced colors: states and form controls drawn from backgrounds stay visible (B100)`, async () => {
+    const page = await open(build, { forcedColors: "active", reducedMotion: "reduce" });
+    const s = await page.evaluate(() => {
+      const probe = document.createElement("i");
+      probe.style.forcedColorAdjust = "none";
+      document.body.append(probe);
+      const system = (c) => {
+        probe.style.color = c;
+        return getComputedStyle(probe).color;
+      };
+      const get = (id, prop, pseudo) => getComputedStyle(document.getElementById(id), pseudo)[prop];
+      return {
+        highlight: system("Highlight"),
+        text: system("CanvasText"),
+        filled: ["seg-on", "chip-on", "toggle-on", "switch-on"].map((id) => get(id, "backgroundColor")),
+        plain: ["seg-off", "chip-off", "switch-off"].map((id) => get(id, "backgroundColor")),
+        lines: [get("tab-on", "borderBottomColor"), get("toc-on", "borderInlineStartColor")],
+        otherTab: get("tab-off", "borderBottomColor"),
+        otherToc: get("toc-off", "borderInlineStartColor"),
+        box: get("box", "appearance"),
+        thumbs: [get("switch-on", "backgroundColor", "::before"), get("switch-off", "backgroundColor", "::before")],
+        icon: get("check", "backgroundColor", "::before"),
+        progress: get("progress", "borderTopStyle"),
+      };
+    });
+    for (const color of [...s.filled, ...s.lines]) assert.equal(color, s.highlight);
+    for (const color of [...s.plain, s.otherToc]) assert.notEqual(color, s.highlight);
+    assert.equal(s.otherTab, "rgba(0, 0, 0, 0)", "no line under the other tabs");
+    assert.equal(s.box, "auto", "the browser's checkbox");
+    assert.notEqual(s.thumbs[0], s.highlight, "a thumb on the highlight");
+    assert.equal(s.thumbs[1], s.text);
+    assert.equal(s.icon, s.text, "a check mark's icon");
+    assert.equal(s.progress, "solid");
+    await page.close();
+  });
 }

@@ -413,6 +413,8 @@
     block-size: 1.5rem;
     border-radius: 50%;
     background: radial-gradient(circle, var(--_peak-slider-dot) 0.3rem, transparent calc(0.3rem + 0.5px));
+    /* A marker inherits from its slide, not from the group: forced colors dropped the dots (B100) */
+    forced-color-adjust: none;
   }
 
   .peak-slider-track > *::scroll-marker:hover {

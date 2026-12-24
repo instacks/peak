@@ -30,6 +30,27 @@
       <tr class="muted"><th id="muted-even">11:00</th><td>Break</td></tr>
     </tbody>
   </table></div>
+  <!-- B100 -->
+  <fieldset class="peak-segmented">
+    <legend class="peak-visually-hidden">Period</legend>
+    <label id="seg-on"><input type="radio" name="period" checked> Monthly</label>
+    <label id="seg-off"><input type="radio" name="period"> Yearly</label>
+  </fieldset>
+  <button class="peak-chip" aria-pressed="true" id="chip-on">All</button>
+  <button class="peak-chip" aria-pressed="false" id="chip-off">News</button>
+  <button aria-pressed="true" id="toggle-on">Bold</button>
+  <nav class="peak-tab-nav" aria-label="Account"><ul>
+    <li><a href="#a" aria-current="page" id="tab-on">Profile</a></li>
+    <li><a href="#b" id="tab-off">Billing</a></li>
+  </ul></nav>
+  <nav class="peak-toc" aria-label="On this page"><ul>
+    <li><a href="#a" aria-current="true" id="toc-on">Setup</a></li>
+    <li><a href="#b" id="toc-off">Use</a></li>
+  </ul></nav>
+  <label><input type="checkbox" id="box" checked> Checkbox</label>
+  <label><input type="checkbox" role="switch" id="switch-on" checked> On</label>
+  <label><input type="checkbox" role="switch" id="switch-off"> Off</label>
+  <progress id="progress" value="60" max="100"></progress>
 </main>
 </body>
 </html>
