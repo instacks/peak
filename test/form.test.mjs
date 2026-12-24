@@ -98,6 +98,7 @@ for (const build of ["global", "scoped"]) {
     await page.press("#postcode", "Tab");
     const postcode = await message(page, "postcode");
     assert.ok(postcode && postcode.text !== "Five digits (from the server)", "the browser's words for a pattern");
+    assert.ok(postcode.text.length > "Five digits, like 12345.".length && postcode.text.endsWith(" Five digits, like 12345."), `the pattern's title after the browser's words: "${postcode.text}"`);
     assert.equal(await page.$$eval("#postcode ~ small", (s) => s.length), 1, "the server's <small> is used, not a new one");
     await page.fill("#postcode", "12345");
     assert.equal(await page.$eval("#postcode-error", (m) => m.hidden), true);

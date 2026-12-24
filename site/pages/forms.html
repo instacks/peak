@@ -170,7 +170,9 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <code>-pattern-mismatch</code>, <code>-too-short</code>, <code>-too-long</code>,
   <code>-range-underflow</code>, <code>-range-overflow</code>, <code>-step-mismatch</code>,
   <code>-bad-input</code>) on a field or on the form replaces them for one kind of error;
-  <code>data-peak-error</code> on a field, for any. A <code>&lt;small data-peak-error&gt;</code> that
+  <code>data-peak-error</code> on a field, for any. For a <code>pattern</code>, the field's
+  <code>title</code> follows the browser's words ("Please match the requested format. Five digits,
+  like 12345."), as the browser's own bubble shows it. A <code>&lt;small data-peak-error&gt;</code> that
   the field names in <code>aria-describedby</code> (a message from the server) is used instead of a
   new one. A submit button with <code>formnovalidate</code> sends without the check.
 </p>

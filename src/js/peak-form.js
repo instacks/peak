@@ -28,7 +28,8 @@
  * The words are the browser's, in the visitor's language. data-peak-error-<state> on the field or
  * any ancestor (the form, for all of its fields) replaces them for one kind of error:
  * value-missing, type-mismatch, pattern-mismatch, too-short, too-long, range-underflow,
- * range-overflow, step-mismatch, bad-input; data-peak-error on the field for any.
+ * range-overflow, step-mismatch, bad-input; data-peak-error on the field for any. A field's title
+ * is added to the browser's words for a pattern, as the browser's bubble shows it.
  *
  * data-peak-summary (inside the form, or data-peak-summary="<form id>" anywhere): shown after a
  * send with errors, with a list of links to the fields ("Email: Please enter an email address"),
@@ -94,7 +95,13 @@
       const own = field.closest(`[data-peak-error-${kebab(state)}]`);
       if (own) return own.getAttribute(`data-peak-error-${kebab(state)}`);
     }
-    return field.getAttribute("data-peak-error") || field.validationMessage;
+    const own = field.getAttribute("data-peak-error");
+    if (own) return own;
+    // The browser's bubble shows a pattern's title under its words, but validationMessage leaves it
+    // out (Chrome, Safari): add it, unless the browser did already (Firefox) or a script set its own
+    const text = field.validationMessage;
+    const title = field.title.trim();
+    return v.patternMismatch && !v.customError && title && !text.includes(title) ? `${text} ${title}` : text;
   };
 
   // Where the message goes: after the field, its .peak-input, its checkbox's label or its radios' fieldset
