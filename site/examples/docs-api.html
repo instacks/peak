@@ -111,14 +111,14 @@ uses: elements.html badges.html accordion.html navigation.html grids.html typogr
 
       <h2 id="authentication">Authentication <a class="peak-anchor" href="#authentication" aria-label="Link to this section">#</a></h2>
       <p>Send an API key in the <code>Authorization</code> header. Create keys under <em>Settings → API</em>; a key has the permissions of the person who made it.</p>
-      <pre><code data-caption="HTTP">Authorization: Bearer tfx_live_3b9…</code></pre>
+      <pre tabindex="0"><code data-caption="HTTP">Authorization: Bearer tfx_live_3b9…</code></pre>
       <div class="peak-callout warning" role="note">
         <strong>Keep keys secret</strong>
         <p>Never put a key in code that runs in a browser. Rotate it under <em>Settings → API</em> if it leaks.</p>
       </div>
 
       <h2 id="endpoints">Endpoints <a class="peak-anchor" href="#endpoints" aria-label="Link to this section">#</a></h2>
-      <div class="peak-table compact striped sticky-header" style="--peak-table-max-height: 24rem">
+      <div class="peak-table compact striped sticky-header" style="--peak-table-max-height: 24rem" tabindex="0" role="region" aria-label="Endpoints">
         <table>
           <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th></tr></thead>
           <tbody>
@@ -141,7 +141,7 @@ uses: elements.html badges.html accordion.html navigation.html grids.html typogr
       <h2 id="list-entries"><span class="peak-badge success solid">GET</span> List entries <a class="peak-anchor" href="#list-entries" aria-label="Link to this section">#</a></h2>
       <p><code>GET /v3/entries</code> returns the entries of the workspace, newest first, 100 per page.</p>
       <h3 class="peak-h5">Query parameters</h3>
-      <div class="peak-table compact">
+      <div class="peak-table compact" tabindex="0" role="region" aria-label="Query parameters">
             <table>
               <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
               <tbody>
@@ -156,7 +156,7 @@ uses: elements.html badges.html accordion.html navigation.html grids.html typogr
       <h2 id="create-an-entry"><span class="peak-badge info solid">POST</span> Create an entry <a class="peak-anchor" href="#create-an-entry" aria-label="Link to this section">#</a></h2>
       <p><code>POST /v3/entries</code> adds a finished entry. To start a running timer, leave out <code>minutes</code>.</p>
       <h3 class="peak-h5">Body</h3>
-      <div class="peak-table compact">
+      <div class="peak-table compact" tabindex="0" role="region" aria-label="Body">
             <table>
               <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
               <tbody>
@@ -173,7 +173,7 @@ uses: elements.html badges.html accordion.html navigation.html grids.html typogr
       <div class="peak-tabs">
         <details name="lang" open>
           <summary>JavaScript</summary>
-          <pre><code data-caption="create-entry.js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">"https://api.tallyfox.example/v3/entries"</span>, {
+          <pre tabindex="0"><code data-caption="create-entry.js"><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">"https://api.tallyfox.example/v3/entries"</span>, {
   <span class="hljs-attr">method</span>: <span class="hljs-string">"POST"</span>,
   <span class="hljs-attr">headers</span>: {
     <span class="hljs-string">"Authorization"</span>: <span class="hljs-string">`Bearer ${{process.env.TALLYFOX_KEY}}`</span>,
@@ -190,7 +190,7 @@ uses: elements.html badges.html accordion.html navigation.html grids.html typogr
         </details>
         <details name="lang">
           <summary>Python</summary>
-          <pre><code data-caption="create_entry.py"><span class="hljs-keyword">import</span> os, requests
+          <pre tabindex="0"><code data-caption="create_entry.py"><span class="hljs-keyword">import</span> os, requests
 
 response = requests.<span class="hljs-title function_">post</span>(
     <span class="hljs-string">"https://api.tallyfox.example/v3/entries"</span>,
@@ -207,7 +207,7 @@ entry = response.<span class="hljs-title function_">json</span>()</code></pre>
       </div>
 
       <h3 class="peak-h5">Response <span class="peak-badge success">201 Created</span></h3>
-      <pre><code data-caption="JSON">{
+      <pre tabindex="0"><code data-caption="JSON">{
   <span class="hljs-attr">"id"</span>: <span class="hljs-string">"ent_3qv9x"</span>,
   <span class="hljs-attr">"project"</span>: <span class="hljs-string">"prj_8f2k"</span>,
   <span class="hljs-attr">"start"</span>: <span class="hljs-string">"2026-12-18T09:00:00Z"</span>,

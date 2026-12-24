@@ -158,6 +158,16 @@ kbd > kbd {
   font-size: 1em;
 }
 
+/*
+ * A box that scrolls takes the keyboard focus, by itself (Chromium, Firefox) or with tabindex="0"
+ * (Safari needs it): Peak's ring, inside the box, where neither a parent's overflow nor the color
+ * of a band around it can hide it.
+ */
+:is(pre, .peak-table, .overflow-auto):focus-visible {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  outline-offset: calc(var(--pico-outline-width) * -1);
+}
+
 /* Blades already scrolls pre; this caps its height when the input is set */
 pre {
   max-block-size: var(--peak-code-max-height, none);

@@ -33,6 +33,18 @@ description: Peak follows the visitor's settings for motion, contrast, transpare
 <h2>Reduced transparency</h2>
 <p>With <code>prefers-reduced-transparency: reduce</code>, the backdrop behind dialogs isn't blurred.</p>
 
+<h2>Scrolling boxes</h2>
+<p>
+  A code block or a table that scrolls needs the keyboard focus, so the arrow keys can scroll it.
+  Chrome and Firefox give it to every box that scrolls; Safari needs <code>tabindex="0"</code> in the
+  HTML, which a stylesheet can't add. Give a table's wrapper a role and a name too. Peak draws the
+  focus ring inside the box.
+</p>
+<peak-code lang="html">
+<div class="peak-table" tabindex="0" role="region" aria-label="Prices">…</div>
+<pre tabindex="0"><code>…</code></pre>
+</peak-code>
+
 <h2>Forced colors</h2>
 <p>
   In forced-colors mode (Windows High Contrast), the system replaces every color and removes shadows.

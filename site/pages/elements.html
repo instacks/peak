@@ -179,7 +179,7 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   (<code>&lt;th scope="rowgroup"&gt;</code>) and smaller, wrapping code in cells.
 </p>
 <peak-example>
-  <div class="peak-table">
+  <div class="peak-table" tabindex="0" role="region" aria-label="Stacks by group">
     <table class="striped">
       <thead>
         <tr><th scope="col">Stack</th><th scope="col">Version</th><th scope="col">Setting</th></tr>
@@ -224,11 +224,16 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   <li><code>.stacked</code>: below 40rem of width, each row becomes a block; see below.</li>
 </ul>
 <p>
+  A wrapper that scrolls has to be reachable with the keyboard. Chrome and Firefox see to that,
+  Safari doesn't: give it <code>tabindex="0"</code>, <code>role="region"</code> and a name
+  (<code>aria-label</code>). See <a href="accessibility.html#scrolling-boxes">Accessibility</a>.
+</p>
+<p>
   A row takes <code>.muted</code>: a break in a schedule, a note or a subtotal, in muted text on the
   sunken surface.
 </p>
 <peak-example>
-  <div class="peak-table compact striped numeric sticky-header" style="--peak-table-max-height: 14rem">
+  <div class="peak-table compact striped numeric sticky-header" style="--peak-table-max-height: 14rem" tabindex="0" role="region" aria-label="Visits and orders by month">
     <table>
       <thead><tr><th scope="col">Month</th><th scope="col">Visits</th><th scope="col">Orders</th><th scope="col">Revenue</th></tr></thead>
       <tbody>
@@ -256,7 +261,7 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   <a href="icons.html#check-and-minus">check and minus icons</a>.
 </p>
 <peak-example>
-  <div class="peak-table sticky-column striped">
+  <div class="peak-table sticky-column striped" tabindex="0" role="region" aria-label="Plans">
     <table style="min-inline-size: 40rem">
       <thead><tr><th scope="col">Included</th><th scope="col">Day ticket</th><th scope="col">Conference pass</th><th scope="col">Full pass</th></tr></thead>
       <tbody>
