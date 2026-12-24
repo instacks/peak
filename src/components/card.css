@@ -133,6 +133,24 @@ article.peak-prose > footer {
   box-shadow: 0 0 0 var(--pico-border-width) var(--pico-card-border-color);
 }
 
+/*
+ * .clear: no background or shadow, so the page, a filled band or a backdrop picture shows through.
+ * On a band its content takes the band's text color (layout.css), which a card with a background
+ * doesn't (B99). With .outline it is a frame.
+ */
+.peak-card.clear {
+  background: none;
+  box-shadow: none;
+}
+
+.peak-card.clear.outline {
+  box-shadow: 0 0 0 var(--pico-border-width) color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.peak-card.clear > :is(header, footer) {
+  background-color: transparent;
+}
+
 .peak-card.flat {
   background: var(--peak-surface-sunken);
   box-shadow: none;

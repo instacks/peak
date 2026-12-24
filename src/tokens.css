@@ -441,6 +441,10 @@
   /* Set on a filled band, unset on every surface in it: for components that draw on the band itself */
   --_peak-fill-fg: initial;
   --_peak-fill-bg: initial;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
 
   --pico-background-color: var(--peak-bg);
   --pico-color: var(--peak-text);

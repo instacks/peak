@@ -176,6 +176,11 @@
   .peak-banner {
     --_peak-band-bg: transparent;
     --_peak-band-fg: var(--peak-text);
+    /* No fill to stand out from: its buttons print as they do elsewhere (B106) */
+    --_peak-button-bg: initial;
+    --_peak-button-fg: initial;
+    --_peak-button-hover-bg: initial;
+    --_peak-button-hover-fg: initial;
   }
 
   /* A backdrop's scrim, a shadow, prints in any case: its image and light text with it (B104) */

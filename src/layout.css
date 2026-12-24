@@ -64,14 +64,18 @@
  * primary, secondary or contrast color would be dark on the fill, or the fill's own color:
  * headings, lead text, eyebrows, links, outline buttons (B55), progress bars (B71), a field's
  * message (B96) and every focus ring take the band's text color instead. The bridge resolves at
- * the theme root, so the --pico-* colors are set here too. Filled buttons keep theirs (a primary
- * button needs .contrast or .secondary).
+ * the theme root, so the --pico-* colors are set here too. Filled buttons keep theirs, except one
+ * in the band's own color, which is inverted (below).
  * --pico-background-color is what table cells and sticky parts are filled with: the band, not the
  * page (B99).
  */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner) {
   --_peak-fill-fg: var(--_peak-band-fg);
   --_peak-fill-bg: transparent;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
   --_peak-fill-underline: color-mix(in srgb, var(--_peak-band-fg) 60%, transparent);
   --peak-heading: var(--_peak-band-fg);
   --peak-muted: var(--_peak-band-fg);
@@ -125,7 +129,8 @@
  * A surface on the band has a background of its own, so the band's text color doesn't belong on
  * it: a card on a primary band was white on white (B99). Everything set above goes back to the
  * page's colors.
- * Not a surface that is a theme root: it has the page's colors already.
+ * Not a surface that is a theme root: it has the page's colors already. Nor a .peak-card.clear,
+ * which has no background: it stays in the band's colors.
  */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
   :is(
@@ -140,9 +145,13 @@
     [popover],
     dialog,
     details.dropdown > summary + ul
-  ):not(.peak-band, .peak-backdrop, .peak-banner, [data-theme], [data-peak-scope]) {
+  ):not(.peak-band, .peak-backdrop, .peak-banner, .peak-card.clear, [data-theme], [data-peak-scope]) {
   --_peak-fill-fg: initial;
   --_peak-fill-bg: initial;
+  --_peak-button-bg: initial;
+  --_peak-button-fg: initial;
+  --_peak-button-hover-bg: initial;
+  --_peak-button-hover-fg: initial;
   --peak-heading: var(--_peak-page-heading);
   --peak-muted: var(--_peak-page-muted);
   --peak-primary: var(--_peak-page-primary);
@@ -187,16 +196,91 @@
  * whole card (a stretched link, card.css) lies on the band and keeps the band's color.
  */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
-  :is(article:not(.peak-prose), .peak-card, .peak-segmented, .peak-embed-cover, dialog):not(.peak-band, .peak-backdrop, .peak-banner) {
+  :is(article:not(.peak-prose), .peak-card, .peak-segmented, .peak-embed-cover, dialog):not(.peak-band, .peak-backdrop, .peak-banner, .peak-card.clear) {
   --_peak-outer-ring: var(--_peak-band-fg);
   color: var(--pico-color);
 }
 
 /* A card in a card is on the card */
 :is(.peak-band:is(.primary, .contrast), .peak-backdrop, .peak-banner)
-  :is(article:not(.peak-prose), .peak-card)
+  :is(article:not(.peak-prose), .peak-card):not(.clear)
   :is(article, .peak-card):not(.peak-prose, .peak-backdrop) {
   --_peak-outer-ring: initial;
+}
+
+/*
+ * A button in the band's own color, a primary one on a primary band or a .contrast one on a contrast
+ * band, was a label without a shape (B106). It is inverted: filled with the band's text color. On
+ * hover it takes a little of the band, and its label the stronger hover fill.
+ */
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop) {
+  --_peak-button-hover-fg: var(--peak-primary-hover-bg);
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop) {
+  --_peak-button-hover-fg: var(--_peak-band-bg);
+}
+
+:is(.peak-band:is(.primary, .contrast), .peak-banner:not(.accent, .surface)):not(.peak-backdrop) {
+  --_peak-button-bg: var(--_peak-band-fg);
+  --_peak-button-fg: var(--_peak-band-bg);
+  --_peak-button-hover-bg: color-mix(in oklab, var(--_peak-band-fg) 90%, var(--_peak-band-bg));
+}
+
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]):not(.secondary, .contrast, .outline) {
+  --pico-background-color: var(--_peak-button-bg, var(--pico-primary-background));
+  --pico-border-color: var(--_peak-button-bg, var(--pico-primary-border));
+  --pico-color: var(--_peak-button-fg, var(--pico-primary-inverse));
+}
+
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]):not(.secondary, .contrast, .outline):is(
+    :hover,
+    :active,
+    :focus,
+    [aria-pressed="true"],
+    [aria-current]:not([aria-current="false"])
+  ) {
+  --pico-background-color: var(--_peak-button-hover-bg, var(--pico-primary-hover-background));
+  --pico-border-color: var(--_peak-button-hover-bg, var(--pico-primary-hover-border));
+  --pico-color: var(--_peak-button-hover-fg, var(--pico-primary-inverse));
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast:not(.outline) {
+  --pico-background-color: var(--_peak-button-bg, var(--pico-contrast-background));
+  --pico-border-color: var(--_peak-button-bg, var(--pico-contrast-border));
+  --pico-color: var(--_peak-button-fg, var(--pico-contrast-inverse));
+}
+
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast:not(.outline):is(
+    :hover,
+    :active,
+    :focus,
+    [aria-pressed="true"],
+    [aria-current]:not([aria-current="false"])
+  ) {
+  --pico-background-color: var(--_peak-button-hover-bg, var(--pico-contrast-hover-background));
+  --pico-border-color: var(--_peak-button-hover-bg, var(--pico-contrast-hover-border));
+  --pico-color: var(--_peak-button-hover-fg, var(--pico-contrast-inverse));
+}
+
+/* Its spinner (aria-busy) is white on every filled button (black on .contrast in the dark scheme) */
+:is(.peak-band.primary, .peak-banner:not(.contrast, .accent, .surface)):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"])[aria-busy="true"]:not(
+    .secondary,
+    .contrast,
+    .outline,
+    :is(article, .peak-card:not(.clear), [popover], dialog) *
+  )::before,
+:is(.peak-band.contrast, .peak-banner.contrast):not(.peak-backdrop)
+  :is(button, [type="submit"], [type="button"], [role="button"]).contrast[aria-busy="true"]:not(
+    .outline,
+    :is(article, .peak-card:not(.clear), [popover], dialog) *
+  )::before {
+  filter: none;
 }
 
 /* An outline button is tinted on hover, in the text color it has on the band */
