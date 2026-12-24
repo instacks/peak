@@ -46,14 +46,15 @@ badges, services in three columns, numbers on a band, client logos, a team tease
 a call to action on a contrast band), `studio-work.html` (a slider of featured projects, filter
 chips as links, every project in masonry), `studio-case.html` (a cover image under the title,
 the project facts, the case in prose with images that break out of the column, a before/after
-pair, a gallery with a lightbox, the client's quote, the next project) and `studio-contact.html`
+comparison, a gallery with a lightbox, the client's quote, the next project) and `studio-contact.html`
 (details beside a project form, a map that loads on request, the team). High contrast and
 distinctive through inputs only: exact page colors for both schemes, a heavy grotesque with tight
 tracking, display type up to 7rem, a small radius, no shadows, a strong red that turns coral in
 dark mode. It added `.peak-breakout` and `.peak-stats.facts` (§7.3), and found B63–B65. Not
 built then: scroll-in animations and filtering by the chips, both added since (`.peak-reveal`,
 `peak-filter.js`, with B66; the work page's chips filter now and the home page reveals its
-cards), and a before/after slider (still not built).
+cards), and a before/after slider, added in 1.11.0 (`.peak-compare`, CSS only: the case page
+drags between the old directory and the new sign).
 
 Conference (19 Dec 2026): an invented two-day conference on four pages, `event.html` (a hero on
 a primary band with the dates, the place, "Get tickets" and a countdown to the opening,

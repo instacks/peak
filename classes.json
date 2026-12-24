@@ -517,6 +517,11 @@
           "script": "peak-commands.js",
           "docs": "elements.html#load-on-request"
         },
+        "peak-compare": {
+          "summary": "A before/after pair: the first image, a range input, the second image in a `<picture>`; the range moves the line between them, without a script (anchor positioning; in the middle without it).",
+          "on": "div",
+          "docs": "elements.html#compare"
+        },
         "peak-only-light": {
           "summary": "Shows only in the light scheme (a figure's light image).",
           "docs": "elements.html#figure-schemes"

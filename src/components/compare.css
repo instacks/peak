@@ -1,0 +1,134 @@
+/*
+ * Compare (docs: site/pages/elements.html#compare): a before/after image with a split to drag,
+ * without a script.
+ *   <div class="peak-compare">
+ *     <img src="before.jpg" alt="Before: …">
+ *     <input type="range" aria-label="Before and after">
+ *     <picture><img src="after.jpg" alt="After: …"></picture>
+ *   </div>
+ * The first image sets the size; the second, in a <picture>, lies over it from the split to the
+ * end and is cut there. The split is the native range: dragging, a click anywhere, the arrow
+ * keys, touch and screen readers all work as in any range input. CSS can't read a range's value,
+ * so the split is anchored to the range's thumb (anchor positioning): where a browser can't
+ * anchor, the split stays in the middle and the range is hidden, as it would move nothing.
+ * Both images should have the same aspect ratio; the second is cropped to the first (cover).
+ */
+.peak-compare {
+  position: relative;
+  /* The second image is as wide as the whole compare (100cqi), however narrow its <picture> */
+  container-type: inline-size;
+  anchor-scope: --peak-compare;
+  overflow: hidden;
+  margin-block-end: var(--pico-spacing);
+  border-radius: var(--pico-border-radius);
+  isolation: isolate;
+}
+
+.peak-compare > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* The second image, from the split to the end. Its start edge is the line. */
+.peak-compare > picture {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: anchor(--peak-compare center, 50%) 0;
+  overflow: hidden;
+  border-inline-start: 2px solid #fff;
+}
+
+.peak-compare > picture > img {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 100cqi;
+  max-inline-size: none;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The range covers the whole image: press anywhere and the split jumps there and follows. It
+   comes before the <picture> in the markup, as an anchor must, and lies over it. */
+.peak-compare > input[type="range"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+}
+
+.peak-compare > input[type="range"]::-webkit-slider-runnable-track {
+  block-size: 100%;
+  border-radius: 0;
+  background: none;
+}
+
+.peak-compare > input[type="range"]::-moz-range-track {
+  block-size: 100%;
+  border-radius: 0;
+  background: none;
+}
+
+/* The thumb is only as wide as the line, so the split reaches both ends; the handle is drawn by
+   the ::after below */
+.peak-compare > input[type="range"]::-webkit-slider-thumb {
+  anchor-name: --peak-compare;
+  inline-size: 2px;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  appearance: none;
+}
+
+.peak-compare > input[type="range"]::-moz-range-thumb {
+  anchor-name: --peak-compare;
+  inline-size: 2px;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  transform: none;
+}
+
+/* The handle on the line, anchored to the thumb too: the compare's ::after comes after the range,
+   as an anchor needs (a ::before would not). White like the line, on any image and in either
+   scheme. margin-inline-start, not translate, so it centers on the line in both directions. */
+.peak-compare::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: anchor(--peak-compare center, 50%);
+  z-index: 2;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block-start: -1.375rem;
+  margin-inline-start: -1.375rem;
+  border-radius: 50%;
+  background: #fff center / 1.5rem no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");
+  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+.peak-compare:has(> input[type="range"]:focus-visible)::after {
+  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  outline-offset: 2px;
+}
+
+@supports not (anchor-name: --peak-compare) {
+  .peak-compare > input[type="range"] {
+    display: none;
+  }
+}

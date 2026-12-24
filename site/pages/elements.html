@@ -520,3 +520,28 @@ Phone,-,x</pre></div>
     <figcaption>Sales by quarter</figcaption>
   </figure>
 </peak-code>
+
+<h3 id="compare">Before and after</h3>
+<p>
+  <code>.peak-compare</code> lays two pictures of the same scene over each other, with a line to
+  drag between them, and no script. The first image sets the size; the second, in a
+  <code>&lt;picture&gt;</code>, shows from the line to the end. The line is a native range input
+  over the whole image: drag it, click or tap anywhere to move it there, or focus it and use the
+  arrow keys. Give the range an <code>aria-label</code> and each image an <code>alt</code> that says
+  which one it is; screen readers hear the range's value as a percentage. A
+  <code>value</code> other than 50 sets where the line starts.
+</p>
+<peak-example>
+  <div class="peak-compare">
+    <img src="assets/case-before.svg" alt="Before: a brown board crowded with small lines of text" width="640" height="400">
+    <input type="range" aria-label="Before and after">
+    <picture><img src="assets/case-after.svg" alt="After: a black sign with a large floor number on yellow and a yellow arrow" width="640" height="400"></picture>
+  </div>
+</peak-example>
+<p>
+  Use two images with the same aspect ratio: the second is cropped to the first. CSS can't read a
+  range's value, so the line follows the range's handle through anchor positioning. A browser
+  without it shows the two halves split in the middle, without the range, which would move
+  nothing. Right to left, the first image is on the right. Put a caption under it in a
+  <code>&lt;figure&gt;</code>.
+</p>

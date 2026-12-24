@@ -27,7 +27,7 @@ src/stacks.css          peak.layout: Peak classes on Stacks 6 wrappers (.stacks_
 src/components/*.css    peak.components: card, badge, table, accordion, tabs, chip, callout,
                         pagination, dialog (drawer), toast, stats, steps, avatar, rating, icon,
                         slider (and the lightbox), copy (peak-copy.js's button), date, list,
-                        segmented (and .peak-choice), logos
+                        segmented (and .peak-choice), logos, compare (before/after, CSS only)
 src/js/peak-scheme.js   remembers the light/dark switch
 src/js/peak-commands.js command/commandfor and closedby="any" where the browser lacks them
 src/js/peak-csv.js      tables from CSV
