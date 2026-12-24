@@ -183,6 +183,21 @@ a[aria-disabled="true"] {
   opacity: var(--pico-form-element-disabled-opacity);
 }
 
+/* A message or a hint after the wrapper: spaced and colored as Blades does it after a field */
+.peak-input + small {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
+  color: var(--pico-muted-color);
+}
+
+.peak-input:has(> [aria-invalid="true"]) + small {
+  color: var(--pico-del-color);
+}
+
+.peak-input:has(> [aria-invalid="false"]) + small {
+  color: var(--pico-ins-color);
+}
+
 /*
  * Blades' classless float label takes any span in a label that holds a field, wherever the span
  * is. A hint before the field ("Phone <span>(optional)</span>") was lifted onto the field's
@@ -236,7 +251,7 @@ fieldset:has(> legend:is(.peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak
  * color when the field is aria-invalid), a second one the hint. Pico spaced only the first, so
  * the hint hung a line below it (B72); it follows closely, muted.
  */
-:where(input, select, textarea, fieldset) + small + small {
+:where(input, select, textarea, fieldset, .peak-input) + small + small {
   display: block;
   margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
   color: var(--pico-muted-color);
@@ -262,4 +277,21 @@ label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="true"]) + 
 
 label:has(> input:is([type="checkbox"], [type="radio"])[aria-invalid="false"]) + small {
   color: var(--pico-ins-color);
+}
+
+/*
+ * A character counter (peak-form.js, data-peak-count; docs: site/pages/forms.html#counter): the
+ * last <small> after the field, at its end, in tabular figures so it doesn't jitter while typing;
+ * in the danger color at the limit. It follows a message or a hint closely, as a hint does.
+ */
+small.peak-count {
+  display: block;
+  margin-block: calc(var(--pico-spacing) * -0.75) var(--pico-spacing);
+  color: var(--pico-muted-color);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+small.peak-count[data-peak-count-full] {
+  color: var(--pico-del-color);
 }

@@ -97,15 +97,56 @@ description: Tinted notes inside the content, and short messages in the corner o
   </div>
 </peak-example>
 <p>
-  Colors as callouts, shown as the start edge. Showing a toast after an action, or hiding it after a
-  delay, needs a line of script:
+  Colors as callouts, shown as the start edge. Keep <code>role="status"</code> (or
+  <code>role="alert"</code> for errors) so screen readers announce it. Without a script, one toast
+  at a time: a second one in the same corner covers the first.
 </p>
-<peak-code lang="js">
-  const toast = document.getElementById("toast-saved");
-  toast.showPopover();
-  setTimeout(() => toast.hidePopover(), 4000);
+
+<h3 id="toast-script">Closing by itself: peak-toast.js</h3>
+<p>
+  With <a href="getting-started.html#scripts"><code>peak-toast.js</code></a>,
+  <code>data-peak-toast-duration</code> (milliseconds, at least 2000) closes a toast after that time.
+  The time stops while the pointer is over it, while the focus is in it and while the tab is in the
+  background. A toast with a link or a button of its own besides the × (an Undo, even one that
+  also closes it) never closes by itself: a visitor must be able to take as long as they need. <code>data-peak-toast="id"</code> on any button
+  shows that toast, whatever else the button does: a button with <code>command="close"</code>
+  closes its dialog and shows the toast.
+</p>
+<peak-example>
+  <button type="button" data-peak-toast="toast-copied">Copy link</button>
+  <button type="button" class="secondary" data-peak-toast="toast-removed">Remove</button>
+  <div id="toast-copied" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="4000">
+    Link copied.
+    <button rel="prev" aria-label="Close" popovertarget="toast-copied" popovertargetaction="hide"></button>
+  </div>
+  <div id="toast-removed" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="4000">
+    Item removed. <button type="button" popovertarget="toast-removed" popovertargetaction="hide">Undo</button>
+    <button rel="prev" aria-label="Close" popovertarget="toast-removed" popovertargetaction="hide"></button>
+  </div>
+</peak-example>
+<p>
+  Toasts open at the same time stack in the corner, the newest nearest to it. Every toast that opens
+  is read out, however it was opened: the script says its text in a status message of its own (an
+  alert for <code>role="alert"</code>), since screen readers don't reliably read a popover's live
+  region as it appears, and takes the role off the toast so nothing is read twice.
+</p>
+<p>
+  <code>data-peak-toast-open</code> on a toast shows it when the page opens; with a value, only when
+  the address has that parameter, which is then taken out of it. A thank-you toast for a form whose
+  service sends the visitor back to <code>/contact/?sent</code>:
+</p>
+<peak-code lang="html">
+  <div class="peak-toast success" popover="manual" role="status" data-peak-toast-open="sent" data-peak-toast-duration="6000">
+    Thanks, we got your message.
+  </div>
 </peak-code>
 <p>
-  One toast at a time: a second one in the same corner covers the first. Keep
-  <code>role="status"</code> (or <code>role="alert"</code> for errors) so screen readers announce it.
+  From a script, <code>PeakToast.show()</code> makes a toast, shows it and removes it once it closes
+  (5 seconds by default, <code>duration: 0</code> keeps it open; <code>close</code> is the close
+  button's label). Given an element or an id it shows a toast in the page;
+  <code>PeakToast.hide()</code> closes one.
 </p>
+<peak-code lang="js">
+  PeakToast.show({ message: "Saved.", variant: "success" });
+  PeakToast.show({ message: "Couldn't save.", variant: "danger", duration: 0, close: "Schließen" });
+</peak-code>

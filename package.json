@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -69,6 +69,16 @@
       "import": "./dist/peak-countdown.mjs",
       "default": "./dist/peak-countdown.js"
     },
+    "./form": {
+      "import": "./dist/peak-form.mjs",
+      "default": "./dist/peak-form.js"
+    },
+    "./toast": {
+      "types": "./dist/peak-toast.d.ts",
+      "import": "./dist/peak-toast.mjs",
+      "require": "./dist/peak-toast.js",
+      "default": "./dist/peak-toast.js"
+    },
     "./slider": {
       "types": "./dist/peak-slider.d.ts",
       "import": "./dist/peak-slider.mjs",
@@ -98,7 +108,7 @@
     "build:css": "lightningcss --bundle --browserslist src/peak.css -o dist/peak.css",
     "build:min": "lightningcss --bundle --minify --browserslist src/peak.css -o dist/peak.min.css",
     "build:scoped": "node scripts/build-scoped.mjs",
-    "build:js": "rollup -c --silent && node -e \"for (const f of ['peak-slider.d.ts', 'peak.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\"",
+    "build:js": "rollup -c --silent && node -e \"for (const f of ['peak-slider.d.ts', 'peak-toast.d.ts', 'peak.d.ts']) require('fs').cpSync('src/js/' + f, 'dist/' + f)\"",
     "build": "npm run tokens && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js",
     "test": "node scripts/tokens.mjs --check && npm run build:css && npm run build:min && npm run build:scoped && npm run build:js && node --test \"test/*.test.mjs\"",
     "watch": "node --watch-path=src --watch-preserve-output scripts/watch.mjs",

@@ -35,6 +35,10 @@ src/js/peak-copy.js     copy buttons (code blocks, --peak-copy)
 src/js/peak-scrollspy.js  marks the section being read in a nav of the page's sections
 src/js/peak-filter.js   chips that filter a list, a grid or a masonry by tags
 src/js/peak-countdown.js  a countdown to a date and time (data-peak-countdown)
+src/js/peak-form.js     error messages and a summary in place of the browser's bubbles
+                        (data-peak-validate), counters (data-peak-count), data-peak-submit-once
+src/js/peak-toast.js    toasts that close by themselves, stacked (exports PeakToast; an IIFE
+                        that sets window.PeakToast, never UMD: an AMD loader would take it)
 src/js/peak-slider.js   the slider's and the lightbox's optional script (exports PeakSlider)
 src/js/peak.js          all of them in one file (imports the others, exports the slider)
                         rollup.config.mjs builds each script the same way: dist/<name>.js,

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak form</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-form.js" defer></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <form id="join" action="/test/fixtures/form.html" method="get" data-peak-validate data-peak-submit-once
+            data-peak-error-value-missing="Please fill this in">
+        <div class="peak-callout danger" id="summary" data-peak-summary hidden
+             data-peak-summary-one="One field needs another look" data-peak-summary-other="{n} fields need another look">
+          <p><strong data-peak-summary-title>Errors</strong></p>
+        </div>
+        <label>Name <input type="text" name="name" id="name" required></label>
+        <label>Email
+          <input type="email" name="email" id="email" required aria-describedby="email-hint" data-peak-error-type-mismatch="An address with an @, please">
+          <small id="email-hint">We never share it.</small>
+        </label>
+        <label>Price
+          <div class="peak-input"><span>€</span><input type="number" name="price" id="price" min="1" required data-peak-label="Your price"></div>
+        </label>
+        <label>Postcode
+          <input type="text" name="postcode" id="postcode" pattern="[0-9]{5}" aria-invalid="true" aria-describedby="postcode-error">
+          <small id="postcode-error" data-peak-error>Five digits (from the server)</small>
+        </label>
+        <fieldset id="type-set">
+          <legend>Membership type</legend>
+          <label><input type="radio" name="type" id="adult" value="adult" required> Adult</label>
+          <label><input type="radio" name="type" id="youth" value="youth"> Youth</label>
+        </fieldset>
+        <label><input type="checkbox" name="statutes" id="statutes" required> I accept the statutes.</label>
+        <label>Message
+          <textarea name="message" id="message" maxlength="20" data-peak-count aria-describedby="message-hint"></textarea>
+          <small id="message-hint">A few words.</small>
+        </label>
+        <label>Note <input type="text" name="note" id="note" maxlength="10" data-peak-count="{left} left" data-peak-count-left="{left} to go"></label>
+        <button type="submit" id="send">Send</button>
+        <button type="submit" id="draft" formnovalidate>Save a draft</button>
+      </form>
+
+      <form id="plain" action="/test/fixtures/form.html" method="get">
+        <input type="text" name="q" id="q" required aria-label="Search">
+        <button type="submit" id="plain-send">Search</button>
+      </form>
+
+      <form id="scripted" data-peak-validate data-peak-submit-once>
+        <input type="text" name="x" id="x" required aria-label="X">
+        <button type="submit" id="scripted-send">Send</button>
+      </form>
+    </main>
+    <script>
+      // A form that its own script sends: it runs only for a valid form, and isn't held
+      window.sent = 0;
+      document.getElementById("scripted").addEventListener("submit", (event) => {
+        event.preventDefault();
+        window.sent++;
+      });
+    </script>
+  </body>
+</html>

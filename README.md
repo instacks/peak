@@ -301,7 +301,12 @@ commands, such as `--peak-load` for an embed that loads only when asked (privacy
 (`peak-scrollspy.js`) marks the section being read in a table of contents or any nav of the page's
 sections (`data-peak-scrollspy`). `@instacks/peak/filter` (`peak-filter.js`) makes chips filter
 a list, a grid or a masonry by tags (`data-peak-filter`, `data-peak-tags`). `@instacks/peak/countdown`
-(`peak-countdown.js`) counts down to a date and time (`data-peak-countdown`). `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
+(`peak-countdown.js`) counts down to a date and time (`data-peak-countdown`).
+`@instacks/peak/form` (`peak-form.js`) writes error messages under the fields and an error summary
+in place of the browser's bubbles (`data-peak-validate`), character counters (`data-peak-count`)
+and sends a form only once (`data-peak-submit-once`). `@instacks/peak/toast` (`peak-toast.js`,
+with types) closes toasts by themselves, shows them from a button, the address or
+`PeakToast.show()`, and stacks several. `@instacks/peak/slider` (`peak-slider.js`, with types) is the slider's and the
 lightbox's optional script: buttons and dots in every browser, autoplay, dragging, commands and
 events, and galleries built from one list of images; the slider and the lightbox work with CSS
 only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.

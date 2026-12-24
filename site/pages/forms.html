@@ -151,6 +151,76 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <small id="photos-hint">You can change this at any time.</small>
 </peak-example>
 
+<h3 id="validation-script">Validation with peak-form.js</h3>
+<p>
+  <a href="getting-started.html#scripts"><code>peak-form.js</code></a> writes all of the above for
+  you. Put <code>data-peak-validate</code> on a form: the browser still decides what is valid
+  (<code>required</code>, <code>type</code>, <code>minlength</code>, <code>pattern</code>,
+  <code>min</code> and <code>max</code>), but instead of its bubbles each invalid field gets
+  <code>aria-invalid="true"</code> and its message in a <code>&lt;small&gt;</code> after it, named
+  first in its <code>aria-describedby</code> (a hint already there stays, second). A checkbox's
+  message goes after its label, a group of radios' after their <code>&lt;fieldset&gt;</code>. On a
+  send with errors the first invalid field takes the focus; after that each field is checked again as
+  it changes, and its message goes as soon as it's valid. Without the script the browser's own
+  validation stays.
+</p>
+<p>
+  The words are the browser's, in the visitor's language.
+  <code>data-peak-error-value-missing</code> (and <code>-type-mismatch</code>,
+  <code>-pattern-mismatch</code>, <code>-too-short</code>, <code>-too-long</code>,
+  <code>-range-underflow</code>, <code>-range-overflow</code>, <code>-step-mismatch</code>,
+  <code>-bad-input</code>) on a field or on the form replaces them for one kind of error;
+  <code>data-peak-error</code> on a field, for any. A <code>&lt;small data-peak-error&gt;</code> that
+  the field names in <code>aria-describedby</code> (a message from the server) is used instead of a
+  new one. A submit button with <code>formnovalidate</code> sends without the check.
+</p>
+<p>
+  An element with <code>data-peak-summary</code> inside the form (written <code>hidden</code>) is the
+  summary of a <a href="#long-forms">long form</a>: shown after a send with errors, with a link to
+  each field ("Email: …", the name from its label or <code>data-peak-label</code>), and focused, so
+  it's read out. Its <code>[data-peak-summary-title]</code> gets <code>data-peak-summary-one</code>
+  or <code>data-peak-summary-other</code> (<code>{n}</code>, by the plural rules of the page's
+  language).
+</p>
+<peak-example>
+  <form onsubmit="return false" data-peak-validate data-peak-submit-once data-peak-error-value-missing="Please fill this in.">
+    <div class="peak-callout danger" data-peak-summary hidden data-peak-summary-one="One field needs another look" data-peak-summary-other="{n} fields need another look">
+      <p><strong data-peak-summary-title></strong></p>
+    </div>
+    <label>Name <input type="text" name="name" required autocomplete="name"></label>
+    <label>Email
+      <input type="email" name="email" required autocomplete="email" aria-describedby="v-email-hint" data-peak-error-type-mismatch="An address with an @, please.">
+      <small id="v-email-hint">We never share it.</small>
+    </label>
+    <label><input type="checkbox" name="terms" required> I accept the statutes.</label>
+    <button type="submit">Send</button>
+  </form>
+</peak-example>
+<p>
+  <code>data-peak-submit-once</code> on a form: once it's sent, its submit buttons are
+  <code>aria-disabled</code> and the one that sent it <code>aria-busy</code> (a spinner), and a
+  second send does nothing. They work again when the visitor comes back with the back button, or
+  after 10 seconds (an answer that was a download). A form whose own script sends it
+  (<code>event.preventDefault()</code>) isn't held: that script runs only for a valid form.
+</p>
+
+<h3 id="counter">Character counter</h3>
+<p>
+  <code>data-peak-count</code> on an <code>&lt;input&gt;</code> or a <code>&lt;textarea&gt;</code>
+  with <code>maxlength</code> (<code>peak-form.js</code>, no <code>data-peak-validate</code> needed):
+  a <code>small.peak-count</code> after the field and its hint, "12 / 280", or the words of
+  <code>data-peak-count</code> (<code>{count}</code>, <code>{max}</code>, <code>{left}</code>). Its
+  figures don't jitter while typing, and it turns red at the limit. Screen readers find it in the
+  field's description, and hear how many are left at a pause in typing near the limit
+  (<code>data-peak-count-left</code>, "{left} characters left").
+</p>
+<peak-example>
+  <label>Message
+    <textarea name="note" rows="3" maxlength="280" data-peak-count aria-describedby="count-hint"></textarea>
+    <small id="count-hint">What would you like to tell us?</small>
+  </label>
+</peak-example>
+
 <h3 id="adornments">Prefix and suffix</h3>
 <p>
   <code>.peak-input</code> around an input (or select) adds text or an icon before or after it,
@@ -234,7 +304,8 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <code>--peak-cols: 2; --peak-cols-sm: 1</code>, and <code>.peak-span-full</code> on a field that
   needs the whole row. After a failed submit, list the errors above the form in a
   <a href="callouts.html#callouts"><code>.peak-callout.danger</code></a> with <code>role="alert"</code>,
-  each a link to its field (the field's <code>id</code>), and mark the fields.
+  each a link to its field (the field's <code>id</code>), and mark the fields, or let
+  <a href="#validation-script"><code>peak-form.js</code></a> do both.
 </p>
 <peak-example>
   <div class="peak-callout danger" role="alert" aria-labelledby="summary-title">
