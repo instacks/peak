@@ -470,6 +470,7 @@ test("for search engines: sitemap.xml lists every page once, robots.txt names it
   const expected = pages.map((f) => (f === "index.html" ? site : `${site}${f}`));
   assert.deepEqual([...locs].sort(), [...expected].sort());
   assert.equal(new Set(locs).size, locs.length, "no page twice");
+  assert.ok(locs.includes(`${site}oklch.html`), "the OKLCH reference page");
   assert.equal(readFileSync(path.join(out, "robots.txt"), "utf8"), `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
 });
 

@@ -1,0 +1,222 @@
+---
+title: OKLCH colors
+group: Reference
+order: 6
+description: What OKLCH is, in plain words, why it makes colors easier to work with than hex or HSL, and how Peak uses it to build a readable palette from a single hue.
+---
+
+<h2>Colors as three numbers</h2>
+<p>
+  Every color on a screen is written as numbers. The most common way is hex, such as
+  <code>#2563eb</code>: three amounts of red, green and blue light. Screens understand it well,
+  people don't. Looking at <code>#2563eb</code>, you can't tell how light it is, and making it a
+  little lighter or a little more colorful means changing all three numbers.
+</p>
+<p>
+  OKLCH writes a color the way people describe one: how light it is, how colorful it is, and which
+  color it is.
+</p>
+<peak-code lang="css">
+  color: oklch(0.55 0.15 250);
+  /* L = 0.55  lightness: 0 is black, 1 is white
+     C = 0.15  chroma: 0 is gray, about 0.3 is very vivid
+     H = 250   hue: the color itself, an angle from 0 to 360 */
+</peak-code>
+<ul>
+  <li>
+    <strong>L, lightness:</strong> 0 is black, 1 is white, 0.5 is in between. It is lightness as the
+    eye sees it (more on that below).
+  </li>
+  <li>
+    <strong>C, chroma:</strong> how strong the color is. At 0 it is a gray; around 0.1 it is calm;
+    0.2 and more is vivid.
+  </li>
+  <li>
+    <strong>H, hue:</strong> a position on a color wheel, in degrees. Roughly: 30 is red, 70 orange,
+    100 yellow, 145 green, 195 cyan, 250 blue, 300 purple and 340 pink. 360 is back at red.
+  </li>
+</ul>
+<p>Keep L and C, change only H, and you walk around the color wheel:</p>
+<peak-example code="hidden">
+  <ul class="docs-swatches">
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 30)"></span><code>oklch(0.6 0.13 30)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 100)"></span><code>oklch(0.6 0.13 100)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 145)"></span><code>oklch(0.6 0.13 145)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 195)"></span><code>oklch(0.6 0.13 195)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 250)"></span><code>oklch(0.6 0.13 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 300)"></span><code>oklch(0.6 0.13 300)</code></li>
+  </ul>
+</peak-example>
+<p>Keep H, change L, and you get lighter and darker shades of one color:</p>
+<peak-example code="hidden">
+  <ul class="docs-swatches">
+    <li><span class="docs-swatch" style="background: oklch(0.3 0.1 250)"></span><code>oklch(0.3 0.1 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.45 0.13 250)"></span><code>oklch(0.45 0.13 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.6 0.13 250)"></span><code>oklch(0.6 0.13 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.75 0.1 250)"></span><code>oklch(0.75 0.1 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.9 0.05 250)"></span><code>oklch(0.9 0.05 250)</code></li>
+    <li><span class="docs-swatch" style="background: oklch(0.97 0.02 250)"></span><code>oklch(0.97 0.02 250)</code></li>
+  </ul>
+</peak-example>
+
+<h2>Why lightness matters</h2>
+<p>
+  Older formats such as HSL also have a "lightness" number, but it doesn't match what you see. Below
+  are six HSL colors that all claim <em>50% lightness</em>, each with white text on it. Yellow, green
+  and cyan look far brighter than blue, and the white text on them is almost invisible.
+</p>
+<peak-example code="hidden">
+  <div class="peak-grid" style="--peak-cols: 6; --peak-cols-md: 3; --peak-cols-sm: 2; --peak-gap: 0.5rem">
+    <p class="docs-box" style="background: hsl(0 100% 50%); color: white">hsl(0 100% 50%)</p>
+    <p class="docs-box" style="background: hsl(60 100% 50%); color: white">hsl(60 100% 50%)</p>
+    <p class="docs-box" style="background: hsl(120 100% 50%); color: white">hsl(120 100% 50%)</p>
+    <p class="docs-box" style="background: hsl(180 100% 50%); color: white">hsl(180 100% 50%)</p>
+    <p class="docs-box" style="background: hsl(240 100% 50%); color: white">hsl(240 100% 50%)</p>
+    <p class="docs-box" style="background: hsl(300 100% 50%); color: white">hsl(300 100% 50%)</p>
+  </div>
+</peak-example>
+<p>
+  Here are six OKLCH colors with the same lightness, 0.5. They really do look equally light, and the
+  white text is readable on every one of them:
+</p>
+<peak-example code="hidden">
+  <div class="peak-grid" style="--peak-cols: 6; --peak-cols-md: 3; --peak-cols-sm: 2; --peak-gap: 0.5rem">
+    <p class="docs-box" style="background: oklch(0.5 0.12 30); color: white">oklch(0.5 0.12 30)</p>
+    <p class="docs-box" style="background: oklch(0.5 0.12 100); color: white">oklch(0.5 0.12 100)</p>
+    <p class="docs-box" style="background: oklch(0.5 0.12 145); color: white">oklch(0.5 0.12 145)</p>
+    <p class="docs-box" style="background: oklch(0.5 0.12 195); color: white">oklch(0.5 0.12 195)</p>
+    <p class="docs-box" style="background: oklch(0.5 0.12 260); color: white">oklch(0.5 0.12 260)</p>
+    <p class="docs-box" style="background: oklch(0.5 0.12 320); color: white">oklch(0.5 0.12 320)</p>
+  </div>
+</peak-example>
+<p>
+  Measured, the contrast of the white text on the HSL colors ranges from 1.07:1 (unreadable) to
+  8.59:1. On the OKLCH colors it stays between 5.4:1 and 6.4:1, all above the 4.5:1 that WCAG asks
+  for normal text. Whether text is readable depends mostly on the difference in lightness between
+  text and background. With OKLCH, you control that difference directly.
+</p>
+
+<h2>How Peak uses OKLCH</h2>
+<p>
+  This is the idea Peak is built on: <strong>Peak decides the lightness, you choose the
+  color.</strong>
+</p>
+<p>
+  Each role in the palette (page background, text, links and buttons, borders…) has a fixed
+  lightness, one for light mode and one for dark mode. You choose the hue
+  (<code>--peak-hue</code>) and how colorful it is (<code>--peak-chroma</code>). Peak combines
+  them:
+</p>
+<div class="overflow-auto docs-table">
+  <table class="striped">
+    <thead>
+      <tr><th scope="col">Role</th><th scope="col">Token</th><th scope="col">Lightness, light mode</th><th scope="col">Lightness, dark mode</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Page background</td><td><code>--peak-bg</code></td><td>0.99</td><td>0.17</td></tr>
+      <tr><td>Text</td><td><code>--peak-text</code></td><td>0.24</td><td>0.91</td></tr>
+      <tr><td>Muted text</td><td><code>--peak-muted</code></td><td>0.48</td><td>0.68</td></tr>
+      <tr><td>Links and buttons</td><td><code>--peak-primary</code></td><td>0.54</td><td>0.72</td></tr>
+      <tr><td>Borders</td><td><code>--peak-border</code></td><td>0.88</td><td>0.30</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  Because the lightness of every role stays the same whatever hue you pick, the distance between
+  text and background stays the same too, and so does the contrast. Pick red, green or purple: the
+  links, buttons and text stay readable. Below, the same markup with four different hues:
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 11rem">
+    <article data-peak-scope style="--peak-hue: 30">
+      <p><a href="#how-peak-uses-oklch">A link</a></p>
+      <button>Button</button>
+    </article>
+    <article data-peak-scope style="--peak-hue: 145">
+      <p><a href="#how-peak-uses-oklch">A link</a></p>
+      <button>Button</button>
+    </article>
+    <article data-peak-scope style="--peak-hue: 250">
+      <p><a href="#how-peak-uses-oklch">A link</a></p>
+      <button>Button</button>
+    </article>
+    <article data-peak-scope style="--peak-hue: 300">
+      <p><a href="#how-peak-uses-oklch">A link</a></p>
+      <button>Button</button>
+    </article>
+  </div>
+</peak-example>
+<p>
+  Peak doesn't just promise this. Its test suite checks every pair of text and background
+  across the whole range of every color input (every hue from 0 to 360, chroma from 0 to 0.3, in
+  both modes) against WCAG 2: 4.5:1 for text, 3:1 for large text and controls.
+</p>
+
+<h3>One color makes the whole palette</h3>
+<p>
+  Peak builds each color with a CSS feature called <em>relative color</em>: take a color, keep some
+  of its numbers, replace others. This line says "take the brand color, keep its chroma
+  (<code>c</code>) and hue (<code>h</code>), and set the lightness to 0.54":
+</p>
+<peak-code lang="css">
+  oklch(from #e4572e 0.54 c h)
+</peak-code>
+<p>
+  That is how <code>--peak-brand</code> works. Give it any color, in any format, and Peak keeps only
+  its hue and chroma; the lightness still comes from the role:
+</p>
+<peak-code lang="css">
+  :root {
+    --peak-brand: #e4572e; /* your logo's orange */
+  }
+</peak-code>
+<p>
+  The neutrals (backgrounds, borders, text) work the same way, with very little chroma: a hint of
+  your brand color instead of a flat gray. <code>--peak-neutral-chroma</code> sets how much.
+</p>
+
+<h3>Light and dark mode</h3>
+<p>
+  For each role Peak writes two colors, one for each mode, and the CSS function
+  <code>light-dark()</code> picks the right one for the visitor's setting. In dark mode, the
+  background is dark (0.17), so text and links get light (0.91 and 0.72). The hue is the same in
+  both, so your brand still looks like your brand:
+</p>
+<peak-example>
+  <div class="peak-grid-auto" style="--peak-grid-min: 14rem">
+    <article data-theme="light">
+      <h4>Light mode</h4>
+      <p>Text with <a href="#light-and-dark-mode">a link</a>.</p>
+      <button>Button</button>
+    </article>
+    <article data-theme="dark">
+      <h4>Dark mode</h4>
+      <p>Text with <a href="#light-and-dark-mode">a link</a>.</p>
+      <button>Button</button>
+    </article>
+  </div>
+</peak-example>
+
+<h3>When a screen can't show a color</h3>
+<p>
+  OKLCH can describe colors that most screens can't display, mostly very vivid greens and cyans.
+  The browser then shows the nearest color it can, which is often lighter than intended, and that
+  lowers the contrast. Peak corrects for it: in light mode it darkens vivid colors slightly, most
+  around green and cyan; in dark mode it limits chroma to 0.26. You don't need to do anything for
+  this.
+</p>
+
+<h2>Browser support</h2>
+<p>
+  <code>oklch()</code> works in every current browser. Relative color and <code>light-dark()</code>
+  are newer, which is why Peak supports Chrome and Edge 123 or later, Firefox 128 or later and
+  Safari 18 or later. Older browsers are not supported.
+</p>
+
+<h2>Try it</h2>
+<ul>
+  <li>Move the hue on the <a href="index.html">home page</a>: the whole page follows.</li>
+  <li>The <a href="customize.html">customizer</a> has every color input, and writes the CSS for you.</li>
+  <li><a href="colors.html">Colors</a> shows every color role, live.</li>
+  <li>The <a href="tokens.html#inputs">input reference</a> lists each input with its default and range.</li>
+</ul>
