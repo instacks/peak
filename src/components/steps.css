@@ -37,7 +37,7 @@
   block-size: 1.75rem;
   border: var(--pico-border-width) solid var(--peak-border-strong);
   border-radius: 50%;
-  background-color: var(--peak-surface);
+  background-color: var(--_peak-fill-bg, var(--peak-surface));
   color: var(--peak-muted);
   font-size: 0.875em;
   font-weight: 600;

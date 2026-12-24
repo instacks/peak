@@ -135,7 +135,8 @@ a[aria-disabled="true"] {
   border: var(--pico-border-width) solid var(--pico-form-element-border-color);
   border-radius: var(--pico-border-radius);
   background-color: var(--pico-form-element-background-color);
-  color: var(--pico-muted-color);
+  /* The field's muted color, not the text around it: a filled band changes that one (B99) */
+  color: var(--pico-form-element-placeholder-color);
   transition:
     border-color var(--pico-transition),
     box-shadow var(--pico-transition);

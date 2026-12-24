@@ -211,7 +211,7 @@ article.peak-prose > footer {
 }
 
 :is(article:not(.peak-prose), .peak-card):has(.peak-card-link:focus-visible) {
-  outline: var(--pico-outline-width) solid var(--pico-primary-focus);
+  outline: var(--pico-outline-width) solid var(--_peak-outer-ring, var(--pico-primary-focus));
   outline-offset: 2px;
 }
 

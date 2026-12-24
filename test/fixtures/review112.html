@@ -51,6 +51,41 @@
   <label><input type="checkbox" role="switch" id="switch-on" checked> On</label>
   <label><input type="checkbox" role="switch" id="switch-off"> Off</label>
   <progress id="progress" value="60" max="100"></progress>
+  <!-- B99: the test clones this into every filled band; data-check is what has to be readable -->
+  <template id="band-content">
+    <p class="peak-eyebrow secondary" data-check>Eyebrow</p>
+    <p class="peak-eyebrow contrast" data-check>Eyebrow</p>
+    <p><a href="#a" data-check data-ring>Link</a> <a href="#a" class="secondary" data-check data-ring>Link</a> <a href="#a" class="contrast" data-check data-ring>Link</a></p>
+    <p><ins data-check>new</ins> <del data-check>old</del></p>
+    <button class="secondary" data-check data-ring>Button</button>
+    <button class="contrast" data-check data-ring>Button</button>
+    <button class="outline secondary" data-check data-ring>Button</button>
+    <input data-check data-ring aria-label="Name" value="Name">
+    <div class="peak-input"><span data-check>€</span><input aria-label="Price" value="1"></div>
+    <article>
+      <h2 data-check>Card</h2><h4 data-check>Card</h4>
+      <p data-check>Text <a href="#a" data-check data-ring>link</a> <a href="#a" class="secondary" data-check data-ring>link</a> <small class="peak-text-muted" data-check>small</small></p>
+      <button class="outline" data-check data-ring>Button</button>
+    </article>
+    <div class="peak-card"><h3 data-check>Card</h3><p data-check>Text</p></div>
+    <div class="peak-card" data-theme="dark"><h3 data-check>Card</h3><p data-check>Text</p></div>
+    <aside class="peak-callout"><strong data-check>Note</strong><p data-check>Text <a href="#a" data-check>link</a></p></aside>
+    <aside class="peak-callout warning"><h4 data-check>Note</h4><p data-check>Text</p></aside>
+    <div class="peak-table"><table>
+      <thead><tr><th data-check>Head</th></tr></thead>
+      <tbody><tr><td data-check>Cell</td></tr><tr class="muted"><td data-check>Muted</td></tr></tbody>
+    </table></div>
+    <fieldset class="peak-segmented"><label data-check><input type="radio" checked> One</label><label data-check><input type="radio"> Two</label></fieldset>
+    <details open><summary data-check>Question</summary><p data-check>Answer</p></details>
+    <p><code data-check>code <span class="hljs-keyword" data-check>const</span></code> <time class="peak-date"><span data-check>Jun</span> <span data-check>12</span></time></p>
+    <nav class="peak-pagination" aria-label="Pages"><ul><li><a href="#a" data-check>1</a></li><li><a aria-current="page" data-check>2</a></li></ul></nav>
+    <blockquote>Quote <footer data-check>Someone</footer></blockquote>
+  </template>
+  <section class="peak-band primary" id="fill-primary"></section>
+  <section class="peak-band contrast" id="fill-contrast"></section>
+  <section class="peak-band primary" id="fill-themed" data-theme="dark"></section>
+  <div class="peak-banner accent" id="fill-banner"></div>
+  <article id="page-card"><h2>Card</h2><h4>Card</h4><p>Text</p></article>
 </main>
 </body>
 </html>

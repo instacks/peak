@@ -167,4 +167,54 @@ for (const build of ["global", "scoped"]) {
     assert.equal(s.progress, "solid");
     await page.close();
   });
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`${build}, ${colorScheme}: everything on a filled band is readable, in its cards too, and every focus ring shows (B99)`, async () => {
+      const page = await open(build, { colorScheme, reducedMotion: "reduce" });
+      const failures = [];
+      for (const id of ["fill-primary", "fill-contrast", "fill-themed", "fill-banner"]) {
+        const pairs = await page.evaluate((id) => {
+          const band = document.getElementById(id);
+          const wrapper = document.createElement("div");
+          wrapper.append(document.getElementById("band-content").content.cloneNode(true));
+          band.append(wrapper);
+          const text = [...band.querySelectorAll("[data-check]")].map((el) => ({ what: `${el.localName}.${el.className} in ${el.parentElement.localName}.${el.parentElement.className}: ${el.textContent.trim()}`, min: 4.5, ...pair(el) }));
+          const rings = [...band.querySelectorAll("[data-ring]")].map((el) => {
+            el.focus({ focusVisible: true });
+            const s = getComputedStyle(el);
+            // The ring is a shadow (Pico) or an outline, on what is behind the element's parent
+            const color = s.outlineStyle !== "none" ? s.outlineColor : s.boxShadow.match(/(?:oklch|oklab|rgba?|color)\([^)]*\)/g)?.at(-1);
+            return { what: `focus ring of ${el.localName}.${el.className}`, min: 3, ...pair(el.parentElement, color ?? "transparent") };
+          });
+          return [...text, ...rings];
+        }, id);
+        assert.ok(pairs.length > 40);
+        for (const p of pairs) if (contrast(p.fg, p.bg) < p.min) failures.push(`${id}: ${p.what} ${contrast(p.fg, p.bg).toFixed(2)}`);
+      }
+      assert.deepEqual(failures, []);
+      // A card on a band looks as on the page, not only readable
+      const [onBand, onPage] = await page.evaluate(() =>
+        ["#fill-primary article", "#page-card"].map((s) => [...document.querySelectorAll(`${s} > :is(h2, h4, p)`)].map((el) => getComputedStyle(el).color)),
+      );
+      assert.deepEqual(onBand, onPage);
+      await page.close();
+    });
+  }
+
+  test(`${build}: the ring around a linked card on a band is the band's, a nested card's isn't (B99)`, async () => {
+    const page = await open(build, { reducedMotion: "reduce" });
+    const [outer, band, nested] = await page.evaluate(() => {
+      const el = document.getElementById("fill-primary");
+      el.innerHTML = `<div class="peak-card" id="outer"><a class="peak-card-link" href="#a">Go</a></div>
+        <article><div class="peak-card" id="nested"><a class="peak-card-link" href="#a">Go</a></div></article>`;
+      const ring = (id) => {
+        document.querySelector(`#${id} a`).focus({ focusVisible: true });
+        return getComputedStyle(document.getElementById(id)).outlineColor;
+      };
+      return [ring("outer"), getComputedStyle(el).color, ring("nested")];
+    });
+    assert.equal(outer, band);
+    assert.notEqual(nested, band);
+    await page.close();
+  });
 }

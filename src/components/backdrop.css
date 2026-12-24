@@ -14,6 +14,8 @@
 .peak-backdrop {
   --_peak-band-fg: oklch(0.99 0 0);
   --_peak-scrim: oklch(0.12 0 0 / var(--peak-backdrop-overlay, 0.6));
+  /* An image has no color to fill a table's cells with: it shows through them */
+  --pico-background-color: transparent;
   aspect-ratio: var(--peak-backdrop-ratio, auto);
   background-position: center;
   background-size: cover;

@@ -79,11 +79,11 @@ hgroup > :first-child:not(h1, h2, h3, h4, h5, h6):has(+ :is(h1, h2, h3, h4, h5, 
 }
 
 .peak-eyebrow.secondary {
-  color: var(--peak-secondary);
+  color: var(--_peak-fill-fg, var(--peak-secondary));
 }
 
 .peak-eyebrow.contrast {
-  color: var(--peak-contrast);
+  color: var(--_peak-fill-fg, var(--peak-contrast));
 }
 
 /* Display headline: above h1, fluid between the two inputs, on any element */
