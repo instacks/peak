@@ -173,6 +173,12 @@ tbody th[scope="rowgroup"] {
     text-align: start;
   }
 
+  /* Under its label a figure starts at the start, as the label does (B107) */
+  .peak-table.stacked.numeric tr > :not(:first-child),
+  .peak-table.stacked :is(th, td).peak-numeric {
+    text-align: start;
+  }
+
   .peak-table.stacked tr > th:first-child {
     font-weight: 600;
   }
