@@ -142,21 +142,11 @@
  * with the container. In the scoped build the page root
  * must be in the scope (class peak on <html>); in a scope root of its own it stays as it was.
  * A size container's width doesn't come from its content: for the root it never did.
+ * The element's own rules are in utilities.css: a component that sets its width (.peak-embed's
+ * inline-size: 100%) is in a later layer than this one and would win (B94).
  */
 :scope:has(.peak-full-width) {
   container: peak-page / inline-size;
-}
-
-.peak-full-width {
-  inline-size: 100cqi;
-  max-inline-size: none;
-  margin-inline: calc((100% - 100cqi) / 2);
-}
-
-/* .contained: the background or backdrop picture runs to the edges, the content stays in line with
-   the container (padding as wide as the margins pulled out) */
-.peak-full-width.contained {
-  padding-inline: calc((100cqi - 100%) / 2);
 }
 
 /*

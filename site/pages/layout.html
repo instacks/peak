@@ -187,8 +187,10 @@ description: Containers, sections, full-width bands and heroes. The building blo
   and scrolls the page sideways: the page root becomes a size container. Its parent must be
   centered on the page, like <code>main</code> or a section in the container; inside a
   <a href="grids.html">grid</a> or a <a href="grids.html#sidebar-layout">sidebar layout</a> it is
-  only as wide as that. In the <a href="scoped.html">scoped build</a> the page root must be in the
-  scope (<code>class="peak"</code> on <code>&lt;html&gt;</code>).
+  only as wide as that. It wins over a component's own width, so a
+  <a href="elements.html#embeds">video or embed</a> can take it too. In the
+  <a href="scoped.html">scoped build</a> the page root must be in the scope
+  (<code>class="peak"</code> on <code>&lt;html&gt;</code>).
 </p>
 <peak-code lang="html">
   <body class="container">
