@@ -8,9 +8,13 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
 <h2>From a CDN</h2>
 <p>Link the minified stylesheet in the <code>&lt;head&gt;</code>:</p>
 <peak-code lang="html">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.css">
 </peak-code>
-<p>Pin a version in production, e.g. <code>@instacks/peak@1.12/dist/peak.min.css</code>.</p>
+<p>
+  <code>@2</code> takes every update that doesn't break anything. For a page that must not change by
+  itself, name the exact version, e.g. <code>@instacks/peak@2.0.0/dist/peak.min.css</code>. Coming
+  from 1.x? See <a href="upgrading.html">Upgrading to 2.0</a>.
+</p>
 
 <h2>With npm</h2>
 <peak-code lang="bash">
@@ -66,7 +70,7 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
   for the document. The others can be deferred.
 </p>
 <peak-code lang="html">
-  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.js"></script>
 </peak-code>
 <p>
   A script that comes twice, on its own and in <code>peak.js</code>, runs once.
@@ -85,7 +89,7 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>My site</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.css">
     <style>
       :root {
         --peak-hue: 160;

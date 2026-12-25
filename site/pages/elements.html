@@ -279,9 +279,9 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   A table whose cells hold more than a word (a schedule with rooms side by side, an order list)
   can't scroll its way to being readable on a phone. With <code>.stacked</code>, below 40rem of the
   wrapper's width each row becomes a block: the row header on top, then one cell per line,
-  labelled by its <code>data-label</code>. Narrow the page to see it. The width is the wrapper's,
+  labelled by its <code>data-peak-label</code>. Narrow the page to see it. The width is the wrapper's,
   not the screen's, so a table in a narrow column stacks too. The header row is hidden then, but
-  stays in the page for screen readers; a cell without <code>data-label</code> has no label, as a
+  stays in the page for screen readers; a cell without <code>data-peak-label</code> has no label, as a
   break that spans the row. A <code>.muted</code> row keeps its cells side by side.
 </p>
 <peak-example>
@@ -292,8 +292,8 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
         <tr class="muted"><th scope="row">08:30</th><td colspan="2">Doors and coffee</td></tr>
         <tr>
           <th scope="row">09:30</th>
-          <td data-label="Main stage"><strong>Tokens that survive a rebrand</strong><br><span class="peak-badge accent">Design</span></td>
-          <td data-label="Hall B"><strong>Container queries in production</strong><br><span class="peak-badge info">Engineering</span></td>
+          <td data-peak-label="Main stage"><strong>Tokens that survive a rebrand</strong><br><span class="peak-badge accent">Design</span></td>
+          <td data-peak-label="Hall B"><strong>Container queries in production</strong><br><span class="peak-badge info">Engineering</span></td>
         </tr>
         <tr class="muted"><th scope="row">10:30</th><td colspan="2">Coffee break</td></tr>
       </tbody>
@@ -322,7 +322,7 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   <li><code>data-peak-csv-marks</code>: yes/no fields become the <a href="icons.html">check and minus marks</a> of a comparison table. Yes is <code>yes</code>, <code>y</code>, <code>true</code>, <code>x</code>, ✓ or ✔; no is <code>no</code>, <code>n</code>, <code>false</code>, a dash, ✗ or ✕ (any case). <code>data-peak-csv-yes</code> and <code>data-peak-csv-no</code> name the words a screen reader says (<code>Yes</code>, <code>No</code>), and those words count too (<code>Ja</code>, <code>Nein</code>).</li>
 </ul>
 <p id="table-labels">
-  Each body cell gets <code>data-label</code> from the header row, so a <a href="#table-options"><code>.stacked</code></a>
+  Each body cell gets <code>data-peak-label</code> from the header row, so a <a href="#table-options"><code>.stacked</code></a>
   table labels its values on a phone. A table written in the page, in HTML or from Markdown, gets
   those labels from the same script: <code>data-peak-labels</code> on its <code>.peak-table</code>
   (the header's last row; a <code>colspan</code> counts as many columns).

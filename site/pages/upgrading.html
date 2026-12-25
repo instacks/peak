@@ -1,0 +1,86 @@
+---
+title: Upgrading to 2.0
+group: Getting started
+order: 4
+description: What was renamed, removed or looks different since Peak 1.x, and what to put in its place.
+---
+
+<p>
+  Peak 2.0 cleans up names and fixes what couldn't be fixed without changing how a page looks. The
+  renames are plain search and replace, in your HTML, your CSS and any theme or template that writes
+  Peak's markup. The inputs that set colors, fonts and spacing are the same as in 1.x.
+</p>
+
+<h2>Renamed</h2>
+<p>
+  Every data attribute and command of Peak's own now starts with <code>peak</code>. The old names no
+  longer do anything.
+</p>
+<div class="overflow-auto docs-table">
+  <table class="striped" style="min-inline-size: 42rem">
+    <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th><th scope="col">Where</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-nav-style</code></td><td><code>data-peak-nav-style</code></td><td><a href="navigation.html">Site header</a></td></tr>
+      <tr><td><code>data-nav-align</code></td><td><code>data-peak-nav-align</code></td><td>Site nav</td></tr>
+      <tr><td><code>data-link-style</code></td><td><code>data-peak-link-style</code></td><td>Dropdown button in the nav</td></tr>
+      <tr><td><code>data-collapsed</code></td><td><code>data-peak-collapsed</code></td><td><a href="navigation.html#collapsible-sidebar">Collapsible sidebar</a></td></tr>
+      <tr><td><code>data-label</code></td><td><code>data-peak-label</code></td><td>Cells of a <a href="elements.html#stacked">table that stacks</a></td></tr>
+      <tr><td><code>data-copied</code></td><td><code>data-peak-copied</code></td><td><a href="typography.html#copy">Copy button</a>, set by the script</td></tr>
+      <tr><td><code>data-caption</code></td><td><code>data-peak-caption</code></td><td><a href="slider.html#the-script">Slider</a> only; on a code block it stays <code>data-caption</code></td></tr>
+      <tr><td><code>data-autoplay</code></td><td><code>data-peak-autoplay</code></td><td><a href="slider.html#options">Slider</a>, and every other option</td></tr>
+      <tr><td><code>data-label-prev</code></td><td><code>data-peak-label-prev</code></td><td><a href="slider.html#labels">Slider</a>, and every other label</td></tr>
+      <tr><td><code>data-playing</code></td><td><code>data-peak-playing</code></td><td>Slider's play button, set by the script</td></tr>
+      <tr><td><code>--next</code></td><td><code>--peak-next</code></td><td><a href="slider.html#commands-and-events">Slider</a>, and its seven other commands</td></tr>
+      <tr><td><code>.peak-wide</code></td><td><code>.peak-dialog-wide</code></td><td><a href="dialogs.html">Dialogs</a></td></tr>
+      <tr><td><code>.peak-full</code></td><td><code>.peak-dialog-full</code></td><td>Dialogs</td></tr>
+      <tr><td><code>--peak-logo-height</code></td><td><code>--peak-logos-height</code></td><td><a href="grids.html#logos">Logo wall</a></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  The slider's other options are <code>data-interval</code>, <code>data-loop</code>,
+  <code>data-thumbnails</code>, <code>data-indicators</code> and the rest of
+  <a href="slider.html#options">the list</a>; its other labels <code>data-label-next</code>,
+  <code>-play</code>, <code>-pause</code>, <code>-go-to</code>, <code>-open</code> and
+  <code>-close</code>; its other commands <code>--prev</code>, <code>--first</code>,
+  <code>--last</code>, <code>--go-to</code>, <code>--play</code>, <code>--pause</code> and
+  <code>--toggle</code>.
+</p>
+<p>
+  Blades' own attributes keep their names: <code>data-theme</code>, <code>data-tooltip</code>,
+  <code>data-placement</code>, <code>data-compact</code>, and <code>data-caption</code> on code.
+</p>
+
+<h2>Removed</h2>
+<ul>
+  <li><code>--peak-card-bg</code>: use <code>--peak-surface</code>.</li>
+  <li><code>--peak-primary-inverse</code>: use <code>--peak-on-primary</code>.</li>
+  <li><code>startAutoplay()</code> and <code>stopAutoplay()</code> of the slider: use <code>play()</code> and <code>pause()</code>.</li>
+</ul>
+
+<h2>Looks different</h2>
+<ul>
+  <li>
+    <strong>Buttons on a filled band or banner.</strong> A button in the band's own color is
+    inverted; before, it had no visible shape. For the old look, add <code>.outline</code>.
+  </li>
+  <li>
+    <strong>Colors on a filled band.</strong> The <code>.peak-text-*</code> colors and outline
+    badges take the <a href="layout.html#band">band's</a> text color. Cards, callouts and tables on
+    it keep the page's.
+  </li>
+  <li>
+    <strong>Transparent cards on a filled band.</strong> A card you made transparent with your own
+    CSS has the page's text color. Use <a href="cards.html#clear-card"><code>.peak-card.clear</code></a>.
+  </li>
+  <li>
+    <strong>Tables that stack.</strong> In <code>.peak-table.numeric.stacked</code> the figures
+    start under their label on a phone.
+  </li>
+  <li>
+    <strong>Header, main and footer without Peak's classes.</strong> Directly in the
+    <code>&lt;body&gt;</code> they have block padding, new in Blades 3.1.6. A main that starts or ends
+    with a <code>.peak-band</code> or a <code>.peak-slider.cover</code> has none there.
+    <code>.site-header</code>, <code>.site-main</code> and <code>.site-footer</code> look as before.
+  </li>
+</ul>

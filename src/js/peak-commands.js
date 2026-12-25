@@ -14,7 +14,7 @@
  * id: give a new announcement a new id). Load the script without defer to hide a remembered one
  * before the first paint.
  *
- * <button command="--peak-collapse" commandfor="id"> toggles data-collapsed on the element with that
+ * <button command="--peak-collapse" commandfor="id"> toggles data-peak-collapsed on the element with that
  * id (a sidebar) and keeps aria-expanded of every button that controls it in step. With
  * data-peak-collapse="remember" on it, the state carries over to later pages (localStorage).
  *
@@ -64,14 +64,14 @@
   const controls = (target) =>
     target.id ? document.querySelectorAll(`button[command="--peak-collapse"][commandfor="${CSS.escape(target.id)}"]`) : [];
   const expanded = (target) => {
-    for (const button of controls(target)) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-collapsed")));
+    for (const button of controls(target)) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
   };
   const collapse = (target) => {
-    target.toggleAttribute("data-collapsed");
+    target.toggleAttribute("data-peak-collapsed");
     expanded(target);
     if (target.dataset.peakCollapse === "remember" && target.id) {
       const others = read(COLLAPSED).filter((id) => id !== target.id);
-      write(COLLAPSED, target.hasAttribute("data-collapsed") ? [...others, target.id] : others);
+      write(COLLAPSED, target.hasAttribute("data-peak-collapsed") ? [...others, target.id] : others);
     }
   };
 
@@ -115,11 +115,11 @@
     }
     for (const id of read(COLLAPSED)) {
       const el = document.getElementById(id);
-      if (el?.dataset.peakCollapse === "remember") el.setAttribute("data-collapsed", "");
+      if (el?.dataset.peakCollapse === "remember") el.setAttribute("data-peak-collapsed", "");
     }
     for (const button of document.querySelectorAll('button[command="--peak-collapse"][commandfor]')) {
       const target = document.getElementById(button.getAttribute("commandfor"));
-      if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-collapsed")));
+      if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
     }
   });
 

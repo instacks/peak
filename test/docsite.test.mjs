@@ -50,7 +50,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(await page.evaluate(() => document.getElementById("hidden-link").checkVisibility()), false, "a closed section hides its links");
     assert.equal(await style(page, "current-link", "fontWeight"), "600", "the current page is marked inside a section");
     // Collapsed: titles hidden like group labels, an open section's links stay
-    await page.evaluate(() => document.getElementById("sidebar").setAttribute("data-collapsed", ""));
+    await page.evaluate(() => document.getElementById("sidebar").setAttribute("data-peak-collapsed", ""));
     assert.ok((await rect(page, "summary-open")).width <= 1, "title hidden");
     assert.ok(await page.evaluate(() => document.getElementById("section-link").checkVisibility()), "the links stay");
     await page.close();

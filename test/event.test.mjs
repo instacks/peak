@@ -37,7 +37,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const [time, long, short] = [await rect(page, "slot-time"), await rect(page, "cell-long"), await rect(page, "cell-short")];
     assert.ok(time.bottom <= long.top + 0.5 && long.bottom <= short.top + 0.5, "the time, then one cell per line");
     assert.ok(Math.abs(long.width - short.width) < 1 && long.right <= main.right + 0.5, "full width, no sideways scroll");
-    assert.equal(await style(page, "cell-long", "content", "::before"), '"Main stage"', "the label from data-label");
+    assert.equal(await style(page, "cell-long", "content", "::before"), '"Main stage"', "the label from data-peak-label");
     assert.equal(await style(page, "cell-long", "display", "::before"), "block");
     // The header row is hidden, but stays for screen readers (not display: none)
     const head = await rect(page, "sched-head");

@@ -166,7 +166,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
-  test(`${file}: collapsible sidebar: data-collapsed narrows it to icons, the text kept for screen readers`, async () => {
+  test(`${file}: collapsible sidebar: data-peak-collapsed narrows it to icons, the text kept for screen readers`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H });
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
     near((await rect(page, "side")).width, 16 * rem, "16rem", 4);
@@ -178,7 +178,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       return range.getBoundingClientRect().left - a.firstElementChild.getBoundingClientRect().right;
     });
     assert.ok(gap >= 4, `a gap between icon and text: ${gap}`);
-    await page.evaluate(() => document.getElementById("side").setAttribute("data-collapsed", ""));
+    await page.evaluate(() => document.getElementById("side").setAttribute("data-peak-collapsed", ""));
     const side = await rect(page, "side");
     near(side.width, 4 * rem, "4rem", 4);
     assert.equal(await style(page, "side-icon", "fontSize"), "0px");

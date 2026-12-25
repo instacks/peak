@@ -11,7 +11,7 @@ export interface PeakSliderLabels {
   goTo?: (n: number) => string;
 }
 
-/** Data attributes work too: data-label-prev, data-label-go-to="Bild {n}", data-label-open="Öffnen: {alt}"… */
+/** Data attributes work too: data-peak-label-prev, data-peak-label-go-to="Bild {n}", data-peak-label-open="Öffnen: {alt}"… */
 export interface PeakGalleryLabels extends PeakSliderLabels {
   /** A thumbnail (default: (n, alt) => alt ? `Open: ${alt}` : `Open image ${n}`) */
   open?: (n: number, alt: string) => string;
@@ -25,7 +25,7 @@ export interface PeakGalleryLabels extends PeakSliderLabels {
 export interface PeakGalleryOptions extends Omit<PeakSliderOptions, "labels"> {
   labels?: PeakGalleryLabels;
   /**
-   * How many images are thumbnails (data-thumbnails; default: all). The rest are hidden, still in
+   * How many images are thumbnails (data-peak-thumbnails; default: all). The rest are hidden, still in
    * the lightbox; 0 hides the list, for a lightbox opened by [data-peak-lightbox] links and buttons
    */
   thumbnails?: number;
@@ -57,7 +57,7 @@ declare class PeakGallery {
 }
 export type { PeakGallery };
 
-/** Each option can also be a data attribute on the slider: data-autoplay, data-interval="4000", data-loop="false"… */
+/** Each option can also be a data attribute on the slider: data-peak-autoplay, data-peak-interval="4000", data-peak-loop="false"… */
 export interface PeakSliderOptions {
   /** Cycle through the slides, with a play/pause button (default: false). Starts paused under prefers-reduced-motion */
   autoplay?: boolean;
@@ -75,7 +75,7 @@ export interface PeakSliderOptions {
   keyboard?: boolean;
   /** Dots (default: true) */
   indicators?: boolean;
-  /** The current slide's data-caption (default: true) */
+  /** The current slide's data-peak-caption (default: true) */
   captions?: boolean;
   /** Drag with a mouse or pen; touch always scrolls natively (default: true) */
   drag?: boolean;
@@ -128,13 +128,9 @@ export default class PeakSlider {
   next(): void;
   prev(): void;
   goTo(index: number, options?: { behavior?: ScrollBehavior }): void;
-  /** Runs a command: --next, --prev, --first, --last, --go-to (source.value), --play, --pause, --toggle */
+  /** Runs a command: --peak-next, --peak-prev, --peak-first, --peak-last, --peak-go-to (source.value), --peak-play, --peak-pause, --peak-toggle */
   command(name: string, source?: { value?: string } | null): void;
   play(): void;
   pause(): void;
-  /** Same as play() */
-  startAutoplay(): void;
-  /** Same as pause() */
-  stopAutoplay(): void;
   destroy(): void;
 }

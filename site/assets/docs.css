@@ -13,7 +13,7 @@ body.docs {
   margin: 0;
 }
 
-/* Header: sticky, full width, a rule below (Peak's data-nav-style="bordered") */
+/* Header: sticky, full width, a rule below (Peak's data-peak-nav-style="bordered") */
 .docs-header {
   position: sticky;
   inset-block-start: 0;

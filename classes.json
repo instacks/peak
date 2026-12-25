@@ -9,7 +9,7 @@
           "summary": "The site's header around the nav; a scope root of its own in the scoped build.",
           "on": "header",
           "attributes": {
-            "data-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
+            "data-peak-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
           },
           "knobs": [
             "--peak-header-height"
@@ -20,7 +20,7 @@
           "summary": "The site navigation: wrapping lists, the current page in bold.",
           "on": "nav",
           "attributes": {
-            "data-nav-align": "\"start\": the links right after the title",
+            "data-peak-nav-align": "\"start\": the links right after the title",
             "data-peak-menu": "\"576\", \"768\" or \"1024\": fold the links into `.site-menu-toggle` below that viewport width",
             "data-peak-menu-kind": "\"drawer\", \"drawer-start\", \"fullscreen\", \"sheet-top\" or \"sheet-bottom\": open the folded menu as an overlay"
           },
@@ -59,7 +59,7 @@
           "summary": "A button drawn as a nav link with a chevron that opens a `ul[popover]` or a `.site-mega`.",
           "on": "button",
           "attributes": {
-            "data-link-style": "\"secondary\" or \"contrast\": the link color it follows"
+            "data-peak-link-style": "\"secondary\" or \"contrast\": the link color it follows"
           },
           "docs": "navigation.html#dropdowns-in-the-bar"
         },
@@ -77,7 +77,7 @@
           "docs": "navigation.html#light-dark-switch"
         },
         "site-main": {
-          "summary": "The main content area; gives it its block padding.",
+          "summary": "The main content area; gives it its block padding, wherever it is.",
           "on": "main",
           "docs": "layout.html#page-chrome"
         },
@@ -90,7 +90,7 @@
           "summary": "The page's aside, lined up with `.site-main`; collapsible to icons.",
           "on": "aside",
           "attributes": {
-            "data-collapsed": "narrows it to `--peak-sidebar-collapsed-width`, its navigation to icons",
+            "data-peak-collapsed": "narrows it to `--peak-sidebar-collapsed-width`, its navigation to icons",
             "data-peak-collapse": "\"remember\": keeps it collapsed or open on the next pages (peak-commands.js)"
           },
           "knobs": [
@@ -323,7 +323,7 @@
             "boxed": "each logo in a bordered tile"
           },
           "knobs": [
-            "--peak-logo-height",
+            "--peak-logos-height",
             "--peak-logos-min",
             "--peak-gap"
           ],
@@ -459,12 +459,12 @@
             "sticky-header": "the header row stays in view (at most `--peak-table-max-height` tall)",
             "align-start": "cells start at the top (rows of several lines)",
             "sticky-column": "the first column stays in view while the table scrolls sideways, on a solid background (`--peak-table-sticky-background` inside a card)",
-            "stacked": "below 40rem of the wrapper's width each row becomes a block, its cells labelled by `data-label`"
+            "stacked": "below 40rem of the wrapper's width each row becomes a block, its cells labelled by `data-peak-label`"
           },
           "attributes": {
             "data-peak-csv": "a CSV file's address, or empty with the CSV in a `<pre>` inside: peak-csv.js builds the table",
-            "data-peak-labels": "peak-csv.js gives the body cells of the table inside their `data-label` from the header row",
-            "data-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks (peak-csv.js writes it)"
+            "data-peak-labels": "peak-csv.js gives the body cells of the table inside their `data-peak-label` from the header row",
+            "data-peak-label": "on a cell of a `.stacked` table: the label shown above it when the table stacks (peak-csv.js writes it)"
           },
           "knobs": [
             "--peak-table-max-height",
@@ -746,12 +746,12 @@
           ],
           "docs": "dialogs.html#drawer"
         },
-        "peak-wide": {
+        "peak-dialog-wide": {
           "summary": "A dialog up to 64rem wide.",
           "on": "dialog",
           "docs": "dialogs.html#sizes"
         },
-        "peak-full": {
+        "peak-dialog-full": {
           "summary": "A dialog that fills the viewport.",
           "on": "dialog",
           "docs": "dialogs.html#sizes"
@@ -834,7 +834,7 @@
             "cover": "fills the screen (less `--peak-cover-offset`), square corners; full width outside `.container`"
           },
           "attributes": {
-            "data-peak-slider": "start it with the script (options: `data-loop`, `data-autoplay`, `data-interval`, `data-label-*`)"
+            "data-peak-slider": "start it with the script (options: `data-peak-loop`, `data-peak-autoplay`, `data-peak-interval`, `data-peak-label-*`)"
           },
           "docs": "slider.html#slider"
         },
@@ -853,7 +853,7 @@
           "docs": "slider.html#the-script-s-parts"
         },
         "peak-slider-play": {
-          "summary": "The play/pause button (`data-playing` while playing).",
+          "summary": "The play/pause button (`data-peak-playing` while playing).",
           "on": "button",
           "docs": "slider.html#the-script-s-parts"
         },
@@ -1119,7 +1119,7 @@
       "docs": "navigation.html#collapsible-sidebar",
       "script": "peak-commands.js"
     },
-    "data-collapsed": {
+    "data-peak-collapsed": {
       "summary": "On a `.site-sidebar`: collapsed to icons (set by `--peak-collapse`).",
       "docs": "navigation.html#collapsible-sidebar"
     },
@@ -1153,7 +1153,7 @@
       "docs": "typography.html#copy",
       "script": "peak-copy.js"
     },
-    "data-copied": {
+    "data-peak-copied": {
       "summary": "Set by peak-copy.js on a copy button for two seconds after a copy (\"failed\" when the browser refused).",
       "docs": "typography.html#copy",
       "script": "peak-copy.js"
@@ -1279,7 +1279,7 @@
       "script": "peak-csv.js"
     },
     "data-peak-labels": {
-      "summary": "On a `.peak-table` (or a table) written in the page: each body cell gets `data-label` from the header row, for `.stacked`.",
+      "summary": "On a `.peak-table` (or a table) written in the page: each body cell gets `data-peak-label` from the header row, for `.stacked`.",
       "docs": "elements.html#csv",
       "script": "peak-csv.js"
     },
@@ -1324,6 +1324,46 @@
       "summary": "Opens the browser's print dialog (print or save as PDF); `commandfor` names any element, the page is printed whole.",
       "docs": "utilities.html#page-breaks",
       "script": "peak-commands.js"
+    },
+    "--peak-prev": {
+      "summary": "Goes to the slider's previous slide.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-next": {
+      "summary": "Goes to the slider's next slide.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-first": {
+      "summary": "Goes to the slider's first slide.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-last": {
+      "summary": "Goes to the slider's last slide.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-go-to": {
+      "summary": "Goes to the slide with the number in the button's `value` (from 0).",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-play": {
+      "summary": "Starts the slider's autoplay.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-pause": {
+      "summary": "Stops the slider's autoplay.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
+    },
+    "--peak-toggle": {
+      "summary": "Starts or stops the slider's autoplay.",
+      "docs": "slider.html#commands-and-events",
+      "script": "peak-slider.js"
     }
   }
 }

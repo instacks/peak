@@ -508,14 +508,14 @@
 }
 
 /*
- * Collapsible sidebar (docs: site/pages/navigation.html#collapsible-sidebar): data-collapsed on the
+ * Collapsible sidebar (docs: site/pages/navigation.html#collapsible-sidebar): data-peak-collapsed on the
  * sidebar narrows it to --peak-sidebar-collapsed-width and its .peak-sidebar-nav to icons. A
  * .site-sidebar-toggle with command="--peak-collapse" (peak-commands.js) toggles it.
  * .peak-sidebar-nav.icons shows the icons only, always. A link's text stays for screen readers
  * (font-size 0); a link without an <i> shows its first letter. Nested lists and group labels are
  * hidden while collapsed.
  */
-:is(.site-sidebar, :scope.site-sidebar)[data-collapsed] {
+:is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] {
   --peak-sidebar-width: var(--peak-sidebar-collapsed-width, 4rem);
 }
 
@@ -534,7 +534,7 @@
 }
 
 /* Collapsed, the toggle sits centered above the icons */
-:is(.site-sidebar, :scope.site-sidebar)[data-collapsed] > .site-sidebar-toggle {
+:is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] > .site-sidebar-toggle {
   display: grid;
   margin-inline: auto;
 }
@@ -558,14 +558,14 @@
   rotate: 180deg;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a {
   gap: 0;
   padding-inline: 0;
   font-size: 0;
   text-align: center;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a > i {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > i {
   display: inline-block;
   float: none;
   margin: 0;
@@ -576,7 +576,7 @@
 
 /* A badge after the text (a count) is read with it, not shown: at font-size 0 its padding was
    left as a sliver beside the icon (B54) */
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a > .peak-badge {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > .peak-badge {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -587,18 +587,18 @@
   white-space: nowrap;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
   font-size: 1rem;
   font-weight: 600;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) ul ul {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) ul ul {
   display: none;
 }
 
 /* A section's title is hidden like a group label; the links of an open section stay, as icons */
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) details > summary,
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) details > summary,
+:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;

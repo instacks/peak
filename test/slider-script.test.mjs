@@ -130,7 +130,7 @@ for (const build of ["global", "scoped"]) {
     await page.close();
   });
 
-  test(`${build}: Invoker Commands: --next, --go-to with the button's value`, async () => {
+  test(`${build}: Invoker Commands: --peak-next, --peak-go-to with the button's value`, async () => {
     const page = await open(build);
     await page.click("#cmd-next");
     assert.equal((await state(page)).index, 1);
@@ -164,7 +164,7 @@ for (const build of ["global", "scoped"]) {
     const auto = () => page.evaluate(() => {
       const s = PeakSlider.get(document.getElementById("auto"));
       const b = s.el.querySelector(".peak-slider-play");
-      return { index: s.index, running: s.running, playing: s.playing, label: b.getAttribute("aria-label"), data: b.hasAttribute("data-playing"), live: s.track.getAttribute("aria-live"), loop: s.settings.loop, interval: s.settings.interval };
+      return { index: s.index, running: s.running, playing: s.playing, label: b.getAttribute("aria-label"), data: b.hasAttribute("data-peak-playing"), live: s.track.getAttribute("aria-live"), loop: s.settings.loop, interval: s.settings.interval };
     });
     let a = await auto();
     assert.deepEqual([a.playing, a.label, a.data, a.live, a.loop, a.interval], [true, "Stop slide show", true, "off", false, 300]);
@@ -253,7 +253,7 @@ for (const build of ["global", "scoped"]) {
         thumbs: thumbs.map((b) => [b.getAttribute("aria-label"), b.getAttribute("commandfor"), b.dataset.peakSlide, b.querySelector("img").alt]),
         figure: g.querySelector("figure > button + figcaption")?.textContent,
         items: [...g.children].map((c) => c.localName),
-        slides: slides.map((s) => [s.localName, s.getAttribute("alt"), s.getAttribute("id"), s.getAttribute("class"), s.dataset.caption ?? null]),
+        slides: slides.map((s) => [s.localName, s.getAttribute("alt"), s.getAttribute("id"), s.getAttribute("class"), s.dataset.peakCaption ?? null]),
         next: dialog.querySelector(".peak-slider-next").getAttribute("aria-label"),
         loop: PeakSlider.get(dialog.querySelector(".peak-slider")).settings.loop,
         thumbSize: thumbs.every((b) => { const i = b.querySelector("img").getBoundingClientRect(); return Math.round(i.width) === Math.round(i.height); }),
@@ -304,7 +304,7 @@ for (const build of ["global", "scoped"]) {
     await page.close();
   });
 
-  test(`${build}: data-thumbnails: only the first images are thumbnails, the lightbox has them all`, async () => {
+  test(`${build}: data-peak-thumbnails: only the first images are thumbnails, the lightbox has them all`, async () => {
     const page = await open(build);
     const r = await page.evaluate(() => {
       const g = document.getElementById("cover");

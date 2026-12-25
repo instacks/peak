@@ -7,7 +7,7 @@ A zero-JS CSS layer on top of [Blades CSS](https://blades.dev/) (a Pico CSS fork
 positioning and entry/exit transitions.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.css" />
 ```
 
 or `npm install @instacks/peak` and import `@instacks/peak` (minified) or
@@ -26,7 +26,7 @@ inside `.peak-ignore`. Use it where other code shares the page, such as third-pa
 Stacks 6 site:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.scoped.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.scoped.min.css" />
 
 <body>
   <header class="peak">…</header>
@@ -270,7 +270,7 @@ All of these work without JavaScript.
 <!-- Legacy dropdowns keep Pico's positioning unless opted in -->
 <details class="dropdown" data-peak-anchor>…</details>
 
-<!-- A drawer at the inline end (.start for the other side); also dialog.peak-wide, .peak-full -->
+<!-- A drawer at the inline end (.start for the other side); also dialog.peak-dialog-wide, .peak-dialog-full -->
 <dialog class="peak-drawer" id="cart"><article>…</article></dialog>
 
 <!-- A toast in the corner; showing it after an action needs showPopover() -->
@@ -317,7 +317,7 @@ only too. It was the separate package `@instacks/peak-slider` until Peak 1.9.
 `defer`, so a saved scheme applies before the first paint; a script that comes twice runs once.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@instacks/peak/dist/peak.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.js"></script>
 ```
 
 ## Accessibility preferences

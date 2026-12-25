@@ -1,4 +1,4 @@
-// What the review for 1.12.0 found (docs/PLAN.md B97 and following). Both builds.
+// What the review for 2.0.0 found (docs/PLAN.md B97 and following). Both builds.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ after(async () => {
 async function open(build, options = {}) {
   const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, ...options });
   page.setDefaultTimeout(5000);
-  await page.goto(site.url(`/test/fixtures/review112.html?build=${build}`));
+  await page.goto(site.url(`/test/fixtures/review2.html?build=${build}`));
   await page.evaluate(colorHelpers);
   // The background an element is really on: every box around it, painted in order
   await page.evaluate(() => {

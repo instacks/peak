@@ -403,7 +403,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const page = await open(file);
     await page.evaluate(() => {
       const h = document.getElementById("bordered-header");
-      h.dataset.navStyle = "surface";
+      h.dataset.peakNavStyle = "surface";
       h.scrollIntoView({ block: "center" });
     });
     await page.evaluate(colorHelpers);

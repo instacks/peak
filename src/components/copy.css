@@ -45,7 +45,7 @@ pre > .peak-copy > button {
 
 /* --peak-text, not --pico-color: Pico sets that to the primary inverse on every button, light text on
    the light code background (B97, as B51) */
-pre > .peak-copy > button:is(:hover, :focus-visible, [data-copied]) {
+pre > .peak-copy > button:is(:hover, :focus-visible, [data-peak-copied]) {
   border-color: currentcolor;
   background-color: var(--pico-code-background-color);
   color: var(--peak-text);
@@ -66,7 +66,7 @@ pre > .peak-copy > button:is(:hover, :focus-visible, [data-copied]) {
   }
 
   pre:is(:hover, :focus-within) > .peak-copy > button,
-  pre > .peak-copy > button[data-copied] {
+  pre > .peak-copy > button[data-peak-copied] {
     opacity: 1;
   }
 }

@@ -12,7 +12,7 @@
  * previous/next buttons and dots; elsewhere a thin scrollbar stays visible instead.
  *
  * The optional script (src/js/peak-slider.js) adds real buttons and dots in every browser,
- * captions from data-caption, autoplay with a pause button, mouse dragging and the lightbox's
+ * captions from data-peak-caption, autoplay with a pause button, mouse dragging and the lightbox's
  * "open at this image". Its parts are styled here. Where the slider has real buttons or dots
  * (from the script or the markup), the CSS ones are off, by :has().
  *
@@ -189,7 +189,7 @@
   opacity: 0.4;
 }
 
-/* The autoplay toggle: pause while it plays (data-playing), play while it doesn't */
+/* The autoplay toggle: pause while it plays (data-peak-playing), play while it doesn't */
 .peak-slider > .peak-slider-play {
   inset-block-start: var(--peak-space-2xs);
   inset-inline-end: var(--peak-space-2xs);
@@ -201,7 +201,7 @@
   --_peak-slider-icon: var(--_peak-slider-play);
 }
 
-.peak-slider > .peak-slider-play[data-playing]:empty {
+.peak-slider > .peak-slider-play[data-peak-playing]:empty {
   --_peak-slider-icon: var(--_peak-slider-pause);
 }
 
@@ -260,7 +260,7 @@
 /*
  * .cover: the slider fills the screen, as tall as the viewport less --peak-cover-offset (a sticky
  * header above it), like .peak-cover, with square corners and a section's space below. For the
- * full width put it outside .container. A header with data-nav-style="overlay" may lie over its
+ * full width put it outside .container. A header with data-peak-nav-style="overlay" may lie over its
  * top, so the autoplay toggle moves to the bottom corner.
  */
 .peak-slider.cover {

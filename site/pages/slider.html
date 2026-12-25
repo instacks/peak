@@ -109,14 +109,14 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   <code>--peak-cover-offset</code> (by default the height of a sticky header above it, as on
   <a href="layout.html#cover"><code>.peak-cover</code></a>), with square corners and a section's
   space below it. Put it outside <code>.container</code> for the full width. A header with
-  <a href="navigation.html#overlay"><code>data-nav-style="overlay"</code></a> can lie over its top,
+  <a href="navigation.html#overlay"><code>data-peak-nav-style="overlay"</code></a> can lie over its top,
   so the autoplay toggle sits in the bottom corner. A <code>&lt;picture&gt;</code> slide can bring
   a portrait crop for phones. Where the page's content sits in a centered container (a theme's
   <code>body</code>), <a href="layout.html#full-width"><code>.peak-full-width</code></a> makes it
   as wide as the page all the same.
 </p>
 <peak-code lang="html">
-<div class="peak-slider cover" data-peak-slider data-autoplay aria-label="Recent work">
+<div class="peak-slider cover" data-peak-slider data-peak-autoplay aria-label="Recent work">
   <div class="peak-slider-track">
     <figure>
       <picture>
@@ -180,7 +180,7 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
   and its buttons always agree. It adds:
 </p>
 <ul>
-  <li>previous and next buttons and dots in every browser, and captions from <code>data-caption</code></li>
+  <li>previous and next buttons and dots in every browser, and captions from <code>data-peak-caption</code></li>
   <li>autoplay with a pause button; it also pauses on hover, on focus and in a hidden tab, and starts paused under reduced motion</li>
   <li>dragging with a mouse or pen (touch scrolls natively)</li>
   <li><a href="#commands-and-events">commands and events</a>, and setup from <a href="#options">data attributes</a></li>
@@ -189,8 +189,8 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
 </ul>
 <p>Load it once per page, after or with Peak's stylesheet. It starts every <code>[data-peak-slider]</code> and <code>[data-peak-gallery]</code> when the page is parsed.</p>
 <peak-code lang="html">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@1.12/dist/peak.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@instacks/peak@1.12/dist/peak-slider.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak-slider.min.js" defer></script>
 </peak-code>
 <p>
   or, through a bundler, <code>import PeakSlider from "@instacks/peak/slider"</code> (an ES module,
@@ -203,17 +203,17 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
 
 <h3>Autoplay</h3>
 <p>
-  <code>data-peak-slider data-autoplay data-interval="4000"</code>: the slides change every four
+  <code>data-peak-slider data-peak-autoplay data-peak-interval="4000"</code>: the slides change every four
   seconds. It pauses while the mouse is over it or the focus is in it, and while the tab is hidden;
   the button in the corner stops it. Drag it with the mouse, or focus it and use the arrow keys,
   Home and End.
 </p>
 <peak-example>
-  <div class="peak-slider" data-peak-slider data-autoplay data-interval="4000" aria-label="Autoplay">
+  <div class="peak-slider" data-peak-slider data-peak-autoplay data-peak-interval="4000" aria-label="Autoplay">
     <div class="peak-slider-track">
-      <img src="assets/landscape.svg" alt="Hills under a pale sky" data-caption="Morning in the hills">
-      <img src="assets/shapes.svg" alt="Overlapping shapes" data-caption="Shapes">
-      <img src="assets/product.svg" alt="A product on a table" data-caption="The new model">
+      <img src="assets/landscape.svg" alt="Hills under a pale sky" data-peak-caption="Morning in the hills">
+      <img src="assets/shapes.svg" alt="Overlapping shapes" data-peak-caption="Shapes">
+      <img src="assets/product.svg" alt="A product on a table" data-peak-caption="The new model">
     </div>
   </div>
 </peak-example>
@@ -235,14 +235,14 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
 <h3>Commands and events</h3>
 <p>
   Any button drives a slider with <code>commandfor</code> (the slider's <code>id</code>) and a
-  custom <code>command</code>: <code>--prev</code>, <code>--next</code>, <code>--first</code>,
-  <code>--last</code>, <code>--go-to</code> (the button's <code>value</code>, from 0),
-  <code>--play</code>, <code>--pause</code> and <code>--toggle</code>. In browsers without Invoker
+  custom <code>command</code>: <code>--peak-prev</code>, <code>--peak-next</code>, <code>--peak-first</code>,
+  <code>--peak-last</code>, <code>--peak-go-to</code> (the button's <code>value</code>, from 0),
+  <code>--peak-play</code>, <code>--peak-pause</code> and <code>--peak-toggle</code>. In browsers without Invoker
   Commands the script handles the clicks itself. This slider has no dots
-  (<code>data-indicators="false"</code>) and stops at the ends (<code>data-loop="false"</code>).
+  (<code>data-peak-indicators="false"</code>) and stops at the ends (<code>data-peak-loop="false"</code>).
 </p>
 <peak-example>
-  <div class="peak-slider" id="slider-steps" data-peak-slider data-indicators="false" data-loop="false" aria-label="Steps" style="--peak-slider-ratio: 3 / 1">
+  <div class="peak-slider" id="slider-steps" data-peak-slider data-peak-indicators="false" data-peak-loop="false" aria-label="Steps" style="--peak-slider-ratio: 3 / 1">
     <div class="peak-slider-track">
       <figure><img src="assets/landscape.svg" alt="Step 1"><figcaption>Unpack</figcaption></figure>
       <figure><img src="assets/shapes.svg" alt="Step 2"><figcaption>Assemble</figcaption></figure>
@@ -250,9 +250,9 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
     </div>
   </div>
   <div class="peak-cluster">
-    <button class="secondary" commandfor="slider-steps" command="--first">First</button>
-    <button class="secondary" commandfor="slider-steps" command="--go-to" value="1">Step 2</button>
-    <button class="secondary" commandfor="slider-steps" command="--last">Last</button>
+    <button class="secondary" commandfor="slider-steps" command="--peak-first">First</button>
+    <button class="secondary" commandfor="slider-steps" command="--peak-go-to" value="1">Step 2</button>
+    <button class="secondary" commandfor="slider-steps" command="--peak-last">Last</button>
   </div>
 </peak-example>
 <p>
@@ -291,9 +291,9 @@ el.addEventListener("peak-slider:change", (e) => {
     <button rel="prev" aria-label="Close" command="close" commandfor="lightbox-script"></button>
     <div class="peak-slider" data-peak-slider aria-label="Photos with the script">
       <div class="peak-slider-track">
-        <img src="assets/landscape.svg" alt="Hills under a pale sky" data-caption="Morning in the hills">
-        <img src="assets/shapes.svg" alt="Overlapping shapes" data-caption="Shapes">
-        <img src="assets/product.svg" alt="A product on a table" data-caption="The new model">
+        <img src="assets/landscape.svg" alt="Hills under a pale sky" data-peak-caption="Morning in the hills">
+        <img src="assets/shapes.svg" alt="Overlapping shapes" data-peak-caption="Shapes">
+        <img src="assets/product.svg" alt="A product on a table" data-peak-caption="The new model">
       </div>
     </div>
   </dialog>
@@ -322,7 +322,7 @@ el.addEventListener("peak-slider:change", (e) => {
   Items are the gallery's children that are an <code>&lt;img&gt;</code>, a
   <code>&lt;picture&gt;</code> or hold one (a <code>&lt;figure&gt;</code>); others stay as they are.
   An image inside a link isn't an item: the thumbnail is a button, and a button can't be in a link.
-  The gallery's data attributes are its lightbox slider's (<code>data-loop="false"</code>…).
+  The gallery's data attributes are its lightbox slider's (<code>data-peak-loop="false"</code>…).
 </p>
 <p>
   Responsive images work as they are: a <code>&lt;picture&gt;</code> item stays a picture inside its
@@ -332,15 +332,15 @@ el.addEventListener("peak-slider:change", (e) => {
   <code>--peak-lightbox-thumb-ratio: auto</code> keeps each photograph's own shape.
 </p>
 <p>
-  <code>data-thumbnails="1"</code> keeps only the first image as a thumbnail; the others are hidden
-  but still in the lightbox. <code>data-thumbnails="0"</code> hides the list: a link or a button
+  <code>data-peak-thumbnails="1"</code> keeps only the first image as a thumbnail; the others are hidden
+  but still in the lightbox. <code>data-peak-thumbnails="0"</code> hides the list: a link or a button
   anywhere opens the lightbox with <code>data-peak-lightbox</code> (the gallery's id, or a lightbox
   dialog's) and optionally <code>data-peak-slide</code>. A link's <code>href</code> is what happens
   without the script; with Ctrl, ⌘, Shift or Alt it still opens as a link.
 </p>
 <peak-example>
   <div class="peak-grid-auto" style="--peak-grid-min: 14rem">
-    <div data-peak-gallery data-thumbnails="1" aria-label="One thumbnail">
+    <div data-peak-gallery data-peak-thumbnails="1" aria-label="One thumbnail">
       <figure>
         <img src="assets/landscape.svg" alt="Hills under a pale sky">
         <figcaption>3 photos</figcaption>
@@ -353,7 +353,7 @@ el.addEventListener("peak-slider:change", (e) => {
         <a href="#gallery-hidden" data-peak-lightbox="gallery-hidden">See the photos</a>, or
         <button type="button" class="secondary" data-peak-lightbox="gallery-hidden" data-peak-slide="2">the third one</button>
       </p>
-      <div id="gallery-hidden" class="peak-grid-auto" data-peak-gallery data-thumbnails="0" aria-label="Hidden list">
+      <div id="gallery-hidden" class="peak-grid-auto" data-peak-gallery data-peak-thumbnails="0" aria-label="Hidden list">
         <img src="assets/product.svg" alt="A product on a table">
         <img src="assets/landscape.svg" alt="Hills under a pale sky">
         <img src="assets/shapes.svg" alt="Overlapping shapes">
@@ -372,7 +372,7 @@ el.addEventListener("peak-slider:change", (e) => {
   <div class="peak-slider-track">…</div>
   <button class="peak-slider-prev" aria-label="Previous slide"></button>
   <button class="peak-slider-next" aria-label="Next slide"></button>
-  <button class="peak-slider-play" aria-label="Stop slide show" data-playing></button>
+  <button class="peak-slider-play" aria-label="Stop slide show" data-peak-playing></button>
   <div class="peak-slider-caption"></div>
   <div class="peak-slider-dots"></div>
 </div>
@@ -381,7 +381,7 @@ el.addEventListener("peak-slider:change", (e) => {
   <li>
     <code>.peak-slider-prev</code> and <code>.peak-slider-next</code> sit at the sides, and
     <code>.peak-slider-play</code> in the top corner. An empty one gets an icon (chevrons, and pause
-    while it has <code>data-playing</code>, play while it doesn't); one with content of its own keeps
+    while it has <code>data-peak-playing</code>, play while it doesn't); one with content of its own keeps
     it. A disabled one is dimmed.
   </li>
   <li><code>.peak-slider-caption</code> sits above the dots, like a figure's caption; empty, it's hidden.</li>
@@ -394,8 +394,8 @@ el.addEventListener("peak-slider:change", (e) => {
 
 <h3>Options</h3>
 <p>
-  Every option is a data attribute on the slider (or the gallery): <code>data-autoplay</code>,
-  <code>data-interval="4000"</code>, <code>data-loop="false"</code>… A boolean attribute without a
+  Every option is a data attribute on the slider (or the gallery): <code>data-peak-autoplay</code>,
+  <code>data-peak-interval="4000"</code>, <code>data-peak-loop="false"</code>… A boolean attribute without a
   value is true. Options passed to the constructor win over attributes.
 </p>
 <table>
@@ -411,7 +411,7 @@ el.addEventListener("peak-slider:change", (e) => {
     <tr><td><code>pauseOnFocus</code></td><td><code>true</code></td><td>Hold autoplay while the focus is in it (except on the play button)</td></tr>
     <tr><td><code>keyboard</code></td><td><code>true</code></td><td>Arrow keys, Home and End; in a lightbox anywhere in the dialog</td></tr>
     <tr><td><code>indicators</code></td><td><code>true</code></td><td>Dots</td></tr>
-    <tr><td><code>captions</code></td><td><code>true</code></td><td>Show the current slide's <code>data-caption</code></td></tr>
+    <tr><td><code>captions</code></td><td><code>true</code></td><td>Show the current slide's <code>data-peak-caption</code></td></tr>
     <tr><td><code>drag</code></td><td><code>true</code></td><td>Drag with a mouse or pen</td></tr>
     <tr><td><code>dragThreshold</code></td><td><code>40</code></td><td>Drag distance in px that moves to the next slide</td></tr>
     <tr><td><code>lazy</code></td><td><code>true</code></td><td><code>loading="lazy"</code> on images after the first view; the neighbors load early</td></tr>
@@ -423,14 +423,14 @@ el.addEventListener("peak-slider:change", (e) => {
 <h3>Labels</h3>
 <p>
   The names of the buttons are English. Change them with data attributes:
-  <code>data-label-prev</code>, <code>data-label-next</code>, <code>data-label-play</code>,
-  <code>data-label-pause</code> and <code>data-label-go-to</code> for the dots (<code>{n}</code> is the
-  slide's number), and on a gallery <code>data-label-open</code> (<code>{n}</code>, and
-  <code>{alt}</code> the image's alt text) and <code>data-label-close</code>.
+  <code>data-peak-label-prev</code>, <code>data-peak-label-next</code>, <code>data-peak-label-play</code>,
+  <code>data-peak-label-pause</code> and <code>data-peak-label-go-to</code> for the dots (<code>{n}</code> is the
+  slide's number), and on a gallery <code>data-peak-label-open</code> (<code>{n}</code>, and
+  <code>{alt}</code> the image's alt text) and <code>data-peak-label-close</code>.
 </p>
 <peak-code lang="html">
 <div class="peak-slider" data-peak-slider aria-label="Fotos"
-     data-label-prev="Zurück" data-label-next="Weiter" data-label-go-to="Bild {n}">
+     data-peak-label-prev="Zurück" data-peak-label-next="Weiter" data-peak-label-go-to="Bild {n}">
 </peak-code>
 
 <h3>API</h3>

@@ -84,14 +84,14 @@ for (const build of ["global", "scoped"]) {
     await page.context().close();
   });
 
-  test(`${build}: it copies the code without the button; "Copied", data-copied and a status message, then back`, async () => {
+  test(`${build}: it copies the code without the button; "Copied", data-peak-copied and a status message, then back`, async () => {
     const page = await open(build);
     await page.hover("#long");
     await page.click("#long .peak-copy > button");
     assert.equal(await clipboard(page), "@layer blades, peak.tokens, peak.base, peak.layout, peak.components, peak.utilities; /* a long line that scrolls sideways, far beyond the block */\n:root {\n  --peak-hue: 250;\n  --peak-chroma: 0.16;\n  --peak-radius: 0.375rem;\n}");
     const button = page.locator("#long .peak-copy > button");
     assert.equal(await button.textContent(), "Copied");
-    assert.equal(await button.getAttribute("data-copied"), "");
+    assert.equal(await button.getAttribute("data-peak-copied"), "");
     await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent === "Copied");
     await page.click("#plain .peak-copy > button");
     assert.equal(await clipboard(page), "no code element");
@@ -99,7 +99,7 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await clipboard(page), "two");
     assert.equal(await page.textContent("#cms-2 .peak-copy > button"), "Kopiert");
     await page.waitForFunction(() => document.querySelector("#long .peak-copy > button").textContent === "Copy", null, { timeout: 4000 });
-    assert.equal(await button.getAttribute("data-copied"), null);
+    assert.equal(await button.getAttribute("data-peak-copied"), null);
     await page.context().close();
   });
 
@@ -110,7 +110,7 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.textContent("#copy-mail"), "Copied");
     await page.click("#copy-value");
     assert.equal(await clipboard(page), "SPRING24");
-    assert.equal(await page.$eval("#copy-value", (b) => [b.querySelector("span") !== null, b.hasAttribute("data-copied")].join()), "true,true", "an icon button keeps its markup and gets data-copied");
+    assert.equal(await page.$eval("#copy-value", (b) => [b.querySelector("span") !== null, b.hasAttribute("data-peak-copied")].join()), "true,true", "an icon button keeps its markup and gets data-peak-copied");
     await page.fill("#area", "typed in the field");
     await page.click("#copy-area");
     assert.equal(await clipboard(page), "typed in the field");
@@ -155,7 +155,7 @@ test("refused by the browser: the code is selected for the visitor and the butto
   });
   await page.click("#cms-1 .peak-copy > button");
   assert.equal(await page.textContent("#cms-1 .peak-copy > button"), "Press Ctrl+C");
-  assert.equal(await page.getAttribute("#cms-1 .peak-copy > button", "data-copied"), "failed");
+  assert.equal(await page.getAttribute("#cms-1 .peak-copy > button", "data-peak-copied"), "failed");
   assert.equal(await page.evaluate(() => getSelection().toString()), "one");
   await page.context().close();
 });
