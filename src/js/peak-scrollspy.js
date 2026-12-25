@@ -58,12 +58,19 @@ import { changed, each } from "./lib/each.js";
         }
         // In page order: a table of contents in another order still marks the section being read
         links.sort((x, y) => (x.target.compareDocumentPosition(y.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-        return links.length ? { nav, links, scroller: scrollerOf(links[0].target) } : null;
+        return links.length ? { nav, links } : null;
       })
       .filter(Boolean);
   };
 
-  const current = ({ links, scroller }) => {
+  // Not in a closed dialog, or hidden (a filter, a tab): its position would read as 0, passed
+  const shown = (el) => el.getClientRects().length > 0;
+
+  const current = (spy) => {
+    const links = spy.links.filter((l) => shown(l.target));
+    if (!links.length) return null;
+    // Looked up each time: what scrolls changes with its content, and as a dialog opens
+    const scroller = scrollerOf(links[0].target);
     const page = scroller === document.scrollingElement || scroller === document.documentElement;
     const top = page ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
     const height = page ? innerHeight : scroller.clientHeight;
@@ -142,6 +149,9 @@ import { changed, each } from "./lib/each.js";
     document.addEventListener("scroll", schedule, { capture: true, passive: true });
     addEventListener("resize", schedule, { passive: true });
     addEventListener("load", schedule);
+    // A dialog, details or popover opened or closed
+    document.addEventListener("toggle", schedule, true);
+    new MutationObserver(schedule).observe(document, { subtree: true, attributes: true, attributeFilter: ["open", "hidden"] });
     addEventListener("hashchange", () => pin(hash()));
     document.addEventListener("click", (event) => {
       const a = event.target.closest?.('[data-peak-scrollspy] a[href^="#"]');

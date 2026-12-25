@@ -507,4 +507,22 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.$$eval("#again table", (t) => t.length), 1);
     await page.close();
   });
+
+  test(`${build}: a nav of sections skips one that isn't shown, and works in a dialog (B135)`, async () => {
+    const page = await open(build, { file: "live-spy.html" });
+    const marked = (nav) => page.$$eval(`#${nav} a[aria-current="true"]`, (a) => a.map((x) => x.hash));
+    await page.waitForFunction(() => document.querySelector("#tabs a[aria-current]"));
+    assert.deepEqual(await marked("tabs"), ["#a"]);
+    assert.deepEqual(await marked("terms-nav"), [], "nothing is read in a closed dialog");
+    await page.evaluate(() => scrollTo(0, 1000));
+    await page.waitForFunction(() => document.querySelector('#tabs a[href="#a"]').getAttribute("aria-current") === null);
+    assert.deepEqual(await marked("tabs"), ["#b"]);
+
+    await showModal(page, "terms");
+    await page.waitForFunction(() => document.querySelector("#terms-nav a[aria-current]"));
+    assert.deepEqual(await marked("terms-nav"), ["#t1"]);
+    await page.evaluate(() => document.querySelector("#terms-box").scrollTo(0, 700));
+    await page.waitForFunction(() => document.querySelector('#terms-nav a[href="#t2"]').getAttribute("aria-current") === "true");
+    await page.close();
+  });
 }

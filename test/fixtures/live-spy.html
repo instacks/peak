@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak section navs in use</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <nav class="peak-tab-nav" id="tabs" aria-label="Sections" data-peak-scrollspy style="position: sticky; inset-block-start: 0">
+        <ul>
+          <li><a href="#a">Accommodation</a></li>
+          <li><a href="#b">Breakfast</a></li>
+          <li><a href="#c">Conferences</a></li>
+          <li><a href="#d">Directions</a></li>
+          <li><a href="#gone">Not shown</a></li>
+          <li><a href="#e">Everything else</a></li>
+        </ul>
+      </nav>
+      <section id="a" style="block-size: 900px">A</section>
+      <section id="b" style="block-size: 900px">B</section>
+      <section id="c" style="block-size: 900px">C</section>
+      <section id="d" style="block-size: 900px">D</section>
+      <section id="gone" hidden>Not shown</section>
+      <section id="e" style="block-size: 900px">E</section>
+      <dialog id="terms" aria-label="Terms">
+        <article id="terms-box" style="block-size: 20rem; overflow: auto">
+          <nav id="terms-nav" aria-label="Terms" data-peak-scrollspy><a href="#t1">One</a> <a href="#t2">Two</a></nav>
+          <section id="t1" style="block-size: 600px">One</section>
+          <section id="t2" style="block-size: 600px">Two</section>
+        </article>
+      </dialog>
+    </main>
+  </body>
+</html>
