@@ -489,8 +489,11 @@
   list-style: none;
 }
 
-/* Buttons and figures bring their own block margins; in a row they would only misalign it */
-.peak-cluster > * {
+/*
+ * Buttons and figures bring their own block margins; in a row they would only misalign it. The
+ * legend of a <fieldset class="peak-cluster"> isn't in the row but above it: it keeps its space (B146).
+ */
+.peak-cluster > :where(:not(legend)) {
   margin-block: 0;
 }
 

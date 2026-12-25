@@ -1,7 +1,14 @@
 // Token and bridge checks: nested themes, scopes, picker, compact, leaks from Pico's palette.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { launch, fixtureUrl, colorHelpers } from "./helpers.mjs";
+
+test("every input has a label and an explanation: editors show them", () => {
+  const { groups } = JSON.parse(readFileSync(new URL("../tokens.json", import.meta.url), "utf8"));
+  const missing = groups.flatMap((g) => Object.entries(g.tokens)).filter(([, t]) => !t.label || !t.doc).map(([name]) => name);
+  assert.deepEqual(missing, []);
+});
 
 let browser;
 before(async () => {
