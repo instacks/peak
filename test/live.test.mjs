@@ -118,4 +118,14 @@ for (const build of ["global", "scoped"]) {
     }
     await page.close();
   });
+
+  test(`${build}: every toast waiting for the same address parameter opens, and all are said (B114)`, async () => {
+    const page = await open(build, { query: "sent&x=1" });
+    await page.waitForFunction(() => document.querySelector("#sent-1").matches(":popover-open"));
+    assert.equal(await page.$eval("#sent-2", (t) => t.matches(":popover-open")), true);
+    assert.equal(await page.evaluate(() => new URL(location.href).searchParams.has("sent")), false, "taken out of the address");
+    assert.equal(await page.evaluate(() => new URL(location.href).searchParams.get("x")), "1");
+    assert.equal(await saidIn(page, "First. Second."), "body");
+    await page.close();
+  });
 }

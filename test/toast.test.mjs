@@ -46,6 +46,9 @@ async function open(build, query = "") {
   if (build === "scoped") params.set("build", "scoped");
   await page.goto(site.url(`/test/fixtures/toast.html${params.size ? `?${params}` : ""}`));
   await page.waitForLoadState("load");
+  // The toasts open from the start are read out; what opens within 50 ms of them is said with them
+  await page.waitForFunction(() => window.__toggles !== undefined);
+  await page.clock.runFor(100);
   return page;
 }
 // Does what opens a toast and waits until the script has handled its toggle event. That event is

@@ -83,9 +83,15 @@ function create() {
     roles.set(toast, role === "alert" ? "alert" : "status");
     if (role === "status" || role === "alert") toast.removeAttribute("role");
   };
+  // Toasts that open together are said together: a second text would replace the first
+  const said = { status: [], alert: [] };
   const announce = (toast) => {
+    const role = roles.get(toast);
     const text = textOf(toast);
-    if (text) regions[roles.get(toast)](text);
+    if (!text) return;
+    if (!said[role].length) setTimeout(() => (said[role] = []), 50);
+    said[role].push(text);
+    regions[role](said[role].join(" "));
   };
 
   // ---------------------------------------------------------------------------------------------
@@ -315,17 +321,16 @@ function create() {
   const start = () => {
     for (const toast of document.querySelectorAll(TOAST)) adopt(toast);
     const address = new URL(location.href);
-    let changed = false;
+    const taken = new Set();
     for (const toast of document.querySelectorAll(`${TOAST}[data-peak-toast-open]`)) {
       const param = toast.getAttribute("data-peak-toast-open").trim();
       if (param && !address.searchParams.has(param)) continue;
-      if (param) {
-        address.searchParams.delete(param);
-        changed = true;
-      }
+      if (param) taken.add(param);
       show(toast);
     }
-    if (changed) history.replaceState(history.state, "", address);
+    // Only now: several toasts may wait for the same parameter
+    for (const param of taken) address.searchParams.delete(param);
+    if (taken.size) history.replaceState(history.state, "", address);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
