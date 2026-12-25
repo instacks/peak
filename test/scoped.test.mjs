@@ -143,3 +143,11 @@ for (const file of ["peak.scoped.css", "peak.scoped.min.css"]) {
     await page.close();
   });
 }
+
+// WebKit matches a sibling combinator in :not() differently inside @scope: the meta line got a dot
+// after its avatar (B141). content.test.mjs checks the dot; this one keeps the pattern out.
+test("no sibling combinator inside :not() (B141)", () => {
+  const css = readFileSync(new URL("../dist/peak.scoped.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const layers = css.slice(css.indexOf("@layer peak.base"));
+  assert.deepEqual(layers.match(/:not\([^(){}]*[+~] [^(){}]*\)/g) ?? [], []);
+});
