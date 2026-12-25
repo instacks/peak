@@ -37,7 +37,7 @@
  * nothing is read twice. Toasts open at the same time stack in their corner, the newest nearest
  * to it (--peak-toast-offset, set by the script).
  */
-import { announcer, host, topDialog } from "./lib/announce.js";
+import { announcer, topDialog } from "./lib/announce.js";
 import { each } from "./lib/each.js";
 
 // Once per page, also when the script comes twice (on its own and in peak.js): one click would
@@ -63,6 +63,8 @@ function create() {
     // One that was moved into a dialog the page has since removed is still there to show
     return document.getElementById(target) ?? [...homes.keys()].find((toast) => toast.id === target) ?? null;
   };
+  // In the scoped build Peak's classes reach only what is in a .peak: <body>, or else the first one
+  const root = () => (document.body.closest(".peak") ? document.body : (document.querySelector(".peak") ?? document.body));
   const isOpen = (toast) => toast.matches(":popover-open");
   const hasAction = (toast) =>
     [...toast.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].some((el) => !el.matches(CLOSE));
@@ -191,7 +193,7 @@ function create() {
     if (!home) return;
     homes.delete(toast);
     if (home.isConnected) move(toast, (t) => home.replaceWith(t));
-    else move(toast, (t) => document.body.append(t));
+    else move(toast, (t) => root().append(t));
   };
   const place = (toast) => {
     const dialog = topDialog();
@@ -203,7 +205,7 @@ function create() {
       toast.before(mark);
       homes.set(toast, mark);
     }
-    move(toast, (t) => (dialog ?? document.body).append(t));
+    move(toast, (t) => (dialog ?? root()).append(t));
   };
   // Every way a dialog opens or closes changes its open attribute; seen before the next paint
   new MutationObserver((changes) => {
@@ -246,7 +248,7 @@ function create() {
     toast.append(" ", button);
     roles.set(toast, variant === "danger" ? "alert" : "status");
     made.add(toast);
-    host().append(toast);
+    (topDialog() ?? root()).append(toast);
     toast.showPopover();
     return toast;
   };

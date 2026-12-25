@@ -279,4 +279,21 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.$eval("#page", (t) => t.matches(":popover-open")), false);
     await page.close();
   });
+
+  if (build === "scoped") {
+    test("scoped: a toast a script makes looks like one where only a part of the page has the class peak (B125)", async () => {
+      const page = await open(build);
+      await page.evaluate(() => {
+        document.documentElement.classList.remove("peak");
+        document.getElementById("main").classList.add("peak");
+        PeakToast.show({ message: "Made", variant: "success" }).id = "made";
+      });
+      const look = await page.$eval("#made", (t) => {
+        const { insetBlockEnd, borderInlineStartWidth, maxInlineSize } = getComputedStyle(t);
+        return [insetBlockEnd, borderInlineStartWidth, maxInlineSize];
+      });
+      assert.deepEqual(look, ["16px", "4px", "384px"], "in the corner, with its edge");
+      await page.close();
+    });
+  }
 }
