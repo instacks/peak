@@ -177,6 +177,8 @@ description: Small labels for status and counts, interactive chips for tags and 
 <ul>
   <li>Checkbox chips choose several at once, radio chips one; an input's tag is its
     <code>value</code> (or <code>data-peak-filter-value</code>), and <code>""</code> is "All".</li>
+  <li>Several groups of chips may name the same list, such as one for the kind and one for the year:
+    an item then needs a chosen tag of each.</li>
   <li>Hidden items get the <code>hidden</code> attribute and <code>data-peak-filtered</code> (so a
     style can tell them from items hidden for other reasons); an item its author hid stays hidden and
     isn't counted. Items without tags aren't filtered.</li>

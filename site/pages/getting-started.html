@@ -12,7 +12,7 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
 </peak-code>
 <p>
   <code>@2</code> takes every update that doesn't break anything. For a page that must not change by
-  itself, name the exact version, e.g. <code>@instacks/peak@2.0.1/dist/peak.min.css</code>. Coming
+  itself, name the exact version, e.g. <code>@instacks/peak@2.0.2/dist/peak.min.css</code>. Coming
   from 1.x? See <a href="upgrading.html">Upgrading to 2.0</a>.
 </p>
 
@@ -73,7 +73,8 @@ description: Add one stylesheet, write semantic HTML, and set a few inputs. Peak
   <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.js"></script>
 </peak-code>
 <p>
-  A script that comes twice, on its own and in <code>peak.js</code>, runs once.
+  A script that comes twice, on its own and in <code>peak.js</code>, runs once. Content that comes
+  later (loaded by a script, or a page swapped without a full load) is started as it is added.
 </p>
 
 <h2>Starter page</h2>

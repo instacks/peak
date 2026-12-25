@@ -44,13 +44,18 @@ src/js/peak.js          all of them in one file (imports the others, exports the
                         rollup.config.mjs builds each script the same way: dist/<name>.js,
                         .min.js (banner only), .mjs, with maps; IIFE without exports, UMD with
                         (PLAN §8.9); src/js/*.d.ts are copied. A new script goes into its list.
+src/js/lib/             shared by the scripts, bundled into each, no scripts of their own: announce.js
+                        (live regions, and the modal dialog on top: use host() for anything a
+                        script appends) and each.js (start what is there and what comes later;
+                        use each(), never a loop over querySelectorAll at DOMContentLoaded)
 src/nav.css             peak.components: mobile menu (popover, per-breakpoint blocks), sidebar nav
 src/scoped.css          rules for the scoped build only
 src/popover-anchor.css  popovers, menus, tooltips and CSS anchor positioning
 src/starting-style.css  @starting-style entry/exit transitions for dialog and popover
 src/site.css            site chrome classes (.site-nav, .site-main…), stable names for themes
 index.html              manual test page (loads dist/peak.css)
-test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/
+test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/ (live.test.mjs: the
+                        scripts in dialogs, with content added later, two of a kind)
 scripts/tokens.mjs      generates src/inputs.css and the README table
 scripts/banner.mjs      puts Peak's banner (version, license) first in the built stylesheets
 scripts/build-scoped.mjs  wraps the scoped bundle in @scope (.peak) to (.peak-ignore)

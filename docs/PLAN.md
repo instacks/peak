@@ -682,6 +682,34 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B108 | Medium | Text directly in a section with `data-theme` of the other scheme (not in a paragraph or a heading) kept the page's text color, dark on dark: Blades sets it on the root only. So did a label, and the frame of a `.peak-card.clear.outline`. | both | **Fixed** in 2.0.1: containers with `data-theme` set the text color (`typography.css`). |
 | B109 | Medium | A `.peak-card.clear.unavailable` had the sunken background, and on a filled band the band's text color on it: white on near white. | both | **Fixed** in 2.0.1: it stays clear (`card.css`). |
 | B110 | Low | A `.peak-card.clear.outline.featured` showed the frame instead of the ring in the primary color. | both | **Fixed** in 2.0.1 (`card.css`). |
+| B111 | High | Status messages of the copy, filter, form and toast scripts were in `<body>`, which is inert while a modal dialog is open: screen readers never said them. | both | **Fixed** in 2.0.2: they go into the dialog on top (`src/js/lib/announce.js`, shared). |
+| B112 | High | A toast shown while a modal dialog was open couldn't be closed or clicked, nor could one that was open before. | both | **Fixed** in 2.0.2: an open toast moves into the dialog on top and out of one that closes. |
+| B113 | Medium | `data-peak-submit-once` held a `method="dialog"` form: after its dialog was opened again, sending did nothing for 10 seconds. | both | **Fixed** in 2.0.2: never held; `formmethod="dialog"` neither. |
+| B114 | Medium | Of two toasts with the same `data-peak-toast-open="sent"` only the first opened. Of toasts opening together, screen readers said only the last. | both | **Fixed** in 2.0.2: the parameter goes once all had their look; said together. |
+| B115 | Medium | Content added after the page had loaded was started only in part: no copy buttons, CSV tables, countdowns, filters, counters, sliders, galleries. | both | **Fixed** in 2.0.2: one shared observer starts it (`src/js/lib/each.js`). |
+| B116 | Medium | Two groups of chips on one list undid each other's choice. | both | **Fixed** in 2.0.2: an item needs a chosen tag of each. |
+| B117 | Low | A `data-peak-filter-group` without tagged items was hidden from the start. | both | **Fixed** in 2.0.2: stays. |
+| B118 | Medium | A reset button left the error messages, the summary and the counters. | both | **Fixed** in 2.0.2: cleared. |
+| B119 | Medium | A form with a field named `id` never showed a summary outside it (`form.id` is the field then). | both | **Fixed** in 2.0.2: found by the attribute. |
+| B120 | Medium | Sending with an invalid field in closed `<details>` did nothing visible. | both | **Fixed** in 2.0.2: they open, the field takes the focus. |
+| B121 | Low | `data-peak-submit-once` left image buttons out. | both | **Fixed** in 2.0.2: held like the others. |
+| B122 | Low | A form that a later handler on `document` sends itself was held. | both | **Fixed** in 2.0.2: Peak looks last, on the window. |
+| B123 | Medium | Closing a toast from the keyboard lost the focus. | both | **Fixed** in 2.0.2: it goes back to where it was. |
+| B124 | Low | An `aria-disabled` button (a form being sent) still showed its toast. | both | **Fixed** in 2.0.2: it shows none. |
+| B125 | Medium | Scoped build, only a part of the page `.peak`: a toast from `PeakToast.show()` was unstyled. | both | **Fixed** in 2.0.2: appended to the first `.peak`. |
+| B126 | Medium | A `[data-peak-slider]` without a track threw, and the sliders after it never started. | both | **Fixed** in 2.0.2: left alone. |
+| B127 | Medium | A slider in a closed dialog forgot its start slide, and its autoplay ran out of sight. | both | **Fixed** in 2.0.2: waits for a layout. |
+| B128 | Medium | Keyboard: at the last slide without loop, or as a slide with the focus left, the focus was lost. | both | **Fixed** in 2.0.2: on to the other button, or the track. |
+| B129 | Medium | Moving a range input in a slide dragged the slider; a drag without a click swallowed the next one. | both | **Fixed** in 2.0.2: controls keep their own dragging. |
+| B130 | Low | A lightbox copied the id of an image in a `<picture>`; its close button needed `peak-commands.js` in browsers without Invoker Commands. | both | **Fixed** in 2.0.2: no id twice; works on its own. |
+| B131 | Low | Slides added to a started slider had no dots and couldn't be reached by the buttons. | both | **Fixed** in 2.0.2: counted as they come and go. |
+| B132 | Medium | The stand-in for `command`/`commandfor` and `closedby` in older browsers threw for a wrong target, ran for a cancelled click, sent forms and closed a dialog when text was selected out of it. | both | **Fixed** in 2.0.2: acts as the browser does. |
+| B133 | Low | “Always load” applied from the next page on only; scripts of an embed code ran in any order. | both | **Fixed** in 2.0.2: the page's other embeds of that host load too; in order. |
+| B134 | Low | CSV with an empty first line, or a line break in the header, landed in one column. | both | **Fixed** in 2.0.2: the delimiter is guessed from the first real line. |
+| B135 | Medium | A hidden section counted as read, so its link was marked. In a dialog the wrong thing was watched. | both | **Fixed** in 2.0.2: hidden ones don't count; what scrolls is looked up as it changes. |
+| B136 | Low | The marked tab of a tab nav that scrolls sideways was out of view on a phone. | both | **Fixed** in 2.0.2: scrolled to, right to left too. |
+| B137 | Low | After the back button a page could show the scheme from before. | both | **Fixed** in 2.0.2: read again. |
+| B138 | Low | Without https, a copy button in a modal dialog failed; one without a type could send its form. | both | **Fixed** in 2.0.2: both work. |
 
 ---
 
@@ -777,6 +805,8 @@ What else a visitor can see:
 - **Docs:** the CDN examples name `@2`, a page on upgrading from 1.x, the comparison pages give its size (37.2 KB, minified and gzipped); layout, accessibility and print notes match the code; scrolling tables and code take the keyboard focus in Safari too (`tabindex`).
 
 **2.0.1 (25 Dec 2026):** three bug fixes around `.peak-card.clear`, found while the Stacks theme moved to 2.0.0; nothing renamed: a patch release. B108: containers with `data-theme` set the text color, so text directly in a dark section of a light page is readable, and a clear card's frame shows there. B109: a clear card that is `.unavailable` stays clear. B110: a clear card with a frame shows the `.featured` ring.
+
+**2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 28 bug fixes (B111 to B138 in §6), no new or renamed API: a patch release. The CSS is unchanged but for the version in its banner. In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.

@@ -135,6 +135,11 @@ description: Tinted notes inside the content, and short messages in the corner o
   region as it appears, and takes the role off the toast so nothing is read twice.
 </p>
 <p>
+  While a modal dialog is open, nothing outside it can be clicked or read. An open toast therefore
+  moves into the dialog on top, and out of it when that one closes; afterwards a toast of the page is
+  back at its place. Closing a toast from the keyboard gives the focus back to where it was.
+</p>
+<p>
   <code>data-peak-toast-open</code> on a toast shows it when the page opens; with a value, only when
   the address has that parameter, which is then taken out of it. A thank-you toast for a form whose
   service sends the visitor back to <code>/contact/?sent</code>:
