@@ -32,6 +32,8 @@
  * data-peak-label-play, data-peak-label-pause, data-peak-label-go-to="Bild {n}", and on a gallery
  * data-peak-label-open="Öffnen: {alt}" and data-peak-label-close.
  */
+import { each } from "./lib/each.js";
+
 
 const DEFAULTS = {
     autoplay: false,
@@ -826,16 +828,9 @@ if (typeof document !== "undefined" && !globalThis[once]) {
         });
     }
 
-    // Start every [data-peak-gallery] and [data-peak-slider] once the document is parsed
-    const start = () => {
-        PeakGallery.init();
-        PeakSlider.init();
-    };
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", start, { once: true });
-    } else {
-        start();
-    }
+    // Start every [data-peak-gallery] and [data-peak-slider] once the document is parsed, and as they are added
+    each("[data-peak-gallery]", (el) => PeakGallery.init(el));
+    each("[data-peak-slider]", (el) => PeakSlider.init(el));
 }
 
 export default PeakSlider;

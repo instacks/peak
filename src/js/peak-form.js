@@ -51,6 +51,7 @@
  * sends it (event.preventDefault()) isn't held, nor is one with method="dialog".
  */
 import { announcer } from "./lib/announce.js";
+import { each } from "./lib/each.js";
 
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a field would get
@@ -293,10 +294,6 @@ import { announcer } from "./lib/announce.js";
     const field = event.target;
     if (field.willValidate && managed(field)) check(field);
   });
-  document.addEventListener("focusin", (event) => {
-    const form = event.target.form ?? event.target.closest?.("form");
-    if (form) prepare(form);
-  });
   // A link of the summary moves the focus to its field (a fragment only scrolls to it)
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.("[data-peak-summary] a[href^='#']");
@@ -347,10 +344,6 @@ import { announcer } from "./lib/announce.js";
     if (event.target.matches?.("[data-peak-count]")) count(event.target, true);
   });
 
-  const start = () => {
-    for (const form of document.querySelectorAll("form[data-peak-validate]")) prepare(form);
-    for (const field of document.querySelectorAll("input[data-peak-count], textarea[data-peak-count]")) count(field, false);
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each("form[data-peak-validate]", prepare);
+  each("input[data-peak-count], textarea[data-peak-count]", (field) => count(field, false));
 })();

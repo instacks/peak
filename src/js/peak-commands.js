@@ -30,6 +30,8 @@
  * can also save the page as a PDF (a "Download CV" button). The page is printed whole; commandfor
  * names any element (Invoker Commands need a target), e.g. the part the button belongs to.
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
   // would run twice (a sidebar toggled open and shut again by one click)
@@ -55,7 +57,6 @@
     }
   };
   const remembered = () => read(KEY);
-  const ready = (fn) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn());
   const dismiss = (target) => {
     target.hidden = true;
     if (target.dataset.peakDismiss === "remember" && target.id) write(KEY, [...remembered(), target.id]);
@@ -104,23 +105,20 @@
     if (focus && hadFocus) target.querySelector("iframe, video, audio, a[href], button, [tabindex]")?.focus();
   };
 
-  // Collapsed ones from earlier pages, and every toggle's aria-expanded from the start
-  ready(() => {
-    const hosts = read(LOADED);
-    if (hosts.length) {
-      for (const target of document.querySelectorAll("[data-peak-load]:not([data-peak-load='loaded'])")) {
-        const template = target.querySelector(":scope > template");
-        if (template && hosts.includes(hostOf(template))) load(target, false);
-      }
-    }
-    for (const id of read(COLLAPSED)) {
-      const el = document.getElementById(id);
-      if (el?.dataset.peakCollapse === "remember") el.setAttribute("data-peak-collapsed", "");
-    }
-    for (const button of document.querySelectorAll('button[command="--peak-collapse"][commandfor]')) {
-      const target = document.getElementById(button.getAttribute("commandfor"));
-      if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
-    }
+  // Embeds of a host that was remembered, sidebars collapsed on earlier pages, and every toggle's
+  // aria-expanded from the start
+  each("[data-peak-load]:not([data-peak-load='loaded'])", (target) => {
+    const template = target.querySelector(":scope > template");
+    if (template && read(LOADED).includes(hostOf(template))) load(target, false);
+  });
+  each("[data-peak-collapse='remember'][id]", (target) => {
+    if (!read(COLLAPSED).includes(target.id)) return;
+    target.setAttribute("data-peak-collapsed", "");
+    expanded(target);
+  });
+  each('button[command="--peak-collapse"][commandfor]', (button) => {
+    const target = document.getElementById(button.getAttribute("commandfor"));
+    if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
   });
 
   // Remembered ones: a style rule now (before they are parsed), the hidden attribute once they are
@@ -129,14 +127,10 @@
     const style = document.createElement("style");
     style.textContent = ids.map((id) => `[id="${CSS.escape(id)}"][data-peak-dismiss="remember"]{display:none!important}`).join("");
     document.head.append(style);
-    const hide = () => {
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el?.dataset.peakDismiss === "remember") el.hidden = true;
-      }
-    };
-    ready(hide);
   }
+  each('[data-peak-dismiss="remember"][id]', (el) => {
+    if (remembered().includes(el.id)) el.hidden = true;
+  });
 
   // Browsers with Invoker Commands send custom commands as a command event to the target
   document.addEventListener(

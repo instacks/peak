@@ -26,6 +26,8 @@
  * published Google Sheet does). If it can't be loaded the link stays and the element gets
  * data-peak-csv-error. The cells are text, never HTML.
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
   // would run twice (a sidebar toggled open and shut again by one click)
@@ -164,27 +166,22 @@
     el.removeAttribute("data-peak-csv-error");
   };
 
-  const start = () => {
-    for (const el of document.querySelectorAll("[data-peak-labels]")) {
-      for (const table of el.matches("table") ? [el] : el.querySelectorAll("table")) label(table);
+  each("[data-peak-labels]", (el) => {
+    for (const table of el.matches("table") ? [el] : el.querySelectorAll("table")) label(table);
+  });
+  each("[data-peak-csv]", (el) => {
+    const url = el.dataset.peakCsv;
+    if (!url) {
+      const pre = el.querySelector(":scope > pre");
+      if (pre) render(el, pre.textContent);
+      return;
     }
-    for (const el of document.querySelectorAll("[data-peak-csv]")) {
-      const url = el.dataset.peakCsv;
-      if (!url) {
-        const pre = el.querySelector(":scope > pre");
-        if (pre) render(el, pre.textContent);
-        continue;
-      }
-      fetch(url)
-        .then((response) => {
-          if (!response.ok) throw new Error(response.status);
-          return response.text();
-        })
-        .then((text) => render(el, text))
-        .catch(() => el.setAttribute("data-peak-csv-error", ""));
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.text();
+      })
+      .then((text) => render(el, text))
+      .catch(() => el.setAttribute("data-peak-csv-error", ""));
+  });
 })();

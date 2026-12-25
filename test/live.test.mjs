@@ -18,6 +18,7 @@ after(async () => {
 
 async function open(build, { file = "live.html", query = "", ...options } = {}) {
   const page = await browser.newPage(options);
+  page.setDefaultTimeout(4000);
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(String(e)));
   const params = new URLSearchParams(query);
@@ -126,6 +127,57 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.evaluate(() => new URL(location.href).searchParams.has("sent")), false, "taken out of the address");
     assert.equal(await page.evaluate(() => new URL(location.href).searchParams.get("x")), "1");
     assert.equal(await saidIn(page, "First. Second."), "body");
+    await page.close();
+  });
+
+  test(`${build}: what is added after the page has loaded works as if it had been there (B115)`, async () => {
+    const page = await open(build, { file: "live-later.html" });
+    await page.evaluate(() => localStorage.setItem("peak-scheme", "dark"));
+    await page.reload();
+    await page.evaluate(() => {
+      window.add = () => main.append(more.content.cloneNode(true));
+      add();
+    });
+    await page.waitForFunction(() => document.querySelector("#hello").matches(":popover-open"));
+    const state = () =>
+      page.evaluate(() => ({
+        copy: document.querySelectorAll("#part .peak-copy").length,
+        csv: document.querySelectorAll("#csv > table").length,
+        label: document.querySelector("#labels td").dataset.peakLabel,
+        countdown: document.querySelector("#count span").textContent,
+        scheme: document.querySelector("#scheme").value,
+        collapse: document.querySelector("#collapse").getAttribute("aria-expanded"),
+        filtered: document.querySelector("#b1").hidden,
+        form: document.querySelector("#form").noValidate,
+        counter: document.querySelectorAll("#form .peak-count").length,
+        slider: document.querySelectorAll("#slider .peak-slider-next").length,
+        gallery: document.querySelectorAll("#gallery .peak-lightbox-thumb").length,
+        spy: document.querySelector('#toc a[href="#s1"]').getAttribute("aria-current"),
+      }));
+    await page.waitForFunction(() => document.querySelector('#toc a[href="#s1"]').getAttribute("aria-current"));
+    const expected = { copy: 2, csv: 1, label: "Name", countdown: "0", scheme: "dark", collapse: "false", filtered: true, form: true, counter: 1, slider: 1, gallery: 1, spy: "true" };
+    assert.deepEqual(await state(), expected);
+
+    // The switch that came later works; the sections of an added nav are found when they come later still
+    await page.selectOption("#scheme", "light");
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
+    await page.evaluate(() => {
+      const h = document.createElement("h2");
+      h.id = "s2";
+      h.textContent = "Two";
+      document.querySelector("#s1").before(h);
+      document.querySelector("#s1").remove();
+    });
+    await page.waitForFunction(() => document.querySelector('#toc a[href="#s2"]').getAttribute("aria-current") === "true");
+    // An item added to a filtered list
+    await page.evaluate(() => items.insertAdjacentHTML("beforeend", '<li data-peak-tags="b" id="b2">B</li>'));
+    await page.waitForFunction(() => document.querySelector("#b2").hidden);
+
+    // Moved within the page: nothing twice. Taken out and written anew: works again
+    await page.evaluate(() => main.prepend(document.querySelector("#part")));
+    await page.waitForTimeout(100);
+    assert.deepEqual({ ...(await state()), spy: "true" }, { ...expected, scheme: "light" });
+    assert.deepEqual(page.errors, []);
     await page.close();
   });
 }

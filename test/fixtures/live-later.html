@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak scripts, content added later</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main"></main>
+    <template id="more">
+      <section id="part">
+        <h2 id="s1">One</h2>
+        <pre data-peak-copy><code>npm i</code></pre>
+        <article data-peak-copy id="cms"><pre>one</pre></article>
+        <div class="peak-table" data-peak-csv id="csv"><pre>Plan,Price
+Basic,9</pre></div>
+        <div class="peak-table" data-peak-labels id="labels"><table><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Ada</td></tr></tbody></table></div>
+        <p id="count" data-peak-countdown="2020-01-01T00:00Z"><span data-peak-countdown-unit="days">9</span></p>
+        <label>Theme <select class="peak-scheme" id="scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <button type="button" command="--peak-collapse" commandfor="side" id="collapse">Collapse</button>
+        <div id="side" data-peak-collapsed>Side</div>
+        <nav data-peak-scrollspy id="toc"><a href="#s1">One</a> <a href="#s2">Two</a></nav>
+        <p data-peak-filter="items" role="group" aria-label="Filter">
+          <button type="button" data-peak-filter-value="">All</button>
+          <button type="button" data-peak-filter-value="a" aria-pressed="true" id="chip-a">A</button>
+        </p>
+        <ul id="items"><li data-peak-tags="a">A</li><li data-peak-tags="b" id="b1">B</li></ul>
+        <form id="form" data-peak-validate action="/nowhere"><input id="mail" name="mail" required aria-label="Mail"><textarea id="text" maxlength="9" data-peak-count aria-label="Text"></textarea><button id="send">Send</button></form>
+        <div class="peak-toast" popover="manual" role="status" id="hello" data-peak-toast-open>Hello.</div>
+        <div class="peak-slider" data-peak-slider id="slider" aria-label="S"><div class="peak-slider-track"><div>1</div><div>2</div></div></div>
+        <div class="peak-grid-auto" data-peak-gallery id="gallery" aria-label="G"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="x"></div>
+      </section>
+    </template>
+  </body>
+</html>

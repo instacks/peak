@@ -29,6 +29,7 @@
  * to share, and opens with it. Without the script every item shows and the chips do nothing.
  */
 import { announcer } from "./lib/announce.js";
+import { each } from "./lib/each.js";
 
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a chip would be
@@ -123,25 +124,34 @@ import { announcer } from "./lib/announce.js";
     if (group) choose(group, input);
   });
 
-  const start = () => {
-    for (const group of document.querySelectorAll("[data-peak-filter]")) {
-      // A shared link opens with its choice
-      const wanted = group.hasAttribute("data-peak-filter-url") && new URL(location.href).searchParams.get(group.dataset.peakFilter);
-      if (wanted) {
-        const tags = new Set(wanted.split(",").map(key));
-        const all = controls(group);
-        const radioLike = all.some((c) => c.localName === "button" || c.type === "radio");
-        let first = true;
-        for (const c of all) {
-          const on = valueOf(c).trim() !== "" && tags.has(key(valueOf(c))) && (!radioLike || first);
-          if (on) first = false;
-          setOn(c, on);
-        }
+  each("[data-peak-filter]", (group) => {
+    // A shared link opens with its choice
+    const wanted = group.hasAttribute("data-peak-filter-url") && new URL(location.href).searchParams.get(group.dataset.peakFilter);
+    if (wanted) {
+      const tags = new Set(wanted.split(",").map(key));
+      const all = controls(group);
+      const radioLike = all.some((c) => c.localName === "button" || c.type === "radio");
+      let first = true;
+      for (const c of all) {
+        const on = valueOf(c).trim() !== "" && tags.has(key(valueOf(c))) && (!radioLike || first);
+        if (on) first = false;
+        setOn(c, on);
       }
-      apply(group);
     }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+    apply(group);
+  });
+  // Items added to a filtered list ("Load more"), or a list that comes after its chips
+  const lists = new Set();
+  each("[data-peak-tags]", (item) => {
+    if (!lists.size) {
+      queueMicrotask(() => {
+        for (const group of document.querySelectorAll("[data-peak-filter]")) {
+          const target = document.getElementById(group.dataset.peakFilter);
+          if (target && [...lists].some((el) => target.contains(el))) apply(group);
+        }
+        lists.clear();
+      });
+    }
+    lists.add(item.parentElement ?? item);
+  });
 })();

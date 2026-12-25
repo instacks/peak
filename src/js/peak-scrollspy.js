@@ -17,6 +17,8 @@
  * link in view. It works the same when the content scrolls in a box of its own (an app shell).
  * Other links and aria-current="page" are left alone. Without the script no link is marked.
  */
+import { changed, each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): two would mark
   // and unmark the same links
@@ -26,6 +28,7 @@
   let navs = [];
   let pinned = null;
   let frame = 0;
+  let stale = false;
 
   const scrolls = (el) => /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight;
   // The box that scrolls the sections: the page, or an ancestor that scrolls (an app shell's main)
@@ -44,6 +47,7 @@
   };
 
   const collect = () => {
+    stale = false;
     navs = [...document.querySelectorAll("[data-peak-scrollspy]")]
       .map((nav) => {
         const links = [];
@@ -97,6 +101,7 @@
 
   const update = () => {
     frame = 0;
+    if (stale) collect();
     for (const spy of navs) {
       const hit = current(spy);
       for (const { a } of spy.links) {
@@ -120,9 +125,18 @@
   };
   const hash = () => decode(location.hash.slice(1));
 
+  // The visitor scrolling on their own ends a pin
+  const unpin = () => {
+    if (pinned) {
+      pinned = null;
+      schedule();
+    }
+  };
+
+  let started = false;
   const start = () => {
+    started = true;
     collect();
-    if (!navs.length) return;
     pin(hash());
     // Capture: the scroll of a box of its own (an app shell's main) doesn't bubble
     document.addEventListener("scroll", schedule, { capture: true, passive: true });
@@ -133,17 +147,15 @@
       const a = event.target.closest?.('[data-peak-scrollspy] a[href^="#"]');
       if (a) pin(decode(a.getAttribute("href").slice(1)));
     });
-    // The visitor scrolling on their own ends a pin
-    const unpin = () => {
-      if (pinned) {
-        pinned = null;
-        schedule();
-      }
-    };
     for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, unpin, { passive: true });
     update();
   };
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  // Nothing is watched on a page without such a nav. Sections may come and go: collected anew
+  each("[data-peak-scrollspy]", () => started || start());
+  changed(() => {
+    if (!started) return;
+    stale = true;
+    schedule();
+  });
 })();

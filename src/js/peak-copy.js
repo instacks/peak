@@ -22,6 +22,7 @@
  * so <html lang="de" data-peak-copy-label="Kopieren" data-peak-copy-done="Kopiert"> sets them once.
  */
 import { announcer } from "./lib/announce.js";
+import { each } from "./lib/each.js";
 
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): every block would
@@ -100,7 +101,7 @@ import { announcer } from "./lib/announce.js";
   };
 
   const addButton = (pre) => {
-    if (pre.querySelector(":scope > .peak-copy") || pre.getAttribute("data-peak-copy") === "off" || pre.closest("[data-peak-csv]")) return;
+    if (pre.querySelector(":scope > .peak-copy") || pre.closest("[data-peak-csv]")) return;
     const bar = document.createElement("span");
     bar.className = "peak-copy";
     const button = document.createElement("button");
@@ -123,13 +124,8 @@ import { announcer } from "./lib/announce.js";
     }
   });
 
-  const start = () => {
-    for (const el of document.querySelectorAll("[data-peak-copy]")) {
-      if (el.localName === "pre") addButton(el);
-      else for (const pre of el.querySelectorAll("pre")) addButton(pre);
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each("pre", (pre) => {
+    const block = pre.closest("[data-peak-copy]");
+    if (block && block.getAttribute("data-peak-copy") !== "off") addButton(pre);
+  });
 })();

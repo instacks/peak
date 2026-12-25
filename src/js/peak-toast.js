@@ -38,6 +38,7 @@
  * to it (--peak-toast-offset, set by the script).
  */
 import { announcer, host, topDialog } from "./lib/announce.js";
+import { each } from "./lib/each.js";
 
 // Once per page, also when the script comes twice (on its own and in peak.js): one click would
 // show a toast twice and start two timers; a second copy hands out the first one's methods
@@ -318,22 +319,26 @@ function create() {
   });
   addEventListener("resize", () => restack());
 
-  const start = () => {
-    for (const toast of document.querySelectorAll(TOAST)) adopt(toast);
+  // The parameters go only after every toast had its look: several may wait for the same one
+  const taken = new Set();
+  const clean = () => {
     const address = new URL(location.href);
-    const taken = new Set();
-    for (const toast of document.querySelectorAll(`${TOAST}[data-peak-toast-open]`)) {
-      const param = toast.getAttribute("data-peak-toast-open").trim();
-      if (param && !address.searchParams.has(param)) continue;
-      if (param) taken.add(param);
-      show(toast);
-    }
-    // Only now: several toasts may wait for the same parameter
     for (const param of taken) address.searchParams.delete(param);
-    if (taken.size) history.replaceState(history.state, "", address);
+    taken.clear();
+    history.replaceState(history.state, "", address);
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each(TOAST, (toast) => {
+    // One made here is on its way already
+    if (made.has(toast)) return;
+    adopt(toast);
+    const param = toast.getAttribute("data-peak-toast-open")?.trim();
+    if (param === undefined || (param && !new URL(location.href).searchParams.has(param))) return;
+    if (param) {
+      if (!taken.size) queueMicrotask(clean);
+      taken.add(param);
+    }
+    show(toast);
+  });
 
   return { show, hide };
 }
