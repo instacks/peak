@@ -46,6 +46,9 @@ async function open(build, query = "") {
   if (build === "scoped") params.set("build", "scoped");
   await page.goto(site.url(`/test/fixtures/toast.html${params.size ? `?${params}` : ""}`));
   await page.waitForLoadState("load");
+  // The toasts open from the start are read out; what opens within 50 ms of them is said with them
+  await page.waitForFunction(() => window.__toggles !== undefined);
+  await page.clock.runFor(100);
   return page;
 }
 // Does what opens a toast and waits until the script has handled its toggle event. That event is
@@ -205,7 +208,8 @@ for (const build of ["global", "scoped"]) {
     await page.clock.runFor(4800);
     assert.equal(await isOpen(page, id), true);
     await page.clock.runFor(200);
-    assert.equal(await isOpen(page, id), false, "5 seconds by default");
+    // Closed, it may already be gone: only Chromium waits for its exit transition
+    assert.equal(await page.evaluate((i) => document.getElementById(i)?.matches(":popover-open") ?? false, id), false, "5 seconds by default");
     await page.waitForFunction((i) => !document.getElementById(i), id, { timeout: 3000 });
     const stays = await page.evaluate(() => PeakToast.show({ message: "Stays", duration: 0 }).hasAttribute("data-peak-toast-duration"));
     assert.equal(stays, false, "duration 0: stays open");

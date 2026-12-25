@@ -22,7 +22,7 @@
   position: relative;
 }
 
-.peak-meta > :not(:first-child, .peak-avatar + *)::before {
+.peak-meta > :not(.peak-avatar) + *::before {
   content: "·";
   content: "·" / "";
   position: absolute;
@@ -35,7 +35,7 @@
  * Before a link (an e-mail address in a contact line) the dot was the link's: Blades gives every
  * ::before its element's text-decoration, so it was underlined and in the link color (B89).
  */
-.peak-meta > a:not(:first-child, .peak-avatar + *)::before {
+.peak-meta > :not(.peak-avatar) + a::before {
   color: var(--peak-muted);
   text-decoration: none;
 }

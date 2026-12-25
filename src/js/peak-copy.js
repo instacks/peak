@@ -21,6 +21,9 @@
  *   data-peak-copy-label "Copy"   data-peak-copy-done "Copied"   data-peak-copy-failed "Press Ctrl+C"
  * so <html lang="de" data-peak-copy-label="Kopieren" data-peak-copy-done="Kopiert"> sets them once.
  */
+import { announcer, host } from "./lib/announce.js";
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): every block would
   // get two buttons
@@ -30,21 +33,7 @@
   const DEFAULTS = { label: "Copy", done: "Copied", failed: "Press Ctrl+C" };
   const word = (el, key) => el.closest(`[data-peak-copy-${key}]`)?.getAttribute(`data-peak-copy-${key}`) || DEFAULTS[key];
   const timers = new WeakMap();
-  let status;
-
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes may not
-      // reach <body> (B95)
-      status.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-      status.setAttribute("role", "status");
-      document.body.append(status);
-    }
-    // Emptied first, so the same message twice is announced twice
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   // A block's text without its button: its <code>, or every node but the button
   const blockText = (pre) => {
@@ -70,7 +59,8 @@
       area.setAttribute("readonly", "");
       area.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
       const focused = document.activeElement;
-      document.body.append(area);
+      // Outside an open modal dialog it couldn't be selected
+      host().append(area);
       area.select();
       let ok = false;
       try {
@@ -112,7 +102,7 @@
   };
 
   const addButton = (pre) => {
-    if (pre.querySelector(":scope > .peak-copy") || pre.getAttribute("data-peak-copy") === "off" || pre.closest("[data-peak-csv]")) return;
+    if (pre.querySelector(":scope > .peak-copy") || pre.closest("[data-peak-csv]")) return;
     const bar = document.createElement("span");
     bar.className = "peak-copy";
     const button = document.createElement("button");
@@ -129,19 +119,16 @@
       const pre = button.parentElement.parentElement;
       copy(button, blockText(pre), pre);
     } else if (button.getAttribute("command") === "--peak-copy") {
+      // Without a type it would send the form it is in (browsers differ without commandfor)
+      if (button.form && !button.hasAttribute("type")) event.preventDefault();
       const target = document.getElementById(button.getAttribute("commandfor"));
       if (button.value) copy(button, button.value, null);
       else if (target) copy(button, textOf(target), target);
     }
   });
 
-  const start = () => {
-    for (const el of document.querySelectorAll("[data-peak-copy]")) {
-      if (el.localName === "pre") addButton(el);
-      else for (const pre of el.querySelectorAll("pre")) addButton(pre);
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each("pre", (pre) => {
+    const block = pre.closest("[data-peak-copy]");
+    if (block && block.getAttribute("data-peak-copy") !== "off") addButton(pre);
+  });
 })();

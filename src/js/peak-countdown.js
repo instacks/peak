@@ -24,6 +24,8 @@
  * value; write an "after" element with hidden. A page opened later shows the after state at once.
  * Without the script the numbers stay as written: write a date in the text too.
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js)
   const once = Symbol.for("@instacks/peak/countdown");
@@ -51,6 +53,9 @@
 
   const update = (root) => {
     clearTimeout(timers.get(root));
+    timers.delete(root);
+    // Taken out of the page
+    if (!root.isConnected) return;
     const end = Date.parse(root.dataset.peakCountdown);
     if (Number.isNaN(end)) return;
     const fields = [...root.querySelectorAll("[data-peak-countdown-unit]")].filter((el) => own(root, el) && el.dataset.peakCountdownUnit in units);
@@ -88,6 +93,5 @@
   document.addEventListener("visibilitychange", () => document.hidden || all());
   addEventListener("pageshow", (event) => event.persisted && all());
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all);
-  else all();
+  each("[data-peak-countdown]", update);
 })();

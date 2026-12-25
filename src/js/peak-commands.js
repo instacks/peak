@@ -30,6 +30,8 @@
  * can also save the page as a PDF (a "Download CV" button). The page is printed whole; commandfor
  * names any element (Invoker Commands need a target), e.g. the part the button belongs to.
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
   // would run twice (a sidebar toggled open and shut again by one click)
@@ -55,7 +57,6 @@
     }
   };
   const remembered = () => read(KEY);
-  const ready = (fn) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn());
   const dismiss = (target) => {
     target.hidden = true;
     if (target.dataset.peakDismiss === "remember" && target.id) write(KEY, [...remembered(), target.id]);
@@ -83,12 +84,22 @@
       return "";
     }
   };
+  const WAITING = "[data-peak-load]:not([data-peak-load='loaded'])";
   const load = (target, focus = true) => {
     const template = target.querySelector(":scope > template");
     if (!template) return;
     if (target.querySelector("[data-peak-remember]")?.checked) {
       const host = hostOf(template);
-      if (host) write(LOADED, [...read(LOADED), host]);
+      if (host) {
+        write(LOADED, [...read(LOADED), host]);
+        // The others of that host on this page too, as on every page from now on
+        queueMicrotask(() => {
+          for (const other of document.querySelectorAll(WAITING)) {
+            const waiting = other.querySelector(":scope > template");
+            if (waiting && hostOf(waiting) === host) load(other, false);
+          }
+        });
+      }
     }
     const content = document.importNode(template.content, true);
     // A cloned script doesn't always run: a new one does (an embed code's loader)
@@ -96,6 +107,8 @@
       const script = document.createElement("script");
       for (const { name, value } of old.attributes) script.setAttribute(name, value);
       script.textContent = old.textContent;
+      // A created script is async by default: several would run in any order
+      script.async = old.hasAttribute("async");
       old.replaceWith(script);
     }
     const hadFocus = target.contains(document.activeElement);
@@ -104,23 +117,20 @@
     if (focus && hadFocus) target.querySelector("iframe, video, audio, a[href], button, [tabindex]")?.focus();
   };
 
-  // Collapsed ones from earlier pages, and every toggle's aria-expanded from the start
-  ready(() => {
-    const hosts = read(LOADED);
-    if (hosts.length) {
-      for (const target of document.querySelectorAll("[data-peak-load]:not([data-peak-load='loaded'])")) {
-        const template = target.querySelector(":scope > template");
-        if (template && hosts.includes(hostOf(template))) load(target, false);
-      }
-    }
-    for (const id of read(COLLAPSED)) {
-      const el = document.getElementById(id);
-      if (el?.dataset.peakCollapse === "remember") el.setAttribute("data-peak-collapsed", "");
-    }
-    for (const button of document.querySelectorAll('button[command="--peak-collapse"][commandfor]')) {
-      const target = document.getElementById(button.getAttribute("commandfor"));
-      if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
-    }
+  // Embeds of a host that was remembered, sidebars collapsed on earlier pages, and every toggle's
+  // aria-expanded from the start
+  each(WAITING, (target) => {
+    const template = target.querySelector(":scope > template");
+    if (template && read(LOADED).includes(hostOf(template))) load(target, false);
+  });
+  each("[data-peak-collapse='remember'][id]", (target) => {
+    if (!read(COLLAPSED).includes(target.id)) return;
+    target.setAttribute("data-peak-collapsed", "");
+    expanded(target);
+  });
+  each('button[command="--peak-collapse"][commandfor]', (button) => {
+    const target = document.getElementById(button.getAttribute("commandfor"));
+    if (target) button.setAttribute("aria-expanded", String(!target.hasAttribute("data-peak-collapsed")));
   });
 
   // Remembered ones: a style rule now (before they are parsed), the hidden attribute once they are
@@ -129,14 +139,10 @@
     const style = document.createElement("style");
     style.textContent = ids.map((id) => `[id="${CSS.escape(id)}"][data-peak-dismiss="remember"]{display:none!important}`).join("");
     document.head.append(style);
-    const hide = () => {
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el?.dataset.peakDismiss === "remember") el.hidden = true;
-      }
-    };
-    ready(hide);
   }
+  each('[data-peak-dismiss="remember"][id]', (el) => {
+    if (remembered().includes(el.id)) el.hidden = true;
+  });
 
   // Browsers with Invoker Commands send custom commands as a command event to the target
   document.addEventListener(
@@ -152,10 +158,18 @@
     true,
   );
 
+  // As dialog.requestClose(): a cancel handler may keep it open
+  const requestClose = (dialog, value) => {
+    if (dialog.requestClose) dialog.requestClose(value);
+    else if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close(value);
+  };
+
   if (!("command" in HTMLButtonElement.prototype)) {
     document.addEventListener("click", (event) => {
       const button = event.target.closest?.("button[commandfor]");
-      if (!button) return;
+      if (!button || event.defaultPrevented) return;
+      // Without a type, a button with a command doesn't send its form
+      if (button.form && !button.hasAttribute("type")) event.preventDefault();
       const target = document.getElementById(button.getAttribute("commandfor"));
       const command = button.getAttribute("command");
       if (!target) return;
@@ -163,20 +177,24 @@
       else if (command === "--peak-collapse") collapse(target);
       else if (command === "--peak-load") load(target);
       else if (command === "--peak-print") print();
-      else if (command === "show-modal") target.showModal();
-      else if (command === "close") target.close(button.value || undefined);
-      else if (command === "request-close") (target.requestClose ?? target.close).call(target);
+      else if (target instanceof HTMLDialogElement && command === "show-modal") target.open || target.showModal();
+      else if (target instanceof HTMLDialogElement && command === "close") target.close(button.value || undefined);
+      else if (target instanceof HTMLDialogElement && command === "request-close") target.open && requestClose(target, button.value || undefined);
+      else if (!target.popover) return;
       else if (command === "toggle-popover") target.togglePopover();
-      else if (command === "show-popover") target.showPopover();
-      else if (command === "hide-popover") target.hidePopover();
+      else if (command === "show-popover") target.matches(":popover-open") || target.showPopover();
+      else if (command === "hide-popover") target.matches(":popover-open") && target.hidePopover();
     });
   }
 
   // closedby="any": a click on the dialog's own box outside its content (the backdrop) closes it
   if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    // A press inside that is let go outside (selecting text) is a click on the dialog too: not that
+    let pressed = null;
+    document.addEventListener("pointerdown", (event) => (pressed = event.target), true);
     document.addEventListener("click", (event) => {
       const dialog = event.target;
-      if (dialog instanceof HTMLDialogElement && dialog.open && dialog.getAttribute("closedby") === "any") dialog.close();
+      if (dialog instanceof HTMLDialogElement && dialog === pressed && dialog.open && dialog.getAttribute("closedby") === "any") requestClose(dialog);
     });
   }
 })();

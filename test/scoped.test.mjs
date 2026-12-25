@@ -2,6 +2,7 @@
 // not inside .peak-ignore; inputs set on :root still reach the scope.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { launch, fixtureUrl, bubble } from "./helpers.mjs";
 
 let browser;
@@ -101,3 +102,52 @@ for (const file of ["peak.scoped.css", "peak.scoped.min.css"]) {
     await page.close();
   });
 }
+
+// Firefox ignores ::details-content inside @scope when it lays out the page: every panel of the
+// tabs showed at once (B140). This suite runs in Chromium, so the first test looks at the file.
+for (const file of ["peak.scoped.css", "peak.scoped.min.css"]) {
+  test(`${file}: the rules for a tab's panel are outside @scope, and only for tabs inside .peak (B140)`, () => {
+    const css = readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const inScope = (at) => {
+      let depth = 0;
+      for (let i = at; i > 0; i--) {
+        if (css[i] === "}") depth++;
+        else if (css[i] === "{" && depth-- === 0) {
+          depth = 0;
+          if (/@scope[^{}]*$/.test(css.slice(Math.max(0, i - 80), i))) return true;
+        }
+      }
+      return false;
+    };
+    const panels = [...css.matchAll(/(?<!\.dropdown,\s*)\.peak-tabs(:where\(\.peak \*\))?[^{},]*::details-content\s*\{/g)];
+    assert.equal(panels.length, 4);
+    for (const m of panels) assert.deepEqual([m[1], inScope(m.index)], [":where(.peak *)", false], m[0]);
+  });
+
+  test(`${file}: one panel of the tabs shows (B140)`, async () => {
+    const page = await browser.newPage();
+    await page.goto(fixtureUrl("scoped.html"));
+    const shown = await page.evaluate((href) => {
+      document.querySelector('link[rel="stylesheet"]').href = href;
+      const box = document.createElement("div");
+      box.className = "peak";
+      box.innerHTML = '<div class="peak-tabs"><details name="b140" open><summary>One</summary><p>1</p></details><details name="b140"><summary>Two</summary><p>2</p></details></div>';
+      document.body.append(box);
+      return new Promise((resolve) => setTimeout(() => {
+        const [one, two] = box.querySelectorAll("p");
+        const [first, second] = box.querySelectorAll("summary");
+        resolve([one.getClientRects().length > 0, two.getClientRects().length > 0, first.getBoundingClientRect().top === second.getBoundingClientRect().top, one.getBoundingClientRect().top > first.getBoundingClientRect().bottom]);
+      }, 300));
+    }, `../../dist/${file}`);
+    assert.deepEqual(shown, [true, false, true, true], "the open panel only, below both tabs");
+    await page.close();
+  });
+}
+
+// WebKit matches a sibling combinator in :not() differently inside @scope: the meta line got a dot
+// after its avatar (B141). content.test.mjs checks the dot; this one keeps the pattern out.
+test("no sibling combinator inside :not() (B141)", () => {
+  const css = readFileSync(new URL("../dist/peak.scoped.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const layers = css.slice(css.indexOf("@layer peak.base"));
+  assert.deepEqual(layers.match(/:not\([^(){}]*[+~] [^(){}]*\)/g) ?? [], []);
+});

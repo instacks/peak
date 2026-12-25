@@ -37,6 +37,8 @@
  * nothing is read twice. Toasts open at the same time stack in their corner, the newest nearest
  * to it (--peak-toast-offset, set by the script).
  */
+import { announcer, topDialog } from "./lib/announce.js";
+import { each } from "./lib/each.js";
 
 // Once per page, also when the script comes twice (on its own and in peak.js): one click would
 // show a toast twice and start two timers; a second copy hands out the first one's methods
@@ -56,24 +58,21 @@ function create() {
   // Only the × close button: an Undo that also closes the toast is still an action of its own
   const CLOSE = ':is(button, a):is([rel="prev"], .close)';
 
-  const toastOf = (target) => (typeof target === "string" ? document.getElementById(target) : target);
+  const toastOf = (target) => {
+    if (typeof target !== "string") return target;
+    // One that was moved into a dialog the page has since removed is still there to show
+    return document.getElementById(target) ?? [...homes.keys()].find((toast) => toast.id === target) ?? null;
+  };
+  // In the scoped build Peak's classes reach only what is in a .peak: <body>, or else the first one
+  const root = () => (document.body.closest(".peak") ? document.body : (document.querySelector(".peak") ?? document.body));
   const isOpen = (toast) => toast.matches(":popover-open");
   const hasAction = (toast) =>
     [...toast.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].some((el) => !el.matches(CLOSE));
 
   // ---------------------------------------------------------------------------------------------
-  // Read out: a status message and an alert of the script's own, hidden by their own style (in the
-  // scoped build Peak's classes don't reach <body>)
+  // Read out: a status message and an alert of the script's own
 
-  const regions = {};
-  const region = (role) => {
-    if (regions[role]?.isConnected) return regions[role];
-    const el = document.createElement("span");
-    el.setAttribute("role", role);
-    el.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-    document.body.append(el);
-    return (regions[role] = el);
-  };
+  const regions = { status: announcer(), alert: announcer("alert") };
   const textOf = (toast) => {
     const copy = toast.cloneNode(true);
     copy.querySelectorAll('button, [aria-hidden="true"]').forEach((el) => el.remove());
@@ -87,12 +86,15 @@ function create() {
     roles.set(toast, role === "alert" ? "alert" : "status");
     if (role === "status" || role === "alert") toast.removeAttribute("role");
   };
+  // Toasts that open together are said together: a second text would replace the first
+  const said = { status: [], alert: [] };
   const announce = (toast) => {
+    const role = roles.get(toast);
     const text = textOf(toast);
     if (!text) return;
-    const el = region(roles.get(toast));
-    el.textContent = "";
-    setTimeout(() => (el.textContent = text), 50);
+    if (!said[role].length) setTimeout(() => (said[role] = []), 50);
+    said[role].push(text);
+    regions[role](said[role].join(" "));
   };
 
   // ---------------------------------------------------------------------------------------------
@@ -167,6 +169,51 @@ function create() {
   };
 
   // ---------------------------------------------------------------------------------------------
+  // Where it is: a modal dialog makes everything outside it inert, so an open toast moves into the
+  // one on top, and out of a dialog that closes. A toast of the page goes back to its place.
+
+  const homes = new Map(); // a toast that was moved → a comment at its own place
+  const live = new WeakSet(); // open, and read out
+  const moved = new WeakSet(); // shown again by a move: not a toast that opens
+  const inClosed = (node) => (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement)?.closest("dialog:not([open])");
+  const move = (toast, put) => {
+    const open = isOpen(toast);
+    put(toast);
+    if (!open) return;
+    // Taking it out of the document closed it; shown again without its transition, as if it had stayed
+    if (live.has(toast)) moved.add(toast);
+    const { transition } = toast.style;
+    toast.style.transition = "none";
+    toast.showPopover();
+    toast.getBoundingClientRect();
+    toast.style.transition = transition;
+  };
+  const goHome = (toast) => {
+    const home = homes.get(toast);
+    if (!home) return;
+    homes.delete(toast);
+    if (home.isConnected) move(toast, (t) => home.replaceWith(t));
+    else move(toast, (t) => root().append(t));
+  };
+  const place = (toast) => {
+    const dialog = topDialog();
+    if (dialog ? dialog.contains(toast) && !inClosed(toast) : !homes.has(toast) && !inClosed(toast)) return;
+    const home = homes.get(toast);
+    if (!dialog && home?.isConnected && !inClosed(home)) return goHome(toast);
+    if (!home && !made.has(toast)) {
+      const mark = document.createComment(" toast ");
+      toast.before(mark);
+      homes.set(toast, mark);
+    }
+    move(toast, (t) => (dialog ?? root()).append(t));
+  };
+  // Every way a dialog opens or closes changes its open attribute; seen before the next paint
+  new MutationObserver((changes) => {
+    if (!changes.some(({ target }) => target.localName === "dialog")) return;
+    for (const toast of document.querySelectorAll(TOAST)) if (isOpen(toast)) place(toast);
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ["open"] });
+
+  // ---------------------------------------------------------------------------------------------
 
   const made = new WeakSet();
   const show = (target) => {
@@ -176,7 +223,10 @@ function create() {
     adopt(toast);
     // Shown again while it is open: read out and timed anew
     if (isOpen(toast)) opening(toast);
-    else toast.showPopover();
+    else {
+      place(toast);
+      toast.showPopover();
+    }
     return toast;
   };
   const hide = (target) => {
@@ -198,13 +248,16 @@ function create() {
     toast.append(" ", button);
     roles.set(toast, variant === "danger" ? "alert" : "status");
     made.add(toast);
-    document.body.append(toast);
+    (topDialog() ?? root()).append(toast);
     toast.showPopover();
     return toast;
   };
 
   const opening = (toast) => {
     adopt(toast);
+    // Opened by something else (popovertarget, a script of the page) outside the open dialog
+    place(toast);
+    live.add(toast);
     order.set(toast, ++opened);
     announce(toast);
     schedule(toast);
@@ -213,10 +266,16 @@ function create() {
   const closing = (toast) => {
     clearTimeout(timers.get(toast)?.timer);
     timers.delete(toast);
+    live.delete(toast);
+    moved.delete(toast);
     restack();
-    if (!made.has(toast)) return;
+    if (!made.has(toast) && !homes.has(toast)) return;
     // After its exit transition (starting-style.css)
-    const done = () => !isOpen(toast) && toast.remove();
+    const done = () => {
+      if (isOpen(toast)) return;
+      if (made.has(toast)) toast.remove();
+      else goHome(toast);
+    };
     Promise.all(toast.getAnimations().map((a) => a.finished)).then(done, done);
   };
 
@@ -226,7 +285,8 @@ function create() {
     (event) => {
       const toast = event.target;
       if (!toast.matches?.(TOAST)) return;
-      if (event.newState === "open") opening(toast);
+      if (event.newState === "open" && moved.delete(toast)) restack();
+      else if (event.newState === "open") opening(toast);
       else closing(toast);
     },
     true,
@@ -234,7 +294,8 @@ function create() {
   // A form's data-peak-toast is for its submit, not for every click inside it
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-peak-toast]:not(form)");
-    if (button) show(button.getAttribute("data-peak-toast"));
+    // aria-disabled: such as the button of a form that is being sent (peak-form.js)
+    if (button && button.getAttribute("aria-disabled") !== "true") show(button.getAttribute("data-peak-toast"));
   });
   document.addEventListener("submit", (event) => {
     const form = event.target;
@@ -252,6 +313,25 @@ function create() {
     const toast = event.target.closest?.(TOAST);
     if (toast) hold(toast, "focus");
   });
+  // Closed with the focus in it (its × from the keyboard), the focus goes back to where it came
+  // from: the browser does that for other popovers, not for manual ones
+  const from = new WeakMap();
+  let last = null;
+  document.addEventListener("focusin", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (!toast) last = event.target;
+    else if (!toast.contains(event.relatedTarget)) from.set(toast, last);
+  });
+  document.addEventListener(
+    "beforetoggle",
+    (event) => {
+      const toast = event.target;
+      if (event.newState !== "closed" || !toast.matches?.(TOAST) || !toast.contains(document.activeElement)) return;
+      const back = from.get(toast);
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    },
+    true,
+  );
   document.addEventListener("focusout", (event) => {
     const toast = event.target.closest?.(TOAST);
     if (toast && !toast.contains(event.relatedTarget)) release(toast, "focus");
@@ -261,23 +341,26 @@ function create() {
   });
   addEventListener("resize", () => restack());
 
-  const start = () => {
-    for (const toast of document.querySelectorAll(TOAST)) adopt(toast);
+  // The parameters go only after every toast had its look: several may wait for the same one
+  const taken = new Set();
+  const clean = () => {
     const address = new URL(location.href);
-    let changed = false;
-    for (const toast of document.querySelectorAll(`${TOAST}[data-peak-toast-open]`)) {
-      const param = toast.getAttribute("data-peak-toast-open").trim();
-      if (param && !address.searchParams.has(param)) continue;
-      if (param) {
-        address.searchParams.delete(param);
-        changed = true;
-      }
-      show(toast);
-    }
-    if (changed) history.replaceState(history.state, "", address);
+    for (const param of taken) address.searchParams.delete(param);
+    taken.clear();
+    history.replaceState(history.state, "", address);
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each(TOAST, (toast) => {
+    // One made here is on its way already
+    if (made.has(toast)) return;
+    adopt(toast);
+    const param = toast.getAttribute("data-peak-toast-open")?.trim();
+    if (param === undefined || (param && !new URL(location.href).searchParams.has(param))) return;
+    if (param) {
+      if (!taken.size) queueMicrotask(clean);
+      taken.add(param);
+    }
+    show(toast);
+  });
 
   return { show, hide };
 }

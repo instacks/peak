@@ -81,6 +81,23 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await phone.close();
   });
 
+  // A component's own margin (a later layer) stood in for the gap, and in Safari's grid-lanes was
+  // added to it
+  test(`${file}: masonry: --peak-gap between cards and callouts too, whatever draws the columns (B145)`, async () => {
+    const page = await openFixture(browser, "grids.html", file);
+    const gaps = await page.evaluate(() => {
+      const wall = document.createElement("div");
+      wall.className = "peak-masonry";
+      wall.style.cssText = "--peak-cols: 1; --peak-gap: 8px";
+      wall.innerHTML = '<article class="peak-card">1</article><div class="peak-callout">2</div><div class="peak-card">3</div><p>4</p>';
+      document.getElementById("masonry").after(wall);
+      const boxes = [...wall.children].map((e) => e.getBoundingClientRect());
+      return boxes.slice(1).map((b, i) => Math.round(b.top - boxes[i].bottom));
+    });
+    assert.deepEqual(gaps, [8, 8, 8]);
+    await page.close();
+  });
+
   test(`${file}: masonry: columns up to --peak-cols, items packed without row gaps, spaced after`, async () => {
     for (const [width, cols] of [[1280, 3], [800, 2], [390, 1]]) {
       const page = await openFixture(browser, "grids.html", file, { width });

@@ -210,6 +210,12 @@ description: Containers, sections, full-width bands and heroes. The building blo
   viewport, so a band keeps its full width, and the section gets that depth as extra padding so
   nothing in it is cut.
 </p>
+<p>
+  Safari cuts the shape to the section's own box, so a band in a centered container loses its
+  full width there. Add <code>.peak-full-width.contained</code> to the band
+  (<a href="#full-width">Full width</a>): the section itself is then as wide as the page, in every
+  browser.
+</p>
 <peak-example>
   <section class="peak-band primary peak-seam-slant"><p>Slanted</p></section>
   <section class="peak-band peak-seam-curve"><p>Curved</p></section>

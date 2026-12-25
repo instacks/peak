@@ -36,6 +36,21 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  test(`${file}: a list inside a menu item is a second level, without a gap below it (B139)`, async () => {
+    const page = await openFixture(browser, "tables.html", file);
+    await page.click("#menu-button");
+    assert.ok((await rect(page, "sub-1")).left > (await rect(page, "item-2")).left - 1, "not further out than its parent");
+    const gap = (a, b) => page.evaluate(([a, b]) => document.getElementById(b).getBoundingClientRect().top - document.getElementById(a).getBoundingClientRect().bottom, [a, b]);
+    const normal = await gap("item-1", "item-2");
+    assert.ok(Math.abs((await gap("item-2", "sub-1")) - normal) < 1, "the sub-items follow their parent as any item");
+    assert.ok(Math.abs((await gap("sub-1", "sub-2")) - normal) < 1);
+    assert.ok(Math.abs((await gap("sub-2", "item-4")) - normal) < 1, `no gap after them (${await gap("sub-2", "item-4")}, others ${normal})`);
+    await page.keyboard.press("Escape");
+    await page.click("#dropdown summary");
+    assert.ok(Math.abs((await gap("d-sub-1", "d-3")) - (await gap("d-1", "d-sub-1"))) < 1, "nor in a details dropdown");
+    await page.close();
+  });
+
   test(`${file}: .peak-table scrolls a wide table in its box; compact, striped, numeric`, async () => {
     for (const width of [1280, 390]) {
       const page = await openFixture(browser, "tables.html", file, { width });

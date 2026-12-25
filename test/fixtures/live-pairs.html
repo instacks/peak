@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak scripts, two of a kind</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <p data-peak-filter="list" data-peak-filter-url role="group" aria-label="Kind">
+        <button type="button" id="kind-all" data-peak-filter-value="">All</button>
+        <button type="button" id="kind-a" data-peak-filter-value="a">A</button>
+        <button type="button" id="kind-b" data-peak-filter-value="b">B</button>
+      </p>
+      <p data-peak-filter="list" data-peak-filter-url role="group" aria-label="Year">
+        <button type="button" id="year-all" data-peak-filter-value="">All</button>
+        <button type="button" id="year-26" data-peak-filter-value="2026">2026</button>
+      </p>
+      <div id="list">
+        <section id="g1" data-peak-filter-group><h3>One</h3><p id="a26" data-peak-tags="a, 2026">a 2026</p><p id="b26" data-peak-tags="b, 2026">b 2026</p></section>
+        <section id="g2" data-peak-filter-group><h3>Two</h3><p id="a25" data-peak-tags="a, 2025">a 2025</p></section>
+        <section id="g3" data-peak-filter-group><h3>Three</h3><p id="untagged">No tags</p></section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -22,6 +22,21 @@
 }
 
 /*
+ * The space between the items of a masonry (layout.css). Here because a card, a callout or a
+ * gallery's thumbnail sets its own margin, which took the gap's place in columns and was added to
+ * it in Safari's grid-lanes (B82, B145).
+ */
+.peak-masonry > * {
+  margin-block: 0 var(--peak-gap, var(--pico-grid-row-gap));
+}
+
+@supports (display: grid-lanes) {
+  .peak-masonry > * {
+    margin-block: 0;
+  }
+}
+
+/*
  * Text colors. Warning is left out: it is a fill color and too light for text (tokens.css). On a
  * filled band none of them is readable, so all take the band's text color (B105, layout.css).
  */

@@ -204,7 +204,8 @@ description: Form controls from Blades, themed by Peak's tokens. Spacing follows
   <code>aria-disabled</code> and the one that sent it <code>aria-busy</code> (a spinner), and a
   second send does nothing. They work again when the visitor comes back with the back button, or
   after 10 seconds (an answer that was a download). A form whose own script sends it
-  (<code>event.preventDefault()</code>) isn't held: that script runs only for a valid form.
+  (<code>event.preventDefault()</code>) isn't held: that script runs only for a valid form. Nor is
+  one with <code>method="dialog"</code>, which sends nothing.
 </p>
 
 <h3 id="counter">Character counter</h3>

@@ -372,6 +372,38 @@ for (const build of ["global", "scoped"]) {
     await page.close();
   });
 
+  // WebKit runs a deferred script before a stylesheet that is still loading: the slides were plain
+  // blocks, the second one passed for the current one, and Next skipped a slide
+  test(`${build}: started before the stylesheet, it waits for it and begins at its start slide (B144)`, async () => {
+    const page = await open(build);
+    const at = (start) =>
+      page.evaluate(async (startIndex) => {
+        const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        window.main.destroy();
+        window.events.length = 0;
+        const sheets = [...document.styleSheets];
+        sheets.forEach((sheet) => (sheet.disabled = true));
+        // As in a figure: its margin puts the first slide further in than the second
+        document.querySelector("#main .peak-slider-track > *").style.marginInlineStart = "40px";
+        window.main = new PeakSlider(document.getElementById("main"), { startIndex });
+        await frames();
+        document.querySelector("#main .peak-slider-track > *").style.marginInlineStart = "";
+        sheets.forEach((sheet) => (sheet.disabled = false));
+        await frames();
+        await frames();
+        return window.events.length;
+      }, start);
+    for (const start of [0, 2]) {
+      assert.equal(await at(start), 0, "no change event: nothing moved");
+      const s = await state(page);
+      assert.deepEqual([s.index, s.dot, Math.round(s.scroll / s.width)], [start, start, start]);
+    }
+    await page.evaluate(() => window.main.goTo(0));
+    await page.click("#main .peak-slider-next");
+    assert.equal((await state(page)).index, 1, "Next goes to the second slide");
+    await page.close();
+  });
+
   test(`${build}: destroy() shows hidden images again and clears the triggers' ARIA`, async () => {
     const page = await open(build);
     const r = await page.evaluate(() => {

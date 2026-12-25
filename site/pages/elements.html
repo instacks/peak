@@ -478,7 +478,7 @@ Phone,-,x</pre></div>
 <p>
   A checked <code>data-peak-remember</code> checkbox in the cover remembers the frame's host in
   the browser (<code>localStorage</code>, <code>peak-loaded-hosts</code>): from then on, embeds
-  from that host load at once. To let visitors withdraw that, for example on the privacy page:
+  from that host load at once, the others on the page too. To let visitors withdraw that, for example on the privacy page:
   <code>localStorage.removeItem("peak-loaded-hosts")</code>. With a preview image, add
   <code>.peak-backdrop</code> to the cover for a scrim and light text (<code>.light</code>: a
   light scrim and dark text).
@@ -546,7 +546,7 @@ Phone,-,x</pre></div>
 <p>
   Use two images with the same aspect ratio: the second is cropped to the first. CSS can't read a
   range's value, so the line follows the range's handle through anchor positioning. A browser
-  without it shows the two halves split in the middle, without the range, which would move
-  nothing. Right to left, the first image is on the right. Put a caption under it in a
+  that can't do that (Firefox for now) shows the two halves split in the middle, without the
+  range and its handle, which would move nothing. Right to left, the first image is on the right. Put a caption under it in a
   <code>&lt;figure&gt;</code>.
 </p>

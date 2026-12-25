@@ -444,7 +444,7 @@ slider.index;                            // the current slide
 slider.playing;                          // autoplay is on
 slider.running;                          // … and nothing holds it
 slider.destroy();                        // removes listeners, created parts and attributes
-PeakSlider.init(root);                   // starts every [data-peak-slider] added later
+PeakSlider.init(root);                   // starts the [data-peak-slider] in root now (added ones start by themselves)
 
 const gallery = new PeakSlider.Gallery(el); // or PeakSlider.Gallery.get(el)
 gallery.open(2);                         // the lightbox at the third image
@@ -452,6 +452,12 @@ gallery.slider; gallery.dialog;
 gallery.destroy();
 PeakSlider.Gallery.init(root);
 </peak-code>
+
+<p>
+  Sliders, galleries and slides added later are picked up by themselves; a gallery is built once
+  (<code>destroy()</code> and a new one for more images). A slider that isn't shown, in a closed
+  dialog for example, waits: it opens at its start slide, and autoplay holds until then.
+</p>
 
 <h2>Accessibility</h2>
 <ul>

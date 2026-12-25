@@ -43,6 +43,18 @@ details.dropdown > summary + ul,
   text-transform: uppercase;
 }
 
+/*
+ * A second level: a list in an item. Blades adds space after the last item of every list inside
+ * the menu and pads the item around it; without this the next item stands apart from the rest.
+ */
+:is(:is(ul, menu)[popover], details.dropdown > summary + ul) :is(ul, ol) {
+  margin-block-end: calc(var(--pico-form-element-spacing-vertical) * -0.5);
+
+  > li:last-of-type {
+    margin-block-end: 0;
+  }
+}
+
 /* -------------------------------------------------------------------------------------------------
  * Generic popovers (§2.5): `<div popover>` gets no Blades styling. Themed as a raised surface and
  * left centered, as the UA places it; opt in to anchoring with [data-peak-anchor] (below).

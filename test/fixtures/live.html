@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak scripts in use</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <button type="button" id="outside">Outside</button>
+      <button type="button" id="page-toast" data-peak-toast="page">Save</button>
+      <div id="page" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="4000">
+        Saved. <button id="page-close" rel="prev" aria-label="Close" popovertarget="page" popovertargetaction="hide"></button>
+      </div>
+      <div id="sent-1" class="peak-toast" popover="manual" data-peak-toast-open="sent">First.</div>
+      <div id="sent-2" class="peak-toast" popover="manual" data-peak-toast-open="sent">Second.</div>
+    </main>
+
+    <dialog id="once" aria-label="Once">
+      <form id="once-form" method="dialog" data-peak-submit-once><button type="submit" id="once-send">Send</button></form>
+      <form id="once-mixed" action="/test/fixtures/live.html" data-peak-submit-once><button type="submit" id="once-cancel" formmethod="dialog">Cancel</button></form>
+    </dialog>
+
+    <dialog id="outer" aria-label="Outer">
+      <article>
+        <button type="button" id="outer-close" command="close" commandfor="outer">Close</button>
+        <button type="button" id="outer-copy" command="--peak-copy" value="From the dialog">Copy</button>
+        <button type="button" id="outer-toast" data-peak-toast="page">Save</button>
+        <button type="button" id="outer-close-toast" command="close" commandfor="outer" data-peak-toast="page">Save and close</button>
+        <label>Note <input id="outer-note" name="note" maxlength="5" data-peak-count data-peak-count-left="{left} left here"></label>
+        <p data-peak-filter="outer-list" role="group" aria-label="Filter">
+          <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+          <button type="button" class="peak-chip" id="outer-chip" data-peak-filter-value="a">A</button>
+        </p>
+        <ul id="outer-list"><li data-peak-tags="a">One</li><li data-peak-tags="b">Two</li></ul>
+        <button type="button" id="open-inner" command="show-modal" commandfor="inner">More</button>
+      </article>
+    </dialog>
+    <dialog id="inner" aria-label="Inner">
+      <article>
+        <button type="button" id="inner-close" command="close" commandfor="inner">Close</button>
+        <button type="button" id="inner-copy" command="--peak-copy" value="From the inner one">Copy</button>
+        <button type="button" id="inner-toast" data-peak-toast="page">Save</button>
+      </article>
+    </dialog>
+  </body>
+</html>

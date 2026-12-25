@@ -44,13 +44,18 @@ src/js/peak.js          all of them in one file (imports the others, exports the
                         rollup.config.mjs builds each script the same way: dist/<name>.js,
                         .min.js (banner only), .mjs, with maps; IIFE without exports, UMD with
                         (PLAN §8.9); src/js/*.d.ts are copied. A new script goes into its list.
+src/js/lib/             shared by the scripts, bundled into each, no scripts of their own: announce.js
+                        (live regions, and the modal dialog on top: use host() for anything a
+                        script appends) and each.js (start what is there and what comes later;
+                        use each(), never a loop over querySelectorAll at DOMContentLoaded)
 src/nav.css             peak.components: mobile menu (popover, per-breakpoint blocks), sidebar nav
 src/scoped.css          rules for the scoped build only
 src/popover-anchor.css  popovers, menus, tooltips and CSS anchor positioning
 src/starting-style.css  @starting-style entry/exit transitions for dialog and popover
 src/site.css            site chrome classes (.site-nav, .site-main…), stable names for themes
 index.html              manual test page (loads dist/peak.css)
-test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/
+test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/ (live.test.mjs: the
+                        scripts in dialogs, with content added later, two of a kind)
 scripts/tokens.mjs      generates src/inputs.css and the README table
 scripts/banner.mjs      puts Peak's banner (version, license) first in the built stylesheets
 scripts/build-scoped.mjs  wraps the scoped bundle in @scope (.peak) to (.peak-ignore)
@@ -111,6 +116,8 @@ dist/                   build output (gitignored; published to npm with tokens.j
   `@supports`/`@media`): the scope script moves them outside `@scope` and fails on nested ones.
 - Input defaults belong in `src/inputs.css`, which stays unscoped. They must not reference
   `--pico-*` (those only exist inside the scope there); read such defaults with a `var()` fallback.
+- In `@scope`, Firefox doesn't lay out `::details-content` rules (the scope script moves the tabs'
+  outside, B140) and WebKit doesn't match a sibling combinator in `:not()` (B141).
 - New `src` files must be imported by both entries (or only `src/scoped.css` for scoped-only rules).
 
 ## Modern-CSS gotchas (verified; details in docs/PLAN.md §3–4)
@@ -167,6 +174,8 @@ npm run docs:serve     # http://localhost:8001/ (serves _site/)
 
 `npm test` builds and runs the suite in headless Chromium. Playwright is not a dependency; the
 tests use the environment's copy (preinstalled in cloud sessions, found through `NODE_PATH`).
+`PEAK_BROWSER=firefox` or `webkit` runs a test file in that browser, if Playwright has it installed
+(tests of Chromium-only features fail there; REVIEW.md lists them).
 Add a fixture and a test with each change. To verify a change:
 
 1. `npm test` must pass, including the contrast sweep after any color change.

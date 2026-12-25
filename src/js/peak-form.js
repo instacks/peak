@@ -48,8 +48,11 @@
  * button that sent it aria-busy (Peak's spinner); a second send in the meantime does nothing.
  * They come back when the visitor returns to the page (the browser's back button), or after
  * 10 seconds, in case the answer was a download or opened elsewhere. A form whose own script
- * sends it (event.preventDefault()) isn't held.
+ * sends it (event.preventDefault()) isn't held, nor is one with method="dialog".
  */
+import { announcer } from "./lib/announce.js";
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a field would get
   // two messages, a form two holds
@@ -73,21 +76,9 @@
   const group = (field) => (field.type === "radio" && field.name && field.form ? [...field.form.elements].filter((el) => el.type === "radio" && el.name === field.name) : [field]);
   const managed = (field) => field.form?.hasAttribute("data-peak-validate");
   let ids = 0;
-  const HIDDEN = "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
   const idOf = (el, prefix) => el.id || (el.id = `peak-${prefix}-${++ids}`);
 
-  let status;
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      status.setAttribute("role", "status");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes don't reach <body>
-      status.setAttribute("style", HIDDEN);
-      document.body.append(status);
-    }
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   const messageText = (field) => {
     const v = field.validity;
@@ -182,8 +173,19 @@
     return copy.textContent.replace(/\s+/g, " ").trim().replace(/[.:*]+$/, "").trim();
   };
 
-  const summaryOf = (form) =>
-    form.querySelector("[data-peak-summary]") ?? (form.id ? document.querySelector(`[data-peak-summary="${CSS.escape(form.id)}"]`) : null);
+  // getAttribute(): form.id is the field, not the id, when a field is named "id"
+  // A field in closed <details> can't take the focus: they open first. Where their opening is
+  // animated, the field is there only a frame or two later
+  const focusOn = (field, frames = 5) => {
+    for (let el = field.closest("details:not([open])"); el; el = el.parentElement?.closest("details:not([open])")) el.open = true;
+    field.focus();
+    if (document.activeElement !== field && frames) requestAnimationFrame(() => focusOn(field, frames - 1));
+  };
+
+  const summaryOf = (form) => {
+    const id = form.getAttribute("id");
+    return form.querySelector("[data-peak-summary]") ?? (id ? document.querySelector(`[data-peak-summary="${CSS.escape(id)}"]`) : null);
+  };
 
   const summarize = (form, invalid) => {
     const summary = summaryOf(form);
@@ -259,15 +261,20 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       const summary = summarize(form, invalid);
-      (summary ?? invalid[0]).focus();
+      if (summary) summary.focus();
+      else focusOn(invalid[0]);
     },
     true,
   );
 
-  document.addEventListener("submit", (event) => {
+  // On the window: after the page's own handlers, also those on the document, had their say
+  addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || event.defaultPrevented || !form.hasAttribute("data-peak-submit-once")) return;
-    const buttons = [...form.elements].filter((el) => el.type === "submit" || el.type === "image");
+    // method="dialog" closes the dialog and sends nothing: the form may be used again at once
+    if ((event.submitter?.getAttribute("formmethod") ?? form.getAttribute("method"))?.toLowerCase() === "dialog") return;
+    // form.elements leaves image buttons out
+    const buttons = [...document.querySelectorAll("button, input[type=submit], input[type=image]")].filter((el) => el.form === form && (el.type === "submit" || el.type === "image"));
     const disabled = new Set(buttons.filter((b) => b.getAttribute("aria-disabled") !== "true"));
     for (const button of disabled) button.setAttribute("aria-disabled", "true");
     event.submitter?.setAttribute("aria-busy", "true");
@@ -301,9 +308,17 @@
     const field = event.target;
     if (field.willValidate && managed(field)) check(field);
   });
-  document.addEventListener("focusin", (event) => {
-    const form = event.target.form ?? event.target.closest?.("form");
-    if (form) prepare(form);
+  // A reset empties the fields after this event: the messages, the summary and the counters follow
+  document.addEventListener("reset", (event) => {
+    const form = event.target;
+    setTimeout(() => {
+      if (event.defaultPrevented) return;
+      if (form.matches("[data-peak-validate]")) {
+        for (const field of form.elements) if (field.getAttribute("aria-invalid") === "true") unmark(field);
+        summarize(form, []);
+      }
+      for (const field of form.elements) if (field.matches("[data-peak-count]")) count(field, false);
+    });
   });
   // A link of the summary moves the focus to its field (a fragment only scrolls to it)
   document.addEventListener("click", (event) => {
@@ -311,7 +326,7 @@
     const field = link && document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (!field) return;
     event.preventDefault();
-    field.focus();
+    focusOn(field);
   });
 
   // ---------------------------------------------------------------------------------------------
@@ -355,10 +370,6 @@
     if (event.target.matches?.("[data-peak-count]")) count(event.target, true);
   });
 
-  const start = () => {
-    for (const form of document.querySelectorAll("form[data-peak-validate]")) prepare(form);
-    for (const field of document.querySelectorAll("input[data-peak-count], textarea[data-peak-count]")) count(field, false);
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  each("form[data-peak-validate]", prepare);
+  each("input[data-peak-count], textarea[data-peak-count]", (field) => count(field, false));
 })();

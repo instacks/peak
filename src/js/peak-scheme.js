@@ -6,6 +6,8 @@
  * "dark") and sets data-theme on <html> and on every .peak scope root. Without this script the
  * switch still works for the current page: Peak's CSS reads the select with :has().
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
   // would run twice (a sidebar toggled open and shut again by one click)
@@ -15,41 +17,45 @@
   const KEY = "peak-scheme";
   const valid = (value) => value === "light" || value === "dark";
   let saved = null;
-  try {
-    saved = localStorage.getItem(KEY);
-  } catch {
-    // Storage blocked (private mode, settings): the switch still works on this page
-  }
-
-  const apply = (value) => {
-    for (const root of [document.documentElement, ...document.querySelectorAll(".peak")]) {
-      if (valid(value)) root.setAttribute("data-theme", value);
-      else root.removeAttribute("data-theme");
+  const read = () => {
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch {
+      // Storage blocked (private mode, settings): the switch still works on this page
     }
   };
+  read();
 
-  if (valid(saved)) document.documentElement.setAttribute("data-theme", saved);
+  const apply = (root) => {
+    if (valid(saved)) root.setAttribute("data-theme", saved);
+    else root.removeAttribute("data-theme");
+  };
+  const show = (select) => (select.value = valid(saved) ? saved : "");
 
-  const ready = () => {
-    const selects = [...document.querySelectorAll("select.peak-scheme")];
-    if (saved !== null) {
-      apply(saved);
-      for (const select of selects) select.value = valid(saved) ? saved : "";
-    }
-    for (const select of selects) {
-      select.addEventListener("change", () => {
-        const value = select.value;
-        try {
-          localStorage.setItem(KEY, valid(value) ? value : "");
-        } catch {
-          // See above
-        }
-        apply(value);
-        for (const other of selects) other.value = value;
-      });
-    }
+  if (valid(saved)) apply(document.documentElement);
+
+  each("html, .peak", (root) => saved !== null && apply(root));
+  each("select.peak-scheme", (select) => saved !== null && show(select));
+
+  const applyAll = () => {
+    for (const root of [document.documentElement, ...document.querySelectorAll(".peak")]) apply(root);
+    for (const select of document.querySelectorAll("select.peak-scheme")) show(select);
   };
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
-  else ready();
+  document.addEventListener("change", (event) => {
+    if (!event.target.matches?.("select.peak-scheme")) return;
+    saved = valid(event.target.value) ? event.target.value : "";
+    try {
+      localStorage.setItem(KEY, saved);
+    } catch {
+      // See above
+    }
+    applyAll();
+  });
+  // Back to a page the browser kept as it was: the scheme may have been changed on another since
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    read();
+    if (saved !== null) applyAll();
+  });
 })();

@@ -26,6 +26,8 @@
  * published Google Sheet does). If it can't be loaded the link stays and the element gets
  * data-peak-csv-error. The cells are text, never HTML.
  */
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): its handlers
   // would run twice (a sidebar toggled open and shut again by one click)
@@ -33,7 +35,8 @@
   if (globalThis[once]) return;
   globalThis[once] = true;
   const guess = (text) => {
-    const line = text.slice(0, text.search(/\r|\n/) >>> 0).replace(/"[^"]*"/g, "");
+    // The first line with something in it, without its quoted fields (they may hold line breaks)
+    const line = text.replace(/"[^"]*"/g, "\"\"").replace(/^\s*[\r\n]/, "").split(/[\r\n]/, 1)[0];
     const count = (c) => line.split(c).length - 1;
     // A tie goes to ";" (a spreadsheet saved with decimal commas): "Äpfel;1,50"
     return [";", "\t"].reduce((best, c) => (count(c) > 0 && count(c) >= count(best) ? c : best), ",");
@@ -164,27 +167,24 @@
     el.removeAttribute("data-peak-csv-error");
   };
 
-  const start = () => {
-    for (const el of document.querySelectorAll("[data-peak-labels]")) {
-      for (const table of el.matches("table") ? [el] : el.querySelectorAll("table")) label(table);
+  each("[data-peak-labels]", (el) => {
+    for (const table of el.matches("table") ? [el] : el.querySelectorAll("table")) label(table);
+  });
+  each("[data-peak-csv]", (el) => {
+    // Its table is there already: a copy of the page as it was (a cache of a page loader)
+    if (el.querySelector(":scope > table")) return;
+    const url = el.dataset.peakCsv;
+    if (!url) {
+      const pre = el.querySelector(":scope > pre");
+      if (pre) render(el, pre.textContent);
+      return;
     }
-    for (const el of document.querySelectorAll("[data-peak-csv]")) {
-      const url = el.dataset.peakCsv;
-      if (!url) {
-        const pre = el.querySelector(":scope > pre");
-        if (pre) render(el, pre.textContent);
-        continue;
-      }
-      fetch(url)
-        .then((response) => {
-          if (!response.ok) throw new Error(response.status);
-          return response.text();
-        })
-        .then((text) => render(el, text))
-        .catch(() => el.setAttribute("data-peak-csv-error", ""));
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.text();
+      })
+      .then((text) => render(el, text))
+      .catch(() => el.setAttribute("data-peak-csv-error", ""));
+  });
 })();

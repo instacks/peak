@@ -19,7 +19,8 @@
  *   radio chips (label.peak-chip > input type="radio")         one at a time
  *   checkbox chips (label.peak-chip > input type="checkbox")   several at once
  * An input's tag is its data-peak-filter-value, or its value; the value "" is "All" (checking it
- * clears the others). Hidden items get the hidden attribute (only those the script hid get it back
+ * clears the others). Several groups of chips may name the same list: an item then needs a chosen
+ * tag of each. Hidden items get the hidden attribute (only those the script hid get it back
  * off), and an element with data-peak-filter-empty inside the list (or data-peak-filter-empty="id"
  * anywhere) shows when no item matches (items without tags aren't counted): write it with hidden.
  * An element with data-peak-filter-group inside the list (a month's heading and its events)
@@ -28,6 +29,9 @@
  * {total} shown"). data-peak-filter-url keeps the choice in the address (?id=Identity) for a link
  * to share, and opens with it. Without the script every item shows and the chips do nothing.
  */
+import { announcer } from "./lib/announce.js";
+import { each } from "./lib/each.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a chip would be
   // toggled twice by one click
@@ -35,20 +39,7 @@
   if (globalThis[once]) return;
   globalThis[once] = true;
   const key = (value) => value.trim().toLowerCase();
-  let status;
-
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes may not
-      // reach <body> (B95)
-      status.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-      status.setAttribute("role", "status");
-      document.body.append(status);
-    }
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   const controls = (group) => [...group.querySelectorAll('button[data-peak-filter-value], input[type="checkbox"], input[type="radio"]')];
   const valueOf = (control) => control.getAttribute("data-peak-filter-value") ?? control.value ?? "";
@@ -61,15 +52,19 @@
       .filter((c) => isOn(c) && valueOf(c).trim() !== "")
       .map((c) => key(valueOf(c)));
 
+  // Several groups of chips on one list (kind and year) filter it together: an item needs one tag of each
+  const partners = (id) => document.querySelectorAll(`[data-peak-filter="${CSS.escape(id)}"]`);
+
   const apply = (group, { speak = false, url = false } = {}) => {
     const target = document.getElementById(group.dataset.peakFilter);
     if (!target) return;
-    const tags = new Set(chosen(group));
+    const choices = [...partners(target.id)].map(chosen).filter((tags) => tags.length);
     // An item its author hid stays out: neither shown nor counted
     const items = [...target.querySelectorAll("[data-peak-tags]")].filter((item) => !item.hidden || item.hasAttribute("data-peak-filtered"));
     let shown = 0;
     for (const item of items) {
-      const match = !tags.size || item.dataset.peakTags.split(",").some((t) => tags.has(key(t)));
+      const own = item.dataset.peakTags.split(",").map(key);
+      const match = choices.every((tags) => tags.some((t) => own.includes(t)));
       if (match) {
         shown++;
         if (item.hasAttribute("data-peak-filtered")) {
@@ -83,7 +78,9 @@
     }
     // A group (a heading with its list, such as a month of events) hides while none of its items shows
     for (const g of target.querySelectorAll("[data-peak-filter-group]")) {
-      const any = [...g.querySelectorAll("[data-peak-tags]")].some((item) => !item.hidden);
+      const tagged = [...g.querySelectorAll("[data-peak-tags]")];
+      // Items without tags always show, so a group of only those does too
+      const any = !tagged.length || tagged.some((item) => !item.hidden);
       if (any && g.hasAttribute("data-peak-filtered")) {
         g.hidden = false;
         g.removeAttribute("data-peak-filtered");
@@ -95,14 +92,14 @@
     const empties = [...target.querySelectorAll("[data-peak-filter-empty]"), ...document.querySelectorAll(`[data-peak-filter-empty="${CSS.escape(target.id)}"]`)];
     for (const empty of empties) empty.hidden = shown > 0;
     // "All" is on exactly when no tag is chosen
-    for (const c of controls(group)) if (valueOf(c).trim() === "") setOn(c, !tags.size);
+    for (const c of controls(group)) if (valueOf(c).trim() === "") setOn(c, !chosen(group).length);
     if (speak) {
       const words = group.dataset.peakFilterStatus || "{shown} of {total} shown";
       announce(words.replaceAll("{shown}", shown).replaceAll("{total}", items.length));
     }
     if (url && group.hasAttribute("data-peak-filter-url")) {
       const address = new URL(location.href);
-      const values = controls(group).filter((c) => isOn(c) && valueOf(c).trim() !== "").map(valueOf);
+      const values = [...partners(target.id)].filter((g) => g.hasAttribute("data-peak-filter-url")).flatMap(controls).filter((c) => isOn(c) && valueOf(c).trim() !== "").map(valueOf);
       if (values.length) address.searchParams.set(target.id, values.join(","));
       else address.searchParams.delete(target.id);
       history.replaceState(history.state, "", address);
@@ -134,25 +131,34 @@
     if (group) choose(group, input);
   });
 
-  const start = () => {
-    for (const group of document.querySelectorAll("[data-peak-filter]")) {
-      // A shared link opens with its choice
-      const wanted = group.hasAttribute("data-peak-filter-url") && new URL(location.href).searchParams.get(group.dataset.peakFilter);
-      if (wanted) {
-        const tags = new Set(wanted.split(",").map(key));
-        const all = controls(group);
-        const radioLike = all.some((c) => c.localName === "button" || c.type === "radio");
-        let first = true;
-        for (const c of all) {
-          const on = valueOf(c).trim() !== "" && tags.has(key(valueOf(c))) && (!radioLike || first);
-          if (on) first = false;
-          setOn(c, on);
-        }
+  each("[data-peak-filter]", (group) => {
+    // A shared link opens with its choice
+    const wanted = group.hasAttribute("data-peak-filter-url") && new URL(location.href).searchParams.get(group.dataset.peakFilter);
+    if (wanted) {
+      const tags = new Set(wanted.split(",").map(key));
+      const all = controls(group);
+      const radioLike = all.some((c) => c.localName === "button" || c.type === "radio");
+      let first = true;
+      for (const c of all) {
+        const on = valueOf(c).trim() !== "" && tags.has(key(valueOf(c))) && (!radioLike || first);
+        if (on) first = false;
+        setOn(c, on);
       }
-      apply(group);
     }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+    apply(group);
+  });
+  // Items added to a filtered list ("Load more"), or a list that comes after its chips
+  const lists = new Set();
+  each("[data-peak-tags]", (item) => {
+    if (!lists.size) {
+      queueMicrotask(() => {
+        for (const group of document.querySelectorAll("[data-peak-filter]")) {
+          const target = document.getElementById(group.dataset.peakFilter);
+          if (target && [...lists].some((el) => target.contains(el))) apply(group);
+        }
+        lists.clear();
+      });
+    }
+    lists.add(item.parentElement ?? item);
+  });
 })();

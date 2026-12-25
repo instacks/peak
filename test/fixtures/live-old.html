@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak commands, awkward ones</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-commands.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <form id="form" action="/nowhere"><button id="untyped" command="show-modal" commandfor="dialog">Open</button></form>
+      <button type="button" id="wrong" command="show-modal" commandfor="plain">Not a dialog</button>
+      <button type="button" id="wrong-popover" command="show-popover" commandfor="plain">Not a popover</button>
+      <button type="button" id="show" command="show-popover" commandfor="pop">Show</button>
+      <button type="button" id="prevented" command="show-modal" commandfor="dialog" onclick="event.preventDefault()">Prevented</button>
+      <div id="plain">Plain</div>
+      <div id="pop" popover="manual">Popover</div>
+      <dialog id="dialog" closedby="any" aria-label="Dialog"><article id="box"><p id="text">Some words to select in here</p>
+        <button type="button" id="ask" command="request-close" commandfor="dialog">Close</button></article></dialog>
+    </main>
+  </body>
+</html>
