@@ -107,6 +107,13 @@ test("internal links point to pages and anchors that exist", () => {
   assert.deepEqual(broken, []);
 });
 
+test("the picture for shared links is part of the site", () => {
+  const home = readFileSync(path.join(out, "index.html"), "utf8");
+  const pictures = [...home.matchAll(/(?:property="og:image"|name="twitter:image") content="([^"]+)"/g)].map((m) => new URL(m[1]).pathname);
+  assert.equal(pictures.length, 2);
+  for (const picture of pictures) assert.ok(existsSync(path.join(out, picture)), picture);
+});
+
 test("pages load without errors and fit a phone screen", async () => {
   const problems = [];
   for (const width of [390, 1280]) {
