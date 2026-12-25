@@ -247,4 +247,11 @@ for (const build of ["global", "scoped"]) {
     );
     await page.close();
   });
+
+  test(`${build}: a form a later script on the document sends itself isn't held (B122)`, async () => {
+    const page = await open(build, { file: "live-form.html" });
+    await page.click("#late-send");
+    assert.equal(await page.$eval("#late-send", (b) => b.getAttribute("aria-disabled")), null);
+    await page.close();
+  });
 }

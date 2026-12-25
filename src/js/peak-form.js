@@ -267,7 +267,8 @@ import { each } from "./lib/each.js";
     true,
   );
 
-  document.addEventListener("submit", (event) => {
+  // On the window: after the page's own handlers, also those on the document, had their say
+  addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || event.defaultPrevented || !form.hasAttribute("data-peak-submit-once")) return;
     // method="dialog" closes the dialog and sends nothing: the form may be used again at once
