@@ -48,7 +48,7 @@
  * button that sent it aria-busy (Peak's spinner); a second send in the meantime does nothing.
  * They come back when the visitor returns to the page (the browser's back button), or after
  * 10 seconds, in case the answer was a download or opened elsewhere. A form whose own script
- * sends it (event.preventDefault()) isn't held.
+ * sends it (event.preventDefault()) isn't held, nor is one with method="dialog".
  */
 import { announcer } from "./lib/announce.js";
 
@@ -257,6 +257,8 @@ import { announcer } from "./lib/announce.js";
   document.addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || event.defaultPrevented || !form.hasAttribute("data-peak-submit-once")) return;
+    // method="dialog" closes the dialog and sends nothing: the form may be used again at once
+    if ((event.submitter?.getAttribute("formmethod") ?? form.getAttribute("method"))?.toLowerCase() === "dialog") return;
     const buttons = [...form.elements].filter((el) => el.type === "submit" || el.type === "image");
     const disabled = new Set(buttons.filter((b) => b.getAttribute("aria-disabled") !== "true"));
     for (const button of disabled) button.setAttribute("aria-disabled", "true");

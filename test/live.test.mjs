@@ -107,4 +107,15 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(page.errors, []);
     await page.close();
   });
+
+  test(`${build}: a form with method="dialog" isn't held by data-peak-submit-once: it works again when the dialog is opened again (B113)`, async () => {
+    const page = await open(build);
+    for (const id of ["once-send", "once-send", "once-cancel", "once-cancel"]) {
+      await showModal(page, "once");
+      await page.click(`#${id}`);
+      assert.equal(await page.$eval("#once", (d) => d.open), false, `${id} closes the dialog`);
+      assert.deepEqual(await page.$eval(`#${id}`, (b) => [b.getAttribute("aria-disabled"), b.getAttribute("aria-busy")]), [null, null]);
+    }
+    await page.close();
+  });
 }

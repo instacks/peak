@@ -14,7 +14,14 @@
       <div id="page" class="peak-toast" popover="manual" role="status" data-peak-toast-duration="4000">
         Saved. <button id="page-close" rel="prev" aria-label="Close" popovertarget="page" popovertargetaction="hide"></button>
       </div>
+      <div id="sent-1" class="peak-toast" popover="manual" data-peak-toast-open="sent">First.</div>
+      <div id="sent-2" class="peak-toast" popover="manual" data-peak-toast-open="sent">Second.</div>
     </main>
+
+    <dialog id="once" aria-label="Once">
+      <form id="once-form" method="dialog" data-peak-submit-once><button type="submit" id="once-send">Send</button></form>
+      <form id="once-mixed" action="/test/fixtures/live.html" data-peak-submit-once><button type="submit" id="once-cancel" formmethod="dialog">Cancel</button></form>
+    </dialog>
 
     <dialog id="outer" aria-label="Outer">
       <article>
