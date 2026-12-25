@@ -296,4 +296,12 @@ for (const build of ["global", "scoped"]) {
       await page.close();
     });
   }
+
+  test(`${build}: a [data-peak-slider] without a track doesn't keep the others from starting (B126)`, async () => {
+    const page = await open(build, { file: "live-slider.html" });
+    assert.equal(await page.evaluate(() => !!PeakSlider.get(document.querySelector("#ends"))), true);
+    assert.equal(await page.evaluate(() => PeakSlider.init().length), 3, "the three with a track");
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  });
 }

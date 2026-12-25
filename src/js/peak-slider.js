@@ -152,7 +152,8 @@ class PeakSlider {
         const found = [];
         if (root instanceof Element && root.matches("[data-peak-slider]")) found.push(root);
         found.push(...root.querySelectorAll("[data-peak-slider]"));
-        return found.map((el) => new PeakSlider(el));
+        // One without a track (an empty one of a CMS) is left alone: throwing would stop the others
+        return found.filter((el) => el.querySelector(":scope > .peak-slider-track")).map((el) => new PeakSlider(el));
     }
 
     setup() {

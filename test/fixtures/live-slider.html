@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak sliders in use</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak-slider.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <div class="peak-slider" id="broken" data-peak-slider aria-label="No track"></div>
+
+      <div class="peak-slider" id="ends" data-peak-slider data-peak-loop="false" aria-label="Ends">
+        <div class="peak-slider-track">
+          <div><a href="#one" id="link-1">One</a></div>
+          <div><a href="#two" id="link-2">Two</a></div>
+          <div><label>Range <input type="range" id="range" min="0" max="100" value="50"></label></div>
+        </div>
+      </div>
+
+      <div class="peak-grid-auto" id="photos" data-peak-gallery aria-label="Photos">
+        <picture><source srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img id="photo" alt="x" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></picture>
+        <img alt="y" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+      </div>
+
+      <dialog id="box" aria-label="Box">
+        <article style="inline-size: 30rem">
+          <div class="peak-slider" id="boxed" data-peak-slider data-peak-start-index="2" data-peak-autoplay data-peak-interval="100" aria-label="In a dialog">
+            <div class="peak-slider-track"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+          </div>
+          <div class="peak-slider" id="boxed-ends" data-peak-slider data-peak-loop="false" aria-label="In a dialog, without loop">
+            <div class="peak-slider-track"><div>1</div><div>2</div></div>
+          </div>
+        </article>
+      </dialog>
+    </main>
+  </body>
+</html>
