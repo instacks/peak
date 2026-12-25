@@ -208,4 +208,18 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(await groups(), ["g1", "g3"]);
     await page.close();
   });
+
+  test(`${build}: a reset form loses its messages and summary, and its counters start again (B118)`, async () => {
+    const page = await open(build, { file: "live-form.html" });
+    await page.fill("#reset-text", "Hello");
+    await page.click("#reset-send");
+    assert.equal(await page.$eval("#reset-summary", (s) => s.hidden), false);
+    await page.click("#reset-reset");
+    await page.waitForFunction(() => document.querySelector("#reset .peak-count").textContent === "0 / 20");
+    assert.deepEqual(
+      await page.evaluate(() => [document.querySelector("#reset-summary").hidden, document.querySelector("#reset-name").hasAttribute("aria-invalid"), document.querySelectorAll("#reset [data-peak-error]").length]),
+      [true, false, 0],
+    );
+    await page.close();
+  });
 }

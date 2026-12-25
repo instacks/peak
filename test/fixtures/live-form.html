@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peak forms in use</title>
+    <link rel="stylesheet" href="/dist/{{PEAK_CSS}}" />
+    <script src="/dist/peak.js"></script>
+  </head>
+  <body>
+    <main class="container" id="main">
+      <form id="reset" action="/nowhere" data-peak-validate>
+        <div class="peak-callout danger" id="reset-summary" data-peak-summary data-peak-summary-other="{n} fields" hidden><strong data-peak-summary-title></strong></div>
+        <label>Name <input id="reset-name" name="name" required></label>
+        <label>Text <textarea id="reset-text" name="text" maxlength="20" data-peak-count></textarea></label>
+        <button type="submit" id="reset-send">Send</button>
+        <button type="reset" id="reset-reset">Reset</button>
+      </form>
+
+      <div class="peak-callout danger" id="away" data-peak-summary="named" data-peak-summary-one="One field" data-peak-summary-other="{n} fields" hidden><strong data-peak-summary-title></strong></div>
+      <form id="named" action="/nowhere" data-peak-validate>
+        <input type="hidden" name="id" value="7">
+        <label>Name <input id="named-name" name="name" required></label>
+        <button type="submit" id="named-send">Send</button>
+      </form>
+
+      <form id="folded" action="/nowhere" data-peak-validate>
+        <details id="fold"><summary>More</summary><label>Phone <input id="folded-phone" name="phone" required></label></details>
+        <button type="submit" id="folded-send">Send</button>
+      </form>
+
+      <form id="image" action="/test/fixtures/live-form.html" target="frame" data-peak-submit-once>
+        <input type="image" id="image-send" alt="Send" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40">
+        <button type="submit" id="image-other">Or send with this</button>
+      </form>
+      <form id="late" action="/test/fixtures/live-form.html" target="frame" data-peak-submit-once><button type="submit" id="late-send">Send</button></form>
+      <iframe name="frame" title="Answer" src="about:blank"></iframe>
+    </main>
+    <script>
+      // A handler for every form of the page, after Peak's script: sends #late itself
+      document.addEventListener("submit", (event) => event.target.id === "late" && event.preventDefault());
+    </script>
+  </body>
+</html>

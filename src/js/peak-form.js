@@ -294,6 +294,18 @@ import { each } from "./lib/each.js";
     const field = event.target;
     if (field.willValidate && managed(field)) check(field);
   });
+  // A reset empties the fields after this event: the messages, the summary and the counters follow
+  document.addEventListener("reset", (event) => {
+    const form = event.target;
+    setTimeout(() => {
+      if (event.defaultPrevented) return;
+      if (form.matches("[data-peak-validate]")) {
+        for (const field of form.elements) if (field.getAttribute("aria-invalid") === "true") unmark(field);
+        summarize(form, []);
+      }
+      for (const field of form.elements) if (field.matches("[data-peak-count]")) count(field, false);
+    });
+  });
   // A link of the summary moves the focus to its field (a fragment only scrolls to it)
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.("[data-peak-summary] a[href^='#']");
