@@ -549,4 +549,22 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(await page.evaluate(() => [document.documentElement.dataset.theme, document.querySelector("#scheme").value]), ["dark", "dark"]);
     await page.close();
   });
+
+  test(`${build}: copying without the Clipboard API works in a modal dialog too, and a copy button sends no form (B138)`, async () => {
+    const page = await open(build);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { value: undefined });
+      document.addEventListener("copy", () => (window.copied = document.activeElement.localName === "textarea" && document.activeElement.value));
+      document.querySelector("#outer article").insertAdjacentHTML("beforeend", '<form action="/nowhere"><button id="in-form" command="--peak-copy" value="In a form">Copy</button></form>');
+      addEventListener("submit", (e) => (e.preventDefault(), (window.sent = true)));
+    });
+    await showModal(page, "outer");
+    await page.click("#outer-copy");
+    await page.waitForFunction(() => document.querySelector("#outer-copy").hasAttribute("data-peak-copied"));
+    assert.deepEqual(await page.evaluate(() => [document.querySelector("#outer-copy").dataset.peakCopied, window.copied]), ["", "From the dialog"]);
+    await page.click("#in-form");
+    await page.waitForFunction(() => document.querySelector("#in-form").hasAttribute("data-peak-copied"));
+    assert.equal(await page.evaluate(() => window.sent), undefined);
+    await page.close();
+  });
 }

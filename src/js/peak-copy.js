@@ -21,7 +21,7 @@
  *   data-peak-copy-label "Copy"   data-peak-copy-done "Copied"   data-peak-copy-failed "Press Ctrl+C"
  * so <html lang="de" data-peak-copy-label="Kopieren" data-peak-copy-done="Kopiert"> sets them once.
  */
-import { announcer } from "./lib/announce.js";
+import { announcer, host } from "./lib/announce.js";
 import { each } from "./lib/each.js";
 
 (() => {
@@ -59,7 +59,8 @@ import { each } from "./lib/each.js";
       area.setAttribute("readonly", "");
       area.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
       const focused = document.activeElement;
-      document.body.append(area);
+      // Outside an open modal dialog it couldn't be selected
+      host().append(area);
       area.select();
       let ok = false;
       try {
@@ -118,6 +119,8 @@ import { each } from "./lib/each.js";
       const pre = button.parentElement.parentElement;
       copy(button, blockText(pre), pre);
     } else if (button.getAttribute("command") === "--peak-copy") {
+      // Without a type it would send the form it is in (browsers differ without commandfor)
+      if (button.form && !button.hasAttribute("type")) event.preventDefault();
       const target = document.getElementById(button.getAttribute("commandfor"));
       if (button.value) copy(button, button.value, null);
       else if (target) copy(button, textOf(target), target);
