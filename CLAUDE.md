@@ -172,6 +172,8 @@ npm run docs:serve     # http://localhost:8001/ (serves _site/)
 
 `npm test` builds and runs the suite in headless Chromium. Playwright is not a dependency; the
 tests use the environment's copy (preinstalled in cloud sessions, found through `NODE_PATH`).
+`PEAK_BROWSER=firefox` or `webkit` runs a test file in that browser, if Playwright has it installed
+(tests of Chromium-only features fail there; REVIEW.md lists them).
 Add a fixture and a test with each change. To verify a change:
 
 1. `npm test` must pass, including the contrast sweep after any color change.

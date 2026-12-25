@@ -386,7 +386,7 @@ for (const build of ["global", "scoped"]) {
     await page.waitForTimeout(50);
     await page.focus("#link-1");
     await page.keyboard.press("Enter");
-    assert.equal(new URL(page.url()).hash, "#one");
+    await page.waitForFunction(() => location.hash === "#one", null, { timeout: 2000 });
     await page.close();
   });
 

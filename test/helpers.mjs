@@ -41,6 +41,8 @@ export async function serve() {
   return { server, url: (p) => `http://127.0.0.1:${server.address().port}${p}` };
 }
 
+// PEAK_BROWSER=firefox or webkit runs the suite in another of Playwright's browsers; some tests
+// check what only Chromium has (REVIEW.md)
 export async function launch(options = {}) {
   let playwright;
   try {
@@ -51,7 +53,7 @@ export async function launch(options = {}) {
         "and make sure NODE_PATH includes your global node_modules.",
     );
   }
-  return playwright.chromium.launch(options);
+  return playwright[process.env.PEAK_BROWSER || "chromium"].launch(options);
 }
 
 // Resolve any CSS color (oklch, light-dark, var()) to 8-bit sRGBA the way the page paints it.
