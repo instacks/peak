@@ -393,4 +393,35 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.$eval("#photos-lightbox", (d) => d.open), false);
     await page.close();
   });
+
+  test(`${build}: slides added or taken out later are counted: dots, buttons, the current slide (B131)`, async () => {
+    const page = await open(build, { file: "live-slider.html", reducedMotion: "reduce" });
+    const state = () =>
+      page.evaluate(() => {
+        const el = document.querySelector("#ends");
+        const s = PeakSlider.get(el);
+        return { total: s.total, index: s.index, dots: el.querySelectorAll(".peak-slider-dots > button").length, dot: s.dots.findIndex((d) => d.getAttribute("aria-current") === "true"), left: Math.round(s.track.scrollLeft / s.track.clientWidth) };
+      });
+    await page.evaluate(() => {
+      window.events = 0;
+      const s = PeakSlider.get(document.querySelector("#ends"));
+      s.goTo(1);
+      s.el.addEventListener("peak-slider:change", () => window.events++);
+      s.track.insertAdjacentHTML("afterbegin", "<div>Zero</div>");
+      s.track.insertAdjacentHTML("beforeend", "<div>Last</div>");
+    });
+    await page.waitForFunction(() => PeakSlider.get(document.querySelector("#ends")).total === 5);
+    await page.waitForTimeout(50);
+    assert.deepEqual(await state(), { total: 5, index: 2, dots: 5, dot: 2, left: 2 }, "the same slide is the current one");
+    assert.equal(await page.evaluate(() => window.events), 0);
+    await page.evaluate(() => PeakSlider.get(document.querySelector("#ends")).goTo(4));
+    assert.equal((await state()).left, 4);
+
+    // Down to one: nothing to move
+    await page.$eval("#ends .peak-slider-track", (t) => t.replaceChildren(t.firstElementChild));
+    await page.waitForFunction(() => PeakSlider.get(document.querySelector("#ends")).total === 1);
+    assert.deepEqual(await page.$$eval("#ends > :is(button, .peak-slider-dots)", (b) => b.map((x) => x.checkVisibility())), [false, false, false]);
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  });
 }

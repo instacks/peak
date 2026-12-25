@@ -157,7 +157,7 @@ class PeakSlider {
     }
 
     setup() {
-        const { el, track, settings, labels } = this;
+        const { el, track, settings } = this;
 
         /*
          * Carousel pattern (WAI-ARIA APG), without role="group" on the slides: Pico (and so Blades
@@ -170,42 +170,8 @@ class PeakSlider {
         this.attr(el, "aria-roledescription", "carousel");
         this.attr(track, "tabindex", "0");
 
-        if (this.total > 1) {
-            this.prevBtn = this.part("peak-slider-prev", () => this.button("peak-slider-prev", labels.prev));
-            this.nextBtn = this.part("peak-slider-next", () => this.button("peak-slider-next", labels.next));
-            this.on(this.prevBtn, "click", () => this.prev());
-            this.on(this.nextBtn, "click", () => this.next());
-        }
-
-        if (settings.autoplay && this.total > 1) {
-            this.playBtn = this.part("peak-slider-play", () => this.button("peak-slider-play", labels.play));
-            this.on(this.playBtn, "click", () => (this.playing ? this.pause() : this.play()));
-        }
-
-        if (settings.captions && this.slides.some((s) => s.dataset.peakCaption !== undefined)) {
-            this.captionEl = this.part("peak-slider-caption", () => {
-                const caption = document.createElement("div");
-                caption.className = "peak-slider-caption";
-                caption.setAttribute("aria-hidden", "true"); // the slide's own text says it already
-                return caption;
-            });
-        }
-
         this.dots = [];
-        if (settings.indicators && this.total > 1) {
-            this.dotsEl = this.part("peak-slider-dots", () => {
-                const dots = document.createElement("div");
-                dots.className = "peak-slider-dots";
-                return dots;
-            });
-            this.dots = this.slides.map((_, i) => {
-                const dot = this.button(null, labels.goTo(i + 1));
-                this.on(dot, "click", () => this.goTo(i));
-                this.dotsEl.appendChild(dot);
-                this.added.push(dot);
-                return dot;
-            });
-        }
+        this.controls();
 
         // No layout (in a closed dialog, details or tab): it waits, and keeps its slide for when it shows
         if (typeof ResizeObserver === "function") {
@@ -225,6 +191,9 @@ class PeakSlider {
             }, { root: track, threshold: [0.5] });
             this.slides.forEach((slide) => this.observer.observe(slide));
         }
+        // Slides a script adds or takes out
+        this.children = new MutationObserver(() => this.refresh());
+        this.children.observe(track, { childList: true });
 
         if (settings.keyboard) this.on(this.keyTarget(), "keydown", (e) => this.onKey(e));
         if (settings.drag) this.setupDrag();
@@ -234,7 +203,7 @@ class PeakSlider {
         this.on(el, "command", (e) => this.command(e.command, e.source));
 
         // Autoplay
-        if (settings.autoplay && this.total > 1) {
+        if (settings.autoplay) {
             if (settings.pauseOnHover) {
                 this.on(el, "pointerenter", (e) => e.pointerType === "mouse" && this.hold("hover"));
                 this.on(el, "pointerleave", (e) => e.pointerType === "mouse" && this.release("hover"));
@@ -250,6 +219,73 @@ class PeakSlider {
 
         this.goTo(settings.startIndex, { behavior: "instant" });
         if (settings.autoplay && !reducedMotion()) this.play();
+        else this.updatePlayButton();
+    }
+
+    /** Buttons, the caption and a dot for each slide; none of them for a single slide */
+    controls() {
+        const { settings, labels } = this;
+        const several = this.total > 1;
+        if (several && !this.prevBtn) {
+            this.prevBtn = this.part("peak-slider-prev", () => this.button("peak-slider-prev", labels.prev));
+            this.nextBtn = this.part("peak-slider-next", () => this.button("peak-slider-next", labels.next));
+            this.on(this.prevBtn, "click", () => this.prev());
+            this.on(this.nextBtn, "click", () => this.next());
+        }
+
+        if (several && settings.autoplay && !this.playBtn) {
+            this.playBtn = this.part("peak-slider-play", () => this.button("peak-slider-play", labels.play));
+            this.on(this.playBtn, "click", () => (this.playing ? this.pause() : this.play()));
+        }
+
+        if (settings.captions && !this.captionEl && this.slides.some((s) => s.dataset.peakCaption !== undefined)) {
+            this.captionEl = this.part("peak-slider-caption", () => {
+                const caption = document.createElement("div");
+                caption.className = "peak-slider-caption";
+                caption.setAttribute("aria-hidden", "true"); // the slide's own text says it already
+                return caption;
+            });
+        }
+
+        if (settings.indicators && (several || this.dotsEl)) {
+            this.dotsEl ??= this.part("peak-slider-dots", () => {
+                const dots = document.createElement("div");
+                dots.className = "peak-slider-dots";
+                return dots;
+            });
+            for (let i = this.dots.length; i < this.total; i++) {
+                const dot = this.button(null, labels.goTo(i + 1));
+                this.on(dot, "click", () => this.goTo(i));
+                this.dotsEl.appendChild(dot);
+                this.added.push(dot);
+                this.dots.push(dot);
+            }
+            for (const dot of this.dots.splice(this.total)) dot.remove();
+        }
+        for (const part of [this.prevBtn, this.nextBtn, this.playBtn, this.dotsEl]) if (part) part.hidden = !several;
+    }
+
+    /** The track's children changed: the slide shown stays the current one, without a change event */
+    refresh() {
+        const before = this.slides;
+        const shown = before[this.index];
+        this.slides = Array.from(this.track.children);
+        this.total = this.slides.length;
+        for (const slide of before) {
+            if (this.slides.includes(slide)) continue;
+            this.observer?.unobserve(slide);
+            this.setHidden(slide, false);
+        }
+        for (const slide of this.slides) if (!before.includes(slide)) this.observer?.observe(slide);
+        this.controls();
+        if (this.settings.lazy) this.setupLazy();
+        const i = this.slides.indexOf(shown);
+        const to = i < 0 ? Math.min(Math.max(this.index, 0), this.total - 1) : i;
+        this.index = -1;
+        this.goTo(to, { behavior: "instant" });
+        this.updateButtons();
+        if (this.total < 2) this.pause();
+        else if (before.length < 2 && this.settings.autoplay && !reducedMotion()) this.play();
         else this.updatePlayButton();
     }
 
@@ -604,6 +640,7 @@ class PeakSlider {
         cancelAnimationFrame(this.scrollFrame);
         this.observer?.disconnect();
         this.sizer?.disconnect();
+        this.children?.disconnect();
         for (const [target, type, handler, options] of this.listeners) {
             target.removeEventListener(type, handler, options);
         }
