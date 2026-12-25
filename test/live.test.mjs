@@ -254,4 +254,21 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.$eval("#late-send", (b) => b.getAttribute("aria-disabled")), null);
     await page.close();
   });
+
+  test(`${build}: closing a toast from the keyboard gives the focus back to where it was (B123)`, async () => {
+    const page = await open(build);
+    await page.focus("#page-toast");
+    await page.keyboard.press("Enter");
+    await page.focus("#page-close");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => !document.querySelector("#page").matches(":popover-open"));
+    assert.equal(await page.evaluate(() => document.activeElement.id), "page-toast");
+    // One a script made, removed once it is closed
+    await page.evaluate(() => (PeakToast.show({ message: "Made" }).id = "made"));
+    await page.focus("#made button");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => !document.querySelector("#made"));
+    assert.equal(await page.evaluate(() => document.activeElement.id), "page-toast");
+    await page.close();
+  });
 }

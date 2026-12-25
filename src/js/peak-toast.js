@@ -310,6 +310,25 @@ function create() {
     const toast = event.target.closest?.(TOAST);
     if (toast) hold(toast, "focus");
   });
+  // Closed with the focus in it (its × from the keyboard), the focus goes back to where it came
+  // from: the browser does that for other popovers, not for manual ones
+  const from = new WeakMap();
+  let last = null;
+  document.addEventListener("focusin", (event) => {
+    const toast = event.target.closest?.(TOAST);
+    if (!toast) last = event.target;
+    else if (!toast.contains(event.relatedTarget)) from.set(toast, last);
+  });
+  document.addEventListener(
+    "beforetoggle",
+    (event) => {
+      const toast = event.target;
+      if (event.newState !== "closed" || !toast.matches?.(TOAST) || !toast.contains(document.activeElement)) return;
+      const back = from.get(toast);
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    },
+    true,
+  );
   document.addEventListener("focusout", (event) => {
     const toast = event.target.closest?.(TOAST);
     if (toast && !toast.contains(event.relatedTarget)) release(toast, "focus");
