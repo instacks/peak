@@ -173,12 +173,13 @@ class PeakSlider {
         this.dots = [];
         this.controls();
 
-        // No layout (in a closed dialog, details or tab): it waits, and keeps its slide for when it shows
+        // No layout (in a closed dialog, details or tab; its stylesheet still loading): it waits, and
+        // keeps its slide for when it shows
         if (typeof ResizeObserver === "function") {
             this.sizer = new ResizeObserver(() => this.onResize());
             this.sizer.observe(track);
         }
-        if (!track.clientWidth) this.hold("closed");
+        if (this.sizer && !this.laidOut()) this.hold("closed");
 
         // Track position → index
         this.on(track, "scroll", () => this.onScroll(), { passive: true });
@@ -333,6 +334,15 @@ class PeakSlider {
         return this.rtl() ? t.right - s.right : s.left - t.left;
     }
 
+    /**
+     * Whether positions mean anything: the track has a width and scrolls. Without its stylesheet the
+     * slides are plain blocks and any of them can be the nearest (WebKit runs a deferred script
+     * before a stylesheet that is still loading).
+     */
+    laidOut() {
+        return this.track.clientWidth > 0 && getComputedStyle(this.track).overflowX !== "visible";
+    }
+
     /** The slide nearest the start edge (at the end of the row: the first one fully in view) */
     nearest() {
         let best = 0;
@@ -397,7 +407,7 @@ class PeakSlider {
         if (this.scrollFrame) return;
         this.scrollFrame = requestAnimationFrame(() => {
             this.scrollFrame = null;
-            if (!this.track.clientWidth) return;
+            if (!this.laidOut()) return;
             const i = this.nearest();
             if (this.target !== undefined) {
                 if (i !== this.target) return;
@@ -409,7 +419,7 @@ class PeakSlider {
 
     /** The track got a layout, lost it, or changed its size */
     onResize() {
-        if (!this.track.clientWidth) return this.hold("closed");
+        if (!this.laidOut()) return this.hold("closed");
         this.perView = this.countPerView();
         if (this.holds.has("closed")) {
             // The scroll position is gone with the layout
@@ -423,7 +433,7 @@ class PeakSlider {
     settle() {
         clearTimeout(this.targetTimer);
         this.target = undefined;
-        if (this.track.clientWidth) this.update(this.nearest());
+        if (this.laidOut()) this.update(this.nearest());
         this.updateButtons();
     }
 
