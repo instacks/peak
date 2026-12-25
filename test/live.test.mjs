@@ -491,4 +491,20 @@ for (const build of ["global", "scoped"]) {
     await page.evaluate(() => localStorage.clear());
     await page.close();
   });
+
+  test(`${build}: CSV with an empty first line, a line break in the header, and a page restored with its table (B134)`, async () => {
+    const page = await open(build, { file: "live-later.html" });
+    const cells = await page.evaluate(async () => {
+      const add = (id, csv) => main.insertAdjacentHTML("beforeend", `<div id="${id}" data-peak-csv><pre>${csv}</pre></div>`);
+      add("blank", "\n\nPlan;Price\nBasic;9,00");
+      add("broken", '"Plan, the\nname";Price\nBasic;9,00');
+      // As a cached copy of the page has it: the table already there, the link gone
+      main.insertAdjacentHTML("beforeend", '<div id="again" data-peak-csv="/test/fixtures/prices.csv"><table><tr><td>There</td></tr></table></div>');
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return ["blank", "broken"].map((id) => [...document.querySelectorAll(`#${id} :is(th, td)`)].map((c) => c.textContent));
+    });
+    assert.deepEqual(cells, [["Plan", "Price", "Basic", "9,00"], ["Plan, the\nname", "Price", "Basic", "9,00"]]);
+    assert.equal(await page.$$eval("#again table", (t) => t.length), 1);
+    await page.close();
+  });
 }
