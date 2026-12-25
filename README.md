@@ -93,7 +93,7 @@ the contrast guarantee:
 | `--peak-success-hue` | `150` | 0–360 | Success hue. Valid fields, `<ins>` |
 | `--peak-warning-hue` | `80` | 0–360 | Warning hue. `<mark>` |
 | `--peak-danger-hue` | `27` | 0–360 | Danger hue. Invalid fields, `<del>` |
-| `--peak-info-hue` | `235` | 0–360 | Info hue |
+| `--peak-info-hue` | `235` | 0–360 | Info hue. Hue of the info color: neutral notes in callouts and badges |
 | `--peak-status-chroma` | `0.15` | 0–0.25 | Status saturation. Shared by the four status colors |
 | `--peak-dark-fills` | `0` | 0 or 1 | Deep fills in dark mode. On: primary and secondary buttons keep the light scheme's deep fill with white text in dark mode, instead of a light fill with dark text |
 | `--peak-bg-light` | unset | any color | Page background, light. Exact light-scheme color for `--peak-bg`, the page background; outside the contrast guarantee. Unset: derived |
@@ -116,10 +116,10 @@ the contrast guarantee:
 | `--peak-font-size-min` | `1rem` | 0.875–1.125rem | Text size, small screens. Lower bound of the fluid root size `0.875rem + 0.5vw` |
 | `--peak-font-size-max` | `1.3125rem` | 1–1.5rem | Text size, large screens. Upper bound of the fluid root size |
 | `--peak-type-ratio` | `1.15` | 1.05–1.5 | Heading scale. h6 is 1rem, each level up multiplies by this |
-| `--peak-line-height` | `1.5` | 1.2–1.9 | Line height |
+| `--peak-line-height` | `1.5` | 1.2–1.9 | Line height. Distance between the lines of body text, as a multiple of the text size; long lines need more |
 | `--peak-heading-line-height` | `1.2` | 1–1.5 | Heading line height. Line height of `h4`; each level up is 0.025 tighter, each level down 0.025 looser, as in Blades |
-| `--peak-font-weight` | `400` | 300–500 | Font weight |
-| `--peak-heading-font-weight` | `700` | 100–900 | Heading weight |
+| `--peak-font-weight` | `400` | 300–500 | Font weight. Weight of body text: 400 is regular; the font must have the weight |
+| `--peak-heading-font-weight` | `700` | 100–900 | Heading weight. Weight of headings: 700 is bold; the font must have the weight |
 | `--peak-display-weight` | unset | 100–900 | H1 weight. Weight of `h1` and `.peak-display`; unset follows `--peak-heading-font-weight` |
 | `--peak-subheading-font-weight` | unset | 100–900 | H4–h6 weight. Weight of `h4`–`h6`; unset follows `--peak-heading-font-weight` |
 | `--peak-heading-tracking` | `0em` | -0.05–0.05em | Heading letter-spacing. Letter-spacing of `h2`–`h4` and the site title; `h1` gets 4/3 of it and `.peak-display` 5/3, `h5`/`h6` none |
@@ -131,21 +131,21 @@ the contrast guarantee:
 | `--peak-spacing` | `1rem` | 0.5–2rem | Spacing. Base rhythm: block spacing, grid gaps, `--peak-space-*` |
 | `--peak-section-spacing` | unset | 1–8rem | Section spacing. Space after each `section`; unset follows `--peak-spacing` |
 | `--peak-density` | `1` | 0.75–1.25 | Density. Multiplies form, nav and text spacing |
-| `--peak-radius` | `0.375rem` | 0–1.5rem | Corner radius |
-| `--peak-border-width` | `0.0625rem` | 0–0.25rem | Border width |
-| `--peak-outline-width` | `0.125rem` | 0.0625–0.25rem | Focus ring width |
+| `--peak-radius` | `0.375rem` | 0–1.5rem | Corner radius. How round the corners of buttons, cards, fields and images are; 0 is square |
+| `--peak-border-width` | `0.0625rem` | 0–0.25rem | Border width. Thickness of the borders of fields, buttons and tables |
+| `--peak-outline-width` | `0.125rem` | 0.0625–0.25rem | Focus ring width. Thickness of the ring around the element that has the keyboard focus; keep it easy to see |
 | `--peak-shadow-strength` | `1` | 0–2 | Shadow strength. Multiplies the opacity of every shadow; 0 turns them off |
 | `--peak-container-sm` | `510px` | 360–544px | Content width ≥ 576px. `.container` width from the 576px breakpoint |
-| `--peak-container-md` | `700px` | 480–736px | Content width ≥ 768px |
-| `--peak-container-lg` | `950px` | 640–992px | Content width ≥ 1024px |
-| `--peak-container-xl` | `1200px` | 800–1248px | Content width ≥ 1280px |
-| `--peak-container-2xl` | `1450px` | 960–1504px | Content width ≥ 1536px |
+| `--peak-container-md` | `700px` | 480–736px | Content width ≥ 768px. Widest the content gets on windows from 768px, such as tablets |
+| `--peak-container-lg` | `950px` | 640–992px | Content width ≥ 1024px. Widest the content gets on windows from 1024px, such as small laptops |
+| `--peak-container-xl` | `1200px` | 800–1248px | Content width ≥ 1280px. Widest the content gets on windows from 1280px, such as laptops |
+| `--peak-container-2xl` | `1450px` | 960–1504px | Content width ≥ 1536px. Widest the content gets on windows from 1536px, such as large screens |
 | `--peak-container-max` | `1450px` | 600–2000px | Maximum content width. Caps every breakpoint |
 | `--peak-measure` | `65ch` | 40–90ch | Text width. Maximum line length of `.peak-lead` and other running text |
 | `--peak-grid-min` | `15rem` | 8–30rem | Grid column minimum. Narrowest column of `.peak-grid-auto`, which fits as many columns as there is room for; set it per grid with `style="--peak-grid-min: …"` |
 | `--peak-sidebar-width` | `16rem` | 10–24rem | Sidebar width. Width of the aside in `.peak-with-sidebar` (and the theme's sidebar navigation); set it per layout with `style="--peak-sidebar-width: …"` |
 | `--peak-duration` | `200ms` | 0–600ms | Transition duration. 0s under `prefers-reduced-motion: reduce` |
-| `--peak-easing` | `ease-in-out` | Ease in-out, Ease, Ease out, Emphasized, Linear | Transition easing |
+| `--peak-easing` | `ease-in-out` | Ease in-out, Ease, Ease out, Emphasized, Linear | Transition easing. How hover effects and other transitions speed up and slow down |
 <!-- tokens:end -->
 
 Lightness is pinned per color scheme, so every text/background pair meets WCAG 2 contrast for any

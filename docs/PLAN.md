@@ -717,6 +717,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B143 | Medium | A `.peak-band` with a seam in Safari is only as wide as its box: WebKit accepts `mask-clip: no-clip` but clips anyway (26.6). | `layout.css` | **Open.** With `.peak-full-width.contained` it is right in every browser (docs). `clip-path: shape()` could draw the slant and the curve, not the repeated wave. |
 | B144 | High | Slider in Safari: with the script ready before the stylesheet, the second slide passed for the current one: wrong dot, and the first Next skipped a slide. | `peak-slider.js` | **Fixed** in 2.0.2: it waits until the track is laid out, as in a closed dialog (B127). |
 | B145 | Medium | Masonry with cards, callouts and other components: twice the space between them in Safari (grid-lanes: the gap and the component's own margin), and no effect of `--peak-gap` between rows elsewhere. | `layout.css`, `utilities.css` | **Fixed** in 2.0.2: the margin is set in `peak.utilities`, as for full width (B94); replaces the thumbnails' own rule (B82). |
+| B146 | Low | A visible `<legend>` in a `<fieldset class="peak-cluster">` touched the choices below it: the row takes the block margins of everything in it. Found by the Stacks theme's documentation. | `layout.css` | **Fixed** in 2.0.3: the legend keeps its own, as above a list of choices. |
 
 ---
 

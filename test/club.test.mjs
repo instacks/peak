@@ -84,6 +84,17 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  test(`${file}: B146: a legend above choices in a row keeps its space below, as above a list of them`, async () => {
+    const page = await openFixture(browser, "club.html", file);
+    for (const [row, reference] of [["row", "legend"], ["row-plain", "plain-legend"]]) {
+      const [legend, chip] = [await rect(page, `${row}-legend`), await rect(page, `${row}-chip`)];
+      const space = px(await style(page, reference, "marginBottom"));
+      assert.ok(space > 0);
+      assert.ok(Math.abs(chip.top - legend.bottom - space) <= 1, `${row}: ${chip.top - legend.bottom}px, not ${space}px`);
+    }
+    await page.close();
+  });
+
   test(`${file}: B72: a hint after a field's error follows it closely, muted; the error keeps its color`, async () => {
     const page = await openFixture(browser, "club.html", file);
     const [field, error, hint] = [await rect(page, "iban"), await rect(page, "iban-error"), await rect(page, "iban-hint")];
