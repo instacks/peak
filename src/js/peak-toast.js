@@ -37,7 +37,7 @@
  * nothing is read twice. Toasts open at the same time stack in their corner, the newest nearest
  * to it (--peak-toast-offset, set by the script).
  */
-import { announcer } from "./lib/announce.js";
+import { announcer, host, topDialog } from "./lib/announce.js";
 
 // Once per page, also when the script comes twice (on its own and in peak.js): one click would
 // show a toast twice and start two timers; a second copy hands out the first one's methods
@@ -57,7 +57,11 @@ function create() {
   // Only the × close button: an Undo that also closes the toast is still an action of its own
   const CLOSE = ':is(button, a):is([rel="prev"], .close)';
 
-  const toastOf = (target) => (typeof target === "string" ? document.getElementById(target) : target);
+  const toastOf = (target) => {
+    if (typeof target !== "string") return target;
+    // One that was moved into a dialog the page has since removed is still there to show
+    return document.getElementById(target) ?? [...homes.keys()].find((toast) => toast.id === target) ?? null;
+  };
   const isOpen = (toast) => toast.matches(":popover-open");
   const hasAction = (toast) =>
     [...toast.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].some((el) => !el.matches(CLOSE));
@@ -156,6 +160,51 @@ function create() {
   };
 
   // ---------------------------------------------------------------------------------------------
+  // Where it is: a modal dialog makes everything outside it inert, so an open toast moves into the
+  // one on top, and out of a dialog that closes. A toast of the page goes back to its place.
+
+  const homes = new Map(); // a toast that was moved → a comment at its own place
+  const live = new WeakSet(); // open, and read out
+  const moved = new WeakSet(); // shown again by a move: not a toast that opens
+  const inClosed = (node) => (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement)?.closest("dialog:not([open])");
+  const move = (toast, put) => {
+    const open = isOpen(toast);
+    put(toast);
+    if (!open) return;
+    // Taking it out of the document closed it; shown again without its transition, as if it had stayed
+    if (live.has(toast)) moved.add(toast);
+    const { transition } = toast.style;
+    toast.style.transition = "none";
+    toast.showPopover();
+    toast.getBoundingClientRect();
+    toast.style.transition = transition;
+  };
+  const goHome = (toast) => {
+    const home = homes.get(toast);
+    if (!home) return;
+    homes.delete(toast);
+    if (home.isConnected) move(toast, (t) => home.replaceWith(t));
+    else move(toast, (t) => document.body.append(t));
+  };
+  const place = (toast) => {
+    const dialog = topDialog();
+    if (dialog ? dialog.contains(toast) && !inClosed(toast) : !homes.has(toast) && !inClosed(toast)) return;
+    const home = homes.get(toast);
+    if (!dialog && home?.isConnected && !inClosed(home)) return goHome(toast);
+    if (!home && !made.has(toast)) {
+      const mark = document.createComment(" toast ");
+      toast.before(mark);
+      homes.set(toast, mark);
+    }
+    move(toast, (t) => (dialog ?? document.body).append(t));
+  };
+  // Every way a dialog opens or closes changes its open attribute; seen before the next paint
+  new MutationObserver((changes) => {
+    if (!changes.some(({ target }) => target.localName === "dialog")) return;
+    for (const toast of document.querySelectorAll(TOAST)) if (isOpen(toast)) place(toast);
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ["open"] });
+
+  // ---------------------------------------------------------------------------------------------
 
   const made = new WeakSet();
   const show = (target) => {
@@ -165,7 +214,10 @@ function create() {
     adopt(toast);
     // Shown again while it is open: read out and timed anew
     if (isOpen(toast)) opening(toast);
-    else toast.showPopover();
+    else {
+      place(toast);
+      toast.showPopover();
+    }
     return toast;
   };
   const hide = (target) => {
@@ -187,13 +239,16 @@ function create() {
     toast.append(" ", button);
     roles.set(toast, variant === "danger" ? "alert" : "status");
     made.add(toast);
-    document.body.append(toast);
+    host().append(toast);
     toast.showPopover();
     return toast;
   };
 
   const opening = (toast) => {
     adopt(toast);
+    // Opened by something else (popovertarget, a script of the page) outside the open dialog
+    place(toast);
+    live.add(toast);
     order.set(toast, ++opened);
     announce(toast);
     schedule(toast);
@@ -202,10 +257,16 @@ function create() {
   const closing = (toast) => {
     clearTimeout(timers.get(toast)?.timer);
     timers.delete(toast);
+    live.delete(toast);
+    moved.delete(toast);
     restack();
-    if (!made.has(toast)) return;
+    if (!made.has(toast) && !homes.has(toast)) return;
     // After its exit transition (starting-style.css)
-    const done = () => !isOpen(toast) && toast.remove();
+    const done = () => {
+      if (isOpen(toast)) return;
+      if (made.has(toast)) toast.remove();
+      else goHome(toast);
+    };
     Promise.all(toast.getAnimations().map((a) => a.finished)).then(done, done);
   };
 
@@ -215,7 +276,8 @@ function create() {
     (event) => {
       const toast = event.target;
       if (!toast.matches?.(TOAST)) return;
-      if (event.newState === "open") opening(toast);
+      if (event.newState === "open" && moved.delete(toast)) restack();
+      else if (event.newState === "open") opening(toast);
       else closing(toast);
     },
     true,

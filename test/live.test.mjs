@@ -61,4 +61,50 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(page.errors, []);
     await page.close();
   });
+
+  test(`${build}: a toast shown while a modal dialog is open is in it, its close button works, and it stays when the dialog closes (B112)`, async () => {
+    const page = await open(build);
+    const at = (id) => page.$eval(id, (t) => ({ open: t.matches(":popover-open"), dialog: t.closest("dialog")?.id ?? null, seen: t.checkVisibility() }));
+    await showModal(page, "outer");
+    // Made by a script
+    await page.evaluate(() => (PeakToast.show({ message: "Made", duration: 0 }).id = "made"));
+    assert.deepEqual(await at("#made"), { open: true, dialog: "outer", seen: true });
+    await page.click("#made button", { timeout: 2000 });
+    await page.waitForFunction(() => !document.getElementById("made"));
+
+    // One of the page: back at its place once it is closed
+    await page.click("#outer-toast");
+    assert.deepEqual(await at("#page"), { open: true, dialog: "outer", seen: true });
+    await page.click("#page-close", { timeout: 2000 });
+    await page.waitForFunction(() => document.getElementById("page").previousElementSibling?.id === "page-toast");
+
+    // Open while the dialog closes, or a second one opens over it: it moves along, and is said once
+    await page.evaluate(() => {
+      window.said = 0;
+      const spoken = (c) => c.target.matches?.('[role="status"]') && c.addedNodes.length && c.target.textContent === "Saved.";
+      new MutationObserver((changes) => (window.said += changes.filter(spoken).length)).observe(document.body, { childList: true, subtree: true });
+    });
+    await page.click("#outer-toast");
+    await page.waitForFunction(() => window.said === 1);
+    await page.click("#open-inner");
+    assert.deepEqual(await at("#page"), { open: true, dialog: "inner", seen: true });
+    await page.click("#inner-close");
+    assert.deepEqual(await at("#page"), { open: true, dialog: "outer", seen: true });
+    await page.click("#outer-close");
+    assert.deepEqual(await at("#page"), { open: true, dialog: null, seen: true });
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => window.said), 1, "moving it isn't showing it again");
+    await page.click("#page-close");
+    assert.equal((await at("#page")).open, false);
+
+    // Open before the dialog opens
+    await page.click("#page-toast");
+    await showModal(page, "outer");
+    assert.deepEqual(await at("#page"), { open: true, dialog: "outer", seen: true });
+    // Its time goes on while it moves
+    await page.mouse.move(5, 5);
+    await page.waitForFunction(() => !document.getElementById("page").matches(":popover-open"), null, { timeout: 5000 });
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  });
 }
