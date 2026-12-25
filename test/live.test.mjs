@@ -180,4 +180,23 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(page.errors, []);
     await page.close();
   });
+
+  test(`${build}: two groups of chips on one list filter it together, and share the address (B116)`, async () => {
+    const page = await open(build, { file: "live-pairs.html" });
+    const shown = () => page.evaluate(() => [...document.querySelectorAll("#list [data-peak-tags]")].filter((el) => !el.hidden).map((el) => el.id));
+    await page.click("#kind-a");
+    assert.deepEqual(await shown(), ["a26", "a25"]);
+    await page.click("#year-26");
+    assert.deepEqual(await shown(), ["a26"], "both choices count");
+    assert.equal(await saidIn(page, "1 of 3 shown"), "body");
+    assert.deepEqual(await page.$$eval("[aria-pressed=true]", (b) => b.map((x) => x.id)), ["kind-a", "year-26"], "each group keeps its own All");
+    const address = new URL(page.url());
+    assert.equal(address.searchParams.get("list"), "a,2026");
+    await page.click("#kind-all");
+    assert.deepEqual(await shown(), ["a26", "b26"]);
+    await page.goto(address.href);
+    assert.deepEqual(await shown(), ["a26"], "a shared link opens with both");
+    assert.deepEqual(await page.$$eval("[aria-pressed=true]", (b) => b.map((x) => x.id)), ["kind-a", "year-26"]);
+    await page.close();
+  });
 }
