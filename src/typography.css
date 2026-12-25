@@ -9,6 +9,16 @@
   -webkit-font-smoothing: var(--peak-font-smoothing);
 }
 
+/*
+ * Blades sets the text color on the root only, and a part of the page with data-theme inherits it
+ * already resolved for the page's scheme: text that sits directly in a dark section of a light page
+ * (not in a paragraph, which sets its color) was dark on dark (B108). Containers only: a link or a
+ * button with data-theme has a color of its own.
+ */
+:where(main, section, article, aside, header, footer, nav, div, figure, form, fieldset, dialog):where([data-theme]) {
+  color: var(--pico-color);
+}
+
 :is(h1, h2, h3, h4, h5, h6) {
   text-wrap: balance;
 }

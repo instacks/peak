@@ -679,6 +679,9 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B105 | Medium | On a filled band the `.peak-text-*` colors and outline badges kept the color they name, with little contrast on the fill. | both | **Fixed** in 2.0.0: they take the band's text color; in a card on the band they keep their own (`utilities.css`, `badge.css`). |
 | B106 | Medium | A plain button on a primary band, and a `.contrast` one on a contrast band, had the band's own color: a label without a shape. | both | **Fixed** in 2.0.0: inverted, filled with the band's text color (`layout.css`). |
 | B107 | Low | On a phone the figures of a `.peak-table.numeric.stacked` stayed at the end, away from their label. | both | **Fixed** in 2.0.0 (`table.css`). |
+| B108 | Medium | Text directly in a section with `data-theme` of the other scheme (not in a paragraph or a heading) kept the page's text color, dark on dark: Blades sets it on the root only. So did a label, and the frame of a `.peak-card.clear.outline`. | both | **Fixed** in 2.0.1: containers with `data-theme` set the text color (`typography.css`). |
+| B109 | Medium | A `.peak-card.clear.unavailable` had the sunken background, and on a filled band the band's text color on it: white on near white. | both | **Fixed** in 2.0.1: it stays clear (`card.css`). |
+| B110 | Low | A `.peak-card.clear.outline.featured` showed the frame instead of the ring in the primary color. | both | **Fixed** in 2.0.1 (`card.css`). |
 
 ---
 
@@ -772,6 +775,8 @@ What else a visitor can see:
 - **Focus ring** of a scrolling `pre`, `.peak-table` or `.overflow-auto`: Peak's, inside the box, instead of the browser's.
 - **The stylesheets** start with Peak's version and license, before Blades' and Pico's notices (`scripts/banner.mjs`).
 - **Docs:** the CDN examples name `@2`, a page on upgrading from 1.x, the comparison pages give its size (37.2 KB, minified and gzipped); layout, accessibility and print notes match the code; scrolling tables and code take the keyboard focus in Safari too (`tabindex`).
+
+**2.0.1 (25 Dec 2026):** three bug fixes around `.peak-card.clear`, found while the Stacks theme moved to 2.0.0; nothing renamed: a patch release. B108: containers with `data-theme` set the text color, so text directly in a dark section of a light page is readable, and a clear card's frame shows there. B109: a clear card that is `.unavailable` stays clear. B110: a clear card with a frame shows the `.featured` ring.
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.

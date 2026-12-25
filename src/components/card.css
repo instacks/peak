@@ -168,6 +168,15 @@ article.peak-prose > footer {
   color: var(--peak-muted);
 }
 
+/* .clear stays clear: on a filled band its text is the band's, unreadable on the sunken surface (B109) */
+.peak-card.clear.unavailable {
+  background: none;
+}
+
+.peak-card.clear.unavailable:not(.outline) {
+  box-shadow: none;
+}
+
 .peak-card.unavailable :is(h1, h2, h3, h4, h5, h6, strong, .peak-h1, .peak-h2, .peak-h3, .peak-h4, .peak-h5, .peak-h6) {
   color: inherit;
 }
@@ -188,6 +197,11 @@ article.peak-prose > footer {
   box-shadow:
     0 0 0 calc(var(--pico-border-width) * 2) var(--peak-primary),
     var(--pico-card-box-shadow);
+}
+
+/* The ring wins over the frame of .clear.outline, without the shadow (B110) */
+.peak-card.clear.featured {
+  box-shadow: 0 0 0 calc(var(--pico-border-width) * 2) var(--peak-primary);
 }
 
 /*
