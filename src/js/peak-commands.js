@@ -84,12 +84,22 @@ import { each } from "./lib/each.js";
       return "";
     }
   };
+  const WAITING = "[data-peak-load]:not([data-peak-load='loaded'])";
   const load = (target, focus = true) => {
     const template = target.querySelector(":scope > template");
     if (!template) return;
     if (target.querySelector("[data-peak-remember]")?.checked) {
       const host = hostOf(template);
-      if (host) write(LOADED, [...read(LOADED), host]);
+      if (host) {
+        write(LOADED, [...read(LOADED), host]);
+        // The others of that host on this page too, as on every page from now on
+        queueMicrotask(() => {
+          for (const other of document.querySelectorAll(WAITING)) {
+            const waiting = other.querySelector(":scope > template");
+            if (waiting && hostOf(waiting) === host) load(other, false);
+          }
+        });
+      }
     }
     const content = document.importNode(template.content, true);
     // A cloned script doesn't always run: a new one does (an embed code's loader)
@@ -97,6 +107,8 @@ import { each } from "./lib/each.js";
       const script = document.createElement("script");
       for (const { name, value } of old.attributes) script.setAttribute(name, value);
       script.textContent = old.textContent;
+      // A created script is async by default: several would run in any order
+      script.async = old.hasAttribute("async");
       old.replaceWith(script);
     }
     const hadFocus = target.contains(document.activeElement);
@@ -107,7 +119,7 @@ import { each } from "./lib/each.js";
 
   // Embeds of a host that was remembered, sidebars collapsed on earlier pages, and every toggle's
   // aria-expanded from the start
-  each("[data-peak-load]:not([data-peak-load='loaded'])", (target) => {
+  each(WAITING, (target) => {
     const template = target.querySelector(":scope > template");
     if (template && read(LOADED).includes(hostOf(template))) load(target, false);
   });

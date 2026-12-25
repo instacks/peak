@@ -467,4 +467,28 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(page.errors, []);
     await page.close();
   });
+
+  test(`${build}: "always load" loads the other embeds of that host too; scripts of an embed run in order (B133)`, async () => {
+    const page = await open(build, { file: "load.html" });
+    await page.evaluate(() => localStorage.clear());
+    await page.check("#remember");
+    await page.click("#load");
+    assert.deepEqual(await page.$$eval("[data-peak-load]", (all) => all.map((el) => [el.id, el.dataset.peakLoad])), [["video", "loaded"], ["second", "loaded"], ["code", ""]]);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "video-frame");
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const el = document.createElement("div");
+        el.className = "peak-embed";
+        el.id = "ordered";
+        el.dataset.peakLoad = "";
+        el.innerHTML = '<template><script src="/a.js"></script><script src="/b.js" async></script></template><button type="button" id="ordered-load" command="--peak-load" commandfor="ordered">Load</button>';
+        main.append(el);
+        document.querySelector("#ordered-load").click();
+        return [...el.querySelectorAll("script")].map((s) => s.async);
+      }),
+      [false, true],
+    );
+    await page.evaluate(() => localStorage.clear());
+    await page.close();
+  });
 }
