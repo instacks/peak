@@ -537,4 +537,16 @@ for (const build of ["global", "scoped"]) {
       await page.close();
     }
   });
+
+  test(`${build}: back on a page the browser kept, the scheme is the one chosen since (B137)`, async () => {
+    const page = await open(build, { file: "live-later.html" });
+    await page.evaluate(() => {
+      main.append(more.content.cloneNode(true));
+      // Chosen on another page in the meantime; then the browser shows this one again as it was
+      localStorage.setItem("peak-scheme", "dark");
+      dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    assert.deepEqual(await page.evaluate(() => [document.documentElement.dataset.theme, document.querySelector("#scheme").value]), ["dark", "dark"]);
+    await page.close();
+  });
 }

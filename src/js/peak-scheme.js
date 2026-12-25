@@ -17,11 +17,14 @@ import { each } from "./lib/each.js";
   const KEY = "peak-scheme";
   const valid = (value) => value === "light" || value === "dark";
   let saved = null;
-  try {
-    saved = localStorage.getItem(KEY);
-  } catch {
-    // Storage blocked (private mode, settings): the switch still works on this page
-  }
+  const read = () => {
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch {
+      // Storage blocked (private mode, settings): the switch still works on this page
+    }
+  };
+  read();
 
   const apply = (root) => {
     if (valid(saved)) root.setAttribute("data-theme", saved);
@@ -34,6 +37,11 @@ import { each } from "./lib/each.js";
   each("html, .peak", (root) => saved !== null && apply(root));
   each("select.peak-scheme", (select) => saved !== null && show(select));
 
+  const applyAll = () => {
+    for (const root of [document.documentElement, ...document.querySelectorAll(".peak")]) apply(root);
+    for (const select of document.querySelectorAll("select.peak-scheme")) show(select);
+  };
+
   document.addEventListener("change", (event) => {
     if (!event.target.matches?.("select.peak-scheme")) return;
     saved = valid(event.target.value) ? event.target.value : "";
@@ -42,7 +50,12 @@ import { each } from "./lib/each.js";
     } catch {
       // See above
     }
-    for (const root of [document.documentElement, ...document.querySelectorAll(".peak")]) apply(root);
-    for (const select of document.querySelectorAll("select.peak-scheme")) show(select);
+    applyAll();
+  });
+  // Back to a page the browser kept as it was: the scheme may have been changed on another since
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    read();
+    if (saved !== null) applyAll();
   });
 })();
