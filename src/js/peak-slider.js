@@ -317,6 +317,8 @@ class PeakSlider {
     }
 
     setHidden(slide, hidden) {
+        // The focus would be lost with a slide that leaves, and the arrow keys with it
+        if (hidden && slide.contains(document.activeElement)) this.track.focus({ preventScroll: true });
         slide.inert = hidden;
         slide.toggleAttribute("aria-hidden", hidden);
     }
@@ -410,8 +412,14 @@ class PeakSlider {
         if (!this.prevBtn || this.settings.loop) return;
         const max = this.track.scrollWidth - this.track.clientWidth;
         const at = Math.abs(this.track.scrollLeft);
+        const focused = document.activeElement;
         this.prevBtn.disabled = this.target === undefined ? at <= 1 : this.target === 0;
         this.nextBtn.disabled = this.target === undefined ? at >= max - 1 : this.target === this.total - 1;
+        // A disabled button loses the focus: on to the other one
+        if (focused?.disabled && (focused === this.prevBtn || focused === this.nextBtn)) {
+            const other = focused === this.prevBtn ? this.nextBtn : this.prevBtn;
+            (other.disabled ? this.track : other).focus({ preventScroll: true });
+        }
     }
 
     // ---------------------------------------------------------------------------------------------

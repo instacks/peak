@@ -331,4 +331,22 @@ for (const build of ["global", "scoped"]) {
     await page.waitForFunction(() => !PeakSlider.get(document.querySelector("#boxed")).running);
     await page.close();
   });
+
+  test(`${build}: the focus stays in the slider when its slide leaves or its button is disabled (B128)`, async () => {
+    const page = await open(build, { file: "live-slider.html", reducedMotion: "reduce" });
+    const active = () => page.evaluate(() => document.activeElement.id || document.activeElement.className);
+    await page.focus("#link-1");
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => document.querySelector("#link-1").parentElement.inert);
+    assert.equal(await active(), "peak-slider-track");
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForFunction(() => PeakSlider.get(document.querySelector("#ends")).index === 0);
+
+    await page.focus("#ends .peak-slider-next");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector("#ends .peak-slider-next").disabled);
+    assert.equal(await active(), "peak-slider-prev", "at the end: to the other button");
+    await page.close();
+  });
 }
