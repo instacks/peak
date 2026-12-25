@@ -710,6 +710,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B136 | Low | The marked tab of a tab nav that scrolls sideways was out of view on a phone. | both | **Fixed** in 2.0.2: scrolled to, right to left too. |
 | B137 | Low | After the back button a page could show the scheme from before. | both | **Fixed** in 2.0.2: read again. |
 | B138 | Low | Without https, a copy button in a modal dialog failed; one without a type could send its form. | both | **Fixed** in 2.0.2: both work. |
+| B139 | Low | A list inside a menu item (a second level, in a popover menu or a details dropdown) left a gap before the next item. | `popover-anchor.css` | **Fixed** in 2.0.2: no margin after it. Found by the Stacks theme's third-level pages. |
 
 ---
 
@@ -806,7 +807,7 @@ What else a visitor can see:
 
 **2.0.1 (25 Dec 2026):** three bug fixes around `.peak-card.clear`, found while the Stacks theme moved to 2.0.0; nothing renamed: a patch release. B108: containers with `data-theme` set the text color, so text directly in a dark section of a light page is readable, and a clear card's frame shows there. B109: a clear card that is `.unavailable` stays clear. B110: a clear card with a frame shows the `.featured` ring.
 
-**2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 28 bug fixes (B111 to B138 in §6), no new or renamed API: a patch release. The CSS is unchanged but for the version in its banner. In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
+**2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 28 bug fixes (B111 to B138 in §6) and one in the CSS (B139), no new or renamed API: a patch release. The CSS is otherwise unchanged. In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
 `beta.11`) and checked in Stacks 6 by the theme's exports; the betas' fixes are B43–B52 in §6.
