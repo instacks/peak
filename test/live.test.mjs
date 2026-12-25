@@ -229,4 +229,12 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(await page.$eval("#away", (s) => [s.hidden, s.querySelector("strong").textContent, s === document.activeElement]), [false, "One field", true]);
     await page.close();
   });
+
+  test(`${build}: an invalid field in closed <details> is opened up for the focus (B120)`, async () => {
+    const page = await open(build, { file: "live-form.html" });
+    await page.click("#folded-send");
+    await page.waitForFunction(() => document.activeElement.id === "folded-phone");
+    assert.equal(await page.$eval("#fold", (d) => d.open), true);
+    await page.close();
+  });
 }

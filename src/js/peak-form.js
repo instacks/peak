@@ -174,6 +174,14 @@ import { each } from "./lib/each.js";
   };
 
   // getAttribute(): form.id is the field, not the id, when a field is named "id"
+  // A field in closed <details> can't take the focus: they open first. Where their opening is
+  // animated, the field is there only a frame or two later
+  const focusOn = (field, frames = 5) => {
+    for (let el = field.closest("details:not([open])"); el; el = el.parentElement?.closest("details:not([open])")) el.open = true;
+    field.focus();
+    if (document.activeElement !== field && frames) requestAnimationFrame(() => focusOn(field, frames - 1));
+  };
+
   const summaryOf = (form) => {
     const id = form.getAttribute("id");
     return form.querySelector("[data-peak-summary]") ?? (id ? document.querySelector(`[data-peak-summary="${CSS.escape(id)}"]`) : null);
@@ -253,7 +261,8 @@ import { each } from "./lib/each.js";
       event.preventDefault();
       event.stopImmediatePropagation();
       const summary = summarize(form, invalid);
-      (summary ?? invalid[0]).focus();
+      if (summary) summary.focus();
+      else focusOn(invalid[0]);
     },
     true,
   );
@@ -315,7 +324,7 @@ import { each } from "./lib/each.js";
     const field = link && document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (!field) return;
     event.preventDefault();
-    field.focus();
+    focusOn(field);
   });
 
   // ---------------------------------------------------------------------------------------------
