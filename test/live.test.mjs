@@ -199,4 +199,13 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(await page.$$eval("[aria-pressed=true]", (b) => b.map((x) => x.id)), ["kind-a", "year-26"]);
     await page.close();
   });
+
+  test(`${build}: a group without tagged items stays, with a choice or without (B117)`, async () => {
+    const page = await open(build, { file: "live-pairs.html" });
+    const groups = () => page.$$eval("[data-peak-filter-group]", (g) => g.filter((x) => !x.hidden).map((x) => x.id));
+    assert.deepEqual(await groups(), ["g1", "g2", "g3"]);
+    await page.click("#kind-b");
+    assert.deepEqual(await groups(), ["g1", "g3"]);
+    await page.close();
+  });
 }

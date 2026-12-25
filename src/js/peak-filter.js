@@ -78,7 +78,9 @@ import { each } from "./lib/each.js";
     }
     // A group (a heading with its list, such as a month of events) hides while none of its items shows
     for (const g of target.querySelectorAll("[data-peak-filter-group]")) {
-      const any = [...g.querySelectorAll("[data-peak-tags]")].some((item) => !item.hidden);
+      const tagged = [...g.querySelectorAll("[data-peak-tags]")];
+      // Items without tags always show, so a group of only those does too
+      const any = !tagged.length || tagged.some((item) => !item.hidden);
       if (any && g.hasAttribute("data-peak-filtered")) {
         g.hidden = false;
         g.removeAttribute("data-peak-filtered");
