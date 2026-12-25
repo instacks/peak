@@ -665,7 +665,8 @@
 /*
  * Masonry: items of any height packed into columns, as many as fit up to --peak-cols, none
  * narrower than --peak-grid-min. CSS columns where grid-lanes isn't supported: the items then run
- * down each column in turn instead of across the rows.
+ * down each column in turn instead of across the rows. The space between the items is in
+ * utilities.css: a component's own margin is in a later layer than this one (B145).
  */
 .peak-masonry {
   --_peak-gap: var(--peak-gap, var(--pico-grid-column-gap));
@@ -675,7 +676,6 @@
 
 .peak-masonry > * {
   break-inside: avoid;
-  margin-block: 0 var(--peak-gap, var(--pico-grid-row-gap));
 }
 
 @supports (display: grid-lanes) {
@@ -686,10 +686,6 @@
       minmax(min(100%, max(var(--peak-grid-min), (100% - (var(--peak-cols, 3) - 1) * var(--_peak-gap)) / var(--peak-cols, 3))), 1fr)
     );
     gap: var(--peak-gap, var(--pico-grid-row-gap)) var(--_peak-gap);
-  }
-
-  .peak-masonry > * {
-    margin-block: 0;
   }
 }
 

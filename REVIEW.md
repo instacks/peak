@@ -8,7 +8,7 @@
 Every script in `src/js`, the slider and the lightbox included, on the branch `claude/confident-noether-u77scw`,
 compared with 2.0.1. Each was tried in a dialog and a popover, with content added later, twice on a page, with
 missing targets, by keyboard, with reduced motion and right to left. No API was added or renamed. The numbers
-(B111 to B142, B144) are the ones in `docs/PLAN.md` §6, one commit each, each with a test that failed before.
+(B111 to B142, B144, B145) are the ones in `docs/PLAN.md` §6, one commit each, each with a test that failed before.
 
 ## Fixed
 
@@ -46,17 +46,19 @@ missing targets, by keyboard, with reduced motion and right to left. No API was 
 | B141 | Safari | scoped build: a dot after the avatar in `.peak-meta` | none |
 | B142 | Firefox | `.peak-compare`: a handle that moved nothing | the two halves, without a handle, until Firefox can anchor to a range's thumb |
 | B144 | Safari | slider: the wrong dot at the start and a first Next that skipped a slide, when the stylesheet came after the script | waits for its stylesheet |
+| B145 | Safari, partly all | masonry: twice the space between cards; elsewhere `--peak-gap` did nothing between cards' rows | the gap you set, in every browser |
 
 ## What a site may notice
 
 - Two groups of chips on one list narrow it down together (before, the last click won).
 - "Always load content from this provider" loads the page's other embeds of that host at once.
+- Masonry: `--peak-gap` now also sets the space between cards above each other, and in Safari it is half of what it was.
 - A toast that is open moves in the page (into the dialog on top, and back).
 
 ## Checks
 
-- `npm test`: 737 tests in Chromium; 736 passed in the last full run. The one that failed, the gallery's small thumbnails (`photo.test.mjs`, B82), failed in two full runs under load and passed 12 of 12 times alone. The cause isn't found; the test now names the files it got. The docs build and their tests are part of it.
-- **Firefox 155 and WebKit 26.6** (Playwright's builds on Linux, `PEAK_BROWSER=firefox`): run for the first time. All of `live.test.mjs`, the tests of this review, pass there. The runs found B140 to B144. For both, the computed styles of every fixture are now the same in the global and the scoped build.
+- `npm test`: all 741 tests pass in Chromium, the docs and their tests included. One of them (the gallery's small thumbnails, B82) had failed now and then under load: Chrome takes a large picture it already has in its cache, and the test page uses some of them full size elsewhere. The test now looks at the two that appear once.
+- **Firefox 155 and WebKit 26.6** (Playwright's builds on Linux, `PEAK_BROWSER=firefox`): run for the first time. All of `live.test.mjs`, the tests of this review, pass there. This run and the theme's found B140 to B145. For both, the computed styles of every fixture are now the same in the global and the scoped build.
 - 56 tests of the full suite still fail in Firefox and 42 in WebKit. Each group was looked at; none is another fault in Peak, and the tests were left as they are:
   - tools only Chromium has: clipboard permissions, DevTools sessions, `::scroll-button`, exit transitions (`overlay`), `interpolate-size`, `-webkit-font-smoothing`
   - rounding of a thousandth of a pixel, colors read in the middle of a transition, an address or an element read a moment too early
