@@ -1,4 +1,85 @@
-# Review of Peak for 2.0.0
+# Reviews of Peak
+
+- [2.0.2: the scripts](#202-the-scripts) (25 December 2026)
+- [2.0.0: the CSS](#200-the-css) (24 and 25 December 2026)
+
+# 2.0.2: the scripts
+
+Every script in `src/js`, the slider and the lightbox included, on the branch `claude/confident-noether-u77scw`,
+compared with 2.0.1. Each was tried in a dialog and a popover, with content added later, twice on a page, with
+missing targets, by keyboard, with reduced motion and right to left. No API was added or renamed. The numbers
+(B111 to B142) are the ones in `docs/PLAN.md` §6, one commit each, each with a test that failed before.
+
+## Fixed
+
+**Reported**
+
+| | Problem | Now |
+|---|---|---|
+| B111 | Status messages were in the `<body>`, which is inert while a modal dialog is open: screen readers missed them (copy, filter, form, toast) | they go into the dialog on top |
+| B112 | A toast couldn't be clicked while a modal dialog was open | it moves into the dialog on top, and out again when that closes |
+| B113 | `data-peak-submit-once` held a form with `method="dialog"` for 10 seconds | never held |
+| B114 | Of two toasts with the same `data-peak-toast-open="sent"` only one opened | all open, and are read out together |
+
+**Found**
+
+| | Where | Problem |
+|---|---|---|
+| B115 | all | content added after the page had loaded was started only in part |
+| B116, B117 | filter | two groups of chips on one list undid each other; a group without tagged items was hidden |
+| B118 to B122 | forms | a reset left messages, summary and counters; a field named `id`; an invalid field in closed `<details>`; image buttons; a form that a later handler sends |
+| B123 to B125 | toasts | the focus was lost on closing; an `aria-disabled` button showed one; no style where only a part of the page is `.peak` |
+| B126 to B129, B131 | slider | one without a track stopped the others; start slide and autoplay in a closed dialog; focus lost at the last slide; dragging a range input moved the slides; slides added later |
+| B130 | lightbox | an id twice; its close button in browsers without Invoker Commands |
+| B132, B133 | commands | the stand-in for older browsers threw, sent forms and closed dialogs by mistake; "Always load" and the order of an embed's scripts |
+| B134 | CSV | an empty first line or a line break in the header |
+| B135, B136 | section nav | hidden sections counted; dialogs; a marked tab out of view |
+| B137 | scheme switch | an old scheme after the back button |
+| B138 | copy | no copy in a modal dialog without https; a button without a type sent its form |
+| B139 | CSS, menus | a gap after a second level (found by the Stacks theme) |
+
+**Found by the first run in Firefox and WebKit** (the scoped build is the one the Stacks theme uses)
+
+| | Browser | Problem | Now |
+|---|---|---|---|
+| B140 | Firefox | scoped build: `.peak-tabs` showed every panel at once | one at a time |
+| B141 | Safari | scoped build: a dot after the avatar in `.peak-meta` | none |
+| B142 | Firefox | `.peak-compare`: a handle that moved nothing | the two halves, without a handle, until Firefox can anchor to a range's thumb |
+
+## What a site may notice
+
+- Two groups of chips on one list narrow it down together (before, the last click won).
+- "Always load content from this provider" loads the page's other embeds of that host at once.
+- A toast that is open moves in the page (into the dialog on top, and back).
+
+## Checks
+
+- `npm test`: 737 tests in Chromium; 736 passed in the last full run. The one that failed, the gallery's small thumbnails (`photo.test.mjs`, B82), failed in two full runs under load and passed 12 of 12 times alone. The cause isn't found; the test now names the files it got. The docs build and their tests are part of it.
+- **Firefox 155 and WebKit 26.6** (Playwright's builds on Linux, `PEAK_BROWSER=firefox`): run for the first time. All of `live.test.mjs`, the tests of this review, pass there. The runs found B140 to B143. For both, the computed styles of every fixture are now the same in the global and the scoped build.
+- About 50 tests of the full suite still fail in each of them. Each group was looked at; none is another fault in Peak, and the tests were left as they are:
+  - tools only Chromium has: clipboard permissions, DevTools sessions, `::scroll-button`, exit transitions (`overlay`), `interpolate-size`, `-webkit-font-smoothing`
+  - rounding of a thousandth of a pixel, colors read in the middle of a transition, an address or an element read a moment too early
+  - missing features with a planned fallback: scroll-driven reveals and Compare's line in Firefox (content simply shows)
+  - browser behavior: Firefox puts its own full stop after a pattern's title; Safari shows no focus ring on a segmented control after an arrow key (with Tab it does)
+  - small layout faults of the browser: in Firefox a menu in a right-to-left part of a left-to-right page opens at the page's left edge (a right-to-left page is fine); in WebKit a `.peak-full-width.contained` section can scroll sideways when a page is exactly 1280px wide with a classic scrollbar, until the next layout
+- During the full Firefox run the browser itself hung twice; the files it was in (patterns, toast) were run again alone, with the results above.
+- The Stacks theme's own suite passes with this build, and forms, toasts and a copy button in a dialog were tried there in both scopes.
+
+## Open decisions
+
+1. **Seams in Safari (B143).** A band with a slanted, curved or wavy edge is only as wide as its container there: WebKit cuts the mask to the box. `.peak-full-width.contained` on the band fixes it in every browser, and the docs say so. Doing it without that class needs another technique (`clip-path: shape()`), which can't repeat the wave.
+2. **A field's message and its name.** With the field inside its `<label>` (Pico's pattern, used in the docs), the message `peak-form.js` adds is in the label too, so it becomes a part of the field's name as well as its description, and is read twice. The Stacks theme avoids it with `aria-labelledby`. Doing it in the script would mean putting the label's words into an element with an id. Left as it is: harmless, and it changes a site's markup.
+3. **Content that arrives later** is watched for on the whole page (one observer for all scripts). Pages that change constantly pay a little for it.
+
+## Check by hand
+
+1. **Safari and Firefox** (the automatic run covers the engines, not touch, not macOS): a toast from a button in a modal dialog (it shows above the dialog, its × works); Tab and Shift+Tab after closing a toast; the slider's buttons, drag and swipe, also in a dialog; the lightbox (open, Escape, focus back on the thumbnail); a second dialog from the first; `?sent` with two toasts.
+2. **VoiceOver or NVDA:** "Copied", the number of filtered items and a form's summary, each inside a modal dialog. The tests see where the text goes, not whether it is spoken.
+3. **Safari before Invoker Commands and `closedby`** (the versions you support): dialogs open, close and close by a click outside through `peak-commands.js`.
+4. **iPhone:** swipe over a slider that has a range input or a video in a slide.
+5. **The Stacks theme:** after 2.0.2 is on npm, `npm run peak:update` there; nothing else has to change.
+
+# 2.0.0: the CSS
 
 24 and 25 December 2026, branch `claude/confident-noether-u77scw`, compared with 1.11.0. Issue numbers (B97 to
 B107) are the ones in `docs/PLAN.md` §6; the changelog entry is in the same file.
@@ -92,7 +173,7 @@ Nothing from the review. What only you can check is below.
 ## Check by hand
 
 1. **Your own sites with a filled band, a backdrop or a banner**, above all with cards made transparent by your own CSS (use `.peak-card.clear`) and buttons.
-2. **Safari and Firefox.** Everything here ran in Chromium only. Look at cards on a filled band, the float label and meters.
+2. **Safari and Firefox.** Everything here ran in Chromium only (since then in all three, see 2.0.2 above). Look at cards on a filled band, the float label and meters.
 3. **Windows High Contrast** on a real machine: segmented control, switches, checkboxes, tabs, progress bars. Chromium's emulation has only one palette.
 4. **Print preview** of a page with a filled band and one with a backdrop, with and without background graphics.
 5. **The Stacks theme** with this build, scoped and global. Change the names listed on the upgrade page first.

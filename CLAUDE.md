@@ -116,6 +116,8 @@ dist/                   build output (gitignored; published to npm with tokens.j
   `@supports`/`@media`): the scope script moves them outside `@scope` and fails on nested ones.
 - Input defaults belong in `src/inputs.css`, which stays unscoped. They must not reference
   `--pico-*` (those only exist inside the scope there); read such defaults with a `var()` fallback.
+- In `@scope`, Firefox doesn't lay out `::details-content` rules (the scope script moves the tabs'
+  outside, B140) and WebKit doesn't match a sibling combinator in `:not()` (B141).
 - New `src` files must be imported by both entries (or only `src/scoped.css` for scoped-only rules).
 
 ## Modern-CSS gotchas (verified; details in docs/PLAN.md §3–4)
