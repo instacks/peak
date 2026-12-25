@@ -16,8 +16,17 @@ after(async () => {
   site?.server.close();
 });
 
-async function open(build, { file = "live.html", query = "", ...options } = {}) {
+async function open(build, { file = "live.html", query = "", old = false, ...options } = {}) {
   const page = await browser.newPage(options);
+  // As a browser before Invoker Commands and closedby
+  if (old) {
+    await page.addInitScript(() => {
+      delete HTMLButtonElement.prototype.command;
+      delete HTMLButtonElement.prototype.commandForElement;
+      delete HTMLDialogElement.prototype.closedBy;
+      document.addEventListener("command", (e) => e.preventDefault(), true);
+    });
+  }
   page.setDefaultTimeout(4000);
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(String(e)));
@@ -421,6 +430,40 @@ for (const build of ["global", "scoped"]) {
     await page.$eval("#ends .peak-slider-track", (t) => t.replaceChildren(t.firstElementChild));
     await page.waitForFunction(() => PeakSlider.get(document.querySelector("#ends")).total === 1);
     assert.deepEqual(await page.$$eval("#ends > :is(button, .peak-slider-dots)", (b) => b.map((x) => x.checkVisibility())), [false, false, false]);
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  });
+
+  test(`${build}: command/commandfor and closedby where the browser lacks them: as the browser would (B132)`, async () => {
+    const page = await open(build, { file: "live-old.html", old: true });
+    const isOpen = () => page.$eval("#dialog", (d) => d.open);
+    await page.evaluate(() => addEventListener("click", (e) => (window.prevented = e.defaultPrevented)));
+    await page.click("#untyped");
+    assert.deepEqual([await isOpen(), await page.evaluate(() => window.prevented)], [true, true], "a button without a type doesn't send its form");
+
+    // Selecting text and letting go outside isn't a click outside
+    const text = await page.locator("#text").boundingBox();
+    await page.mouse.move(text.x + 20, text.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(5, 5, { steps: 3 });
+    await page.mouse.up();
+    assert.equal(await isOpen(), true, "a drag that ends outside");
+    // request-close asks first
+    await page.evaluate(() => dialog.addEventListener("cancel", (e) => (window.keep ? e.preventDefault() : 0)));
+    await page.evaluate(() => ((window.keep = true), delete HTMLDialogElement.prototype.requestClose));
+    await page.click("#ask");
+    assert.equal(await isOpen(), true, "cancelled");
+    await page.evaluate(() => (window.keep = false));
+    await page.click("#ask");
+    assert.equal(await isOpen(), false);
+
+    await page.click("#prevented");
+    assert.equal(await isOpen(), false, "a click the page cancelled");
+    await page.click("#wrong");
+    await page.click("#wrong-popover");
+    await page.click("#show");
+    await page.click("#show");
+    assert.equal(await page.$eval("#pop", (p) => p.matches(":popover-open")), true);
     assert.deepEqual(page.errors, []);
     await page.close();
   });

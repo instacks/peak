@@ -146,10 +146,18 @@ import { each } from "./lib/each.js";
     true,
   );
 
+  // As dialog.requestClose(): a cancel handler may keep it open
+  const requestClose = (dialog, value) => {
+    if (dialog.requestClose) dialog.requestClose(value);
+    else if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close(value);
+  };
+
   if (!("command" in HTMLButtonElement.prototype)) {
     document.addEventListener("click", (event) => {
       const button = event.target.closest?.("button[commandfor]");
-      if (!button) return;
+      if (!button || event.defaultPrevented) return;
+      // Without a type, a button with a command doesn't send its form
+      if (button.form && !button.hasAttribute("type")) event.preventDefault();
       const target = document.getElementById(button.getAttribute("commandfor"));
       const command = button.getAttribute("command");
       if (!target) return;
@@ -157,20 +165,24 @@ import { each } from "./lib/each.js";
       else if (command === "--peak-collapse") collapse(target);
       else if (command === "--peak-load") load(target);
       else if (command === "--peak-print") print();
-      else if (command === "show-modal") target.showModal();
-      else if (command === "close") target.close(button.value || undefined);
-      else if (command === "request-close") (target.requestClose ?? target.close).call(target);
+      else if (target instanceof HTMLDialogElement && command === "show-modal") target.open || target.showModal();
+      else if (target instanceof HTMLDialogElement && command === "close") target.close(button.value || undefined);
+      else if (target instanceof HTMLDialogElement && command === "request-close") target.open && requestClose(target, button.value || undefined);
+      else if (!target.popover) return;
       else if (command === "toggle-popover") target.togglePopover();
-      else if (command === "show-popover") target.showPopover();
-      else if (command === "hide-popover") target.hidePopover();
+      else if (command === "show-popover") target.matches(":popover-open") || target.showPopover();
+      else if (command === "hide-popover") target.matches(":popover-open") && target.hidePopover();
     });
   }
 
   // closedby="any": a click on the dialog's own box outside its content (the backdrop) closes it
   if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    // A press inside that is let go outside (selecting text) is a click on the dialog too: not that
+    let pressed = null;
+    document.addEventListener("pointerdown", (event) => (pressed = event.target), true);
     document.addEventListener("click", (event) => {
       const dialog = event.target;
-      if (dialog instanceof HTMLDialogElement && dialog.open && dialog.getAttribute("closedby") === "any") dialog.close();
+      if (dialog instanceof HTMLDialogElement && dialog === pressed && dialog.open && dialog.getAttribute("closedby") === "any") requestClose(dialog);
     });
   }
 })();
