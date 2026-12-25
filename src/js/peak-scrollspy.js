@@ -13,8 +13,8 @@
  * quarter of the way down the window, below a sticky header (the target's scroll-margin and
  * the page's scroll-padding). At the end of the page the last section counts, as it may be too
  * short to reach the line; above the first, none. A link clicked (or a #hash opened) stays marked
- * while its section is in view. A long table of contents that scrolls on its own keeps the marked
- * link in view. It works the same when the content scrolls in a box of its own (an app shell).
+ * while its section is in view. A long table of contents or a row of tabs that scrolls on its own
+ * keeps the marked link in view. It works the same when the content scrolls in a box of its own (an app shell).
  * Other links and aria-current="page" are left alone. Without the script no link is marked.
  */
 import { changed, each } from "./lib/each.js";
@@ -94,12 +94,17 @@ import { changed, each } from "./lib/each.js";
     return found;
   };
 
-  // A table of contents that scrolls on its own shows the marked link; never scrolls the page
+  // A nav that scrolls on its own shows the marked link; never scrolls the page
   const reveal = (nav, a) => {
     for (let box = a.parentElement; box && box !== nav.parentElement; box = box.parentElement) {
-      if (!scrolls(box)) continue;
       const r = a.getBoundingClientRect();
       const b = box.getBoundingClientRect();
+      // A row that scrolls sideways (a tab nav on a phone); by distances, so right to left as well
+      if (/(auto|scroll)/.test(getComputedStyle(box).overflowX) && box.scrollWidth > box.clientWidth) {
+        if (r.left < b.left) box.scrollLeft -= b.left - r.left;
+        else if (r.right > b.right) box.scrollLeft += r.right - b.right;
+      }
+      if (!scrolls(box)) continue;
       if (r.top < b.top) box.scrollTop -= b.top - r.top;
       else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
       return;

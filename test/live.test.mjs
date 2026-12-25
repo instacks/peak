@@ -525,4 +525,16 @@ for (const build of ["global", "scoped"]) {
     await page.waitForFunction(() => document.querySelector('#terms-nav a[href="#t2"]').getAttribute("aria-current") === "true");
     await page.close();
   });
+
+  test(`${build}: a row of section links that scrolls sideways keeps the marked one in view, right to left too (B136)`, async () => {
+    for (const dir of ["ltr", "rtl"]) {
+      const page = await open(build, { file: "live-spy.html", viewport: { width: 320, height: 700 } });
+      await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForFunction(() => document.querySelector('#tabs a[href="#e"]').getAttribute("aria-current") === "true");
+      const [link, row] = await page.evaluate(() => ['#tabs a[href="#e"]', "#tabs"].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+      assert.ok(link.left >= row.left - 1 && link.right <= row.right + 1, `${dir}: ${link.left}–${link.right} in ${row.left}–${row.right}`);
+      await page.close();
+    }
+  });
 }
