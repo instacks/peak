@@ -292,7 +292,8 @@ function create() {
   // A form's data-peak-toast is for its submit, not for every click inside it
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-peak-toast]:not(form)");
-    if (button) show(button.getAttribute("data-peak-toast"));
+    // aria-disabled: such as the button of a form that is being sent (peak-form.js)
+    if (button && button.getAttribute("aria-disabled") !== "true") show(button.getAttribute("data-peak-toast"));
   });
   document.addEventListener("submit", (event) => {
     const form = event.target;

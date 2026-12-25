@@ -271,4 +271,12 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.evaluate(() => document.activeElement.id), "page-toast");
     await page.close();
   });
+
+  test(`${build}: a button that is aria-disabled shows no toast (B124)`, async () => {
+    const page = await open(build);
+    await page.$eval("#page-toast", (b) => b.setAttribute("aria-disabled", "true"));
+    await page.$eval("#page-toast", (b) => b.click());
+    assert.equal(await page.$eval("#page", (t) => t.matches(":popover-open")), false);
+    await page.close();
+  });
 }
