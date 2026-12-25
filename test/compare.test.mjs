@@ -86,3 +86,23 @@ for (const build of ["global", "scoped"]) {
     await page.close();
   });
 }
+
+// Firefox anchors nothing to a range's thumb: the range and the handle were there and moved nothing
+// (B142). Run with PEAK_BROWSER=firefox to see it fail without the rule.
+test("the range either moves the line or isn't shown (B142)", async () => {
+  const page = await open("global");
+  const r = await page.evaluate(async () => {
+    const compare = document.querySelector(".peak-compare");
+    const range = compare.querySelector("input");
+    const line = () => compare.querySelector("picture").getBoundingClientRect().width;
+    const at = async (value) => {
+      range.value = value;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      return line();
+    };
+    const moved = (await at(20)) !== (await at(80));
+    return { moved, range: range.checkVisibility(), handle: getComputedStyle(compare, "::after").display !== "none" };
+  });
+  assert.deepEqual([r.range, r.handle], [r.moved, r.moved]);
+  await page.close();
+});

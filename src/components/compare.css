@@ -10,7 +10,9 @@
  * end and is cut there. The split is the native range: dragging, a click anywhere, the arrow
  * keys, touch and screen readers all work as in any range input. CSS can't read a range's value,
  * so the split is anchored to the range's thumb (anchor positioning): where a browser can't
- * anchor, the split stays in the middle and the range is hidden, as it would move nothing.
+ * anchor, the split stays in the middle; the range and the handle, which would move nothing, are
+ * hidden. That includes Firefox (checked in 155): it knows anchors, but not on a range's thumb
+ * (B142).
  * Both images should have the same aspect ratio; the second is cropped to the first (cover).
  */
 .peak-compare {
@@ -127,8 +129,10 @@
   outline-offset: 2px;
 }
 
-@supports not (anchor-name: --peak-compare) {
-  .peak-compare > input[type="range"] {
+/* Nothing tells whether a thumb can be an anchor: this one asks for Firefox's */
+@supports (not (anchor-name: --peak-compare)) or selector(::-moz-range-thumb) {
+  .peak-compare > input[type="range"],
+  .peak-compare::after {
     display: none;
   }
 }
