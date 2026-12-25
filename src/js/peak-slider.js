@@ -132,7 +132,7 @@ class PeakSlider {
         this.total = this.slides.length;
         this.index = -1;
         this.playing = false;
-        this.holds = new Set();   // reasons autoplay is held: hover, focus, hidden, drag
+        this.holds = new Set();   // reasons autoplay is held: hover, focus, hidden, drag, closed (no layout)
         this.timer = null;
         this.added = [];          // elements this instance created
         this.addedAttrs = [];     // [element, attribute] pairs this instance set
@@ -206,6 +206,13 @@ class PeakSlider {
                 return dot;
             });
         }
+
+        // No layout (in a closed dialog, details or tab): it waits, and keeps its slide for when it shows
+        if (typeof ResizeObserver === "function") {
+            this.sizer = new ResizeObserver(() => this.onResize());
+            this.sizer.observe(track);
+        }
+        if (!track.clientWidth) this.hold("closed");
 
         // Track position → index
         this.on(track, "scroll", () => this.onScroll(), { passive: true });
@@ -352,6 +359,7 @@ class PeakSlider {
         if (this.scrollFrame) return;
         this.scrollFrame = requestAnimationFrame(() => {
             this.scrollFrame = null;
+            if (!this.track.clientWidth) return;
             const i = this.nearest();
             if (this.target !== undefined) {
                 if (i !== this.target) return;
@@ -361,11 +369,23 @@ class PeakSlider {
         });
     }
 
+    /** The track got a layout, lost it, or changed its size */
+    onResize() {
+        if (!this.track.clientWidth) return this.hold("closed");
+        this.perView = this.countPerView();
+        if (this.holds.has("closed")) {
+            // The scroll position is gone with the layout
+            this.goTo(this.index, { behavior: "instant" });
+            this.release("closed");
+        }
+        this.updateButtons();
+    }
+
     /** The scroll stopped: the position is the truth again */
     settle() {
         clearTimeout(this.targetTimer);
         this.target = undefined;
-        this.update(this.nearest());
+        if (this.track.clientWidth) this.update(this.nearest());
         this.updateButtons();
     }
 
@@ -465,9 +485,13 @@ class PeakSlider {
         }, true);
     }
 
+    countPerView() {
+        return Math.max(1, Math.round(this.track.clientWidth / (this.slides[0]?.getBoundingClientRect().width || 1)));
+    }
+
     /** Images after the first view load lazily; the ones next to the current slide load early */
     setupLazy() {
-        const perView = Math.max(1, Math.round(this.track.clientWidth / (this.slides[0]?.getBoundingClientRect().width || 1)));
+        const perView = this.countPerView();
         this.slides.forEach((slide, i) => {
             if (i < perView) return;
             for (const img of slide.matches("img") ? [slide] : slide.querySelectorAll("img")) {
@@ -567,6 +591,7 @@ class PeakSlider {
         clearTimeout(this.targetTimer);
         cancelAnimationFrame(this.scrollFrame);
         this.observer?.disconnect();
+        this.sizer?.disconnect();
         for (const [target, type, handler, options] of this.listeners) {
             target.removeEventListener(type, handler, options);
         }

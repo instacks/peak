@@ -304,4 +304,31 @@ for (const build of ["global", "scoped"]) {
     assert.deepEqual(page.errors, []);
     await page.close();
   });
+
+  test(`${build}: a slider in a closed dialog waits: it opens at its start slide, and plays only while shown (B127)`, async () => {
+    const page = await open(build, { file: "live-slider.html" });
+    await page.evaluate(() => {
+      window.changes = 0;
+      addEventListener("peak-slider:change", () => window.changes++);
+    });
+    const slider = () =>
+      page.evaluate(() => {
+        const s = PeakSlider.get(document.querySelector("#boxed"));
+        return { index: s.index, playing: s.playing, running: s.running };
+      });
+    await page.waitForTimeout(350);
+    assert.equal(await page.evaluate(() => window.changes), 0, "nothing moves out of sight");
+    assert.deepEqual(await slider(), { index: 2, playing: true, running: false });
+    const first = await page.evaluate(() => {
+      box.showModal();
+      const s = PeakSlider.get(document.querySelector("#boxed"));
+      return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve([s.index, Math.round(s.track.scrollLeft / s.track.clientWidth)]))));
+    });
+    assert.deepEqual(first, [2, 2]);
+    assert.deepEqual(await page.$$eval("#boxed-ends :is(.peak-slider-prev, .peak-slider-next)", (b) => b.map((x) => x.disabled)), [true, false], "without loop: at the start, more to come");
+    await page.waitForFunction(() => window.changes >= 2);
+    await page.evaluate(() => box.close());
+    await page.waitForFunction(() => !PeakSlider.get(document.querySelector("#boxed")).running);
+    await page.close();
+  });
 }
