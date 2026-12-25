@@ -272,7 +272,8 @@ import { each } from "./lib/each.js";
     if (!(form instanceof HTMLFormElement) || event.defaultPrevented || !form.hasAttribute("data-peak-submit-once")) return;
     // method="dialog" closes the dialog and sends nothing: the form may be used again at once
     if ((event.submitter?.getAttribute("formmethod") ?? form.getAttribute("method"))?.toLowerCase() === "dialog") return;
-    const buttons = [...form.elements].filter((el) => el.type === "submit" || el.type === "image");
+    // form.elements leaves image buttons out
+    const buttons = [...document.querySelectorAll("button, input[type=submit], input[type=image]")].filter((el) => el.form === form && (el.type === "submit" || el.type === "image"));
     const disabled = new Set(buttons.filter((b) => b.getAttribute("aria-disabled") !== "true"));
     for (const button of disabled) button.setAttribute("aria-disabled", "true");
     event.submitter?.setAttribute("aria-busy", "true");

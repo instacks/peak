@@ -237,4 +237,14 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await page.$eval("#fold", (d) => d.open), true);
     await page.close();
   });
+
+  test(`${build}: data-peak-submit-once holds an image button too (B121)`, async () => {
+    const page = await open(build, { file: "live-form.html" });
+    await page.click("#image-send");
+    assert.deepEqual(
+      await page.$$eval("#image input, #image button", (all) => all.map((b) => [b.getAttribute("aria-disabled"), b.getAttribute("aria-busy")])),
+      [["true", "true"], ["true", null]],
+    );
+    await page.close();
+  });
 }
