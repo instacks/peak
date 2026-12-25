@@ -173,8 +173,11 @@ import { each } from "./lib/each.js";
     return copy.textContent.replace(/\s+/g, " ").trim().replace(/[.:*]+$/, "").trim();
   };
 
-  const summaryOf = (form) =>
-    form.querySelector("[data-peak-summary]") ?? (form.id ? document.querySelector(`[data-peak-summary="${CSS.escape(form.id)}"]`) : null);
+  // getAttribute(): form.id is the field, not the id, when a field is named "id"
+  const summaryOf = (form) => {
+    const id = form.getAttribute("id");
+    return form.querySelector("[data-peak-summary]") ?? (id ? document.querySelector(`[data-peak-summary="${CSS.escape(id)}"]`) : null);
+  };
 
   const summarize = (form, invalid) => {
     const summary = summaryOf(form);

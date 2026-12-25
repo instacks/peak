@@ -222,4 +222,11 @@ for (const build of ["global", "scoped"]) {
     );
     await page.close();
   });
+
+  test(`${build}: a field named "id" doesn't keep a form from its summary elsewhere on the page (B119)`, async () => {
+    const page = await open(build, { file: "live-form.html" });
+    await page.click("#named-send");
+    assert.deepEqual(await page.$eval("#away", (s) => [s.hidden, s.querySelector("strong").textContent, s === document.activeElement]), [false, "One field", true]);
+    await page.close();
+  });
 }
