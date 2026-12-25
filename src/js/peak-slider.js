@@ -452,6 +452,8 @@ class PeakSlider {
         this.on(track, "dragstart", (e) => e.preventDefault()); // images would be dragged out
         this.on(track, "pointerdown", (e) => {
             if (e.pointerType === "touch" || e.button !== 0) return;
+            // A field, a range (also the before/after slider's) or a player's controls are dragged themselves
+            if (e.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
             start = { x: e.clientX, left: track.scrollLeft, id: e.pointerId };
             moved = false;
         });
@@ -477,6 +479,8 @@ class PeakSlider {
             track.style.scrollSnapType = "";
             track.style.scrollBehavior = "";
             this.release("drag");
+            // The click comes right after, or never (let go outside): a later one is real
+            setTimeout(() => (moved = false));
             const forward = this.rtl() ? dx > 0 : dx < 0;
             const from = this.index;
             if (Math.abs(dx) < this.settings.dragThreshold) this.goTo(from);

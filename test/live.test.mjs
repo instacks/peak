@@ -349,4 +349,35 @@ for (const build of ["global", "scoped"]) {
     assert.equal(await active(), "peak-slider-prev", "at the end: to the other button");
     await page.close();
   });
+
+  test(`${build}: a control in a slide keeps its own dragging, and a link works from the keyboard after a drag (B129)`, async () => {
+    const page = await open(build, { file: "live-slider.html", reducedMotion: "reduce" });
+    const index = () => page.evaluate(() => PeakSlider.get(document.querySelector("#ends")).index);
+    await page.evaluate(() => PeakSlider.get(document.querySelector("#ends")).goTo(2));
+    const range = await page.locator("#range").boundingBox();
+    const y = range.y + range.height / 2;
+    await page.mouse.move(range.x + range.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(range.x + range.width - 10, y, { steps: 5 });
+    assert.equal(await page.$eval("#ends .peak-slider-track", (t) => t.style.scrollSnapType), "", "the track isn't dragged");
+    await page.mouse.up();
+    assert.equal(await index(), 2);
+    assert.ok(Number(await page.$eval("#range", (r) => r.value)) > 80);
+
+    // A drag that ends without a click (let go outside the window)
+    await page.evaluate(() => PeakSlider.get(document.querySelector("#ends")).goTo(0));
+    await page.evaluate(() => {
+      const track = document.querySelector("#ends .peak-slider-track");
+      track.setPointerCapture = () => {};
+      const fire = (type, clientX) => track.dispatchEvent(new PointerEvent(type, { clientX, pointerId: 7, pointerType: "mouse", button: 0, bubbles: true }));
+      fire("pointerdown", 300);
+      fire("pointermove", 290);
+      fire("pointerup", 290);
+    });
+    await page.waitForTimeout(50);
+    await page.focus("#link-1");
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).hash, "#one");
+    await page.close();
+  });
 }
