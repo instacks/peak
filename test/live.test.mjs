@@ -380,4 +380,17 @@ for (const build of ["global", "scoped"]) {
     assert.equal(new URL(page.url()).hash, "#one");
     await page.close();
   });
+
+  test(`${build}: a gallery's lightbox has no id twice, and its close button works without Invoker Commands (B130)`, async () => {
+    const page = await browser.newPage();
+    await page.addInitScript(() => delete HTMLButtonElement.prototype.command);
+    await page.goto(site.url(`/test/fixtures/live-slider.html${build === "scoped" ? "?build=scoped" : ""}`));
+    assert.equal(await page.evaluate(() => document.querySelectorAll('[id="photo"]').length), 1);
+    await page.evaluate(() => PeakSlider.Gallery.get(document.querySelector("#photos")).open(0));
+    // As in a browser that doesn't know the attributes
+    await page.$eval("#photos-lightbox > button", (b) => b.removeAttribute("commandfor"));
+    await page.click("#photos-lightbox > button");
+    assert.equal(await page.$eval("#photos-lightbox", (d) => d.open), false);
+    await page.close();
+  });
 }

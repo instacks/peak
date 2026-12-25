@@ -690,6 +690,8 @@ class PeakGallery {
         close.setAttribute("aria-label", labels.close);
         close.setAttribute("command", "close");
         close.setAttribute("commandfor", id);
+        // Without Invoker Commands, and without peak-commands.js
+        if (!canInvoke) close.addEventListener("click", () => dialog.close());
         const slider = document.createElement("div");
         slider.className = "peak-slider";
         slider.setAttribute("aria-label", name);
@@ -709,8 +711,8 @@ class PeakGallery {
             const alt = img.getAttribute("alt");
 
             const slide = media.cloneNode(true);
-            slide.removeAttribute("id");
             slide.removeAttribute("class");
+            for (const node of [slide, ...slide.querySelectorAll("[id]")]) node.removeAttribute("id");
             /*
              * The thumbnail's sizes describe a column of the grid ("33vw"): kept on the copy, the
              * browser picked the same small file from srcset for the full-screen slide (B80).
