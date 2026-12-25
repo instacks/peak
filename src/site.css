@@ -7,7 +7,16 @@
  * selectors inside @scope can't reach ancestors outside the root.
  */
 
-/* Blades drops Pico's body > main padding */
+/*
+ * Blades pads a header, a main and a footer directly in the body (3.1.5 and later). The site header
+ * has its nav's own padding, and what stays clear of a sticky one counts on its height (below).
+ */
+.site-header,
+:scope.site-header {
+  padding-block: 0;
+}
+
+/* The same padding for a main anywhere, as beside a sidebar */
 .site-main {
   padding-block: var(--pico-block-spacing-vertical);
 }
@@ -125,8 +134,8 @@
 }
 
 /*
- * Footer: after <main>, a rule above it, muted and a little smaller. Its own padding, since
- * Blades has no body > footer spacing. When Peak applies only to stacks with the class peak, the
+ * Footer: after <main>, a rule above it, muted and a little smaller. Its own padding,
+ * larger than Blades' body > footer has. When Peak applies only to stacks with the class peak, the
  * footer is a scope root itself, and inside @scope a plain .site-footer only matches descendants:
  * hence :scope.site-footer (which never matches in the global build, where :scope is :root).
  * Pico gives paragraphs and lists color: var(--pico-color), so the muted color is set there too.
