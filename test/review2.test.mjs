@@ -48,6 +48,39 @@ const ratio = async (page, selector) => {
 
 for (const build of ["global", "scoped"]) {
   for (const colorScheme of ["light", "dark"]) {
+    test(`${build}, ${colorScheme}: text directly in a section with its own scheme is readable, and so is a clear card's frame (B108)`, async () => {
+      const page = await open(build, { colorScheme });
+      const pairs = await page.evaluate(() =>
+        [...document.querySelectorAll(".own-scheme")].flatMap((s) => [
+          ...[...s.querySelectorAll("span")].map((el) => ({ at: `${s.dataset.theme} ${el.textContent}`, min: 4.5, ...pair(el) })),
+          ...[...s.querySelectorAll(".clear.outline")].map((el) => ({ at: `${s.dataset.theme} frame`, min: 2, ...pair(el, getComputedStyle(el).boxShadow.match(/^\w+\([^)]*\)/)[0]) })),
+        ]),
+      );
+      await page.close();
+      assert.equal(pairs.length, 10);
+      assert.deepEqual(pairs.filter((p) => contrast(p.fg, p.bg) < p.min).map((p) => `${p.at}: ${contrast(p.fg, p.bg).toFixed(2)}`), []);
+    });
+  }
+
+  test(`${build}: an unavailable clear card stays clear, a featured one has the ring (B109, B110)`, async () => {
+    const page = await open(build);
+    const r = await page.evaluate(() =>
+      [...document.querySelectorAll("#clear-cards > div")].map((el) => {
+        const c = getComputedStyle(el);
+        return { bg: c.backgroundColor, widths: c.boxShadow === "none" ? [] : c.boxShadow.split(/,(?![^(]*\))/).map((s) => parseFloat(s.match(/([\d.]+)px$/)[1])) };
+      }),
+    );
+    await page.close();
+    assert.ok(r.every((c) => c.bg === "rgba(0, 0, 0, 0)"), JSON.stringify(r));
+    const [unavailable, framed, featured, both] = r.map((c) => c.widths);
+    assert.deepEqual([unavailable.length, framed.length, featured.length], [0, 1, 1], "no frame, a frame, a ring");
+    assert.ok(featured[0] > framed[0] * 1.5, "the ring is thicker than the frame");
+    assert.deepEqual(both, featured, "the ring replaces the frame");
+  });
+}
+
+for (const build of ["global", "scoped"]) {
+  for (const colorScheme of ["light", "dark"]) {
     test(`${build}, ${colorScheme}: the copy button's label stays readable on hover, focus and once copied (B97)`, async () => {
       const page = await open(build, { colorScheme, reducedMotion: "reduce" });
       await page.hover("#copy");

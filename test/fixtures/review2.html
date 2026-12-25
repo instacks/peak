@@ -73,6 +73,7 @@
     <div class="peak-card"><h3 data-check>Card</h3><p data-check>Text</p></div>
     <div class="peak-card" data-theme="dark"><h3 data-check>Card</h3><p data-check>Text</p></div>
     <div class="peak-card clear outline"><h3 data-check>Clear</h3><p data-check>Text <a href="#a" data-check data-ring>link</a></p></div>
+    <div class="peak-card clear unavailable"><header data-check>Head</header><h3 data-check>Clear</h3><p data-check>Text <a href="#a" data-check>link</a></p><span data-check>Sold out</span></div>
     <aside class="peak-callout"><strong data-check>Note</strong><p data-check>Text <a href="#a" data-check>link</a></p></aside>
     <aside class="peak-callout warning"><h4 data-check>Note</h4><p data-check>Text</p></aside>
     <div class="peak-table"><table>
@@ -95,6 +96,11 @@
   <section class="peak-band contrast"><h2 id="print-contrast">Band</h2></section>
   <div class="peak-banner"><p id="print-banner">Banner</p></div>
   <section class="peak-band peak-backdrop"><h2 id="print-backdrop">Backdrop</h2></section>
+  <!-- B108 -->
+  <section data-theme="dark" class="own-scheme peak-band"><span>Text</span><div class="peak-card"><span>Card</span></div><div class="peak-card clear outline"><span>Clear</span></div><label><span>Label</span><input></label></section>
+  <section data-theme="light" class="own-scheme peak-band"><span>Text</span><div class="peak-card"><span>Card</span></div><div class="peak-card clear outline"><span>Clear</span></div><label><span>Label</span><input></label></section>
+  <!-- B109, B110 -->
+  <div id="clear-cards"><div class="peak-card clear unavailable">Unavailable</div><div class="peak-card clear outline unavailable">Framed</div><div class="peak-card clear featured">Featured</div><div class="peak-card clear outline featured">Both</div></div>
   <!-- B105 to B107 -->
   <section class="peak-band primary" id="own-primary"><button>Button</button> <button aria-busy="true">Busy</button>
     <article><button>Button</button> <span class="peak-text-accent">Text</span></article>
