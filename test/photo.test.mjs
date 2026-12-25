@@ -159,7 +159,7 @@ for (const build of ["global", "scoped"]) {
     const thumbs = await page.evaluate(() =>
       [...document.querySelectorAll("#gallery .peak-lightbox-thumb")].map((t) => ({ ...t.getBoundingClientRect().toJSON(), src: t.querySelector("img").currentSrc })),
     );
-    assert.ok(thumbs.every((t) => /-s\.svg$/.test(t.src)), "the thumbnails take the small file (sizes: a third of the viewport)");
+    assert.ok(thumbs.every((t) => /-s\.svg$/.test(t.src)), `the thumbnails take the small file (sizes: a third of the viewport): ${thumbs.map((t) => t.src.split("/").pop() || "none yet")}`);
     const column = thumbs.filter((t) => Math.abs(t.left - thumbs[0].left) < 1).sort((a, b) => a.top - b.top);
     assert.ok(column.length >= 2, "two thumbnails in the first column");
     const gap = column[1].top - column[0].bottom;
