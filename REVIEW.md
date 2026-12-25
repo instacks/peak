@@ -56,13 +56,13 @@ missing targets, by keyboard, with reduced motion and right to left. No API was 
 
 - `npm test`: 737 tests in Chromium; 736 passed in the last full run. The one that failed, the gallery's small thumbnails (`photo.test.mjs`, B82), failed in two full runs under load and passed 12 of 12 times alone. The cause isn't found; the test now names the files it got. The docs build and their tests are part of it.
 - **Firefox 155 and WebKit 26.6** (Playwright's builds on Linux, `PEAK_BROWSER=firefox`): run for the first time. All of `live.test.mjs`, the tests of this review, pass there. The runs found B140 to B143. For both, the computed styles of every fixture are now the same in the global and the scoped build.
-- About 50 tests of the full suite still fail in each of them. Each group was looked at; none is another fault in Peak, and the tests were left as they are:
+- 56 tests of the full suite still fail in Firefox and 42 in WebKit. Each group was looked at; none is another fault in Peak, and the tests were left as they are:
   - tools only Chromium has: clipboard permissions, DevTools sessions, `::scroll-button`, exit transitions (`overlay`), `interpolate-size`, `-webkit-font-smoothing`
   - rounding of a thousandth of a pixel, colors read in the middle of a transition, an address or an element read a moment too early
   - missing features with a planned fallback: scroll-driven reveals and Compare's line in Firefox (content simply shows)
   - browser behavior: Firefox puts its own full stop after a pattern's title; Safari shows no focus ring on a segmented control after an arrow key (with Tab it does)
   - small layout faults of the browser: in Firefox a menu in a right-to-left part of a left-to-right page opens at the page's left edge (a right-to-left page is fine); in WebKit a `.peak-full-width.contained` section can scroll sideways when a page is exactly 1280px wide with a classic scrollbar, until the next layout
-- During the full Firefox run the browser itself hung twice; the files it was in (patterns, toast) were run again alone, with the results above.
+- `patterns.test.mjs` doesn't finish in every Firefox run: its drawer test waits for a transition that Firefox cancels without telling. The drawers were checked there by hand-written script instead: all kinds open and close in the right place, in both builds. `toast.test.mjs` was run alone in both browsers and passes.
 - The Stacks theme's own suite passes with this build, and forms, toasts and a copy button in a dialog were tried there in both scopes.
 
 ## Open decisions
