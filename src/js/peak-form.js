@@ -50,6 +50,8 @@
  * 10 seconds, in case the answer was a download or opened elsewhere. A form whose own script
  * sends it (event.preventDefault()) isn't held.
  */
+import { announcer } from "./lib/announce.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a field would get
   // two messages, a form two holds
@@ -73,21 +75,9 @@
   const group = (field) => (field.type === "radio" && field.name && field.form ? [...field.form.elements].filter((el) => el.type === "radio" && el.name === field.name) : [field]);
   const managed = (field) => field.form?.hasAttribute("data-peak-validate");
   let ids = 0;
-  const HIDDEN = "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
   const idOf = (el, prefix) => el.id || (el.id = `peak-${prefix}-${++ids}`);
 
-  let status;
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      status.setAttribute("role", "status");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes don't reach <body>
-      status.setAttribute("style", HIDDEN);
-      document.body.append(status);
-    }
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   const messageText = (field) => {
     const v = field.validity;

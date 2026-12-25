@@ -37,6 +37,7 @@
  * nothing is read twice. Toasts open at the same time stack in their corner, the newest nearest
  * to it (--peak-toast-offset, set by the script).
  */
+import { announcer } from "./lib/announce.js";
 
 // Once per page, also when the script comes twice (on its own and in peak.js): one click would
 // show a toast twice and start two timers; a second copy hands out the first one's methods
@@ -62,18 +63,9 @@ function create() {
     [...toast.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")].some((el) => !el.matches(CLOSE));
 
   // ---------------------------------------------------------------------------------------------
-  // Read out: a status message and an alert of the script's own, hidden by their own style (in the
-  // scoped build Peak's classes don't reach <body>)
+  // Read out: a status message and an alert of the script's own
 
-  const regions = {};
-  const region = (role) => {
-    if (regions[role]?.isConnected) return regions[role];
-    const el = document.createElement("span");
-    el.setAttribute("role", role);
-    el.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-    document.body.append(el);
-    return (regions[role] = el);
-  };
+  const regions = { status: announcer(), alert: announcer("alert") };
   const textOf = (toast) => {
     const copy = toast.cloneNode(true);
     copy.querySelectorAll('button, [aria-hidden="true"]').forEach((el) => el.remove());
@@ -89,10 +81,7 @@ function create() {
   };
   const announce = (toast) => {
     const text = textOf(toast);
-    if (!text) return;
-    const el = region(roles.get(toast));
-    el.textContent = "";
-    setTimeout(() => (el.textContent = text), 50);
+    if (text) regions[roles.get(toast)](text);
   };
 
   // ---------------------------------------------------------------------------------------------

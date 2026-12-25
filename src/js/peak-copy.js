@@ -21,6 +21,8 @@
  *   data-peak-copy-label "Copy"   data-peak-copy-done "Copied"   data-peak-copy-failed "Press Ctrl+C"
  * so <html lang="de" data-peak-copy-label="Kopieren" data-peak-copy-done="Kopiert"> sets them once.
  */
+import { announcer } from "./lib/announce.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): every block would
   // get two buttons
@@ -30,21 +32,7 @@
   const DEFAULTS = { label: "Copy", done: "Copied", failed: "Press Ctrl+C" };
   const word = (el, key) => el.closest(`[data-peak-copy-${key}]`)?.getAttribute(`data-peak-copy-${key}`) || DEFAULTS[key];
   const timers = new WeakMap();
-  let status;
-
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes may not
-      // reach <body> (B95)
-      status.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-      status.setAttribute("role", "status");
-      document.body.append(status);
-    }
-    // Emptied first, so the same message twice is announced twice
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   // A block's text without its button: its <code>, or every node but the button
   const blockText = (pre) => {

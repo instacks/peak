@@ -28,6 +28,8 @@
  * {total} shown"). data-peak-filter-url keeps the choice in the address (?id=Identity) for a link
  * to share, and opens with it. Without the script every item shows and the chips do nothing.
  */
+import { announcer } from "./lib/announce.js";
+
 (() => {
   // Once per page, also when the script comes twice (on its own and in peak.js): a chip would be
   // toggled twice by one click
@@ -35,20 +37,7 @@
   if (globalThis[once]) return;
   globalThis[once] = true;
   const key = (value) => value.trim().toLowerCase();
-  let status;
-
-  const announce = (text) => {
-    if (!status) {
-      status = document.createElement("span");
-      // Its own style, not .peak-visually-hidden: in the scoped build Peak's classes may not
-      // reach <body> (B95)
-      status.setAttribute("style", "position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
-      status.setAttribute("role", "status");
-      document.body.append(status);
-    }
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 50);
-  };
+  const announce = announcer();
 
   const controls = (group) => [...group.querySelectorAll('button[data-peak-filter-value], input[type="checkbox"], input[type="radio"]')];
   const valueOf = (control) => control.getAttribute("data-peak-filter-value") ?? control.value ?? "";
