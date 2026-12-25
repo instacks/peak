@@ -7,6 +7,8 @@
 //     @font-face, which are global and are kept outside the wrapper, and rules for an opt-in Peak
 //     class on <html> (`html.peak-smooth-scroll`): the document scrolls on <html>, which isn't in
 //     the scope when only parts of a page are .peak, and nothing but that class can match them;
+//   - the panels of .peak-tabs (::details-content) are kept outside too, as .peak-tabs:where(.peak *):
+//     Firefox doesn't lay out such rules inside @scope (B140);
 //   - src/inputs.css stays unscoped, so input defaults live on :root as in the global build;
 //   - the layer order statement, which Lightning CSS drops from bundles, is put back (taken from
 //     src/peak.css), and the order the layers first appear in is checked against it.
@@ -65,13 +67,28 @@ const isRootOptIn = (s) => {
 };
 const isGlobal = (s) => /^@(-webkit-)?(keyframes|property|font-face)\b/.test(s) || isRootOptIn(s);
 
+// [the statement without its rules for a tab's panel, those rules alone], each in its @supports
+// and @media. Out of @scope the class says where they apply: .peak-tabs:where(.peak *)
+const PANEL = /^\.peak-tabs\b[^,{]*::details-content\s*\{/;
+function splitPanels(statement) {
+  if (PANEL.test(statement)) return ["", statement.replace(".peak-tabs", ".peak-tabs:where(.peak *)")];
+  if (!/^@(supports|media)\b/.test(statement) || !statement.includes("::details-content")) return [statement, ""];
+  const open = statement.indexOf("{");
+  const parts = statements(statement.slice(open + 1, -1)).map(splitPanels);
+  return [0, 1].map((k) => {
+    const body = parts.map((p) => p[k]).filter(Boolean);
+    return body.length ? `${statement.slice(0, open)}{\n${body.join("\n\n")}\n}` : "";
+  });
+}
+
 function scopeLayer(statement) {
   const open = statement.indexOf("{");
   const prelude = statement.slice(0, open).trim();
   const body = statement.slice(open + 1, -1);
   const parts = statements(body);
-  const global = parts.filter(isGlobal);
-  const scoped = parts.filter((s) => !isGlobal(s));
+  const split = parts.filter((s) => !isGlobal(s)).map(splitPanels);
+  const global = [...parts.filter(isGlobal), ...split.map((s) => s[1]).filter(Boolean)];
+  const scoped = split.map((s) => s[0]).filter(Boolean);
   for (const s of scoped) {
     const code = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
     if (/@(keyframes|property|font-face)\b/.test(code)) {

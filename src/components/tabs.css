@@ -16,6 +16,9 @@
  * on one line (a phone, a wide font) they wrap between words instead of widening the grid, and
  * the panel that spans it, past the page (B37).
  *
+ * The scoped build keeps the ::details-content rules outside @scope, where Firefox ignores them
+ * (B140, scripts/build-scoped.mjs).
+ *
  * .vertical (below) puts the tabs in a column beside the panel on wider screens.
  */
 @supports selector(::details-content) {
