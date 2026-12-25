@@ -18,7 +18,7 @@
  *                             x, ✓, ✔ and no, n, false, -, –, —, ✗, ✕ (any case), and the words of
  *                             data-peak-csv-yes / data-peak-csv-no, which also label the marks
  *                             for screen readers ("Yes", "No" by default)
- * Body cells get data-label from the header row, for .peak-table.stacked on narrow screens. A
+ * Body cells get data-peak-label from the header row, for .peak-table.stacked on narrow screens. A
  * table written in the page (HTML, Markdown) gets those labels too: data-peak-labels on its
  * .peak-table (the header's last row, colspan counted).
  * Quoted fields ("a, b", "say ""hi""", line breaks) follow RFC 4180; unquoted fields are trimmed.
@@ -117,7 +117,7 @@
           continue;
         }
         const td = cell("td", r[i]);
-        if (labels[i]) td.dataset.label = labels[i];
+        if (labels[i]) td.dataset.peakLabel = labels[i];
         if (options.marks) mark(td, r[i]);
         tr.append(td);
       }
@@ -138,7 +138,7 @@
       for (const tr of body.rows) {
         let column = 0;
         for (const c of tr.cells) {
-          if (c.tagName === "TD" && names[column] && !c.hasAttribute("data-label")) c.dataset.label = names[column];
+          if (c.tagName === "TD" && names[column] && !c.hasAttribute("data-peak-label")) c.dataset.peakLabel = names[column];
           column += c.colSpan;
         }
       }

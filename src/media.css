@@ -135,11 +135,11 @@
    * (unlike shadows): a fill behind the system's text colors. The header keeps a rule below.
    */
   .peak-band,
-  :is(.site-header, :scope.site-header):is([data-nav-style="surface"], [data-nav-style="bordered"]) {
+  :is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
     border-image-source: none;
   }
 
-  :is(.site-header, :scope.site-header):is([data-nav-style="surface"], [data-nav-style="bordered"]) {
+  :is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
     border-block-end: 1px solid CanvasText;
   }
 }

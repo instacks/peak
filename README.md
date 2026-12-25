@@ -270,7 +270,7 @@ All of these work without JavaScript.
 <!-- Legacy dropdowns keep Pico's positioning unless opted in -->
 <details class="dropdown" data-peak-anchor>…</details>
 
-<!-- A drawer at the inline end (.start for the other side); also dialog.peak-wide, .peak-full -->
+<!-- A drawer at the inline end (.start for the other side); also dialog.peak-dialog-wide, .peak-dialog-full -->
 <dialog class="peak-drawer" id="cart"><article>…</article></dialog>
 
 <!-- A toast in the corner; showing it after an action needs showPopover() -->

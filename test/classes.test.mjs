@@ -80,3 +80,17 @@ test("classes.json: attributes, commands, knobs and scripts exist", () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test("data attributes and commands of Peak's own start with peak", () => {
+  // Blades' and Pico's names
+  const upstream = new Set(["data-theme", "data-tooltip", "data-placement", "data-compact", "data-caption"]);
+  const code = js.replace(/\/\*[\s\S]*?\*\/|(?<=\s)\/\/.*/g, "");
+  const attrs = [...(css + code).matchAll(/(?<![\w-])data-[a-z][a-z-]*/g)].map((m) => m[0]);
+  const read = [...code.matchAll(/dataset\.(\w+)/g)].map((m) => m[1]);
+  const commands = [...code.matchAll(/case "(--[\w-]+)"|command === "(--[\w-]+)"/g)].map((m) => m[1] ?? m[2]);
+  assert.ok(attrs.length > 100 && read.length > 20 && commands.length > 12, "found them");
+  assert.deepEqual([...new Set(attrs)].filter((a) => !a.startsWith("data-peak-") && !upstream.has(a)), []);
+  assert.deepEqual([...new Set(read)].filter((k) => !k.startsWith("peak")), []);
+  assert.deepEqual([...new Set(commands)].filter((c) => !c.startsWith("--peak-")), []);
+  assert.deepEqual([...new Set(commands)].sort(), Object.keys(data.commands).filter((c) => c !== "--peak-copy").sort());
+});

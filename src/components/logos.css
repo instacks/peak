@@ -4,7 +4,7 @@
  *   <ul class="peak-logos" role="list">
  *     <li><img src="acme.svg" alt="Acme" width="160" height="48"></li> …
  *   </ul>
- * Knobs: --peak-logo-height (2.5rem), --peak-logos-min (the narrowest cell, 8rem), --peak-gap.
+ * Knobs: --peak-logos-height (2.5rem), --peak-logos-min (the narrowest cell, 8rem), --peak-gap.
  * .muted: gray and lighter, so a row of brand colors reads as one block; a logo that is a link
  * takes its colors back on hover and focus. .boxed: each logo in a bordered tile.
  */
@@ -32,7 +32,7 @@
 .peak-logos :is(img, svg) {
   inline-size: auto;
   max-inline-size: 100%;
-  block-size: var(--peak-logo-height, 2.5rem);
+  block-size: var(--peak-logos-height, 2.5rem);
   object-fit: contain;
 }
 

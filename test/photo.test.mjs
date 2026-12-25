@@ -50,7 +50,7 @@ const rgb = (page, id, prop) =>
   );
 
 for (const build of ["global", "scoped"]) {
-  test(`${build}: a header with data-nav-style="overlay" lies over a full-screen slider, in the dark scheme's colors`, async () => {
+  test(`${build}: a header with data-peak-nav-style="overlay" lies over a full-screen slider, in the dark scheme's colors`, async () => {
     const page = await open(build);
     const [header, cover, track] = [await rect(page, "header"), await rect(page, "cover"), await rect(page, "cover-track")];
     assert.equal(await style(page, "header", "position"), "absolute");

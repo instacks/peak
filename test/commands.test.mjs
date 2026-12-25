@@ -70,10 +70,10 @@ for (const native of [false, true]) {
 }
 
 for (const native of [false, true]) {
-  test(`--peak-collapse toggles data-collapsed and aria-expanded; data-peak-collapse="remember" keeps it (${native ? "native" : "the script stands in"})`, async () => {
+  test(`--peak-collapse toggles data-peak-collapsed and aria-expanded; data-peak-collapse="remember" keeps it (${native ? "native" : "the script stands in"})`, async () => {
     const page = await open({ native });
     await page.evaluate(() => localStorage.clear());
-    const state = (id) => page.evaluate((id) => [document.getElementById(id).hasAttribute("data-collapsed"), document.getElementById(`${id}-toggle`).getAttribute("aria-expanded")], id);
+    const state = (id) => page.evaluate((id) => [document.getElementById(id).hasAttribute("data-peak-collapsed"), document.getElementById(`${id}-toggle`).getAttribute("aria-expanded")], id);
     assert.deepEqual(await state("side"), [false, "true"], "aria-expanded set from the start");
     await page.click("#side-toggle");
     await page.click("#side2-toggle");

@@ -89,7 +89,7 @@ tbody th[scope="rowgroup"] {
  *                   their inline end
  *   .stacked        below 40rem of width (the wrapper's, so a table in a narrow column stacks
  *                   too) each row becomes a block: its row header on top, then one cell per line,
- *                   each labelled by its data-label (<td data-label="Main stage">). The header
+ *                   each labelled by its data-peak-label (<td data-peak-label="Main stage">). The header
  *                   row is hidden then, but stays in the document for screen readers
  * A row of the table takes .muted: a break in a schedule, a note, a subtotal, in muted text on
  * the sunken surface.
@@ -183,8 +183,8 @@ tbody th[scope="rowgroup"] {
     font-weight: 600;
   }
 
-  .peak-table.stacked td[data-label]::before {
-    content: attr(data-label);
+  .peak-table.stacked td[data-peak-label]::before {
+    content: attr(data-peak-label);
     display: block;
     color: var(--peak-muted);
     font-size: 0.8em;

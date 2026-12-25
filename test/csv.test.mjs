@@ -64,7 +64,7 @@ test("peak-csv.js: a file is fetched (byte order mark and CRLF), the link replac
   await page.close();
 });
 
-test("peak-csv.js: group rows, yes/no marks with their labels, data-label from the header row", async () => {
+test("peak-csv.js: group rows, yes/no marks with their labels, data-peak-label from the header row", async () => {
   const page = await open();
   const cells = (id) =>
     page.evaluate((id) =>
@@ -72,7 +72,7 @@ test("peak-csv.js: group rows, yes/no marks with their labels, data-label from t
         [...tr.children].map((c) => {
           const icon = c.querySelector(".peak-icon");
           const what = icon ? `${icon.className}(${icon.getAttribute("role")}:${icon.getAttribute("aria-label")})` : c.textContent;
-          return `${c.tagName.toLowerCase()}${c.scope ? `[${c.scope}]` : ""}${c.colSpan > 1 ? `*${c.colSpan}` : ""}${c.dataset.label ? `{${c.dataset.label}}` : ""}:${what}`;
+          return `${c.tagName.toLowerCase()}${c.scope ? `[${c.scope}]` : ""}${c.colSpan > 1 ? `*${c.colSpan}` : ""}${c.dataset.peakLabel ? `{${c.dataset.peakLabel}}` : ""}:${what}`;
         }),
       ),
     id);

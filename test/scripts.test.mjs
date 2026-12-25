@@ -156,7 +156,7 @@ for (const file of ["peak.js", "peak.min.js"]) {
     assert.ok(dots >= 1, `dots: ${dots}`);
     // One click toggles the sidebar once
     await p.click("#side-toggle");
-    assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
+    assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-peak-collapsed")), true);
     assert.equal(await filterOnce(p), "true,true");
     assert.equal(await formAndToast(p), "1,true,1,false");
     await p.close();
@@ -189,7 +189,7 @@ test("each script on its own, minified, still works; with an AMD loader on the p
   assert.equal(await formAndToast(p), "1,true,1,false");
   assert.equal(await filterOnce(p), "true,true");
   await p.click("#side-toggle");
-  assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true);
+  assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-peak-collapsed")), true);
   await p.close();
 });
 
@@ -215,7 +215,7 @@ test("a script that comes twice (on its own and in peak.js) runs once: one toggl
   assert.deepEqual(s.table, ["Basic", "9.00"], "one table");
   assert.equal(await p.evaluate(() => document.querySelectorAll("#csv table").length), 1);
   await p.click("#side-toggle");
-  assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-collapsed")), true, "collapsed after one click, not toggled back");
+  assert.equal(await p.evaluate(() => document.getElementById("side").hasAttribute("data-peak-collapsed")), true, "collapsed after one click, not toggled back");
   assert.equal(await p.getAttribute("#side-toggle", "aria-expanded"), "false");
   await p.close();
 });

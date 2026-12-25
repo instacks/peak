@@ -21,6 +21,18 @@
   padding-block: var(--pico-block-spacing-vertical);
 }
 
+/*
+ * A main that starts or ends with a band or a cover slider: its color or picture meets the header
+ * and the footer, without a strip of page background between them. .site-main keeps its padding.
+ */
+main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):first-child) {
+  padding-block-start: 0;
+}
+
+main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
+  padding-block-end: 0;
+}
+
 .site-nav :is(ul, ol) {
   flex-wrap: wrap;
 }
@@ -58,11 +70,11 @@
  * the header isn't in the scope (a scope root of its own, or another page part), set
  * --peak-header-height on :root yourself. An overlay header scrolls away: nothing to keep clear.
  */
-:scope:has(.nav-sticky:not([data-nav-style="overlay"])) {
+:scope:has(.nav-sticky:not([data-peak-nav-style="overlay"])) {
   --_peak-header: var(--peak-header-height, 4rem);
 }
 
-:scope:has(.nav-sticky:not([data-nav-style="overlay"]) .peak-tab-nav) {
+:scope:has(.nav-sticky:not([data-peak-nav-style="overlay"]) .peak-tab-nav) {
   --_peak-header: var(--peak-header-height, 7rem);
 }
 
@@ -206,7 +218,7 @@
 }
 
 /* Nav alignment: links right after the title instead of at the far end */
-.site-nav[data-nav-align="start"] {
+.site-nav[data-peak-nav-align="start"] {
   justify-content: flex-start;
   gap: calc(var(--pico-nav-element-spacing-horizontal) * 4);
 }
@@ -218,7 +230,7 @@
  * no horizontal scrollbar, no 100vw, and unlike a clip-path it clips nothing, so a <details>
  * dropdown or a tooltip can hang out of the header.
  */
-:is(.site-header, :scope.site-header):is([data-nav-style="surface"], [data-nav-style="bordered"]) {
+:is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
   --_peak-nav-bg: var(--peak-bg);
   background-color: var(--_peak-nav-bg);
   border-image:
@@ -226,7 +238,7 @@
     fill 0 / 0 / 0 100vmax var(--pico-border-width);
 }
 
-:is(.site-header, :scope.site-header)[data-nav-style="surface"] {
+:is(.site-header, :scope.site-header)[data-peak-nav-style="surface"] {
   --_peak-nav-bg: var(--peak-surface);
 }
 
@@ -238,7 +250,7 @@
  * The menus it opens are dark too. It scrolls away with the page: .nav-sticky doesn't apply, since
  * over the content further down it would have no background of its own.
  */
-:is(.site-header, :scope.site-header)[data-nav-style="overlay"] {
+:is(.site-header, :scope.site-header)[data-peak-nav-style="overlay"] {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
@@ -249,7 +261,7 @@
 
 /* The picture under an overlay header starts at the top of the page: main's block padding left a
    strip of page background above it (B92) */
-:scope:has(.site-header[data-nav-style="overlay"]) .site-main {
+:scope:has(.site-header[data-peak-nav-style="overlay"]) .site-main {
   padding-block-start: 0;
 }
 
@@ -300,7 +312,7 @@
 
 /*
  * Dropdown type popover: the sub-menu's button, drawn as a nav link with Pico's chevron, which
- * turns while the menu is open. The link color comes from data-link-style, as Pico's
+ * turns while the menu is open. The link color comes from data-peak-link-style, as Pico's
  * .secondary/.contrast classes would turn a button into a filled one.
  */
 .site-nav .site-dropdown-toggle {
@@ -320,12 +332,12 @@
   cursor: pointer;
 }
 
-.site-nav .site-dropdown-toggle[data-link-style="secondary"] {
+.site-nav .site-dropdown-toggle[data-peak-link-style="secondary"] {
   --_peak-link: var(--pico-secondary);
   --_peak-link-hover: var(--pico-secondary-hover);
 }
 
-.site-nav .site-dropdown-toggle[data-link-style="contrast"] {
+.site-nav .site-dropdown-toggle[data-peak-link-style="contrast"] {
   --_peak-link: var(--pico-contrast);
   --_peak-link-hover: var(--pico-contrast-hover);
 }

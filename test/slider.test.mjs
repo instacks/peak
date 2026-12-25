@@ -100,7 +100,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.ok(Math.abs(next.y + next.height / 2 - (slider.y + slider.height / 2)) < 1, "next is centered vertically");
     assert.ok(Math.abs(next.right - slider.right) < 20, "next is at the inline end");
     const playIcon = await page.evaluate(() => getComputedStyle(document.getElementById("parts-play")).backgroundImage);
-    assert.match(playIcon, /rect/, "data-playing shows the pause icon");
+    assert.match(playIcon, /rect/, "data-peak-playing shows the pause icon");
 
     const row = await rect(page, "row-track");
     const rowSlider = await rect(page, "row");

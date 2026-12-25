@@ -64,7 +64,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const page = await openFixture(browser, "header.html", file, { height: H });
     const before = await rect(page, "cover");
     assert.ok(before.top > 0, "below the header and main's padding first");
-    await page.evaluate(() => document.getElementById("header").setAttribute("data-nav-style", "overlay"));
+    await page.evaluate(() => document.getElementById("header").setAttribute("data-peak-nav-style", "overlay"));
     near(parseFloat(await style(page, "main", "paddingTop")), 0, "no top padding");
     const cover = await rect(page, "cover");
     near(cover.top, 0, "the cover at the top of the page");

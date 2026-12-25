@@ -627,7 +627,7 @@ ${SEARCH_SCRIPT}
 ${page.file === "index.html" ? jsonLd() : ""}</head>
 <body id="top" class="docs" data-page="${page.file.replace(/\.html$/, "")}">
 <a class="peak-skip-link" href="#content">Skip to content</a>
-<header class="site-header docs-header" data-nav-style="bordered">
+<header class="site-header docs-header" data-peak-nav-style="bordered">
 <nav class="site-nav container-fluid" aria-label="Site">
 <ul>
 <li><button type="button" class="docs-menu-button secondary outline" command="show-modal" commandfor="docs-drawer" aria-label="Open the page list"><span class="peak-icon menu" aria-hidden="true"></span></button></li>

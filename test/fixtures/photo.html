@@ -9,7 +9,7 @@
 <script src="/dist/peak-slider.js" defer></script>
 </head>
 <body>
-<header class="site-header" data-nav-style="overlay" id="header">
+<header class="site-header" data-peak-nav-style="overlay" id="header">
   <nav class="site-nav container" aria-label="Site">
     <ul><li><a class="site-title contrast" href="#" id="title">Studio</a></li></ul>
     <ul>
@@ -20,7 +20,7 @@
 </header>
 <main id="main">
   <!-- A full-screen slider under the header, outside .container -->
-  <div class="peak-slider cover" id="cover" data-peak-slider data-autoplay aria-label="Work">
+  <div class="peak-slider cover" id="cover" data-peak-slider data-peak-autoplay aria-label="Work">
     <div class="peak-slider-track" id="cover-track">
       <img src="/site/assets/photo-fjord.svg" width="1600" height="1000" alt="Fjord">
       <img src="/site/assets/photo-ridge.svg" width="1600" height="1000" alt="Ridge">
@@ -66,27 +66,27 @@
     <!-- A gallery of picture elements with responsive sources, in a masonry wall (B79, B80, B82) -->
     <section>
       <div class="peak-masonry" id="gallery" data-peak-gallery aria-label="Coast" style="--peak-cols: 3; --peak-grid-min: 10rem; --peak-lightbox-thumb-ratio: auto">
-        <picture data-caption="Fjord">
+        <picture data-peak-caption="Fjord">
           <source type="image/svg+xml" srcset="/site/assets/photo-fjord-s.svg 800w, /site/assets/photo-fjord.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-fjord.svg" width="1600" height="1000" alt="Fjord" id="g1">
         </picture>
-        <picture data-caption="Cliffs">
+        <picture data-peak-caption="Cliffs">
           <source type="image/svg+xml" srcset="/site/assets/photo-cliffs-s.svg 800w, /site/assets/photo-cliffs.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-cliffs.svg" width="1600" height="1000" alt="Cliffs" id="g2">
         </picture>
-        <picture data-caption="Shore">
+        <picture data-peak-caption="Shore">
           <source type="image/svg+xml" srcset="/site/assets/photo-shore-s.svg 800w, /site/assets/photo-shore.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-shore.svg" width="1600" height="1000" alt="Shore" id="g3">
         </picture>
-        <picture data-caption="Lake">
+        <picture data-peak-caption="Lake">
           <source type="image/svg+xml" srcset="/site/assets/photo-lake-s.svg 800w, /site/assets/photo-lake.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-lake.svg" width="1600" height="1000" alt="Lake" id="g4">
         </picture>
-        <picture data-caption="Ridge">
+        <picture data-peak-caption="Ridge">
           <source type="image/svg+xml" srcset="/site/assets/photo-ridge-s.svg 800w, /site/assets/photo-ridge.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-ridge.svg" width="1600" height="1000" alt="Ridge" id="g5">
         </picture>
-        <picture data-caption="Harbour">
+        <picture data-peak-caption="Harbour">
           <source type="image/svg+xml" srcset="/site/assets/photo-harbour-s.svg 800w, /site/assets/photo-harbour.svg 1600w" sizes="(width >= 1024px) 33vw, 100vw">
           <img src="/site/assets/photo-harbour.svg" width="1600" height="1000" alt="Harbour" id="g6">
         </picture>

@@ -15,7 +15,7 @@
  * shown. Without the script there's no button, and a command button does nothing.
  *
  * After a copy the button reads "Copied" for two seconds (a command button only when it holds
- * nothing but text) and has data-copied; a status message tells screen readers. If the browser
+ * nothing but text) and has data-peak-copied; a status message tells screen readers. If the browser
  * refuses, the text is selected for the visitor to copy, and the button says so. The words come
  * from the nearest element (the button, the block, <html>…) with
  *   data-peak-copy-label "Copy"   data-peak-copy-done "Copied"   data-peak-copy-failed "Press Ctrl+C"
@@ -93,19 +93,19 @@
     const ok = await write(text);
     if (!ok && target) select(target);
     const message = word(button, ok ? "done" : "failed");
-    // A button with an icon or markup keeps it; data-copied is there for CSS
+    // A button with an icon or markup keeps it; data-peak-copied is there for CSS
     const plain = button.children.length === 0;
     if (!timers.has(button)) button.dataset.peakCopyText = button.textContent;
     clearTimeout(timers.get(button));
     if (plain) button.textContent = message;
-    button.setAttribute("data-copied", ok ? "" : "failed");
+    button.setAttribute("data-peak-copied", ok ? "" : "failed");
     announce(message);
     timers.set(
       button,
       setTimeout(() => {
         if (plain) button.textContent = button.dataset.peakCopyText;
         delete button.dataset.peakCopyText;
-        button.removeAttribute("data-copied");
+        button.removeAttribute("data-peak-copied");
         timers.delete(button);
       }, 2000),
     );

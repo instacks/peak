@@ -118,7 +118,7 @@ opens a lightbox with captions and the large files, the next series as an image 
 grey logo wall with light logos on the dark page, a booking form with the kind of shoot as a
 segmented control). Image first: a thin heading font (weight 300, 200 for display type), square
 corners, no shadows, near-black pages, set only through inputs. It added
-`data-nav-style="overlay"`, `.peak-slider.cover`, a `.peak-backdrop` from an image element with
+`data-peak-nav-style="overlay"`, `.peak-slider.cover`, a `.peak-backdrop` from an image element with
 `.fade` and `--peak-backdrop-ratio`, and the wider heading-weight range (§7.3), documented the dark
 default, and found B79–B82.
 
@@ -329,7 +329,7 @@ Theme: lower `--peak-density`, neutral/low chroma, smaller radius.
   `.peak-pagination`.
 - Side column (`.peak-grid` with `.peak-span-*`, or a second `.peak-with-sidebar`): activity list
   with `.peak-avatar` / `.peak-avatar-group`; onboarding `.peak-steps`; a `.peak-callout warning`.
-- "New customer" button → `<dialog closedby="any">` with a form (`.peak-wide` maybe); its submit
+- "New customer" button → `<dialog closedby="any">` with a form (`.peak-dialog-wide` maybe); its submit
   button shows a `.peak-toast success` (since 1.11.0 with `data-peak-toast` on the form).
 - Filters above the table: `.peak-chip`s.
 

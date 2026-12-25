@@ -1,6 +1,6 @@
 /*
  * Dialog sizes and the drawer (docs: site/pages/dialogs.html), on Blades' modal <dialog><article>:
- *   <dialog class="peak-wide">  up to 64rem      <dialog class="peak-full">  the whole viewport
+ *   <dialog class="peak-dialog-wide">  up to 64rem      <dialog class="peak-dialog-full">  the whole viewport
  *   <dialog class="peak-drawer"> a full-height panel at the inline end (.start: inline start)
  * Selectors are a step more specific than starting-style.css's `dialog > article`, which comes
  * later in this layer.
@@ -10,7 +10,7 @@ dialog {
   z-index: var(--peak-z-dialog);
 }
 
-dialog.peak-wide > article {
+dialog.peak-dialog-wide > article {
   max-inline-size: min(64rem, 100%);
 }
 
@@ -28,11 +28,11 @@ dialog > article > footer button[type="submit"] {
  * by margin: auto, at most 700px wide. The sizes and the drawer need the dialog's box back: the
  * viewport for full and drawer (the drawer's panel is placed inside it), 64rem for wide.
  */
-dialog.peak-wide:modal[closedby] {
+dialog.peak-dialog-wide:modal[closedby] {
   inline-size: min(64rem, 100% - var(--pico-spacing) * 2);
 }
 
-dialog:is(.peak-full, .peak-drawer):modal[closedby] {
+dialog:is(.peak-dialog-full, .peak-drawer):modal[closedby] {
   inline-size: 100%;
   max-inline-size: none;
   block-size: 100%;
@@ -40,7 +40,7 @@ dialog:is(.peak-full, .peak-drawer):modal[closedby] {
   margin: 0;
 }
 
-dialog.peak-full > article {
+dialog.peak-dialog-full > article {
   inline-size: 100%;
   max-inline-size: none;
   block-size: 100%;

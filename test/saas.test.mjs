@@ -104,7 +104,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       else assert.deepEqual([tops[0] === tops[1], tops[1] < tops[2]], [true, true], "two to a row on a phone");
       const [logo, cell] = [await rect(page, "logo-1"), await rect(page, "logo-cell-1")];
       const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-      assert.ok(Math.abs(logo.height - 2.5 * rem) < 0.5 || logo.width <= cell.width + 0.5, "--peak-logo-height, or the cell's width");
+      assert.ok(Math.abs(logo.height - 2.5 * rem) < 0.5 || logo.width <= cell.width + 0.5, "--peak-logos-height, or the cell's width");
       assert.ok(logo.width <= cell.width + 0.5, "never wider than its cell");
       assert.ok(Math.abs(logo.left + logo.width / 2 - (cell.left + cell.width / 2)) < 1, "centered");
       assert.equal(await style(page, "logo-cell-1", "listStyleType"), "none");

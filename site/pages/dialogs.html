@@ -81,13 +81,13 @@ description: A dialog element with an article inside. It fades and zooms in, fad
 </p>
 
 <h2>Sizes</h2>
-<p><code>.peak-wide</code> allows up to 64rem; <code>.peak-full</code> fills the viewport.</p>
+<p><code>.peak-dialog-wide</code> allows up to 64rem; <code>.peak-dialog-full</code> fills the viewport.</p>
 <peak-example>
   <div class="peak-cluster">
     <button class="secondary" command="show-modal" commandfor="dialog-wide">Wide dialog</button>
     <button class="secondary" command="show-modal" commandfor="dialog-full">Full-screen dialog</button>
   </div>
-  <dialog id="dialog-wide" class="peak-wide" closedby="any">
+  <dialog id="dialog-wide" class="peak-dialog-wide" closedby="any">
     <article>
       <header>
         <button aria-label="Close" rel="prev" command="close" commandfor="dialog-wide"></button>
@@ -100,7 +100,7 @@ description: A dialog element with an article inside. It fades and zooms in, fad
       </div>
     </article>
   </dialog>
-  <dialog id="dialog-full" class="peak-full" closedby="any">
+  <dialog id="dialog-full" class="peak-dialog-full" closedby="any">
     <article>
       <header>
         <button aria-label="Close" rel="prev" command="close" commandfor="dialog-full"></button>

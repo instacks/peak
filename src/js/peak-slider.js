@@ -2,16 +2,16 @@
  * peak-slider.js: the optional script for Peak's slider and lightbox (docs: site/pages/slider.html).
  * Part of @instacks/peak since 1.9; before that, the separate package @instacks/peak-slider.
  *
- *   <div class="peak-slider" data-peak-slider data-autoplay aria-label="Landscapes">
+ *   <div class="peak-slider" data-peak-slider data-peak-autoplay aria-label="Landscapes">
  *     <div class="peak-slider-track">
- *       <img src="…" alt="…" data-caption="…">
+ *       <img src="…" alt="…" data-peak-caption="…">
  *     </div>
  *   </div>
  *
  * Peak's CSS makes the track a scroll-snap row that works without this script. The script scrolls
  * that same track, so swiping, the keyboard, CSS dots and the buttons always agree. It adds
- * previous/next buttons, dots, captions from data-caption, autoplay with a pause button, mouse
- * and pen dragging, Invoker Commands (command="--next" commandfor="…"), a change event, lazy
+ * previous/next buttons, dots, captions from data-peak-caption, autoplay with a pause button, mouse
+ * and pen dragging, Invoker Commands (command="--peak-next" commandfor="…"), a change event, lazy
  * loading, and opening a lightbox at the clicked thumbnail (data-peak-slide).
  *
  * A gallery is one list of images that the script turns into lightbox thumbnails and the lightbox
@@ -22,15 +22,15 @@
  *     <figure><img src="…" alt="…"><figcaption>…</figcaption></figure>
  *   </div>
  *
- * data-thumbnails="1" keeps only the first image as a thumbnail (the rest are hidden, still in the
+ * data-peak-thumbnails="1" keeps only the first image as a thumbnail (the rest are hidden, still in the
  * lightbox); "0" hides the list. A link or button anywhere opens the lightbox too, at an image with
  * data-peak-slide (a link's href is what happens without the script):
  *
  *   <a href="#trips" data-peak-lightbox="trips" data-peak-slide="2">Photos</a>
  *
- * Labels can be data attributes too, for other languages: data-label-prev, data-label-next,
- * data-label-play, data-label-pause, data-label-go-to="Bild {n}", and on a gallery
- * data-label-open="Öffnen: {alt}" and data-label-close.
+ * Labels can be data attributes too, for other languages: data-peak-label-prev, data-peak-label-next,
+ * data-peak-label-play, data-peak-label-pause, data-peak-label-go-to="Bild {n}", and on a gallery
+ * data-peak-label-open="Öffnen: {alt}" and data-peak-label-close.
  */
 
 const DEFAULTS = {
@@ -70,11 +70,11 @@ const canInvoke = typeof HTMLButtonElement !== "undefined" && "command" in HTMLB
 const reducedMotion = () =>
     typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Options from data-* attributes: data-autoplay, data-interval="4000", data-loop="false"… */
+/** Options from data-peak-* attributes: data-peak-autoplay, data-peak-interval="4000", data-peak-loop="false"… */
 function dataOptions(el) {
     const options = {};
     for (const [key, fallback] of Object.entries(DEFAULTS)) {
-        const value = el.dataset[key];
+        const value = el.dataset[`peak${key[0].toUpperCase()}${key.slice(1)}`];
         if (value === undefined) continue;
         if (typeof fallback === "boolean") options[key] = value !== "false";
         else if (typeof fallback === "number" && value.trim() !== "" && !Number.isNaN(Number(value))) options[key] = Number(value);
@@ -88,7 +88,7 @@ function fill(text, values) {
 }
 
 /**
- * Labels from data-label-* attributes (data-label-prev, data-label-go-to="Bild {n}"…). Text
+ * Labels from data-peak-label-* attributes (data-peak-label-prev, data-peak-label-go-to="Bild {n}"…). Text
  * labels are taken as they are; goTo ({n}) and open ({n}, {alt}: the image's alt text, or its
  * number when it has none) are templates.
  */
@@ -96,15 +96,15 @@ function dataLabels(el) {
     const labels = {};
     const d = el.dataset;
     for (const key of ["prev", "next", "play", "pause", "close", "lightbox"]) {
-        const value = d[`label${key[0].toUpperCase()}${key.slice(1)}`];
+        const value = d[`peakLabel${key[0].toUpperCase()}${key.slice(1)}`];
         if (value !== undefined) labels[key] = value;
     }
-    if (d.labelGoTo !== undefined) {
-        const text = d.labelGoTo;
+    if (d.peakLabelGoTo !== undefined) {
+        const text = d.peakLabelGoTo;
         labels.goTo = (n) => fill(text, { n });
     }
-    if (d.labelOpen !== undefined) {
-        const text = d.labelOpen;
+    if (d.peakLabelOpen !== undefined) {
+        const text = d.peakLabelOpen;
         labels.open = (n, alt) => fill(text, { n, alt: alt || n });
     }
     return labels;
@@ -113,7 +113,7 @@ function dataLabels(el) {
 class PeakSlider {
     /**
      * @param {HTMLElement} el - the .peak-slider element
-     * @param {Object} [options] - see DEFAULTS; data-* attributes on el are read too, options win
+     * @param {Object} [options] - see DEFAULTS; data-peak-* attributes on el are read too, options win
      */
     constructor(el, options = {}) {
         if (!(el instanceof HTMLElement)) throw new TypeError("PeakSlider: expected an element");
@@ -179,7 +179,7 @@ class PeakSlider {
             this.on(this.playBtn, "click", () => (this.playing ? this.pause() : this.play()));
         }
 
-        if (settings.captions && this.slides.some((s) => s.dataset.caption !== undefined)) {
+        if (settings.captions && this.slides.some((s) => s.dataset.peakCaption !== undefined)) {
             this.captionEl = this.part("peak-slider-caption", () => {
                 const caption = document.createElement("div");
                 caption.className = "peak-slider-caption";
@@ -220,7 +220,7 @@ class PeakSlider {
         if (settings.drag) this.setupDrag();
         if (settings.lazy) this.setupLazy();
 
-        // Invoker Commands: <button commandfor="slider-id" command="--next">
+        // Invoker Commands: <button commandfor="slider-id" command="--peak-next">
         this.on(el, "command", (e) => this.command(e.command, e.source));
 
         // Autoplay
@@ -372,7 +372,7 @@ class PeakSlider {
         const previous = this.index;
         this.index = i;
         this.dots.forEach((dot, n) => dot.setAttribute("aria-current", n === i ? "true" : "false"));
-        if (this.captionEl) this.captionEl.textContent = this.slides[i]?.dataset.caption ?? "";
+        if (this.captionEl) this.captionEl.textContent = this.slides[i]?.dataset.peakCaption ?? "";
         this.updateButtons();
         this.loadNear(i);
         if (previous !== -1) {
@@ -487,19 +487,19 @@ class PeakSlider {
     }
 
     /**
-     * Runs an Invoker Command: --next, --prev, --first, --last, --go-to (the button's value is the
-     * index), --play, --pause, --toggle (autoplay)
+     * Runs an Invoker Command: --peak-next, --peak-prev, --peak-first, --peak-last, --peak-go-to (the button's value is the
+     * index), --peak-play, --peak-pause, --peak-toggle (autoplay)
      */
     command(name, source) {
         switch (name) {
-            case "--next": return this.next();
-            case "--prev": return this.prev();
-            case "--first": return this.goTo(0);
-            case "--last": return this.goTo(this.total - 1);
-            case "--go-to": return this.goTo(Number(source?.value ?? 0));
-            case "--play": return this.play();
-            case "--pause": return this.pause();
-            case "--toggle": return this.playing ? this.pause() : this.play();
+            case "--peak-next": return this.next();
+            case "--peak-prev": return this.prev();
+            case "--peak-first": return this.goTo(0);
+            case "--peak-last": return this.goTo(this.total - 1);
+            case "--peak-go-to": return this.goTo(Number(source?.value ?? 0));
+            case "--peak-play": return this.play();
+            case "--peak-pause": return this.pause();
+            case "--peak-toggle": return this.playing ? this.pause() : this.play();
         }
     }
 
@@ -527,15 +527,6 @@ class PeakSlider {
         if (was) this.el.dispatchEvent(new CustomEvent("peak-slider:pause", { bubbles: true, detail: { slider: this } }));
     }
 
-    /** Kept for 1.x scripts: same as play() and pause() */
-    startAutoplay() {
-        this.play();
-    }
-
-    stopAutoplay() {
-        this.pause();
-    }
-
     hold(reason) {
         this.holds.add(reason);
         this.restartTimer();
@@ -561,7 +552,7 @@ class PeakSlider {
 
     updatePlayButton() {
         if (!this.playBtn) return;
-        this.playBtn.toggleAttribute("data-playing", this.playing);
+        this.playBtn.toggleAttribute("data-peak-playing", this.playing);
         this.playBtn.setAttribute("aria-label", this.playing ? this.labels.pause : this.labels.play);
     }
 
@@ -580,7 +571,7 @@ class PeakSlider {
         for (const [node, name] of this.addedAttrs) node.removeAttribute(name);
         for (const slide of this.slides) this.setHidden(slide, false);
         this.track.removeAttribute("aria-live");
-        if (this.playBtn?.isConnected) this.playBtn.removeAttribute("data-playing");
+        if (this.playBtn?.isConnected) this.playBtn.removeAttribute("data-peak-playing");
         if (this.captionEl?.isConnected) this.captionEl.textContent = "";
         this.listeners = [];
         this.added = [];
@@ -609,7 +600,7 @@ const mediaOf = (img) => (img.parentElement?.matches("picture") ? img.parentElem
 class PeakGallery {
     /**
      * @param {HTMLElement} el - the [data-peak-gallery] element; its children with an image are the items
-     * @param {Object} [options] - the lightbox slider's options (see PeakSlider); data-* attributes on el are read too
+     * @param {Object} [options] - the lightbox slider's options (see PeakSlider); data-peak-* attributes on el are read too
      */
     constructor(el, options = {}) {
         if (!(el instanceof HTMLElement)) throw new TypeError("PeakGallery: expected an element");
@@ -637,7 +628,7 @@ class PeakGallery {
 
     setup() {
         const { el, labels } = this;
-        const shown = Number.parseInt(this.options.thumbnails ?? el.dataset.thumbnails, 10);
+        const shown = Number.parseInt(this.options.thumbnails ?? el.dataset.peakThumbnails, 10);
         this.shown = Number.isNaN(shown) ? Infinity : Math.max(0, shown);
         let id = `${el.id || `peak-gallery-${++galleryCount}`}-lightbox`;
         while (document.getElementById(id)) id = `peak-gallery-${++galleryCount}-lightbox`;
@@ -688,7 +679,7 @@ class PeakGallery {
                 if (el.matches("source, img") && el.hasAttribute("srcset")) el.setAttribute("sizes", "100vw");
             }
             const caption = item.querySelector(":scope > figcaption")?.textContent.trim();
-            if (caption) slide.dataset.caption = caption;
+            if (caption) slide.dataset.peakCaption = caption;
             track.append(slide);
 
             // Past the thumbnails: only a slide (hidden, not removed: without the script it shows)

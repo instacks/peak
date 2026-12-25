@@ -238,4 +238,7 @@ full-width Peak sections with no page list or table of contents; `<peak-facts>` 
 - New classes are prefixed `peak-` (`.peak-badge`); Pico's variant names (`.secondary`,
   `.outline`…) stay unprefixed and only apply together with a Peak class. Existing `.site-*`
   names are kept stable for themes and custom CSS written against them.
+- Data attributes and custom commands are prefixed too: `data-peak-*`, `--peak-*`. The exceptions
+  are Blades' own (`data-theme`, `data-tooltip`, `data-placement`, `data-compact`, `data-caption` on
+  code); `test/classes.test.mjs` checks both.
 - Keep `src/peak.css` and `src/peak.scoped.css` to the layer statement and imports.
