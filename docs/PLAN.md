@@ -1001,6 +1001,98 @@ was written without looking at Blades. Keep this in mind when reusing it:
 | Make sure Lightning CSS doesn't strip `light-dark()` or `oklch(from …)` | Nothing is stripped. The real problems are the build targets polyfilling `light-dark()` and the reordered `transition-behavior`. | §4.1, §4.3, §3.1 |
 | Respect `prefers-reduced-motion` | Blades' `!important` rule already enforces it and Peak can't override it; only `::backdrop` is uncovered | §3.4 |
 
+### 7.7 A sticky overlay header (planned for 2.1.0)
+
+**Asked for:** `data-peak-nav-style="overlay"` with `.nav-sticky` keeps the header in view. Today
+the overlay header is `position: absolute` and scrolls away, and `.nav-sticky` doesn't apply to it
+(`site.css`): its light text on a dark fade would lie over the light content further down. A
+sticky one needs two looks: transparent over the picture the page starts with, solid once that
+picture has passed under it.
+
+**How, CSS only:** a scroll-driven animation on the header, driven by the view timeline of the
+picture (the first child of `.site-main`), not by the page's scroll position, so it switches where
+the picture ends, whatever its height.
+
+```css
+@property --_peak-nav-solid { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky):has(.site-main > :first-child) {
+  timeline-scope: --peak-nav-picture;
+  & .site-main > :first-child { view-timeline: --peak-nav-picture block; --peak-cover-offset: 0px; }
+  @media screen {
+    @supports (animation-timeline: view()) {
+      & .site-header[data-peak-nav-style="overlay"].nav-sticky {
+        position: fixed;
+        background: linear-gradient(oklch(0.12 0 0 / calc(0.6 - 0.6 * var(--_peak-nav-solid))), oklch(0.12 0 0 / 0));
+        background-color: color-mix(in oklab, var(--pico-background-color) calc(100% * var(--_peak-nav-solid)), transparent);
+        animation: peak-nav-solid linear both;
+        animation-timeline: --peak-nav-picture;
+        animation-range: cover calc(100% - var(--peak-header-height, 4rem) - 2rem) cover calc(100% - var(--peak-header-height, 4rem));
+      }
+    }
+  }
+}
+@keyframes peak-nav-solid { to { --_peak-nav-solid: 1; color-scheme: inherit; } }
+```
+
+**Measured in a spike** (Chromium 158, Peak 2.0.2's global build, 26 Dec 2026):
+
+- `position: fixed` keeps it out of the flow, as `absolute` does now: the picture still starts at
+  the top of the window and fills it (`--peak-cover-offset: 0px` on it).
+- The switch lands where the picture's end edge meets the header's bottom: an 800px cover under a
+  4rem header was solid at 736px scrolled, faded in over the 2rem before.
+- **Only a number may be animated.** Animating `background-color: var(--pico-background-color)`
+  kept the dark scheme's value after `color-scheme` had flipped: the keyframe's value is computed
+  with the header's own scheme. Animating `--_peak-nav-solid` and mixing the colors in the
+  header's rule resolves them in the scheme the header has at that moment: on a light page the
+  header turns light with dark text, on a dark page it stays dark. `color-scheme: inherit` works in
+  the keyframe (it flips at half way, with the fade at half).
+- **Reduced motion:** Blades sets `animation-duration: 1ms !important` and `animation-delay: -1ms`.
+  The animation then ends where its range starts, so the header switches at once, 2rem early. That
+  is acceptable (no fade, no movement), and no extra rule is needed.
+- **Print:** `@media screen` keeps it absolute in print (a fixed header would repeat on every
+  page).
+
+**Support** (MDN browser-compat-data 8.1.14): `animation-timeline`, `view-timeline`,
+`timeline-scope`, `animation-range`: Chrome 115/116, Safari 26, Firefox 159 (27 Oct 2026). An
+older browser gets today's behaviour: the header scrolls away (the rules sit in `@supports`).
+
+**To build** (each with a test):
+
+1. The rules above in `site.css`, replacing "`.nav-sticky` doesn't apply" in the overlay's
+   comment. Both builds: the global one, and the scoped one with the page as scope root.
+2. **Guards.** Only when the picture exists (`:has(.site-main > :first-child)`): without a
+   timeline the animation does nothing and a fixed, transparent header would lie over the text.
+   Only on screen, with view timelines.
+3. **What stays clear of the header:** `--_peak-header` (jump targets, a sticky aside, a sticky
+   tab navigation, covers further down) counts an overlay header too once it is sticky and
+   supported; the first child keeps the whole window (`--peak-cover-offset: 0px`).
+4. **The scoped build with parts of the page as roots** (the header a root of its own, the
+   picture another): `timeline-scope` must be on a common ancestor, outside every root. Measure
+   whether an unscoped rule like `html:has(.site-header[data-peak-nav-style="overlay"].nav-sticky)
+   { timeline-scope: --peak-nav-picture }`, plus the view timeline on `.site-main > .peak:first-child`,
+   works (as the rules kept outside `@scope` for B140). If not, the header scrolls away there, as
+   now, and the docs say so.
+5. **Checks:** light and dark, the scheme switch, reduced motion, print, forced colors (Canvas
+   behind the header once solid), right to left, the open mobile menu and a dropdown while
+   solid, a page whose first child is short (a heading: the header turns solid almost at once), a
+   page that is shorter than the window. Firefox and WebKit by hand (iPhone), as for `.peak-compare`.
+6. **Lightning CSS:** check the minified output keeps `animation-timeline` after the `animation`
+   shorthand (the shorthand resets it; §4.3 found a similar reordering for `transition-behavior`).
+7. **Docs:** `navigation.html#overlay`, a sticky example; the photographer example's home page
+   with `.nav-sticky`. `classes.json`: the combination on `data-peak-nav-style`. No new input or
+   class.
+
+**Release:** 2.1.0. `.nav-sticky` on an overlay header had no effect; now it keeps the header in
+view. A site that set both by accident changes, so the release notes say so.
+
+**Open questions:**
+
+- The solid look: the page background, as a plain sticky header (proposed), or with the line
+  below of `bordered`?
+- The fade: over 2rem of scrolling (proposed), or a switch at once?
+- The photographer example: sticky from now on?
+
 ---
 
 ## 8. Implementation notes
