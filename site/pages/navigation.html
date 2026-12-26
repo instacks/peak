@@ -65,7 +65,8 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <code>--peak-header-height</code> to the real height, for example a taller logo. Where Peak can't
   see the header (in the <a href="scoped.html">scoped build</a>, a header that is a scope root of
   its own and content in other scope roots), set it on <code>:root</code> while the header is
-  sticky. An <a href="#overlay">overlay</a> header scrolls away and takes nothing off.
+  sticky. An <a href="#overlay">overlay</a> header takes nothing off the picture under it; a sticky
+  one counts for the rest.
 </p>
 <peak-code lang="html">
 <style>
@@ -82,17 +83,36 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   above it: a <a href="slider.html#cover">full-screen slider</a>, a
   <a href="layout.html#backdrop">backdrop</a> band or a cover image. It leaves the flow, spans the
   viewport and is drawn in the dark scheme's colors on a dark fade, so the title and the links read
-  on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page
-  (<code>.nav-sticky</code> doesn't apply): further down it would have no background of its own.
+  on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page.
   <code>.site-main</code> loses its top padding, so the picture starts at the top of the page.
-  Use it on pages that start with a picture; see the
-  <a href="examples/photo.html">photographer example</a>.
+  Use it on pages that start with a picture.
 </p>
 <peak-code lang="html">
 <header class="site-header" data-peak-nav-style="overlay">
   <nav class="site-nav container">…</nav>
 </header>
-<main>
+<main class="site-main">
+  <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
+  <div class="container">…</div>
+</main>
+</peak-code>
+<p id="overlay-sticky">
+  With <code>.nav-sticky</code> too, it stays in view: transparent over the picture, the first
+  child of <code>&lt;main&gt;</code> or <code>.site-main</code>, and solid in the page's background
+  and colors once the picture's end has passed under it, fading over the last 2rem. CSS only, on the picture's view timeline, so it
+  switches where the picture ends, whatever its height; the picture keeps the whole screen, and
+  <a href="#header-height">what stays clear of a sticky header</a> counts it, by
+  <code>--peak-header-height</code>. Where the visitor asks for less motion it switches without the
+  fade. It scrolls away as above in print, in browsers without scroll-driven animations (before
+  Chrome 115, Safari 26, Firefox 159), on a page whose <code>&lt;main&gt;</code> doesn't start with the
+  picture, and in the <a href="scoped.html">scoped build</a> where the header is a scope root of
+  its own. See the <a href="examples/photo.html">photographer example</a>.
+</p>
+<peak-code lang="html">
+<header class="site-header nav-sticky" data-peak-nav-style="overlay">
+  <nav class="site-nav container">…</nav>
+</header>
+<main class="site-main">
   <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
   <div class="container">…</div>
 </main>

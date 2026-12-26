@@ -68,7 +68,8 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
  * Peak can't measure the header, so it assumes 4rem (a header row with a logo or a scheme switch),
  * 7rem with a tab navigation row in the header; --peak-header-height sets the real height. Where
  * the header isn't in the scope (a scope root of its own, or another page part), set
- * --peak-header-height on :root yourself. An overlay header scrolls away: nothing to keep clear.
+ * --peak-header-height on :root yourself. An overlay header scrolls away: nothing to keep clear,
+ * unless it is sticky too (further down).
  */
 :scope:has(.nav-sticky:not([data-peak-nav-style="overlay"])) {
   --_peak-header: var(--peak-header-height, 4rem);
@@ -247,8 +248,8 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
  * cover image) instead of above it. It leaves the flow, so the picture starts at the top of the
  * page and the header spans the viewport. It is drawn in the dark scheme's colors on a dark fade,
  * so the title and links read on any picture.
- * The menus it opens are dark too. It scrolls away with the page: .nav-sticky doesn't apply, since
- * over the content further down it would have no background of its own.
+ * The menus it opens are dark too. It scrolls away with the page, unless it is .nav-sticky too
+ * (below).
  */
 :is(.site-header, :scope.site-header)[data-peak-nav-style="overlay"] {
   position: absolute;
@@ -263,6 +264,73 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
    strip of page background above it (B92) */
 :scope:has(.site-header[data-peak-nav-style="overlay"]) .site-main {
   padding-block-start: 0;
+}
+
+/*
+ * A sticky overlay header (.nav-sticky too, 2.0.4): it stays in view, transparent over the picture
+ * the page starts with (the first child of <main> or .site-main), and turns solid, in the page's
+ * background and colors, as that picture's end passes under it (fading over the last 2rem). CSS
+ * only: a scroll-driven animation on the picture's view timeline, so it switches where the picture
+ * ends, whatever its height. Fixed, not sticky: it stays out of the flow, and the picture keeps
+ * the whole screen (--peak-cover-offset: 0px). What else stays clear of a sticky header (jump targets, a
+ * sticky aside or tab nav) counts it too, by --peak-header-height (4rem, 7rem with a tab nav).
+ *
+ * Only a number is animated (--_peak-nav-solid): a color in a keyframe would be computed in the
+ * header's dark scheme, and stay dark on a light page. The page's background is read where the
+ * page's scheme applies, the scope root (--_peak-page-bg, a registered color, so computed there),
+ * and mixed in the header's rule. color-scheme flips half way.
+ *
+ * Only on screen (a fixed header would repeat on every printed page), with view timelines, and
+ * with a picture to follow: without one the header would lie, transparent, over the text. Anywhere
+ * else, and where the header is a scope root of its own in the scoped build (it can't see the
+ * picture), it scrolls away as above. With reduced motion, Blades shortens every animation: it
+ * switches at once, where the fade would start.
+ */
+@media screen {
+  @supports (animation-timeline: view()) {
+    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky):has(:is(main, .site-main) > :first-child) {
+      --_peak-header: var(--peak-header-height, 4rem);
+      --_peak-page-bg: var(--pico-background-color);
+      timeline-scope: --peak-nav-picture;
+    }
+
+    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky .peak-tab-nav):has(:is(main, .site-main) > :first-child) {
+      --_peak-header: var(--peak-header-height, 7rem);
+    }
+
+    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky) :is(main, .site-main) > :first-child {
+      --peak-cover-offset: 0px;
+      view-timeline: --peak-nav-picture block;
+    }
+
+    :scope:has(:is(main, .site-main) > :first-child) .site-header[data-peak-nav-style="overlay"].nav-sticky {
+      position: fixed;
+      background: linear-gradient(oklch(0.12 0 0 / calc(0.6 - 0.6 * var(--_peak-nav-solid))), oklch(0.12 0 0 / 0));
+      background-color: color-mix(in oklab, var(--_peak-page-bg) calc(100% * var(--_peak-nav-solid)), transparent);
+      animation: peak-nav-solid linear both;
+      animation-timeline: --peak-nav-picture;
+      animation-range: cover calc(100% - var(--_peak-header) - 2rem) cover calc(100% - var(--_peak-header));
+    }
+  }
+}
+
+@property --_peak-nav-solid {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --_peak-page-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@keyframes peak-nav-solid {
+  to {
+    --_peak-nav-solid: 1;
+    color-scheme: inherit;
+  }
 }
 
 /*

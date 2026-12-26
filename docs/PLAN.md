@@ -814,6 +814,8 @@ What else a visitor can see:
 
 **2.0.1 (25 Dec 2026):** three bug fixes around `.peak-card.clear`, found while the Stacks theme moved to 2.0.0; nothing renamed: a patch release. B108: containers with `data-theme` set the text color, so text directly in a dark section of a light page is readable, and a clear card's frame shows there. B109: a clear card that is `.unavailable` stays clear. B110: a clear card with a frame shows the `.featured` ring.
 
+**2.0.4 (26 Dec 2026):** a sticky overlay header (§7.7): `.nav-sticky` on a header with `data-peak-nav-style="overlay"` keeps it in view, transparent over the picture the page starts with and solid, in the page's background and colors, once that picture has passed under it (CSS only, a scroll-driven animation on the picture's view timeline; `navigation.html#overlay-sticky`). Where that isn't supported (older browsers, print, a header that is a scope root of its own in the scoped build) it scrolls away as before. **Note:** a site that put `.nav-sticky` on an overlay header, where it had no effect, now gets a header that stays. The photographer example's home and series pages use it. No new class or input: a patch release.
+
 **2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 29 bug fixes (B111 to B138 and B144 in §6), no new or renamed API: a patch release. In the CSS five fixes: a gap in two-level menus (B139), and what the first run of the suite in Firefox and WebKit found (B140 to B142 and B145: the scoped build's tabs in Firefox showed every panel; masonry cards had twice the space in Safari). Known: seams in Safari (B143). In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 
 **Status: 1.9.0 (18 Dec 2026).** Every step, 5.1 to 5.10, built in eleven betas (`1.9.0-beta.1` …
@@ -1001,7 +1003,7 @@ was written without looking at Blades. Keep this in mind when reusing it:
 | Make sure Lightning CSS doesn't strip `light-dark()` or `oklch(from …)` | Nothing is stripped. The real problems are the build targets polyfilling `light-dark()` and the reordered `transition-behavior`. | §4.1, §4.3, §3.1 |
 | Respect `prefers-reduced-motion` | Blades' `!important` rule already enforces it and Peak can't override it; only `::backdrop` is uncovered | §3.4 |
 
-### 7.7 A sticky overlay header (planned for 2.1.0)
+### 7.7 A sticky overlay header (done in 2.0.4)
 
 **Asked for:** `data-peak-nav-style="overlay"` with `.nav-sticky` keeps the header in view. Today
 the overlay header is `position: absolute` and scrolls away, and `.nav-sticky` doesn't apply to it
@@ -1083,15 +1085,30 @@ older browser gets today's behaviour: the header scrolls away (the rules sit in 
    with `.nav-sticky`. `classes.json`: the combination on `data-peak-nav-style`. No new input or
    class.
 
-**Release:** 2.1.0. `.nav-sticky` on an overlay header had no effect; now it keeps the header in
-view. A site that set both by accident changes, so the release notes say so.
+**Release:** 2.0.4 (decided 26 Dec 2026: a patch release, although it is new behaviour).
+`.nav-sticky` on an overlay header had no effect; now it keeps the header in view. A site that set
+both by accident changes, so the release notes say so.
 
-**Open questions:**
+**Decided** (26 Dec 2026): the solid look is the page background, as a plain sticky header (no line
+below); it fades over 2rem of scrolling; the photographer example's home and series pages are
+sticky.
 
-- The solid look: the page background, as a plain sticky header (proposed), or with the line
-  below of `bordered`?
-- The fade: over 2rem of scrolling (proposed), or a switch at once?
-- The photographer example: sticky from now on?
+**As built** (`site.css`, `test/overlay-sticky.test.mjs`, `navigation.html#overlay-sticky`):
+
+- **The page's color is read on the scope root**, not in the header: mixing
+  `var(--pico-background-color)` in the header's rule resolved it in the header's own scheme, dark
+  until the switch half way, so on a light page a dark background faded in and jumped to light at
+  half way. `--_peak-page-bg` is a registered `<color>` set on the scope root, so it is computed
+  there, in the page's scheme, and inherited as a color.
+- **A header that is a scope root of its own** (scoped build, item 4) can't see the picture and
+  scrolls away, as before (tested). Measured, not built: the timeline could be named on `<html>`
+  outside `@scope`, but the page's color can't be read there (the bridge exists only inside the
+  scope roots), and in the header's own root it is computed in the dark scheme.
+- The links take their color transition (Blades) after the switch; the test waits for it.
+- A page that doesn't scroll has no active timeline: the header stays transparent at the top, as a
+  plain overlay header does.
+- Forced colors: the solid header's background is opaque (Canvas). Lightning CSS keeps
+  `animation-timeline` after the shorthand (it reorders the shorthand's values only).
 
 ---
 
