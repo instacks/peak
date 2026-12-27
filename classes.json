@@ -9,7 +9,7 @@
           "summary": "The site's header around the nav; a scope root of its own in the scoped build.",
           "on": "header",
           "attributes": {
-            "data-peak-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay)"
+            "data-peak-nav-style": "\"surface\" or \"bordered\": a background (and a bottom rule) that runs to the viewport edges; \"overlay\": over the picture that starts the page, in the dark scheme's colors (navigation.html#overlay); with `.nav-sticky`, it stays and turns solid below the picture (navigation.html#overlay-sticky)"
           },
           "knobs": [
             "--peak-header-height"

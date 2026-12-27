@@ -120,7 +120,7 @@ segmented control). Image first: a thin heading font (weight 300, 200 for displa
 corners, no shadows, near-black pages, set only through inputs. It added
 `data-peak-nav-style="overlay"`, `.peak-slider.cover`, a `.peak-backdrop` from an image element with
 `.fade` and `--peak-backdrop-ratio`, and the wider heading-weight range (§7.3), documented the dark
-default, and found B79–B82.
+default, and found B79–B82. Since 2.0.4 the header of `photo.html` and `photo-series.html` is sticky too: it stays, solid below the first picture (PLAN §7.7).
 
 CV (19 Dec 2026): a one-page personal site with a CV for an invented freelance product designer
 and front-end developer, `cv.html` (name, role and a round portrait with a line of facts and an
