@@ -30,6 +30,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <ul>
   <li><code>.site-header</code> around the navigation; <code>.nav-sticky</code> keeps it at the top while scrolling.</li>
   <li><code>.site-nav</code> on the <code>&lt;nav&gt;</code>: wrapping lists, the current page in bold.</li>
+  <li><code>role="button"</code> on a link in the bar draws it as a button, in line with the other links.</li>
   <li><code>.site-title</code> for the brand link, with an optional logo image or SVG (height <code>--peak-logo-size</code>) and <code>.site-subtitle</code> after it.</li>
   <li><code>data-peak-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges; <code>"overlay"</code> lays it <a href="#overlay">over a picture</a>.</li>
   <li><code>data-peak-nav-align="start"</code> on the nav puts the links right after the title.</li>
@@ -76,6 +77,14 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 </style>
 <header class="site-header nav-sticky">…</header>
 </peak-code>
+
+<h3 id="header-in-main">Inside the main</h3>
+<p>
+  Some page builders can only add to the page's content. A <code>.site-header</code> that is the first
+  thing in <code>.site-main</code> works there, too: the main's padding goes below it instead of
+  above, and it can be sticky. Keep it a direct child of the main: in a wrapper of its own it sticks
+  only as long as the wrapper is in view. (<a href="#overlay">Over a picture</a> needs the header outside.)
+</p>
 
 <h3 id="overlay">Over a picture</h3>
 <p>
@@ -209,6 +218,13 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   </nav>
 </peak-example>
 
+<p>
+  <code>.site-dropdown-toggle</code> works on the <code>&lt;summary&gt;</code>, too: a
+  <code>&lt;details&gt;</code> dropdown drawn as a link. And <code>data-peak-link-style</code> on
+  the <code>.site-nav</code> sets the color of all its links and toggles at once; the title, buttons and links
+  with a color class of their own keep theirs.
+</p>
+
 <h3 id="mega-menu">Mega menu</h3>
 <p>
   <code>.site-mega</code> on a <code>&lt;div popover&gt;</code> after a
@@ -241,9 +257,66 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <p>Open Products: the panel spans the window under this example's header.</p>
 <p>
   A popover floats over the links of an open mobile menu instead of opening in place: in a header
-  that folds, use a <code>&lt;details&gt;</code> dropdown for the folded menu, or show the mega menu
-  only in the bar.
+  that folds, put the <code>.site-mega</code> into a <code>&lt;details class="dropdown"&gt;</code>
+  instead. In the bar it is the same panel under the header; in the folded menu it opens in place, below
+  its label.
 </p>
+<peak-example preview-class="visible">
+  <header class="site-header">
+    <nav class="site-nav" data-peak-link-style="secondary">
+      <ul><li><strong>Brand</strong></li></ul>
+      <ul>
+        <li>
+          <details class="dropdown">
+            <summary class="site-dropdown-toggle">Services</summary>
+            <div class="site-mega">
+              <div class="container peak-grid" style="--peak-cols: 2">
+                <div><h3>Studio</h3><ul><li><a href="#mega-menu">Kitchens</a></li><li><a href="#mega-menu">Tables</a></li></ul></div>
+                <div><p>Not sure what you need?</p><p><a href="#mega-menu" role="button">Book a visit</a></p></div>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li><a href="#mega-menu">Prices</a></li>
+      </ul>
+    </nav>
+  </header>
+</peak-example>
+
+<h3 id="current-page">The current page</h3>
+<p>
+  <code>aria-current="page"</code> on a link marks the page you are on, bold in the bar. Write it into the
+  page if you can. Where the same menu is included on every page, <code>peak-current.js</code>
+  (<code>@instacks/peak/current</code>, also in <code>peak.js</code>) does it: put
+  <code>data-peak-current</code> on the nav, or on any list of links.
+</p>
+<peak-code lang="html">
+  &lt;nav class="site-nav" aria-label="Main" data-peak-current&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/shop/"&gt;Shop&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;script src="peak-current.js" defer&gt;&lt;/script&gt;
+</peak-code>
+<ul>
+  <li><code>/shop/</code>, <code>/shop</code> and <code>/shop/index.html</code> are the same page. A link with a
+    query (<code>?page=2</code>) needs the same query.</li>
+  <li>Links to a place on a page (<code>#contact</code>), to other sites and with an
+    <code>aria-current</code> of their own are left alone, and so is what has
+    <code>data-peak-current="off"</code>: a link, or a part of the menu.</li>
+  <li>Without JavaScript no link is marked, and the menu works all the same.</li>
+</ul>
+
+<h3 id="search-in-the-bar">Search in the bar</h3>
+<p>
+  <code>.site-search</code> on the <code>&lt;li&gt;</code> that holds a search field: a form of yours with an
+  <a href="forms.html">input</a>, or the site search of <a href="https://siteweiser.com/">Siteweiser</a>. The field is
+  14rem wide in the bar and fills a folded menu, and Siteweiser's takes Peak's colors and follows the scheme.
+</p>
+<peak-code lang="html">
+  &lt;li class="site-search"&gt;&lt;div data-siteweiser-search data-mode="dropdown"&gt;&lt;/div&gt;&lt;/li&gt;
+</peak-code>
 
 <h2>Sidebar navigation</h2>
 <p>

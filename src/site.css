@@ -22,6 +22,18 @@
 }
 
 /*
+ * A site header that is the first thing in the main, as where a page builder can only add to the
+ * page's content (2.0.5): it sits at the top of the page, and the main's padding goes below it.
+ */
+.site-main:has(> .site-header:first-child) {
+  padding-block-start: 0;
+}
+
+.site-main > .site-header:first-child {
+  margin-block-end: var(--pico-block-spacing-vertical);
+}
+
+/*
  * A main that starts or ends with a band or a cover slider: its color or picture meets the header
  * and the footer, without a strip of page background between them. .site-main keeps its padding.
  */
@@ -400,12 +412,19 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
   cursor: pointer;
 }
 
-.site-nav .site-dropdown-toggle[data-peak-link-style="secondary"] {
+/* On a summary: Pico's nav details already make up for its height */
+.site-nav summary.site-dropdown-toggle {
+  margin-block: 0;
+}
+
+.site-nav .site-dropdown-toggle[data-peak-link-style="secondary"],
+.site-nav[data-peak-link-style="secondary"] .site-dropdown-toggle:not([data-peak-link-style]) {
   --_peak-link: var(--pico-secondary);
   --_peak-link-hover: var(--pico-secondary-hover);
 }
 
-.site-nav .site-dropdown-toggle[data-peak-link-style="contrast"] {
+.site-nav .site-dropdown-toggle[data-peak-link-style="contrast"],
+.site-nav[data-peak-link-style="contrast"] .site-dropdown-toggle:not([data-peak-link-style]) {
   --_peak-link: var(--pico-contrast);
   --_peak-link-hover: var(--pico-contrast-hover);
 }
@@ -431,6 +450,57 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
   transition: transform var(--pico-transition);
 }
 
-.site-nav .site-dropdown-toggle:has(+ :popover-open)::after {
+.site-nav .site-dropdown-toggle:has(+ :popover-open)::after,
+.site-nav details[open] > .site-dropdown-toggle::after {
   transform: rotate(180deg);
+}
+
+/*
+ * One link color for the whole bar: data-peak-link-style on the nav, instead of a class on every
+ * link (2.0.5). Only the bar's own links: not the title, a button, a link with a color class, or
+ * what a dropdown or a panel holds.
+ */
+.site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) .site-menu-popover > ul > li > a:not([role="button"], .site-title, .secondary, .contrast),
+.site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) > ul > li > a:not([role="button"], .site-title, .secondary, .contrast) {
+  --pico-color: var(--_peak-bar-link);
+
+  &:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
+    --pico-color: var(--_peak-bar-link-hover);
+  }
+}
+
+.site-nav[data-peak-link-style="secondary"] {
+  --_peak-bar-link: var(--pico-secondary);
+  --_peak-bar-link-hover: var(--pico-secondary-hover);
+}
+
+.site-nav[data-peak-link-style="contrast"] {
+  --_peak-bar-link: var(--pico-contrast);
+  --_peak-bar-link-hover: var(--pico-contrast-hover);
+}
+
+/*
+ * A search field in the bar: <li class="site-search">, a form or a widget. An input asks for about 20
+ * characters of its own, half the bar. Siteweiser's widget ([data-siteweiser-search])
+ * draws its field in a shadow DOM: its custom properties inherit into it, so it follows Peak's colors
+ * and the scheme. It is empty until its script ran, so it keeps the field's height (the bar doesn't jump).
+ */
+.site-search [data-siteweiser-search] {
+  --sw-accent: var(--pico-primary);
+  --sw-bg: var(--pico-background-color);
+  --sw-text: var(--pico-color);
+  --sw-radius: var(--pico-border-radius);
+  min-block-size: calc(2.6em + 2px);
+  font-size: 0.9375rem;
+}
+
+.site-search > :is(form, [data-siteweiser-search]) {
+  inline-size: 14rem;
+  max-inline-size: 100%;
+}
+
+.site-nav .site-menu-popover:popover-open .site-search > :is(form, [data-siteweiser-search]) {
+  inline-size: 100%;
+  /* A dropdown menu is as wide as its content, of which 100% is no measure */
+  min-inline-size: min(16rem, 70vw);
 }

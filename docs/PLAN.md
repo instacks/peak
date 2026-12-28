@@ -718,6 +718,8 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B144 | High | Slider in Safari: with the script ready before the stylesheet, the second slide passed for the current one: wrong dot, and the first Next skipped a slide. | `peak-slider.js` | **Fixed** in 2.0.2: it waits until the track is laid out, as in a closed dialog (B127). |
 | B145 | Medium | Masonry with cards, callouts and other components: twice the space between them in Safari (grid-lanes: the gap and the component's own margin), and no effect of `--peak-gap` between rows elsewhere. | `layout.css`, `utilities.css` | **Fixed** in 2.0.2: the margin is set in `peak.utilities`, as for full width (B94); replaces the thumbnails' own rule (B82). |
 | B146 | Low | A visible `<legend>` in a `<fieldset class="peak-cluster">` touched the choices below it: the row takes the block margins of everything in it. Found by the Stacks theme's documentation. | `layout.css` | **Fixed** in 2.0.3: the legend keeps its own, as above a list of choices. |
+| B147 | Low | A link drawn as a button (`a[role="button"]`) in a nav sat about 4px higher than the links: Pico pulls links out of their item on both sides, but gives buttons no bottom margin. In a folded menu it had no space above it. Found by the Stacks theme's Navigation stack. | `nav.css` | **Fixed** in 2.0.5: the same margin on both sides in a row, none in a column (a folded menu, a sidebar). |
+| B148 | Low | The label of a `details.dropdown` in a nav, drawn as a field, was 3px taller than its words and padding, all of it below them: the words sat above its middle, and the box hung below the buttons beside it. | `nav.css` | **Fixed** in 2.0.5: as high as its content, like a button or a select. |
 
 ---
 
@@ -815,6 +817,8 @@ What else a visitor can see:
 **2.0.1 (25 Dec 2026):** three bug fixes around `.peak-card.clear`, found while the Stacks theme moved to 2.0.0; nothing renamed: a patch release. B108: containers with `data-theme` set the text color, so text directly in a dark section of a light page is readable, and a clear card's frame shows there. B109: a clear card that is `.unavailable` stays clear. B110: a clear card with a frame shows the `.featured` ring.
 
 **2.0.4 (26 Dec 2026):** a sticky overlay header (§7.7): `.nav-sticky` on a header with `data-peak-nav-style="overlay"` keeps it in view, transparent over the picture the page starts with and solid, in the page's background and colors, once that picture has passed under it (CSS only, a scroll-driven animation on the picture's view timeline; `navigation.html#overlay-sticky`). Where that isn't supported (older browsers, print, a header that is a scope root of its own in the scoped build) it scrolls away as before. **Note:** a site that put `.nav-sticky` on an overlay header, where it had no effect, now gets a header that stays. The photographer example's home and series pages use it. No new class or input: a patch release. 2.0.3 (B146, the inputs' docs) was merged but not published; everything in it is here.
+
+**2.0.5 (28 Dec 2026):** what a header needs that a page builder builds (§7.8), all opt-in: a `.site-header` first in `.site-main`; `peak-current.js` (`data-peak-current`), which marks the links to this page in a menu shared by all pages; `data-peak-link-style` on the whole `.site-nav`; `.site-dropdown-toggle` on a `summary`, and a `.site-mega` in a `details.dropdown`, which opens in place in a folded menu; `.site-search` for a search field in the bar, with Siteweiser's widget in Peak's colors. Two bug fixes: a link drawn as a button is in line with the links of a nav (B147), and a dropdown's boxed label has its words in the middle (B148). **Note:** a bar whose tallest item was such a button is about 7px lower, as high as one without it. Nothing renamed: a patch release.
 
 **2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 29 bug fixes (B111 to B138 and B144 in §6), no new or renamed API: a patch release. In the CSS five fixes: a gap in two-level menus (B139), and what the first run of the suite in Firefox and WebKit found (B140 to B142 and B145: the scoped build's tabs in Firefox showed every panel; masonry cards had twice the space in Safari). Known: seams in Safari (B143). In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 
@@ -1112,6 +1116,22 @@ sticky.
 
 ---
 
+### 7.8 A header a page builder builds (2.0.5)
+
+For the Navigation stack of the Stacks theme, all opt-in, useful for any shared menu:
+
+- `.site-header` as the first child of `.site-main`: the main's top padding goes below it. In the scoped build
+  with the header as a scope root of its own the rule can't match (nor does it stick there, as before).
+- `peak-current.js` (`data-peak-current`, §8.9): marks the links to this page, for a menu that is the same on every
+  page. `aria-current` written in the page always wins.
+- `data-peak-link-style` on `.site-nav`: one link color for the bar's links and toggles.
+- `.site-mega` in a `details.dropdown`: a popover is always `position: absolute` or `fixed` (the top layer),
+  so it can't open in place in a folded menu; a `details` can. `summary.site-dropdown-toggle` is drawn as a link.
+- `.site-search`: a search field, a form or Siteweiser's widget, is 14rem wide in the bar and as wide as a folded
+  menu. The widget takes Peak's colors through its `--sw-*` properties. Its results open below the field; a folded
+  menu scrolls and would cut them off, so the menu makes room for them while the field has the focus.
+- Headings of a card or an article in a `.site-mega` keep their size (they were drawn as column labels).
+
 ## 8. Implementation notes
 
 What was built, where it departs from §1–§3, and why. Everything here is covered by `npm test`
@@ -1317,6 +1337,9 @@ Until 1.9.0 the scripts were built two ways: `peak-scheme.js`, `peak-commands.js
   that order. A new script goes into
   `rollup.config.mjs`'s list, `package.json`'s exports, `peak.js`, `test/scripts.test.mjs` and the
   scripts table on getting-started.html.
+- **`peak-current.js` (2.0.5, `@instacks/peak/current`):** it compares each link in a
+  `[data-peak-current]` with the address: same origin, path (`/shop`, `/shop/` and `/shop/index.html` are one page)
+  and, if the link has one, query; again when content is added. A link with a `#…`, or an `aria-current` of its own, is left alone.
 - **New scripts (1.11.0):** `peak-form.js` (`@instacks/peak/form`, an IIFE) and `peak-toast.js`
   (`@instacks/peak/toast`). The toast script has an export (`PeakToast`, types in
   `dist/peak-toast.d.ts`) but is built as an IIFE that sets `window.PeakToast`, not as UMD: with an

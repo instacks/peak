@@ -299,7 +299,9 @@ commands, such as `--peak-load` for an embed that loads only when asked (privacy
 `.peak-table`. `@instacks/peak/copy` (`peak-copy.js`) puts a copy button in code blocks
 (`data-peak-copy`) and runs `--peak-copy` buttons. `@instacks/peak/scrollspy`
 (`peak-scrollspy.js`) marks the section being read in a table of contents or any nav of the page's
-sections (`data-peak-scrollspy`). `@instacks/peak/filter` (`peak-filter.js`) makes chips filter
+sections (`data-peak-scrollspy`). `@instacks/peak/current`
+(`peak-current.js`) marks the links to this page in a menu shared by all pages
+(`data-peak-current`). `@instacks/peak/filter` (`peak-filter.js`) makes chips filter
 a list, a grid or a masonry by tags (`data-peak-filter`, `data-peak-tags`). `@instacks/peak/countdown`
 (`peak-countdown.js`) counts down to a date and time (`data-peak-countdown`).
 `@instacks/peak/form` (`peak-form.js`) writes error messages under the fields and an error summary

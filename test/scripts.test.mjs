@@ -23,7 +23,7 @@ after(async () => {
 });
 
 test("every script in src/js is built the same way: .js, .min.js and .mjs, each with a source map", () => {
-  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-countdown", "peak-csv", "peak-filter", "peak-form", "peak-scheme", "peak-scrollspy", "peak-slider", "peak-toast"]);
+  assert.deepEqual(sources.toSorted(), ["peak", "peak-commands", "peak-copy", "peak-countdown", "peak-csv", "peak-current", "peak-filter", "peak-form", "peak-scheme", "peak-scrollspy", "peak-slider", "peak-toast"]);
   for (const name of sources) {
     for (const f of [`${name}.js`, `${name}.min.js`, `${name}.mjs`]) {
       assert.ok(existsSync(dist(f)), `dist/${f}`);
@@ -40,7 +40,7 @@ test("every script in src/js is built the same way: .js, .min.js and .mjs, each 
 });
 
 test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow them); the slider and peak.js are UMD; the toasts an IIFE with a global", () => {
-  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy", "peak-filter", "peak-countdown", "peak-form"]) {
+  for (const name of ["peak-scheme", "peak-commands", "peak-csv", "peak-copy", "peak-scrollspy", "peak-current", "peak-filter", "peak-countdown", "peak-form"]) {
     for (const f of [`${name}.js`, `${name}.min.js`]) assert.doesNotMatch(readFileSync(dist(f), "utf8"), /define\.amd/, f);
     assert.doesNotMatch(readFileSync(dist(`${name}.mjs`), "utf8"), /^export /m, `${name}.mjs has no exports`);
   }
@@ -58,7 +58,7 @@ test("scripts without exports are IIFEs, never UMD (an AMD loader would swallow 
 test("package exports: every script and peak.js resolve to built files; the types are there", () => {
   const files = [];
   const walk = (v) => (typeof v === "string" ? files.push(v) : Object.values(v).forEach(walk));
-  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./filter", "./countdown", "./form", "./toast", "./slider"]) {
+  for (const key of ["./js", "./scheme", "./commands", "./csv", "./copy", "./scrollspy", "./current", "./filter", "./countdown", "./form", "./toast", "./slider"]) {
     assert.ok(pkg.exports[key], key);
     walk(pkg.exports[key]);
   }

@@ -82,8 +82,8 @@ test("classes.json: attributes, commands, knobs and scripts exist", () => {
 });
 
 test("data attributes and commands of Peak's own start with peak", () => {
-  // Blades' and Pico's names
-  const upstream = new Set(["data-theme", "data-tooltip", "data-placement", "data-compact", "data-caption"]);
+  // Blades' and Pico's names, and the search widget the nav gives its colors (.site-search)
+  const upstream = new Set(["data-theme", "data-tooltip", "data-placement", "data-compact", "data-caption", "data-siteweiser-search"]);
   const code = js.replace(/\/\*[\s\S]*?\*\/|(?<=\s)\/\/.*/g, "");
   const attrs = [...(css + code).matchAll(/(?<![\w-])data-[a-z][a-z-]*/g)].map((m) => m[0]);
   const read = [...code.matchAll(/dataset\.(\w+)/g)].map((m) => m[1]);
