@@ -94,7 +94,7 @@
 
 /* In the open menu the links stack, and sub-page dropdowns open in place instead of floating */
 .site-nav .site-menu-popover:popover-open > ul {
-  flex-direction: column;
+  flex-flow: column nowrap;
   align-items: stretch;
   margin: 0;
 }
@@ -498,13 +498,86 @@
   padding-inline: 0;
 }
 
-.site-nav .site-mega :is(h2, h3, h4, h5, h6) {
+/* A label above a column of links; not the title of a card or an article in the panel */
+.site-nav .site-mega :is(h2, h3, h4, h5, h6):not(article *, .peak-card *) {
   margin-block-end: calc(var(--pico-spacing) * 0.5);
   color: var(--pico-h6-color);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/*
+ * What isn't a list of links in a panel (a card, a form, text with a button) is drawn as on the page:
+ * Pico pulls every link in a nav's li out by its padding, and makes its buttons smaller. No
+ * specificity, so a component's own rules win.
+ */
+:where(.site-nav .site-mega) :where(a:not(.site-mega li a, [role="button"])) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.site-nav .site-mega) :where(button, [role="button"]) {
+  margin: 0;
+  padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+}
+
+/*
+ * A panel that folds with the menu (2.0.5): the same .site-mega in a <details class="dropdown">,
+ * for a panel that can't be written twice (ids, forms):
+ *   <li><details class="dropdown"><summary class="site-dropdown-toggle">Products</summary>
+ *     <div class="site-mega"><div class="container">…</div></div></details></li>
+ * In the bar it lies under the header, in the open mobile menu it opens in place: a popover can't,
+ * it is always lifted out of the page. Without anchor positioning it assumes the header's height.
+ */
+.site-nav details.dropdown > .site-mega {
+  position: fixed;
+  z-index: var(--peak-z-dropdown);
+  inset-inline: 0;
+  inset-block-start: var(--peak-mega-offset, var(--peak-header-height, 4rem));
+  max-block-size: calc(100dvh - var(--peak-mega-offset, var(--peak-header-height, 4rem)));
+  overflow-y: auto;
+  padding-block: calc(var(--pico-spacing) * 1.5);
+  border-block-end: var(--pico-border-width) solid var(--peak-border);
+  background-color: var(--peak-surface-raised);
+  box-shadow: var(--peak-shadow-md);
+  color: var(--peak-text);
+}
+
+@supports (top: anchor(bottom)) {
+  .site-nav details.dropdown > .site-mega {
+    inset-block-start: anchor(--peak-site-header bottom, var(--peak-mega-offset, 4rem));
+    max-block-size: calc(100dvh - anchor(--peak-site-header bottom, var(--peak-mega-offset, 4rem)));
+  }
+}
+
+.site-nav .site-menu-popover:popover-open details.dropdown:has(> .site-mega) {
+  display: block;
+}
+
+/* A dropdown menu is as wide as its links: room for the panel's content as well */
+.site-nav:not([data-peak-menu-kind]) .site-menu-popover:popover-open:has(details[open] > .site-mega) {
+  inline-size: 24rem;
+}
+
+.site-nav .site-menu-popover:popover-open details.dropdown > .site-mega {
+  position: static;
+  max-block-size: none;
+  overflow: visible;
+  padding-block: calc(var(--pico-spacing) * 0.5);
+  padding-inline: var(--pico-nav-element-spacing-horizontal) 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  white-space: normal;
+
+  & > .container {
+    max-inline-size: none;
+    padding-inline: 0;
+  }
 }
 
 /*

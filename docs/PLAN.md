@@ -1112,6 +1112,20 @@ sticky.
 
 ---
 
+### 7.8 A header a page builder builds (2.0.5)
+
+For the Navigation stack of the Stacks theme, all opt-in, useful for any shared menu:
+
+- `.site-header` as the first child of `.site-main`: the main's top padding goes below it. In the scoped build
+  with the header as a scope root of its own the rule can't match (nor does it stick there, as before).
+- `peak-current.js` (`data-peak-current`, §8.9): marks the links to this page, for a menu that is the same on every
+  page. `aria-current` written in the page always wins.
+- `data-peak-link-style` on `.site-nav`: one link color for the bar's links and toggles.
+- `.site-mega` in a `details.dropdown`: a popover is always `position: absolute` or `fixed` (the top layer),
+  so it can't open in place in a folded menu; a `details` can. `summary.site-dropdown-toggle` is drawn as a link.
+- `.site-search`: Siteweiser's widget in the bar takes Peak's colors through its `--sw-*` properties.
+- Headings of a card or an article in a `.site-mega` keep their size (they were drawn as column labels).
+
 ## 8. Implementation notes
 
 What was built, where it departs from §1–§3, and why. Everything here is covered by `npm test`

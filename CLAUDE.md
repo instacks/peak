@@ -33,6 +33,7 @@ src/js/peak-commands.js command/commandfor and closedby="any" where the browser 
 src/js/peak-csv.js      tables from CSV
 src/js/peak-copy.js     copy buttons (code blocks, --peak-copy)
 src/js/peak-scrollspy.js  marks the section being read in a nav of the page's sections
+src/js/peak-current.js   marks the links to this page in a menu shared by all pages
 src/js/peak-filter.js   chips that filter a list, a grid or a masonry by tags
 src/js/peak-countdown.js  a countdown to a date and time (data-peak-countdown)
 src/js/peak-form.js     error messages and a summary in place of the browser's bubbles

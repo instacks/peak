@@ -57,19 +57,24 @@
         },
         "site-dropdown-toggle": {
           "summary": "A button drawn as a nav link with a chevron that opens a `ul[popover]` or a `.site-mega`.",
-          "on": "button",
+          "on": "button, or the summary of a details.dropdown",
           "attributes": {
-            "data-peak-link-style": "\"secondary\" or \"contrast\": the link color it follows"
+            "data-peak-link-style": "\"secondary\" or \"contrast\": the link color it follows; on the `.site-nav`, for all its links"
           },
           "docs": "navigation.html#dropdowns-in-the-bar"
         },
         "site-mega": {
-          "summary": "A mega menu: a popover panel across the whole width under the `.site-header`, for sections in columns.",
-          "on": "div[popover]",
+          "summary": "A mega menu: a panel across the whole width under the `.site-header`, for sections in columns. A popover, or in a `details.dropdown`, where it opens in place in a folded menu.",
+          "on": "div",
           "knobs": [
             "--peak-mega-offset"
           ],
           "docs": "navigation.html#mega-menu"
+        },
+        "site-search": {
+          "summary": "The list item that holds a search field in the nav; gives Siteweiser's widget (`data-siteweiser-search`) Peak's colors and a width.",
+          "on": "li",
+          "docs": "navigation.html#search-in-the-bar"
         },
         "site-scheme": {
           "summary": "The list item that holds the light/dark select in the nav (drawn compact).",
@@ -1157,6 +1162,11 @@
       "summary": "Set by peak-copy.js on a copy button for two seconds after a copy (\"failed\" when the browser refused).",
       "docs": "typography.html#copy",
       "script": "peak-copy.js"
+    },
+    "data-peak-current": {
+      "summary": "On a menu that is the same on every page: peak-current.js marks the links to this page with aria-current=\"page\". `off` on a link or a part of the menu leaves it out.",
+      "docs": "navigation.html#current-page",
+      "script": "peak-current.js"
     },
     "data-peak-scrollspy": {
       "summary": "On a table of contents or any nav of links to the page's sections: peak-scrollspy.js marks the section being read with aria-current=\"true\".",

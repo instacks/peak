@@ -208,7 +208,7 @@ test("no page loads anything from another host but the search script (the privac
 test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
   for (const file of docs) {
     assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
-    assert.equal((html[file].match(/data-siteweiser-search/g) ?? []).length, 2, `${file}: search boxes`);
+    assert.equal((html[file].match(/<div [^>]*data-siteweiser-search/g) ?? []).length, 2, `${file}: search boxes`);
   }
   for (const file of examples) assert.ok(!html[file].includes("siteweiser"), `${file}: no search on example pages`);
 
