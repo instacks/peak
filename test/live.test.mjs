@@ -74,7 +74,14 @@ for (const build of ["global", "scoped"]) {
 
   test(`${build}: a toast shown while a modal dialog is open is in it, its close button works, and it stays when the dialog closes (B112)`, async () => {
     const page = await open(build);
-    const at = (id) => page.$eval(id, (t) => ({ open: t.matches(":popover-open"), dialog: t.closest("dialog")?.id ?? null, seen: t.checkVisibility() }));
+    // Where it is, at once; seen within a second: in the first frame of a dialog's fade-in, Chromium
+    // says that nothing in it is visible yet
+    const at = (id) =>
+      page.$eval(id, async (t) => {
+        const now = { open: t.matches(":popover-open"), dialog: t.closest("dialog")?.id ?? null };
+        for (const start = performance.now(); now.open && !t.checkVisibility() && performance.now() - start < 1000; ) await new Promise(requestAnimationFrame);
+        return { ...now, seen: t.checkVisibility() };
+      });
     await showModal(page, "outer");
     // Made by a script
     await page.evaluate(() => (PeakToast.show({ message: "Made", duration: 0 }).id = "made"));
