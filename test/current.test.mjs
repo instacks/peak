@@ -128,4 +128,13 @@ test("the search widget gets Peak's colors and keeps its place before its script
   assert.ok(s.accent);
   assert.ok(parseFloat(s.height) > 35 && parseFloat(s.width) > 200, JSON.stringify(s));
   await page.close();
+  // In a folded menu: room for its results while it has the focus, and nothing above it moves
+  const phone = await open({ width: 390 });
+  await phone.evaluate(() => (document.getElementById("search").attachShadow({ mode: "open" }).innerHTML = "<input>"));
+  await phone.click("#menu-button");
+  const [button, menu] = [await rect(phone, "button"), await rect(phone, "menu")];
+  await phone.locator("#search input").focus();
+  assert.equal((await rect(phone, "button")).top - button.top, (await rect(phone, "menu")).top - menu.top);
+  assert.ok(await phone.evaluate(() => { const m = document.getElementById("menu"); return m.scrollHeight - (document.getElementById("search").getBoundingClientRect().bottom - m.getBoundingClientRect().top + m.scrollTop) > 300; }));
+  await phone.close();
 });

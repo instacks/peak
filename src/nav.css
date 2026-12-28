@@ -135,6 +135,14 @@
 }
 
 /*
+ * Siteweiser's results (.site-search in site.css) open below the field, over what follows. A menu's popover scrolls, so it would
+ * cut them off: while the field has the focus, room for them at its end (the items don't move).
+ */
+.site-nav .site-menu-popover:popover-open:has([data-siteweiser-search]:focus-within) {
+  padding-block-end: min(24rem, 60dvh);
+}
+
+/*
  * Sidebar navigation: a vertical list of links, the current page marked by a colored start edge.
  * Nested lists are open only on the branch that holds the current page (:has()), so a long site
  * stays short. Blades' `aside nav` is already vertical; this undoes Pico's nav item spacing.

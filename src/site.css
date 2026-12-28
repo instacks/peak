@@ -480,7 +480,8 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
 }
 
 /*
- * A search field in the bar: <li class="site-search">. Siteweiser's widget ([data-siteweiser-search])
+ * A search field in the bar: <li class="site-search">, a form or a widget. An input asks for about 20
+ * characters of its own, half the bar. Siteweiser's widget ([data-siteweiser-search])
  * draws its field in a shadow DOM: its custom properties inherit into it, so it follows Peak's colors
  * and the scheme. It is empty until its script ran, so it keeps the field's height (the bar doesn't jump).
  */
@@ -489,12 +490,17 @@ main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
   --sw-bg: var(--pico-background-color);
   --sw-text: var(--pico-color);
   --sw-radius: var(--pico-border-radius);
-  inline-size: 14rem;
-  max-inline-size: 100%;
   min-block-size: calc(2.6em + 2px);
   font-size: 0.9375rem;
 }
 
-.site-nav .site-menu-popover:popover-open .site-search [data-siteweiser-search] {
+.site-search > :is(form, [data-siteweiser-search]) {
+  inline-size: 14rem;
+  max-inline-size: 100%;
+}
+
+.site-nav .site-menu-popover:popover-open .site-search > :is(form, [data-siteweiser-search]) {
   inline-size: 100%;
+  /* A dropdown menu is as wide as its content, of which 100% is no measure */
+  min-inline-size: min(16rem, 70vw);
 }

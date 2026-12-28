@@ -72,7 +72,7 @@
           "docs": "navigation.html#mega-menu"
         },
         "site-search": {
-          "summary": "The list item that holds a search field in the nav; gives Siteweiser's widget (`data-siteweiser-search`) Peak's colors and a width.",
+          "summary": "The list item that holds a search field in the nav: a width in the bar, all of a folded menu, and Peak's colors for Siteweiser's widget (`data-siteweiser-search`).",
           "on": "li",
           "docs": "navigation.html#search-in-the-bar"
         },
