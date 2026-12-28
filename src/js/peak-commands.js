@@ -29,6 +29,8 @@
  * <button command="--peak-print" commandfor="id"> opens the browser's print dialog, where a visitor
  * can also save the page as a PDF (a "Download CV" button). The page is printed whole; commandfor
  * names any element (Invoker Commands need a target), e.g. the part the button belongs to.
+ *
+ * It also closes a [data-tooltip] with Escape (overlays.html#tooltips), which CSS can't (WCAG 1.4.13).
  */
 import { each } from "./lib/each.js";
 
@@ -154,6 +156,27 @@ import { each } from "./lib/each.js";
       else if (event.command === "--peak-collapse") collapse(event.target);
       else if (event.command === "--peak-load") load(event.target);
       else if (event.command === "--peak-print") print();
+    },
+    true,
+  );
+
+  // A tooltip closed with Escape stays closed until neither the pointer nor the focus is on its
+  // element. The key keeps its other effects: a dialog around it closes too.
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape") return;
+      for (const el of document.querySelectorAll("[data-tooltip]:is(:hover, :focus):not([data-peak-tooltip-closed])")) {
+        el.setAttribute("data-peak-tooltip-closed", "");
+        const left = () => {
+          if (el.matches(":hover, :focus")) return;
+          el.removeAttribute("data-peak-tooltip-closed");
+          el.removeEventListener("pointerleave", left);
+          el.removeEventListener("blur", left);
+        };
+        el.addEventListener("pointerleave", left);
+        el.addEventListener("blur", left);
+      }
     },
     true,
   );

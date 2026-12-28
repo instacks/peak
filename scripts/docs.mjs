@@ -668,7 +668,7 @@ ${searchBox("drawer")}
 </article>
 </dialog>
 ${home ? homeMain(body) : `<div class="docs-layout container-fluid${page.wide === "true" ? " is-wide" : ""}">
-<aside class="docs-sidebar">
+<aside class="docs-sidebar" aria-label="Documentation">
 <nav class="peak-sidebar-nav docs-nav" aria-label="Pages">${nav}</nav>
 </aside>
 <main id="content" class="docs-main" tabindex="-1">

@@ -92,3 +92,28 @@ for (const native of [false, true]) {
     await page.close();
   });
 }
+
+test("Escape closes a tooltip until the pointer and the focus have left; it stays while the pointer is on it (WCAG 1.4.13)", async () => {
+  const page = await open({ native: true });
+  await page.locator("#tip").scrollIntoViewIfNeeded();
+  const shown = () => page.evaluate(() => getComputedStyle(document.getElementById("tip"), "::before").display !== "none");
+  const box = await page.locator("#tip").boundingBox();
+  const middle = box.x + box.width / 2;
+  await page.mouse.move(middle, box.y + box.height / 2);
+  assert.equal(await shown(), true, "on hover");
+  await page.mouse.move(middle, box.y - 2);
+  assert.equal(await shown(), true, "between the button and the bubble");
+  await page.mouse.move(middle, box.y - 14);
+  assert.equal(await shown(), true, "on the bubble");
+  await page.keyboard.press("Escape");
+  assert.equal(await shown(), false, "Escape");
+  await page.mouse.move(5, 5);
+  await page.focus("#tip");
+  assert.equal(await shown(), true, "the next time it opens again, by keyboard too");
+  await page.keyboard.press("Escape");
+  assert.equal(await shown(), false);
+  await page.focus("#other");
+  await page.focus("#tip");
+  assert.equal(await shown(), true);
+  await page.close();
+});

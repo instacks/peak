@@ -73,10 +73,10 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
 <peak-example>
   <div class="peak-slider below" role="region" aria-roledescription="carousel" aria-label="Plans" style="--peak-slider-per-view: 3; --peak-slider-gap: 1rem; --peak-slider-min: 14rem; --peak-slider-ratio: auto">
     <div class="peak-slider-track" tabindex="0">
-      <article><h4>Starter</h4><p>One site, every component.</p></article>
-      <article><h4>Studio</h4><p>Ten sites and the customizer.</p></article>
-      <article><h4>Agency</h4><p>Unlimited sites and priority help.</p></article>
-      <article><h4>Enterprise</h4><p>A contract and an invoice.</p></article>
+      <article><h3 class="peak-h4">Starter</h3><p>One site, every component.</p></article>
+      <article><h3 class="peak-h4">Studio</h3><p>Ten sites and the customizer.</p></article>
+      <article><h3 class="peak-h4">Agency</h3><p>Unlimited sites and priority help.</p></article>
+      <article><h3 class="peak-h4">Enterprise</h3><p>A contract and an invoice.</p></article>
     </div>
   </div>
 </peak-example>
@@ -85,7 +85,7 @@ description: A row of slides that scrolls and snaps, with buttons and dots from 
 <p>Set them on the slider or any ancestor, in a <code>style</code> attribute or your CSS.</p>
 <table>
   <thead>
-    <tr><th>Knob</th><th>Default</th><th></th></tr>
+    <tr><th>Knob</th><th>Default</th><th>What it does</th></tr>
   </thead>
   <tbody>
     <tr><td><code>--peak-slider-ratio</code></td><td><code>2 / 1</code></td><td>Aspect ratio of the track; <code>auto</code>: as tall as the slides</td></tr>
@@ -400,7 +400,7 @@ el.addEventListener("peak-slider:change", (e) => {
 </p>
 <table>
   <thead>
-    <tr><th>Option</th><th>Default</th><th></th></tr>
+    <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
   </thead>
   <tbody>
     <tr><td><code>autoplay</code></td><td><code>false</code></td><td>Cycle through the slides, with a play/pause button; starts paused with reduced motion</td></tr>

@@ -87,7 +87,7 @@
           "docs": "layout.html#page-chrome"
         },
         "site-breadcrumb": {
-          "summary": "A smaller breadcrumb with space below; on `nav[aria-label=breadcrumb]`.",
+          "summary": "A small breadcrumb with space below, on a `nav` with a name in the page's language.",
           "on": "nav",
           "docs": "navigation.html#breadcrumb"
         },
@@ -736,7 +736,7 @@
           ]
         },
         "peak-menu-label": {
-          "summary": "A small heading for a group of menu items (li `role=\"separator\"` divides the groups).",
+          "summary": "A small heading for a group of menu items (`<li role=\"separator\" aria-hidden=\"true\">` divides the groups).",
           "on": "li",
           "docs": "overlays.html#menu-groups"
         },
@@ -1105,6 +1105,11 @@
     "data-tooltip": {
       "summary": "A tooltip (Blades), placed with `data-placement`.",
       "docs": "overlays.html#tooltips"
+    },
+    "data-peak-tooltip-closed": {
+      "summary": "On a `data-tooltip` element: its tooltip was closed with Escape (set by the script, until the pointer and the focus leave).",
+      "docs": "overlays.html#tooltips",
+      "script": "peak-commands.js"
     },
     "data-compact": {
       "summary": "Compact mode: less space on the element and its content.",

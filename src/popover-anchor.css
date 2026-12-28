@@ -24,8 +24,8 @@ details.dropdown > summary + ul,
 
 /*
  * Menu separators and group labels, in a popover menu and a details dropdown:
- *   <li role="separator"></li>          a rule between groups of items
- *   <li class="peak-menu-label">Team</li>  a small heading over the items below it
+ *   <li role="separator" aria-hidden="true"></li>   a rule between groups of items
+ *   <li class="peak-menu-label">Team</li>           a small heading over the items below it
  * Blades pads every <li> and adds space before the first and after the last.
  */
 :is(:is(ul, menu)[popover], details.dropdown > summary + ul) > li[role="separator"] {
@@ -238,7 +238,13 @@ details.dropdown > summary + ul,
     position-anchor: --peak-tip;
     inset: auto;
     max-inline-size: min(20rem, 100vw - 2rem);
-    margin: 0.25rem;
+    /* The gap is a border, not a margin, and the bubble takes the pointer: it stays while the
+       pointer moves onto it (WCAG 1.4.13), e.g. to read it magnified */
+    margin: 0;
+    border: 0.25rem solid transparent;
+    border-radius: calc(var(--pico-border-radius) + 0.25rem);
+    background-clip: padding-box;
+    pointer-events: auto;
     transform: none;
     white-space: normal;
     position-area: top;
@@ -276,6 +282,12 @@ details.dropdown > summary + ul,
       animation-name: peak-tooltip-in;
     }
   }
+}
+
+/* Closed with Escape (peak-commands.js), until the pointer and the focus have left */
+[data-tooltip][data-peak-tooltip-closed]::before,
+[data-tooltip][data-peak-tooltip-closed]::after {
+  display: none;
 }
 
 /* Top level, not inside @supports: the scoped build keeps @keyframes outside @scope */

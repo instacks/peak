@@ -1,6 +1,6 @@
 {
   "name": "@instacks/peak",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "A CSS-first layer on Blades CSS (a Pico CSS fork): a few --peak-* inputs generate an accessible OKLCH palette, fluid type and spacing, with layouts and components built on native popovers, dialogs, details and anchor positioning.",
   "keywords": [
     "css",
@@ -125,6 +125,7 @@
   "devDependencies": {
     "@rollup/plugin-terser": "^1.1.0",
     "@sveti/blades": "~3.1.6",
+    "axe-core": "~4.14.1",
     "lightningcss-cli": "1.33.0",
     "rollup": "^4.71.0"
   },
