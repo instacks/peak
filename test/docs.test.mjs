@@ -353,6 +353,24 @@ test("dialogs in examples open centered, whatever the docs' example styles do", 
   await page.close();
 });
 
+const exampleOf = (f) => {
+  const front = readFileSync(path.join(root, "site", f), "utf8").split("\n---")[0];
+  return { file: f, order: Number(front.match(/^order: (.+)$/m)[1]), site: front.match(/^site: (.+)$/m)?.[1] ?? front.match(/^title: (.+)$/m)[1].split(":")[0].trim() };
+};
+
+test("the home page shows each example site once, by its first page, and links to all pages", async () => {
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(url("index.html"));
+  const cards = await page.$$eval(".docs-showcase > article", (all) =>
+    all.map((a) => ({ name: a.querySelector("h3").textContent, href: a.querySelector("h3 a").getAttribute("href"), frame: a.querySelector("iframe").getAttribute("src") })));
+  const first = new Map();
+  for (const x of examples.map(exampleOf).sort((a, b) => a.order - b.order)) if (!first.has(x.site)) first.set(x.site, x.file);
+  assert.deepEqual(cards, [...first].map(([name, file]) => ({ name, href: file, frame: file })));
+  assert.ok(cards.length < examples.length);
+  assert.equal(await page.textContent('.docs-showcase + p a[href="examples.html"]'), `See all ${examples.length} example pages`);
+  await page.close();
+});
+
 test("the example gallery: one live preview per example, links to the full pages; one table of contents entry per site", async () => {
   assert.ok(examples.length > 0);
   const page = await newPage({ viewport: { width: 1280, height: 800 } });
@@ -365,12 +383,7 @@ test("the example gallery: one live preview per example, links to the full pages
   assert.deepEqual(gallery.frames.toSorted(), examples.toSorted());
   assert.deepEqual(gallery.open.toSorted(), examples.toSorted());
   // A site's sub-pages ("Club: team", or front matter site:) are h3s under its first page
-  const sites = new Set(
-    examples.map((f) => {
-      const front = readFileSync(path.join(root, "site", f), "utf8").split("\n---")[0];
-      return front.match(/^site: (.+)$/m)?.[1] ?? front.match(/^title: (.+)$/m)[1].split(":")[0].trim();
-    }),
-  );
+  const sites = new Set(examples.map((f) => exampleOf(f).site));
   assert.deepEqual(gallery.toc.toSorted(), [...sites].toSorted(), "one table of contents entry per site, named after it");
   assert.ok(gallery.toc.length < examples.length);
   // The preview renders the page, styled by Peak
