@@ -548,6 +548,18 @@ function sidebarNav(pages, current) {
   }).join("\n");
 }
 
+// The header's links. The one of this page is marked, or Docs on every other page of the page list,
+// which Peak shows bold
+const HEADER = [["Docs", "getting-started.html"], ["Customize", "customize.html"], ["Examples", "examples.html"]];
+function headerLinks(page) {
+  const own = HEADER.some(([, file]) => file === page.file);
+  const inDocs = !own && page.layout !== "home" && GROUPS.includes(page.group);
+  return HEADER.map(([label, file], i) => {
+    const current = file === page.file ? ' aria-current="page"' : inDocs && i === 0 ? ' aria-current="true"' : "";
+    return `<li class="docs-header-link"><a href="${file}" class="secondary"${current}>${label}</a></li>`;
+  }).join("\n");
+}
+
 // The home layout: the body is a run of full-width sections; a footer with link columns
 function homeMain(body) {
   const column = (id, title, links) =>
@@ -637,9 +649,7 @@ ${page.file === "index.html" ? jsonLd() : ""}</head>
 </ul>
 <ul>
 <li class="docs-header-search">${searchBox("header")}</li>
-<li class="docs-header-link"><a href="getting-started.html" class="secondary">Docs</a></li>
-<li class="docs-header-link"><a href="customize.html" class="secondary">Customize</a></li>
-<li class="docs-header-link"><a href="examples.html" class="secondary">Examples</a></li>
+${headerLinks(page)}
 <li class="docs-header-link"><a href="${repoUrl}" class="secondary">GitHub</a></li>
 <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
 </ul>

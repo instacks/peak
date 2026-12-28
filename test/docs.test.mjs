@@ -205,6 +205,18 @@ test("no page loads anything from another host but the search script (the privac
   }
 });
 
+test("the header marks the link of the page, or Docs for the other docs pages, and shows it bold", async () => {
+  const page = await newPage({ viewport: { width: 1280, height: 800 } });
+  const cases = { "index.html": [], "getting-started.html": ["Docs", "page"], "cards.html": ["Docs", "true"], "customize.html": ["Customize", "page"], "examples.html": ["Examples", "page"], "imprint.html": [] };
+  for (const [file, expected] of Object.entries(cases)) {
+    await page.goto(url(file));
+    const links = await page.$$eval(".docs-header-link a", (as) => as.map((a) => [a.textContent, a.getAttribute("aria-current"), getComputedStyle(a).fontWeight]));
+    assert.deepEqual(links.filter(([, current]) => current).flatMap(([label, current]) => [label, current]), expected, file);
+    for (const [label, current, weight] of links) assert.equal(weight >= 600, Boolean(current), `${file}: ${label}`);
+  }
+  await page.close();
+});
+
 test("site search: one script per docs page, a box in the header on wide screens, in the drawer on phones", async () => {
   for (const file of docs) {
     assert.equal(html[file].split(SEARCH_WIDGET).length - 1, 1, `${file}: search script`);
