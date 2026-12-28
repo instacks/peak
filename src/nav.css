@@ -108,6 +108,30 @@
   padding-block: var(--pico-nav-link-spacing-vertical);
 }
 
+/*
+ * A link drawn as a button (B147): Pico pulls links out of their item on both sides by their
+ * padding, but gives buttons no bottom margin, so it sat half that margin too high in the row. In a
+ * column it keeps its own space on both sides.
+ */
+nav > ul > li > a[role="button"],
+.site-nav .site-menu-popover > ul > li > a[role="button"] {
+  margin-block: calc(var(--pico-nav-link-spacing-vertical) * -1);
+}
+
+aside nav > ul > li > a[role="button"],
+.site-nav .site-menu-popover:popover-open > ul > li > a[role="button"] {
+  margin-block: 0;
+}
+
+/*
+ * A dropdown's label drawn as a field (B148): Pico gives it a height made for the links' padding, but
+ * the fields' smaller one, so its words sat above its middle and it hung below the buttons beside it.
+ * Not in a folded menu, where it is a line among the links.
+ */
+nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-popover:popover-open *) {
+  block-size: auto;
+}
+
 /* An open dropdown label is drawn like a select field; in a vertical menu it is a label in line with the links */
 .site-nav .site-menu-popover:popover-open details.dropdown > summary {
   margin-inline: calc(var(--pico-nav-link-spacing-horizontal) * -1);
