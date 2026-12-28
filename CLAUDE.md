@@ -63,6 +63,7 @@ scripts/build-scoped.mjs  wraps the scoped bundle in @scope (.peak) to (.peak-ig
 scripts/watch.mjs       dev rebuild, driven by `node --watch-path=src`
 site/pages/*.html       documentation pages: front matter + HTML with <peak-example>, <peak-code>…
 site/examples/*.html    example pages: complete documents + front matter, gallery in site/pages/examples.html
+assets/icon/            the Peak icon in one color: drafts and the chosen one (README there)
 site/assets/            docs chrome only (docs.css, docs.js, images); the pages are styled by Peak
 scripts/docs.mjs        builds the docs into _site/ (gitignored); .github/workflows/docs.yml
                         publishes it on GitHub Pages from main

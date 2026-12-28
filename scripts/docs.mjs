@@ -548,6 +548,21 @@ function sidebarNav(pages, current) {
   }).join("\n");
 }
 
+// GitHub's mark, from its icon set Octicons (MIT): Lucide has no brand icons
+const GITHUB_ICON = `url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>').replace(/'/g, "%27")}')`;
+
+// The header's links. The one of this page is marked, or Docs on every other page of the page list,
+// which Peak shows bold
+const HEADER = [["Docs", "getting-started.html"], ["Customize", "customize.html"], ["Examples", "examples.html"]];
+function headerLinks(page) {
+  const own = HEADER.some(([, file]) => file === page.file);
+  const inDocs = !own && page.layout !== "home" && GROUPS.includes(page.group);
+  return HEADER.map(([label, file], i) => {
+    const current = file === page.file ? ' aria-current="page"' : inDocs && i === 0 ? ' aria-current="true"' : "";
+    return `<li class="docs-header-link"><a href="${file}" class="secondary"${current}>${label}</a></li>`;
+  }).join("\n");
+}
+
 // The home layout: the body is a run of full-width sections; a footer with link columns
 function homeMain(body) {
   const column = (id, title, links) =>
@@ -637,10 +652,8 @@ ${page.file === "index.html" ? jsonLd() : ""}</head>
 </ul>
 <ul>
 <li class="docs-header-search">${searchBox("header")}</li>
-<li class="docs-header-link"><a href="getting-started.html" class="secondary">Docs</a></li>
-<li class="docs-header-link"><a href="customize.html" class="secondary">Customize</a></li>
-<li class="docs-header-link"><a href="examples.html" class="secondary">Examples</a></li>
-<li class="docs-header-link"><a href="${repoUrl}" class="secondary">GitHub</a></li>
+${headerLinks(page)}
+<li class="docs-header-link"><a href="${repoUrl}" class="secondary" aria-label="GitHub" title="GitHub"><span class="peak-icon" style="--peak-icon: ${GITHUB_ICON}" aria-hidden="true"></span></a></li>
 <li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
 </ul>
 </nav>
