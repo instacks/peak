@@ -112,7 +112,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     [panel, header] = [await rect(phone, "panel"), await rect(phone, "button")];
     assert.equal(await phone.evaluate(() => document.getElementById("menu").matches(":popover-open")), true, "the menu stays open");
     assert.ok(panel.top >= toggle.bottom - 1, "below its label");
-    assert.ok(header.top >= panel.bottom, "the links below it move down");
+    assert.ok(header.top >= panel.bottom, `the links below it move down: ${header.top} ${panel.bottom}`);
     assert.ok(header.top - panel.bottom < 24, `no gap below the panel (${header.top - panel.bottom})`);
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth), 390);
     await phone.close();

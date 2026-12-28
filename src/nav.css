@@ -553,8 +553,9 @@
   }
 }
 
-.site-nav .site-menu-popover:popover-open details.dropdown:has(> .site-mega) {
+.site-nav .site-menu-popover:popover-open details.dropdown:has(> .site-dropdown-toggle) {
   display: block;
+  margin-block: calc(var(--pico-nav-link-spacing-vertical) * -1);
 }
 
 /* A dropdown menu is as wide as its links: room for the panel's content as well */
