@@ -207,6 +207,8 @@ test("no page loads anything from another host but the search script (the privac
 
 test("the header marks the link of the page, or Docs for the other docs pages, and shows it bold", async () => {
   const page = await newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(url("index.html"));
+  assert.ok(await page.getByRole("banner").getByRole("link", { name: "GitHub", exact: true }).locator(".peak-icon").isVisible(), "GitHub is an icon with a name");
   const cases = { "index.html": [], "getting-started.html": ["Docs", "page"], "cards.html": ["Docs", "true"], "customize.html": ["Customize", "page"], "examples.html": ["Examples", "page"], "imprint.html": [] };
   for (const [file, expected] of Object.entries(cases)) {
     await page.goto(url(file));
