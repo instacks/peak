@@ -497,7 +497,12 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 </peak-example>
 
 <h2>Breadcrumb</h2>
-<p>Pico styles <code>nav[aria-label="breadcrumb"]</code>; <code>.site-breadcrumb</code> makes it smaller and adds space below.</p>
+<p>
+  <code>.site-breadcrumb</code> on a <code>&lt;nav&gt;</code>: the way to the current page, small, with
+  space below. Name it in the page's language (<code>aria-label="Brotkrümel"</code>). Pico's
+  <code>nav[aria-label="breadcrumb"]</code>, at text size, works too, but only with that English
+  name. Screen readers don't read the dividers.
+</p>
 <peak-example>
   <nav aria-label="breadcrumb" class="site-breadcrumb">
     <ul>

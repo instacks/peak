@@ -40,7 +40,7 @@ description: Built on the native popover attribute and CSS anchor positioning. T
   </div>
 </peak-example>
 <p id="menu-groups">
-  Group the items with <code>&lt;li role="separator"&gt;&lt;/li&gt;</code>, a thin rule, and give a
+  Group the items with <code>&lt;li role="separator" aria-hidden="true"&gt;&lt;/li&gt;</code>, a thin rule (hidden from screen readers, which count the items of a list), and give a
   group a small heading with <code>&lt;li class="peak-menu-label"&gt;</code>. Both work in a
   <code>details.dropdown</code> too. A list inside an item is a second level.
 </p>
@@ -51,7 +51,7 @@ description: Built on the native popover attribute and CSS anchor positioning. T
       <li class="peak-menu-label">Document</li>
       <li><a href="#menu-groups">New</a></li>
       <li><a href="#menu-groups">Open…</a></li>
-      <li role="separator"></li>
+      <li role="separator" aria-hidden="true"></li>
       <li class="peak-menu-label">Share</li>
       <li><a href="#menu-groups">Export as PDF</a></li>
       <li><a href="#menu-groups">Print</a></li>
@@ -109,7 +109,7 @@ description: Built on the native popover attribute and CSS anchor positioning. T
   <div class="peak-cluster">
     <button popovertarget="pop-centered" class="secondary">Centered popover</button>
     <div id="pop-centered" popover>
-      <h4>Centered</h4>
+      <h3 class="peak-h4">Centered</h3>
       <p>The browser's default place. Press Esc or click outside to close.</p>
     </div>
     <span data-peak-anchor>
@@ -130,7 +130,9 @@ description: Built on the native popover attribute and CSS anchor positioning. T
   Pico's <code>data-tooltip</code> works as before. Where the browser supports anchor positioning,
   Peak places the bubble with it, so it flips at the viewport edges and isn't cut off by a
   scrolling container. <code>data-placement</code>: <code>top</code> (default), <code>bottom</code>,
-  <code>left</code>, <code>right</code>.
+  <code>left</code>, <code>right</code>. <kbd>Esc</kbd> closes it, with <code>peak-commands.js</code>
+  or <code>peak.js</code> (it sets <code>data-peak-tooltip-closed</code> until the pointer and the focus
+  have left).
 </p>
 <peak-example preview-class="visible">
   <div class="peak-cluster" style="padding-block: 1.5rem">
@@ -138,7 +140,18 @@ description: Built on the native popover attribute and CSS anchor positioning. T
     <button class="secondary outline" data-tooltip="Below" data-placement="bottom">Bottom</button>
     <button class="secondary outline" data-tooltip="To the left" data-placement="left">Left</button>
     <button class="secondary outline" data-tooltip="To the right" data-placement="right">Right</button>
-    <span data-tooltip="Works on text too">Hover this text</span>
+  </div>
+</peak-example>
+<p>
+  The text is drawn by CSS, so screen readers don't get it. If it says more than the label, write it
+  a second time where they do, with <code>aria-describedby</code>. Put tooltips only on what can have
+  the keyboard focus: on plain text nobody without a mouse can open one. A phone has no hover either,
+  so nothing important belongs in a tooltip.
+</p>
+<peak-example preview-class="visible">
+  <div style="padding-block-start: 2rem">
+    <button class="secondary" data-tooltip="Saves a copy to your account" aria-describedby="tip-copy">Save</button>
+    <span id="tip-copy" hidden>Saves a copy to your account</span>
   </div>
 </peak-example>
 

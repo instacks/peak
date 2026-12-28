@@ -17,6 +17,18 @@ description: Peak follows the visitor's settings for motion, contrast, transpare
   targets added by Peak (chip remove buttons, pagination links) are at least 24px (WCAG 2.5.8).
 </p>
 
+<h2>Screen readers</h2>
+<p>
+  Peak styles elements and ARIA states, so what is seen and what is announced are the same thing:
+  <code>aria-current</code> marks the current page or step, <code>aria-pressed</code> a chosen button,
+  <code>aria-invalid</code> a field with an error, <code>aria-busy</code> something loading. Menus,
+  dialogs, accordions and tabs are the browser's own <code>popover</code>, <code>&lt;dialog&gt;</code> and
+  <code>&lt;details&gt;</code>, with their keyboard and focus behavior; <a href="accordion.html#tabs">tabs</a>
+  are therefore announced as buttons that open and close, not as ARIA tabs. Peak's scripts keep the
+  states up to date and announce messages. Signs that only decorate, such as the dividers of a
+  <a href="navigation.html#breadcrumb">breadcrumb</a>, aren't read.
+</p>
+
 <h2>Reduced motion</h2>
 <p>
   With <code>prefers-reduced-motion: reduce</code>, Blades turns off transitions and animations,
@@ -90,6 +102,18 @@ description: Peak follows the visitor's settings for motion, contrast, transpare
 <ul>
   <li>Use the right elements: buttons for actions, links for navigation, headings in order, labels for every field.</li>
   <li>Give icon-only buttons and initials avatars a text alternative (<code>aria-label</code> or <code>.peak-visually-hidden</code>).</li>
-  <li>Label each <code>&lt;nav&gt;</code> when there's more than one (<code>aria-label</code>).</li>
+  <li>Label each <code>&lt;nav&gt;</code> when there's more than one (<code>aria-label</code>), without the word "navigation", which screen readers add.</li>
+  <li>Describe every picture that says something (<code>alt</code>); <code>alt=""</code> for decoration.</li>
+  <li>Set the page's language (<code>&lt;html lang&gt;</code>), and write labels in it.</li>
+  <li>Write a <a href="overlays.html#tooltips">tooltip</a>'s text a second time for screen readers.</li>
   <li>Check exact colors and your own colors for contrast.</li>
 </ul>
+
+<h2>How it's tested</h2>
+<p>
+  Every page and example of this site is checked with <a href="https://github.com/dequelabs/axe-core">axe</a>
+  for the rules of WCAG 2.2, levels A and AA, in light and dark, before each release, and the contrast of
+  the whole color range on top. Such tests find only a part of the problems: check your own pages with the
+  keyboard and a screen reader, too. WCAG is about whole pages, so whether yours conforms depends on its
+  content as well.
+</p>
