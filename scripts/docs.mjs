@@ -26,7 +26,8 @@
 //   <peak-facts></peak-facts>
 //       Peak in numbers (inputs, classes, gzipped size, dependencies), counted at build time
 //   <peak-showcase></peak-showcase>
-//       a card per example: a live thumbnail, its title and the start of its description
+//       a card per example site: a live thumbnail of its first page, the site's name and the start of
+//       the page's description. Its other pages are in the gallery, linked below the cards
 // Front matter `group: Legal` (the imprint and the privacy policy) keeps a page out of the page list,
 // the pager, llms.txt and llms-full.txt; every footer links to them.
 // Front matter `layout: home` gives a page the home layout: full width, no page list, table of
@@ -468,18 +469,19 @@ const shortDescription = (x) => x.description.split(/[:.]/)[0];
 // Thumbnails are the real pages in iframes, drawn at desktop width and scaled down (docs.css);
 // the card's link is the only way in, so the frame is out of the tab order and the a11y tree
 function showcase(examples) {
+  const first = examples.filter((x, i) => examples.findIndex((y) => siteOf(y) === siteOf(x)) === i);
   return (
     `<div class="peak-grid-auto docs-showcase" style="--peak-grid-min: 18rem">` +
-    examples
+    first
       .map(
         (x) =>
           `<article class="peak-lift">` +
           `<div class="docs-thumb" aria-hidden="true"><iframe src="examples/${x.file}" loading="lazy" tabindex="-1" title="${esc(x.title)} (preview)"></iframe></div>` +
-          `<h3><a class="peak-card-link contrast" href="examples/${x.file}">${esc(x.title)}</a></h3>` +
+          `<h3><a class="peak-card-link contrast" href="examples/${x.file}">${esc(siteOf(x))}</a></h3>` +
           `<p>${esc(shortDescription(x))}.</p></article>`,
       )
       .join("") +
-    `</div>`
+    `</div>\n<p class="peak-text-center"><a href="examples.html" role="button" class="secondary outline">See all ${examples.length} example pages</a></p>`
   );
 }
 
