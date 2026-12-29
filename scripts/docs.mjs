@@ -648,7 +648,7 @@ ${page.file === "index.html" ? jsonLd() : ""}</head>
 <nav class="site-nav container-fluid" aria-label="Site">
 <ul>
 <li><button type="button" class="docs-menu-button secondary outline" command="show-modal" commandfor="docs-drawer" aria-label="Open the page list"><span class="peak-icon menu" aria-hidden="true"></span></button></li>
-<li><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a><small class="docs-version">v${esc(pkg.version)}</small></li>
+<li><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a></li>
 </ul>
 <ul>
 <li class="docs-header-search">${searchBox("header")}</li>
