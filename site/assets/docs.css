@@ -47,12 +47,6 @@ body.docs {
   font-size: 0.9375rem;
 }
 
-.docs-version {
-  margin-inline-start: 0.5rem;
-  color: var(--peak-muted);
-  font-size: 0.75rem;
-}
-
 /* An icon-only button: a grid centers the icon in it, whatever the font's line box */
 .docs-menu-button {
   display: inline-grid;
@@ -100,8 +94,7 @@ body.docs {
 }
 
 @media (width < 768px) {
-  .docs-header-link,
-  .docs-version {
+  .docs-header-link {
     display: none;
   }
 }
