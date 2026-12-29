@@ -34,14 +34,15 @@
 }
 
 /*
- * A main that starts or ends with a band or a cover slider: its color or picture meets the header
- * and the footer, without a strip of page background between them. .site-main keeps its padding.
+ * A main that starts or ends with a band, a cover slider or a picture across the window: its color
+ * or picture meets the header and the footer, without a strip of page background between them.
+ * Beside a sidebar .site-main keeps its padding, so that the two start at the same height.
  */
-main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):first-child) {
+:is(main, .site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):first-child) {
   padding-block-start: 0;
 }
 
-main:not(.site-main):has(> :is(.peak-band, .peak-slider.cover):last-child) {
+:is(main, .site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):last-child) {
   padding-block-end: 0;
 }
 
