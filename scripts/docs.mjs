@@ -654,7 +654,7 @@ ${page.file === "index.html" ? jsonLd() : ""}</head>
 <li class="docs-header-search">${searchBox("header")}</li>
 ${headerLinks(page)}
 <li class="docs-header-link"><a href="${repoUrl}" class="secondary" aria-label="GitHub" title="GitHub"><span class="peak-icon" style="--peak-icon: ${GITHUB_ICON}" aria-hidden="true"></span></a></li>
-<li><select class="peak-scheme" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+<li><button type="button" class="peak-scheme" aria-label="Dark mode"></button></li>
 </ul>
 </nav>
 </header>

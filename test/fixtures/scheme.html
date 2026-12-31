@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="{{ROOT_CLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Peak: the light/dark button</title>
+<link rel="stylesheet" href="/dist/{{PEAK_CSS}}">
+<script>
+  // ?default=dark: a page with a scheme of its own; ?js=0: without the script
+  const query = new URLSearchParams(location.search);
+  if (query.get("default")) document.documentElement.dataset.theme = query.get("default");
+  if (query.get("js") !== "0") document.write('<script src="/dist/peak-scheme.js"><\/script>');
+</script>
+</head>
+<body>
+<header class="site-header peak">
+  <nav class="site-nav container" aria-label="Site">
+    <ul><li><a class="site-title" href="#main">Site</a></li></ul>
+    <ul>
+      <li><a href="#main" id="link">Docs</a></li>
+      <li class="site-scheme"><button type="button" class="peak-scheme" id="switch" aria-label="Dark mode"></button></li>
+    </ul>
+  </nav>
+</header>
+<main class="container" id="main">
+  <h1>Light and dark</h1>
+  <select class="peak-scheme" id="select" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+  <section class="peak" id="own" data-theme="dark"><p>Always dark, until the visitor chooses</p></section>
+</main>
+</body>
+</html>

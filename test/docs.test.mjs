@@ -337,9 +337,10 @@ test("the scheme switch turns the docs dark; examples render live", async () => 
   const page = await newPage({ viewport: { width: 1280, height: 800 }, colorScheme: "light" });
   await page.goto(url("badges.html"));
   await page.evaluate(() => localStorage.clear());
-  await page.selectOption("header select.peak-scheme", "dark");
+  await page.click("header button.peak-scheme");
   assert.equal(await page.evaluate(() => getComputedStyle(document.body).colorScheme), "dark");
-  await page.selectOption("header select.peak-scheme", "");
+  await page.click("header button.peak-scheme");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).colorScheme), "light");
   // A preview holds the real markup, and its listing the same markup as text
   const example = await page.evaluate(() => {
     const ex = document.querySelector(".docs-example");

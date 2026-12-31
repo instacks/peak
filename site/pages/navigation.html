@@ -547,7 +547,8 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h2>Light/dark switch</h2>
 <p>
-  A <code>select.peak-scheme</code> in the nav (in an <code>li.site-scheme</code>) is drawn compact.
+  A <code>button.peak-scheme</code> in the nav, in an <code>li.site-scheme</code> (left out in print).
+  A <code>select.peak-scheme</code> is drawn compact there.
   See <a href="theming.html#scheme-switch">A light/dark switch</a>.
 </p>
 <peak-example>
@@ -556,11 +557,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
     <ul>
       <li><a href="#light-dark-switch">Docs</a></li>
       <li class="site-scheme">
-        <select class="peak-scheme" aria-label="Color scheme">
-          <option value="">Auto</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
+        <button type="button" class="peak-scheme" aria-label="Dark mode"></button>
       </li>
     </ul>
   </nav>

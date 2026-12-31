@@ -290,8 +290,9 @@ All of these work without JavaScript.
 ```
 
 Small scripts ship for what CSS can't do. `@instacks/peak/scheme` (`peak-scheme.js`)
-remembers a `<select class="peak-scheme">` light/dark choice across pages; the select works for
-the current page without it. `@instacks/peak/commands` (`peak-commands.js`) makes
+runs the light/dark switch, `<button type="button" class="peak-scheme" aria-label="Dark mode">` (a sun
+or a moon), and remembers the choice across pages; a `<select class="peak-scheme">` with Auto, Light
+and Dark works for the current page without it. `@instacks/peak/commands` (`peak-commands.js`) makes
 `command`/`commandfor` buttons and `closedby="any"` work in browsers that don't have them yet
 (they arrived in 2025); where the browser has them it does nothing. It also runs Peak's own
 commands, such as `--peak-load` for an embed that loads only when asked (privacy).
