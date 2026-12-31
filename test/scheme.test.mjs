@@ -138,4 +138,29 @@ for (const build of ["global", "scoped"]) {
     assert.ok(Math.abs(m.tall - m.without) <= 1, `the bar is ${m.tall}px tall, ${m.without}px without the button`);
     await page.done();
   });
+
+  test(`${build}: the icon ends where the bar does, and in a folded menu starts where the links do`, async () => {
+    const page = await open(build);
+    // The icon is centered in its button
+    const edges = (id) => page.evaluate((id) => {
+      const b = document.getElementById(id);
+      const [box, size] = [b.getBoundingClientRect(), parseFloat(getComputedStyle(b, "::before").inlineSize)];
+      const nav = b.closest(".site-nav");
+      return { start: box.left + (box.width - size) / 2, end: box.right - (box.width - size) / 2, bar: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) };
+    }, id);
+    const plain = await edges("switch");
+    const folds = await edges("folds-switch");
+    assert.ok(Math.abs(folds.end - plain.end) <= 0.5, `with a menu ${folds.end}, without ${plain.end}`);
+    for (const { end, bar } of [plain, folds]) assert.ok(bar - end >= -0.5 && bar - end < 8, `${bar - end}px to the edge`);
+    await page.evaluate(() => document.getElementById("folds-switch").style.setProperty("--peak-icon-size", "2rem"));
+    assert.ok(Math.abs((await edges("folds-switch")).end - folds.end) <= 0.5, "a bigger icon, too");
+    await page.evaluate(() => document.getElementById("folds-switch").removeAttribute("style"));
+
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.click("#toggle");
+    const text = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById("folds-link")); return r.getBoundingClientRect().left; });
+    const menu = await edges("folds-switch");
+    assert.ok(Math.abs(menu.start - text) <= 1, `the icon at ${menu.start}, the links at ${text}`);
+    await page.done();
+  });
 }

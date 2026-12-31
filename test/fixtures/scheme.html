@@ -23,6 +23,20 @@
     </ul>
   </nav>
 </header>
+<header class="site-header peak">
+  <nav class="site-nav container" aria-label="With a menu" id="folds" data-peak-menu="768">
+    <ul><li><a class="site-title" href="#main">Site</a></li></ul>
+    <div class="site-menu" data-peak-anchor>
+      <button type="button" class="site-menu-toggle outline secondary" popovertarget="menu" id="toggle">Menu</button>
+      <div class="site-menu-popover" id="menu" popover>
+        <ul>
+          <li><a href="#main" id="folds-link">Docs</a></li>
+          <li class="site-scheme"><button type="button" class="peak-scheme" id="folds-switch" aria-label="Dark mode"></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
 <main class="container" id="main">
   <h1>Light and dark</h1>
   <select class="peak-scheme" id="select" aria-label="Color scheme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>

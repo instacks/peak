@@ -75,6 +75,12 @@ button.peak-scheme:not([aria-pressed]) {
   vertical-align: top;
 }
 
-.site-nav > ul:last-child > li:last-child > button.peak-scheme:last-child {
-  margin-inline-end: -0.625rem;
+.site-nav > ul:last-child > li:last-child > button.peak-scheme:last-child,
+.site-nav > .site-menu:last-child > .site-menu-popover > ul > li:last-child > button.peak-scheme:last-child {
+  margin-inline-end: calc((var(--peak-icon-size, 1.25rem) - 2.5rem) / 2);
+}
+
+/* In a folded menu its icon starts where the links do */
+.site-nav .site-menu-popover:popover-open button.peak-scheme {
+  margin-inline-start: calc((var(--peak-icon-size, 1.25rem) - 2.5rem) / 2);
 }
