@@ -138,8 +138,8 @@
           "docs": "navigation.html#skip-link"
         },
         "peak-scheme": {
-          "summary": "The light/dark select: peak-scheme.js applies and remembers its value.",
-          "on": "select",
+          "summary": "The light/dark switch: a button with a sun or a moon, or a select with Auto, Light and Dark. peak-scheme.js applies and remembers the choice.",
+          "on": "button, select",
           "script": "peak-scheme.js",
           "docs": "navigation.html#light-dark-switch"
         }

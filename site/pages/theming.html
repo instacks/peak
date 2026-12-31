@@ -80,8 +80,39 @@ description: Peak's look comes from a small set of inputs. Set them for the page
 
 <h3 id="scheme-switch">A light/dark switch</h3>
 <p>
-  A <code>&lt;select class="peak-scheme"&gt;</code> anywhere on the page switches it, with CSS only
-  (<code>:has()</code>). The header of these docs has one.
+  An empty <code>&lt;button class="peak-scheme"&gt;</code> shows a sun in the light scheme and a moon
+  in the dark one, and a click changes between them. The header of these docs has one.
+</p>
+<peak-example>
+  <button type="button" class="peak-scheme" aria-label="Dark mode"></button>
+</peak-example>
+<p>
+  It needs <code>peak-scheme.js</code> (<code>@instacks/peak/scheme</code>, one of Peak's
+  <a href="getting-started.html#scripts">optional scripts</a>, also in <code>peak.js</code>) and
+  stays hidden without it. The script saves the choice in <code>localStorage</code>, sets
+  <code>data-theme</code> on <code>&lt;html&gt;</code> before the first paint, and keeps every switch
+  on the page in sync. Load it in the <code>&lt;head&gt;</code>, without <code>defer</code>:
+</p>
+<peak-code lang="html">
+  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak-scheme.js"></script>
+</peak-code>
+<ul>
+  <li>
+    Until someone clicks, the page follows the visitor's system. A click back to the scheme the page
+    would have anyway forgets the choice, so it follows the system again.
+  </li>
+  <li>
+    Name the button after what it turns on ("Dark mode", in the page's language): the script sets
+    <code>aria-pressed</code>, which says whether it is on. Don't change the name with the state.
+  </li>
+  <li><code>--peak-icon-size</code> sets the size of the icon (1.25rem).</li>
+</ul>
+
+<h3 id="scheme-select">With Auto as a choice</h3>
+<p>
+  A <code>&lt;select class="peak-scheme"&gt;</code> names all three choices, and can keep dark for a
+  visitor whose system is dark only at night. It also switches the page without any script
+  (<code>:has()</code>); <code>peak-scheme.js</code> remembers it.
 </p>
 <peak-example>
   <select class="peak-scheme" aria-label="Color scheme">
@@ -90,37 +121,21 @@ description: Peak's look comes from a small set of inputs. Set them for the page
     <option value="dark">Dark</option>
   </select>
 </peak-example>
-<p>
-  CSS can't remember the choice on the next page. That's the job of
-  <code>peak-scheme.js</code> (<code>@instacks/peak/scheme</code>, one of Peak's
-  <a href="getting-started.html#scripts">optional scripts</a>, also in <code>peak.js</code>): it
-  saves the choice in <code>localStorage</code>, sets <code>data-theme</code> on
-  <code>&lt;html&gt;</code> before the first paint, and keeps every switch on the page in sync. Load
-  it in the <code>&lt;head&gt;</code>, without <code>defer</code>:
-</p>
-<peak-code lang="html">
-  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak-scheme.js"></script>
-</peak-code>
 
 <h3 id="dark-default">Dark by default</h3>
 <p>
   A page that should be dark until the visitor picks otherwise (a photographer's portfolio, a
-  film site) sets <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> and marks the dark
-  option of its switch <code>selected</code>. Keep
+  film site) sets <code>data-theme="dark"</code> on <code>&lt;html&gt;</code>. Keep
   <code>&lt;meta name="color-scheme" content="light dark"&gt;</code>: the page still has both
-  schemes. With <code>peak-scheme.js</code> a saved choice wins over the page's default, Light or
-  Dark, and "Auto" follows the system again; without it the switch still works on the page.
+  schemes. The button starts as a moon, and a saved choice wins over the page's default. A select
+  needs its dark option marked <code>selected</code>, and its "Auto" follows the system.
   <code>.peak-only-light</code> and <code>.peak-only-dark</code> follow the page's
   <code>data-theme</code>, so a logo can have its light version on the dark page.
 </p>
 <peak-code lang="html">
 <html lang="en" data-theme="dark">
 …
-<select class="peak-scheme" aria-label="Color scheme">
-  <option value="">Auto</option>
-  <option value="light">Light</option>
-  <option value="dark" selected>Dark</option>
-</select>
+<button type="button" class="peak-scheme" aria-label="Dark mode"></button>
 </peak-code>
 <p>See it in the <a href="examples/photo.html">photographer example</a>.</p>
 

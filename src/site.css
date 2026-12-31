@@ -258,7 +258,7 @@
 }
 
 /*
- * Light/dark switch: <select class="peak-scheme">. The CSS alone switches the scheme for the page
+ * Light/dark switch: <select class="peak-scheme"> (the button is in components/scheme.css). The CSS alone switches the scheme for the page
  * the select is on (every Peak color is a light-dark()); peak-scheme.js also sets data-theme and
  * remembers the choice. Auto ("") leaves the scheme to the page.
  */
