@@ -91,10 +91,35 @@ description: Peak's look comes from a small set of inputs. Set them for the page
   <a href="getting-started.html#scripts">optional scripts</a>, also in <code>peak.js</code>) and
   stays hidden without it. The script saves the choice in <code>localStorage</code>, sets
   <code>data-theme</code> on <code>&lt;html&gt;</code> before the first paint, and keeps every switch
-  on the page in sync. Load it in the <code>&lt;head&gt;</code>, without <code>defer</code>:
+  on the page in sync. Load it in the <code>&lt;head&gt;</code>, without <code>defer</code>. A
+  complete page:
 </p>
 <peak-code lang="html">
-  <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak-scheme.js"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>My site</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@instacks/peak@2/dist/peak-scheme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav container" aria-label="Site">
+        <ul><li><a class="site-title" href="/">My site</a></li></ul>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li class="site-scheme">
+            <button type="button" class="peak-scheme" aria-label="Dark mode"></button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">…</main>
+  </body>
+</html>
 </peak-code>
 <ul>
   <li>
@@ -107,6 +132,18 @@ description: Peak's look comes from a small set of inputs. Set them for the page
   </li>
   <li><code>--peak-icon-size</code> sets the size of the icon (1.25rem).</li>
 </ul>
+<p>
+  The sun and the moon come with the button. <code>--peak-scheme-light</code> and
+  <code>--peak-scheme-dark</code> put other icons in their place, on the button or for the whole
+  page. They take what <a href="icons.html"><code>--peak-icon</code></a> takes, a data URI or an
+  address that starts with <code>/</code>, and are drawn in the color of the text:
+</p>
+<peak-code lang="css">
+:root {
+  --peak-scheme-light: url("/icons/lightbulb.svg");
+  --peak-scheme-dark: url("/icons/lightbulb-off.svg");
+}
+</peak-code>
 
 <h3 id="scheme-select">With Auto as a choice</h3>
 <p>

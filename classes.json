@@ -141,7 +141,12 @@
           "summary": "The light/dark switch: a button with a sun or a moon, or a select with Auto, Light and Dark. peak-scheme.js applies and remembers the choice.",
           "on": "button, select",
           "script": "peak-scheme.js",
-          "docs": "navigation.html#light-dark-switch"
+          "knobs": [
+            "--peak-scheme-light",
+            "--peak-scheme-dark",
+            "--peak-icon-size"
+          ],
+          "docs": "theming.html#scheme-switch"
         }
       }
     },

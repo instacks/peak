@@ -110,6 +110,19 @@ for (const build of ["global", "scoped"]) {
     await plain.done();
   });
 
+  test(`${build}: other icons with --peak-scheme-light and --peak-scheme-dark, for the page or one button`, async () => {
+    const page = await open(build);
+    const svg = (name) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='${name}'/%3E")`;
+    await page.evaluate(([light, dark]) => {
+      document.documentElement.style.setProperty("--peak-scheme-light", light);
+      document.getElementById("switch").style.setProperty("--peak-scheme-dark", dark);
+    }, [svg("bulb"), svg("off")]);
+    assert.match(await icon(page), /bulb/);
+    await page.click("#switch");
+    assert.match(await icon(page), /off/);
+    await page.done();
+  });
+
   test(`${build}: a button in the bar is a round target of 40px, level with the links, and makes it no taller`, async () => {
     const page = await open(build);
     const m = await page.evaluate(() => {
