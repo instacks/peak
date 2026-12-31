@@ -65,10 +65,19 @@
           </table>
         </div></div>
       </div>
+      <article class="peak-prose">
+        <div class="peak-table sticky-header" id="p-sticky" style="--peak-table-max-height: 200px" tabindex="0" role="region" aria-label="In prose">
+          <table id="p-table">
+            <thead><tr><th id="p-th">Row</th><th><span style="display: inline-block; inline-size: 3000px">A very wide header</span></th></tr></thead>
+            <tbody id="p-body"></tbody>
+          </table>
+        </div>
+        <table id="p-bare"><tbody><tr><td><span style="display: inline-block; inline-size: 3000px">A very wide cell</span></td></tr></tbody></table>
+      </article>
       <p id="after">After</p>
     </main>
     <script>
-      for (const id of ["sticky-body", "s-body"]) for (let i = 1; i <= 40; i++) document.getElementById(id).insertAdjacentHTML("beforeend", `<tr><td>${i}</td><td>${i * 3}</td></tr>`);
+      for (const id of ["sticky-body", "s-body", "p-body"]) for (let i = 1; i <= 40; i++) document.getElementById(id).insertAdjacentHTML("beforeend", `<tr><td>${i}</td><td>${i * 3}</td></tr>`);
     </script>
   </body>
 </html>
