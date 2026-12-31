@@ -106,4 +106,22 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.equal(await style(page, "s-table", "marginBottom"), "0px", "no margin of its own inside");
     await page.close();
   });
+
+  test(`${file}: in .peak-prose, .peak-table scrolls, not the table inside it; a table of its own still does (B152)`, async () => {
+    const page = await openFixture(browser, "tables.html", file, { width: 600 });
+    assert.equal(await overflow(page), 0, "the page doesn't scroll");
+    assert.equal(await style(page, "p-table", "overflowX"), "visible", "one scroll box, the one that takes the focus");
+    const m = await page.evaluate(() => {
+      const w = document.getElementById("p-sticky");
+      w.scrollTop = 400;
+      w.scrollLeft = 300;
+      return { top: w.scrollTop, left: w.scrollLeft };
+    });
+    assert.deepEqual(m, { top: 400, left: 300 }, "the wrapper scrolls both ways");
+    const box = await rect(page, "p-sticky");
+    const th = await rect(page, "p-th");
+    assert.ok(Math.abs(th.top - box.top) < 1, `header at the top after scrolling (${th.top} vs ${box.top})`);
+    assert.equal(await style(page, "p-bare", "overflowX"), "auto", "a table without the wrapper scrolls on its own");
+    await page.close();
+  });
 }

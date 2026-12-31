@@ -264,7 +264,9 @@ figure > blockquote + figcaption {
   border-radius: var(--pico-border-radius);
 }
 
-.peak-prose table {
+/* Not inside .peak-table, which scrolls itself: a second scroll box is out of the keyboard's reach
+ * and keeps a sticky header from sticking. :where() so the rule weighs what it did */
+.peak-prose table:not(:where(.peak-table *)) {
   display: block;
   max-inline-size: 100%;
   overflow-x: auto;
