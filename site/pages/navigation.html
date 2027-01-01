@@ -405,13 +405,14 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <code>.site-sidebar-toggle</code> button with <code>command="--peak-collapse"</code> toggles it
   (<code>peak-commands.js</code> or <code>peak.js</code>, see <a href="getting-started.html#scripts">Scripts</a>) and keeps its
   <code>aria-expanded</code> in step; an <code>aria-hidden</code> glyph in it turns around while
-  collapsed. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
+  collapsed. With two of them, such as the two icons below, the first shows while the sidebar is
+  open and the second while it is collapsed. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
   the next pages. <code>.peak-sidebar-nav.icons</code> shows the icons only, always.
 </p>
 <peak-example>
   <div class="peak-with-sidebar" style="--peak-sidebar-width: 12rem">
     <aside class="site-sidebar" id="demo-sidebar">
-      <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="demo-sidebar" aria-label="Collapse the sidebar"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="demo-sidebar" aria-label="Collapse the sidebar"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m16 15-3-3 3-3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m14 9 3 3-3 3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span></button>
       <nav class="peak-sidebar-nav" aria-label="Workspace">
         <ul>
           <li><a href="#collapsible-sidebar"><i>🏠</i> Dashboard</a></li>

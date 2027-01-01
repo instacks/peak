@@ -201,6 +201,22 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  test(`${file}: the collapse button: one glyph turns around, of two the first shows while open, the second while collapsed`, async () => {
+    const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
+    const glyphs = () => page.$$eval("#side-toggle > span", (all) => all.map((e) => (e.checkVisibility() ? getComputedStyle(e).rotate : "hidden")));
+    // What peak-commands.js does, which the fixture doesn't load (test/commands.test.mjs checks it)
+    const collapse = (on) => page.evaluate((on) => document.getElementById("side-toggle").setAttribute("aria-expanded", String(!on)), on);
+    assert.deepEqual(await glyphs(), ["none"]);
+    await collapse(true);
+    assert.deepEqual(await glyphs(), ["180deg"]);
+    await collapse(false);
+    await page.evaluate(() => (document.getElementById("side-toggle").innerHTML = '<span aria-hidden="true">1</span><span aria-hidden="true">2</span><span class="peak-visually-hidden">Collapse</span>'));
+    assert.deepEqual(await glyphs(), ["none", "hidden", "none"]);
+    await collapse(true);
+    assert.deepEqual(await glyphs(), ["hidden", "none", "none"]);
+    await page.close();
+  });
+
   test(`${file}: app shell: the sticky sidebar is as tall as the screen and scrolls on its own`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H });
     const side = await rect(page, "side");

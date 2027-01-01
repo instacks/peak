@@ -651,6 +651,38 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
+  test(`${file}: a built-in Stacks text in a list item and in a colored element; a centered lead (B156, B157, B158)`, async () => {
+    const page = await open(file);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const r = await page.evaluate(() => {
+      const stack = (words) => `<div class="out"><div class="stacks_in markdown_stack">${words}</div></div>`;
+      const box = document.createElement("div");
+      box.innerHTML = `<ul class="peak-list checks"><li>${stack('<p id="b-item">One</p>')}</li><li class="muted">${stack('<p id="b-muted">Two</p>')}</li></ul>
+        <div class="peak-lead" id="b-lead">${stack('<p id="b-lead-text">Lead</p>')}</div>
+        <div class="peak-text-primary" id="b-primary">${stack('<p id="b-primary-text">Primary</p><p id="b-last">Last</p>')}</div>
+        <div class="peak-text-center"><p class="peak-lead" id="b-center">Centered</p></div><p class="peak-lead peak-text-center" id="b-own">Centered</p>`;
+      document.getElementById("s-grid").parentElement.append(box);
+      const color = (id) => getComputedStyle(document.getElementById(id)).color;
+      const off = (id) => {
+        const [e, p] = [document.getElementById(id), box].map((x) => x.getBoundingClientRect());
+        return { narrower: p.width - e.width > 100, off: Math.abs(e.left + e.width / 2 - (p.left + p.width / 2)) };
+      };
+      return {
+        item: getComputedStyle(document.getElementById("b-item")).marginBottom,
+        last: getComputedStyle(document.getElementById("b-last")).marginBottom,
+        colors: [["b-muted", "b-lead"], ["b-lead-text", "b-lead"], ["b-primary-text", "b-primary"]].map(([a, b]) => color(a) === color(b)),
+        different: new Set(["b-item", "b-muted", "b-primary"].map(color)).size,
+        centers: ["b-center", "b-own"].map(off),
+      };
+    });
+    assert.equal(r.item, "0px", "the item's padding is the space below it");
+    assert.notEqual(r.last, "0px", "elsewhere a text keeps its space");
+    assert.deepEqual(r.colors, [true, true, true]);
+    assert.equal(r.different, 3);
+    for (const c of r.centers) assert.ok(c.narrower && c.off < 1, JSON.stringify(c));
+    await page.close();
+  });
+
   test(`${file}: on Stacks container stacks: grid, sidebar (sticky works), media, callout, last text in a box`, async () => {
     const page = await open(file);
     assert.equal(await style(page, "s-grid", "display"), "grid");
