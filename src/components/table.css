@@ -90,7 +90,8 @@ tbody th[scope="rowgroup"] {
  *   .stacked        below 40rem of width (the wrapper's, so a table in a narrow column stacks
  *                   too) each row becomes a block: its row header on top, then one cell per line,
  *                   each labelled by its data-peak-label (<td data-peak-label="Main stage">). The header
- *                   row is hidden then, but stays in the document for screen readers
+ *                   row is hidden then, but stays in the document for screen readers. Empty cells
+ *                   are left out
  * A row of the table takes .muted: a break in a schedule, a note, a subtotal, in muted text on
  * the sunken surface.
  */
@@ -191,6 +192,14 @@ tbody th[scope="rowgroup"] {
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+
+  /*
+   * A cell with nothing in it has nothing to label: a Markdown table can't join cells, so a coffee
+   * break in a schedule listed every other room below it, each without a talk
+   */
+  .peak-table.stacked td:empty {
+    display: none;
   }
 
   /* A muted row keeps its surface as a whole block; its cells sit side by side, the time first */

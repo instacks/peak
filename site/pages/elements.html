@@ -325,7 +325,8 @@ description: Plain HTML, styled by Blades and themed by Peak's tokens. No classe
   Each body cell gets <code>data-peak-label</code> from the header row, so a <a href="#table-options"><code>.stacked</code></a>
   table labels its values on a phone. A table written in the page, in HTML or from Markdown, gets
   those labels from the same script: <code>data-peak-labels</code> on its <code>.peak-table</code>
-  (the header's last row; a <code>colspan</code> counts as many columns).
+  (the header's last row; a <code>colspan</code> counts as many columns). Stacked, an empty cell is
+  left out, label and all, so a coffee break in a Markdown schedule doesn't list the other rooms.
 </p>
 <p>
   Quoted fields (commas, quotes as <code>""</code>, line breaks) follow RFC 4180; the cells are
