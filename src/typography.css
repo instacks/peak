@@ -136,6 +136,12 @@ hgroup > :first-child:not(h1, h2, h3, h4, h5, h6):has(+ :is(h1, h2, h3, h4, h5, 
   text-wrap: pretty;
 }
 
+/* Narrower than its container (the measure), so centered text needs a centered box, too (B158) */
+.peak-lead.peak-text-center,
+.peak-text-center .peak-lead {
+  margin-inline: auto;
+}
+
 section {
   margin-block-end: var(--peak-section-spacing, var(--pico-block-spacing-vertical));
 }

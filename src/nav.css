@@ -659,9 +659,22 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   box-shadow: none;
 }
 
-/* The glyph (a chevron or ‹) points back while open and turns around while collapsed */
+/*
+ * One glyph (a chevron or ‹) points back while open and turns around while collapsed. Two, such as a
+ * pair of icons of a panel that closes and opens: the first shows while open, the second while
+ * collapsed, and neither turns.
+ */
 .site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] {
   rotate: 180deg;
+}
+
+.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] + [aria-hidden="true"] {
+  rotate: none;
+}
+
+.site-sidebar-toggle:not([aria-expanded="false"]) > [aria-hidden="true"] + [aria-hidden="true"],
+.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"]:has(+ [aria-hidden="true"]) {
+  display: none;
 }
 
 :is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a {

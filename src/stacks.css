@@ -131,9 +131,10 @@
  * last child is a stack's .out wrapper, and the margin sits on the last element inside its
  * .stacks_in, whose overflow: hidden keeps it from collapsing through. A Text stack at the end of a
  * callout or an accordion panel had a paragraph's margin added to the padding below it, and one in
- * a banner's content block sat above the bar's middle (B48).
+ * a banner's content block sat above the bar's middle (B48). In a list with lines between its items,
+ * each had that space below its text only (B156).
  */
-:is(.peak-callout, .peak-accordion > details, [popover], .site-footer, :scope.site-footer, .peak-banner > :not(.peak-banner-close)) > .out:last-child > .stacks_in > :last-child {
+:is(.peak-callout, .peak-accordion > details, .peak-list > li, [popover], .site-footer, :scope.site-footer, .peak-banner > :not(.peak-banner-close)) > .out:last-child > .stacks_in > :last-child {
   margin-block-end: 0;
 }
 
@@ -144,6 +145,28 @@
  */
 .peak-cluster > .out > .stacks_in:is(.text_stack, .markdown_stack, .html_stack) > :last-child {
   margin-block-end: 0;
+}
+
+/*
+ * A color set around a built-in text: its paragraphs and lists have a color of their own (Pico), so
+ * the class on a container stack colored nothing. On a plain page the class is on the <p> itself (B157).
+ */
+:is(
+    .peak-lead,
+    .peak-text-primary,
+    .peak-text-secondary,
+    .peak-text-contrast,
+    .peak-text-accent,
+    .peak-text-muted,
+    .peak-text-success,
+    .peak-text-danger,
+    .peak-text-info,
+    .peak-list.checks > li.muted
+  )
+  > .out
+  > .stacks_in:is(.text_stack, .markdown_stack, .html_stack)
+  > :is(p, ul, ol, dl) {
+  color: inherit;
 }
 
 /*
