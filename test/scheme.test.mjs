@@ -15,8 +15,8 @@ after(async () => {
   site?.server.close();
 });
 
-async function open(build, { colorScheme = "light", query = "" } = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme });
+async function open(build, { colorScheme = "light", query = "", width = 1280 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   page.errors = [];
@@ -142,7 +142,7 @@ for (const build of ["global", "scoped"]) {
   test(`${build}: the icon ends where the bar does, and in a folded menu starts where the links do`, async () => {
     const page = await open(build);
     // The icon is centered in its button
-    const edges = (id) => page.evaluate((id) => {
+    const edges = (id, from = page) => from.evaluate((id) => {
       const b = document.getElementById(id);
       const [box, size] = [b.getBoundingClientRect(), parseFloat(getComputedStyle(b, "::before").inlineSize)];
       const nav = b.closest(".peak-site-nav");
@@ -156,11 +156,14 @@ for (const build of ["global", "scoped"]) {
     assert.ok(Math.abs((await edges("folds-switch")).end - folds.end) <= 0.5, "a bigger icon, too");
     await page.evaluate(() => document.getElementById("folds-switch").removeAttribute("style"));
 
-    await page.setViewportSize({ width: 390, height: 800 });
-    await page.click("#toggle");
-    const text = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById("folds-link")); return r.getBoundingClientRect().left; });
-    const menu = await edges("folds-switch");
-    assert.ok(Math.abs(menu.start - text) <= 1, `the icon at ${menu.start}, the links at ${text}`);
     await page.done();
+
+    // A phone's page of its own: a menu opened right after a resize is measured before it has its place
+    const phone = await open(build, { width: 390 });
+    await phone.click("#toggle");
+    const text = await phone.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById("folds-link")); return r.getBoundingClientRect().left; });
+    const menu = await edges("folds-switch", phone);
+    assert.ok(Math.abs(menu.start - text) <= 1, `the icon at ${menu.start}, the links at ${text}`);
+    await phone.done();
   });
 }
