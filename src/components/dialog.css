@@ -28,6 +28,16 @@ dialog > article > footer button[type="submit"] {
  * by margin: auto, at most 700px wide. The sizes and the drawer need the dialog's box back: the
  * viewport for full and drawer (the drawer's panel is placed inside it), 64rem for wide.
  */
+/*
+ * Peak's layouts reset the margins of their items, and a dialog written in a row or a grid, beside
+ * the button that opens it, lost the ones that center it: it opened at the top of the screen. The
+ * sidebar layout's minimum width for its content made it wider, too (B155).
+ */
+dialog:modal[closedby] {
+  min-inline-size: 0;
+  margin: auto;
+}
+
 dialog.peak-dialog-wide:modal[closedby] {
   inline-size: min(64rem, 100% - var(--pico-spacing) * 2);
 }

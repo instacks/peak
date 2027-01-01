@@ -406,7 +406,8 @@
   grid-template-columns: repeat(auto-fill, minmax(min(var(--peak-grid-min), 100%), 1fr));
 }
 
-.peak-grid-auto > * {
+/* A popover isn't an item: the browser centers it by its margin, and a menu keeps its distance to its button (B155) */
+.peak-grid-auto > :where(:not([popover])) {
   min-inline-size: 0;
   margin-block: 0;
 }
@@ -493,7 +494,7 @@
  * Buttons and figures bring their own block margins; in a row they would only misalign it. The
  * legend of a <fieldset class="peak-cluster"> isn't in the row but above it: it keeps its space (B146).
  */
-.peak-cluster > :where(:not(legend)) {
+.peak-cluster > :where(:not(legend, [popover])) {
   margin-block: 0;
 }
 
@@ -568,7 +569,7 @@
   }
 }
 
-.peak-grid > * {
+.peak-grid > :where(:not([popover])) {
   min-inline-size: 0;
   margin-block: 0;
 }
@@ -814,7 +815,7 @@
 }
 
 /* min-inline-size: a stacked item is as wide as the switcher, not as its widest content (an image's width attribute) */
-.peak-switcher > * {
+.peak-switcher > :where(:not([popover])) {
   flex-grow: 1;
   flex-basis: calc((var(--peak-switch-at, 40rem) - 100%) * 999);
   min-inline-size: 0;
