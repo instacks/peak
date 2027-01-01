@@ -114,6 +114,21 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await phone.close();
   });
 
+  // A labelled gallery, such as the Gallery stack's: the group role took the columns away
+  test(`${file}: masonry with role="group" packs like one without (B159)`, async () => {
+    for (const [width, cols] of [[1280, 3], [390, 1]]) {
+      const page = await openFixture(browser, "grids.html", file, { width });
+      const places = () => page.evaluate(() => [...document.querySelectorAll("#masonry, #masonry > *")].map((e) => Object.values(e.getBoundingClientRect().toJSON()).map(Math.round)));
+      const plain = await places();
+      await page.evaluate(() => document.getElementById("masonry").setAttribute("role", "group"));
+      const group = await places();
+      assert.deepEqual(group, plain, `the same boxes at ${width}px`);
+      assert.equal(new Set(group.slice(1).map(([x]) => x)).size, cols);
+      assert.equal(await overflow(page), 0, `no overflow at ${width}px`);
+      await page.close();
+    }
+  });
+
   // A component's own margin (a later layer) stood in for the gap, and in Safari's grid-lanes was
   // added to it
   test(`${file}: masonry: --peak-gap between cards and callouts too, whatever draws the columns (B145)`, async () => {
