@@ -731,6 +731,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B157 | Low | `.peak-lead`, the `.peak-text-*` colors and a muted item of a check list didn't reach a built-in Stacks text block inside them: its paragraphs have a color of their own. | `stacks.css` | **Fixed** in 2.0.13: such a block takes the color of the element around it. |
 | B158 | Low | A centered `.peak-lead` was left of the middle where its container is wider than the measure (the pricing page of the SaaS example): the text was centered in its box, but not the box. | `typography.css` | **Fixed** in 2.0.13. |
 | B159 | Medium | A `.peak-masonry` with `role="group"` (a labelled gallery) lost its columns: Blades makes every group an `inline-flex` row, so all items stood in one row, wider than a phone. | `layout.css` | **Fixed** in 2.0.14. |
+| B160 | Medium | On paper with margins (A4 with 10 mm: 718px) `.container` took its width for small screens, 510px: a third of the paper stayed empty, and a sidebar layout (the printable CV) wrapped into one column. | `media.css` | **Fixed** in 2.0.14: in print only `--peak-container-max` limits it. |
 
 ---
 
@@ -847,7 +848,7 @@ What else a visitor can see:
 
 **2.0.13 (1 Jan 2027):** three fixes: text blocks from Stacks in lists and in colored elements (B156, B157), and a centered lead text (B158). New: a sidebar's collapse button can hold two icons, one for the open sidebar and one for the collapsed (`src/nav.css`, `test/navshell.test.mjs`). Nothing renamed: a patch release.
 
-**2.0.14 (1 Jan 2027):** one fix: a masonry wall with `role="group"` keeps its columns (B159). Nothing renamed: a patch release.
+**2.0.14 (1 Jan 2027):** two fixes: a masonry wall with `role="group"` keeps its columns (B159), and a printed page uses the paper between its margins (B160). Nothing renamed: a patch release.
 
 **2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 29 bug fixes (B111 to B138 and B144 in §6), no new or renamed API: a patch release. In the CSS five fixes: a gap in two-level menus (B139), and what the first run of the suite in Firefox and WebKit found (B140 to B142 and B145: the scoped build's tabs in Firefox showed every panel; masonry cards had twice the space in Safari). Known: seams in Safari (B143). In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 

@@ -123,6 +123,20 @@ for (const build of ["global", "scoped"]) {
     await page.done();
   });
 
+  test(`${build}: printed on A4 the page uses the paper between its margins, in two columns (B160)`, async () => {
+    // A4 less margins of 10 mm and of 15 mm
+    for (const width of [718, 680]) {
+      const page = await open(build, { width, media: "print" });
+      const main = await rect(page, "main");
+      assert.ok(main.right - main.left >= width - 1, `as wide as the paper at ${width}px (${main.right - main.left}px)`);
+      assert.ok((await rect(page, "content")).left > (await rect(page, "aside")).right, `side by side at ${width}px`);
+      await page.emulateMedia({ media: "screen" });
+      const screen = await rect(page, "main");
+      assert.ok(screen.right - screen.left < width, "on screen as before");
+      await page.done();
+    }
+  });
+
   test(`${build}: on screen the sections keep their space, and the address isn't shown`, async () => {
     const page = await open(build);
     assert.equal(px(await style(page, "spaced", "marginBottom")), 8 * (await rem(page)));
