@@ -77,7 +77,7 @@ test("a breadcrumb looks the same with a name in any language, and its dividers 
   await page.goto(pathToFileURL(path.join(root, "test", "fixtures", "header.html")).href);
   const looks = await page.evaluate(() => {
     const crumbs = (dir, label) => {
-      document.body.insertAdjacentHTML("beforeend", `<div dir="${dir}"><nav class="site-breadcrumb" aria-label="${label}"><ul><li><a href="#">Start</a></li><li><a href="#">Shop</a></li><li><span aria-current="page">Jetzt</span></li></ul></nav></div>`);
+      document.body.insertAdjacentHTML("beforeend", `<div dir="${dir}"><nav class="peak-site-breadcrumb" aria-label="${label}"><ul><li><a href="#">Start</a></li><li><a href="#">Shop</a></li><li><span aria-current="page">Jetzt</span></li></ul></nav></div>`);
       const nav = document.body.lastElementChild.firstElementChild;
       const start = nav.getBoundingClientRect();
       const boxes = [...nav.querySelectorAll("li, a, span")].map((el) => el.getBoundingClientRect()).map((r) => [r.x - start.x, r.y - start.y, r.width, r.height].map(Math.round));

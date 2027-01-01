@@ -127,10 +127,10 @@ for (const build of ["global", "scoped"]) {
     const page = await open(build);
     const m = await page.evaluate(() => {
       const box = (e) => e.getBoundingClientRect();
-      const [b, link, nav] = ["#switch", "#link", ".site-nav"].map((s) => box(document.querySelector(s)));
+      const [b, link, nav] = ["#switch", "#link", ".peak-site-nav"].map((s) => box(document.querySelector(s)));
       const tall = nav.height;
-      document.querySelector(".site-scheme").hidden = true;
-      return { size: [b.width, b.height], off: b.top + b.height / 2 - (link.top + link.height / 2), tall, without: box(document.querySelector(".site-nav")).height };
+      document.querySelector(".peak-site-scheme").hidden = true;
+      return { size: [b.width, b.height], off: b.top + b.height / 2 - (link.top + link.height / 2), tall, without: box(document.querySelector(".peak-site-nav")).height };
     });
     const px = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16);
     assert.deepEqual(m.size, [40 * px, 40 * px]);
@@ -145,7 +145,7 @@ for (const build of ["global", "scoped"]) {
     const edges = (id) => page.evaluate((id) => {
       const b = document.getElementById(id);
       const [box, size] = [b.getBoundingClientRect(), parseFloat(getComputedStyle(b, "::before").inlineSize)];
-      const nav = b.closest(".site-nav");
+      const nav = b.closest(".peak-site-nav");
       return { start: box.left + (box.width - size) / 2, end: box.right - (box.width - size) / 2, bar: nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) };
     }, id);
     const plain = await edges("switch");

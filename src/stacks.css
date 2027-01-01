@@ -134,7 +134,7 @@
  * a banner's content block sat above the bar's middle (B48). In a list with lines between its items,
  * each had that space below its text only (B156).
  */
-:is(.peak-callout, .peak-accordion > details, .peak-list > li, [popover], .site-footer, :scope.site-footer, .peak-banner > :not(.peak-banner-close)) > .out:last-child > .stacks_in > :last-child {
+:is(.peak-callout, .peak-accordion > details, .peak-list > li, [popover], .peak-site-footer, :scope.peak-site-footer, .peak-banner > :not(.peak-banner-close)) > .out:last-child > .stacks_in > :last-child {
   margin-block-end: 0;
 }
 

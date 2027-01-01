@@ -1,8 +1,8 @@
 /*
  * Mobile menu (docs: site/pages/navigation.html): <nav data-peak-menu="576|768|1024"> with
- *   <div class="site-menu" data-peak-anchor>
- *     <button class="site-menu-toggle" popovertarget="site-menu">Menu</button>
- *     <div class="site-menu-popover" id="site-menu" popover><ul>…links…</ul></div>
+ *   <div class="peak-site-menu" data-peak-anchor>
+ *     <button class="peak-site-menu-toggle" popovertarget="site-menu">Menu</button>
+ *     <div class="peak-site-menu-popover" id="site-menu" popover><ul>…links…</ul></div>
  *   </div>
  * No JavaScript: the button opens a native popover (light dismiss, Esc, top layer), anchored
  * under it by popover-anchor.css ([data-peak-anchor]).
@@ -13,87 +13,87 @@
  * state, opacity and position have no box to apply to. Media queries can't read custom
  * properties, hence one block per breakpoint.
  */
-.site-nav .site-menu,
-.site-nav .site-menu-popover[popover] {
+.peak-site-nav .peak-site-menu,
+.peak-site-nav .peak-site-menu-popover[popover] {
   display: contents;
 }
 
-.site-nav .site-menu-toggle {
+.peak-site-nav .peak-site-menu-toggle {
   display: none;
 }
 
 /* The list is the only <ul> in its wrapper, so Pico's first-of-type margin would hit it too */
-.site-nav .site-menu-popover > ul {
+.peak-site-nav .peak-site-menu-popover > ul {
   margin-inline-start: 0;
 }
 
 @media (width < 576px) {
-  .site-nav[data-peak-menu="576"] .site-menu {
+  .peak-site-nav[data-peak-menu="576"] .peak-site-menu {
     display: block;
   }
 
-  .site-nav[data-peak-menu="576"] .site-menu-toggle {
+  .peak-site-nav[data-peak-menu="576"] .peak-site-menu-toggle {
     display: inline-flex;
   }
 
-  .site-nav[data-peak-menu="576"] .site-menu-popover[popover]:not(:popover-open) {
+  .peak-site-nav[data-peak-menu="576"] .peak-site-menu-popover[popover]:not(:popover-open) {
     display: none;
   }
 
-  .site-nav[data-peak-menu="576"] .site-menu-popover[popover]:popover-open {
+  .peak-site-nav[data-peak-menu="576"] .peak-site-menu-popover[popover]:popover-open {
     display: block;
   }
 }
 
 @media (width < 768px) {
-  .site-nav[data-peak-menu="768"] .site-menu {
+  .peak-site-nav[data-peak-menu="768"] .peak-site-menu {
     display: block;
   }
 
-  .site-nav[data-peak-menu="768"] .site-menu-toggle {
+  .peak-site-nav[data-peak-menu="768"] .peak-site-menu-toggle {
     display: inline-flex;
   }
 
-  .site-nav[data-peak-menu="768"] .site-menu-popover[popover]:not(:popover-open) {
+  .peak-site-nav[data-peak-menu="768"] .peak-site-menu-popover[popover]:not(:popover-open) {
     display: none;
   }
 
-  .site-nav[data-peak-menu="768"] .site-menu-popover[popover]:popover-open {
+  .peak-site-nav[data-peak-menu="768"] .peak-site-menu-popover[popover]:popover-open {
     display: block;
   }
 }
 
 @media (width < 1024px) {
-  .site-nav[data-peak-menu="1024"] .site-menu {
+  .peak-site-nav[data-peak-menu="1024"] .peak-site-menu {
     display: block;
   }
 
-  .site-nav[data-peak-menu="1024"] .site-menu-toggle {
+  .peak-site-nav[data-peak-menu="1024"] .peak-site-menu-toggle {
     display: inline-flex;
   }
 
-  .site-nav[data-peak-menu="1024"] .site-menu-popover[popover]:not(:popover-open) {
+  .peak-site-nav[data-peak-menu="1024"] .peak-site-menu-popover[popover]:not(:popover-open) {
     display: none;
   }
 
-  .site-nav[data-peak-menu="1024"] .site-menu-popover[popover]:popover-open {
+  .peak-site-nav[data-peak-menu="1024"] .peak-site-menu-popover[popover]:popover-open {
     display: block;
   }
 }
 
-.site-menu-toggle {
+.peak-site-menu-toggle {
   align-items: center;
   gap: 0.5ch;
   margin: 0;
 }
 
 /* Blades' nav is a row that doesn't center its items: below the breakpoint the menu's box would sit at the top of the bar */
-.site-nav .site-menu {
+.peak-site-nav .peak-site-menu {
   align-self: center;
 }
 
 /* In the open menu the links stack, and sub-page dropdowns open in place instead of floating */
-.site-nav .site-menu-popover:popover-open > ul {
+.peak-site-nav .peak-site-menu-popover:popover-open > ul {
   flex-flow: column nowrap;
   align-items: stretch;
   margin: 0;
@@ -103,7 +103,7 @@
  * Pico pulls nav links out by their padding (negative margin), which the item padding offsets.
  * Item padding equal to the link padding makes the links' click areas meet in the column.
  */
-.site-nav .site-menu-popover:popover-open li {
+.peak-site-nav .peak-site-menu-popover:popover-open li {
   display: block;
   padding-block: var(--pico-nav-link-spacing-vertical);
 }
@@ -114,12 +114,12 @@
  * column it keeps its own space on both sides.
  */
 nav > ul > li > a[role="button"],
-.site-nav .site-menu-popover > ul > li > a[role="button"] {
+.peak-site-nav .peak-site-menu-popover > ul > li > a[role="button"] {
   margin-block: calc(var(--pico-nav-link-spacing-vertical) * -1);
 }
 
 aside nav > ul > li > a[role="button"],
-.site-nav .site-menu-popover:popover-open > ul > li > a[role="button"] {
+.peak-site-nav .peak-site-menu-popover:popover-open > ul > li > a[role="button"] {
   margin-block: 0;
 }
 
@@ -128,21 +128,21 @@ aside nav > ul > li > a[role="button"],
  * the fields' smaller one, so its words sat above its middle and it hung below the buttons beside it.
  * Not in a folded menu, where it is a line among the links.
  */
-nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-popover:popover-open *) {
+nav details.dropdown > summary:not([role], .peak-site-dropdown-toggle, .peak-site-menu-popover:popover-open *) {
   block-size: auto;
 }
 
 /* An open dropdown label is drawn like a select field; in a vertical menu it is a label in line with the links */
-.site-nav .site-menu-popover:popover-open details.dropdown > summary {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown > summary {
   margin-inline: calc(var(--pico-nav-link-spacing-horizontal) * -1);
 }
 
-.site-nav .site-menu-popover:popover-open details.dropdown > summary:not(:focus-visible) {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown > summary:not(:focus-visible) {
   border-color: transparent;
   box-shadow: none;
 }
 
-.site-nav .site-menu-popover:popover-open details.dropdown > summary + ul {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown > summary + ul {
   position: static;
   margin-inline-start: var(--pico-nav-element-spacing-horizontal);
   border: 0;
@@ -154,15 +154,15 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
  * screen while it's open, so the next tap on the close button or another link of the menu only
  * closed the dropdown (B52). The summary closes it, as any details.
  */
-.site-nav .site-menu-popover:popover-open details.dropdown[open] > summary::before {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown[open] > summary::before {
   display: none;
 }
 
 /*
- * Siteweiser's results (.site-search in site.css) open below the field, over what follows. A menu's popover scrolls, so it would
+ * Siteweiser's results (.peak-site-search in site.css) open below the field, over what follows. A menu's popover scrolls, so it would
  * cut them off: while the field has the focus, room for them at its end (the items don't move).
  */
-.site-nav .site-menu-popover:popover-open:has([data-siteweiser-search]:focus-within) {
+.peak-site-nav .peak-site-menu-popover:popover-open:has([data-siteweiser-search]:focus-within) {
   padding-block-end: min(24rem, 60dvh);
 }
 
@@ -351,15 +351,15 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
  *   drawer        a full-height panel at the inline end (drawer-start: the inline start)
  *   fullscreen    the whole screen
  *   sheet-top     a panel across the top; sheet-bottom: across the bottom, for a thumb
- * Still the same popover (light dismiss, Esc), so no script; a .site-menu-close button inside it
+ * Still the same popover (light dismiss, Esc), so no script; a .peak-site-menu-close button inside it
  * (popovertargetaction="hide") closes it from the panel, and shows only in these kinds. The
  * popover's anchoring (popover-anchor.css, [data-peak-anchor]) is undone by position-area: none.
  */
-.site-menu-close {
+.peak-site-menu-close {
   display: none;
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open {
   --_peak-menu-from: 0 calc(var(--peak-popover-offset, 0.25rem) * -1);
   position: fixed;
   position-area: none;
@@ -377,19 +377,19 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   box-shadow: var(--peak-shadow-lg);
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open:has(> .site-menu-close) {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open:has(> .peak-site-menu-close) {
   padding-block-start: calc(2.75rem + var(--pico-spacing));
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open::backdrop {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open::backdrop {
   background-color: var(--pico-modal-overlay-background-color);
 }
 
-.site-nav[data-peak-menu-kind="fullscreen"] .site-menu-popover:popover-open::backdrop {
+.peak-site-nav[data-peak-menu-kind="fullscreen"] .peak-site-menu-popover:popover-open::backdrop {
   background-color: transparent;
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open > .peak-site-menu-close {
   display: inline-grid;
   place-items: center;
   position: absolute;
@@ -407,44 +407,44 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 }
 
 /* --peak-text, not --pico-color: Pico sets that to the primary inverse (white) on every button (B51) */
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:is(:hover, :active, :focus) {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open > .peak-site-menu-close:is(:hover, :active, :focus) {
   color: var(--peak-text);
   box-shadow: none;
 }
 
-.site-nav[data-peak-menu-kind] .site-menu-popover:popover-open > .site-menu-close:focus-visible {
+.peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open > .peak-site-menu-close:focus-visible {
   outline: var(--pico-outline-width) solid var(--pico-primary-focus);
   box-shadow: none;
 }
 
-.site-nav:is([data-peak-menu-kind="drawer"], [data-peak-menu-kind="drawer-start"]) .site-menu-popover:popover-open {
+.peak-site-nav:is([data-peak-menu-kind="drawer"], [data-peak-menu-kind="drawer-start"]) .peak-site-menu-popover:popover-open {
   --_peak-menu-from: 100% 0;
   inset-inline-start: auto;
   inline-size: min(var(--peak-drawer-width, 24rem), 100%);
 }
 
-.site-nav[data-peak-menu-kind="drawer-start"] .site-menu-popover:popover-open {
+.peak-site-nav[data-peak-menu-kind="drawer-start"] .peak-site-menu-popover:popover-open {
   --_peak-menu-from: -100% 0;
   inset-inline-start: 0;
   inset-inline-end: auto;
 }
 
-.site-nav[data-peak-menu-kind="drawer"] .site-menu-popover:popover-open:dir(rtl) {
+.peak-site-nav[data-peak-menu-kind="drawer"] .peak-site-menu-popover:popover-open:dir(rtl) {
   --_peak-menu-from: -100% 0;
 }
 
-.site-nav[data-peak-menu-kind="drawer-start"] .site-menu-popover:popover-open:dir(rtl) {
+.peak-site-nav[data-peak-menu-kind="drawer-start"] .peak-site-menu-popover:popover-open:dir(rtl) {
   --_peak-menu-from: 100% 0;
 }
 
-.site-nav[data-peak-menu-kind="sheet-top"] .site-menu-popover:popover-open {
+.peak-site-nav[data-peak-menu-kind="sheet-top"] .peak-site-menu-popover:popover-open {
   --_peak-menu-from: 0 -100%;
   inset-block-end: auto;
   border-end-start-radius: var(--peak-radius);
   border-end-end-radius: var(--peak-radius);
 }
 
-.site-nav[data-peak-menu-kind="sheet-bottom"] .site-menu-popover:popover-open {
+.peak-site-nav[data-peak-menu-kind="sheet-bottom"] .peak-site-menu-popover:popover-open {
   --_peak-menu-from: 0 100%;
   inset-block-start: auto;
   max-block-size: 85dvh;
@@ -453,18 +453,18 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 }
 
 /* Full screen: bigger links, so the menu doesn't look lost on a tablet */
-.site-nav[data-peak-menu-kind="fullscreen"] .site-menu-popover:popover-open > ul {
+.peak-site-nav[data-peak-menu-kind="fullscreen"] .peak-site-menu-popover:popover-open > ul {
   font-size: 1.25em;
 }
 
 /* Slides in from its edge (fullscreen: the popovers' short slide); starting-style.css transitions translate */
 @media (prefers-reduced-motion: no-preference) {
-  .site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+  .peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open {
     translate: none;
   }
 
   @starting-style {
-    .site-nav[data-peak-menu-kind] .site-menu-popover:popover-open {
+    .peak-site-nav[data-peak-menu-kind] .peak-site-menu-popover:popover-open {
       translate: var(--_peak-menu-from);
     }
   }
@@ -472,18 +472,18 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 
 /*
  * Mega menu (docs: site/pages/navigation.html#mega-menu): a panel across the whole width under
- * the header, for a .site-dropdown-toggle in the bar:
- *   <li><button class="site-dropdown-toggle" popovertarget="mega-products">Products</button>
- *     <div class="site-mega" id="mega-products" popover><div class="container">…</div></div></li>
+ * the header, for a .peak-site-dropdown-toggle in the bar:
+ *   <li><button class="peak-site-dropdown-toggle" popovertarget="mega-products">Products</button>
+ *     <div class="peak-site-mega" id="mega-products" popover><div class="container">…</div></div></li>
  * Under the header where anchor positioning is supported (the header is the anchor), else at
  * --peak-mega-offset from the top. Inside the nav, so Blades' nav list rules are undone. For a
  * menu that folds into a mobile menu, a <details> dropdown opens in place instead (see above).
  */
-:is(.site-header, :scope.site-header) {
+:is(.peak-site-header, :scope.peak-site-header) {
   anchor-name: --peak-site-header;
 }
 
-.site-nav .site-mega[popover] {
+.peak-site-nav .peak-site-mega[popover] {
   max-inline-size: none;
   padding: calc(var(--pico-spacing) * 1.5) 0;
   border: 0;
@@ -492,7 +492,7 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   box-shadow: var(--peak-shadow-md);
 }
 
-.site-nav .site-mega[popover]:popover-open {
+.peak-site-nav .peak-site-mega[popover]:popover-open {
   position: fixed;
   position-area: none;
   inset: auto;
@@ -505,25 +505,25 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 }
 
 @supports (top: anchor(bottom)) {
-  .site-nav .site-mega[popover]:popover-open {
+  .peak-site-nav .peak-site-mega[popover]:popover-open {
     inset-block-start: anchor(--peak-site-header bottom, var(--peak-mega-offset, 0px));
     max-block-size: calc(100dvh - anchor(--peak-site-header bottom, var(--peak-mega-offset, 0px)));
   }
 }
 
-.site-nav .site-mega :is(ul, ol) {
+.peak-site-nav .peak-site-mega :is(ul, ol) {
   display: block;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.site-nav .site-mega li {
+.peak-site-nav .peak-site-mega li {
   display: block;
   padding: 0;
 }
 
-.site-nav .site-mega li a {
+.peak-site-nav .peak-site-mega li a {
   display: block;
   margin: 0;
   padding-block: calc(var(--pico-nav-link-spacing-vertical) * 0.5);
@@ -531,7 +531,7 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 }
 
 /* A label above a column of links; not the title of a card or an article in the panel */
-.site-nav .site-mega :is(h2, h3, h4, h5, h6):not(article *, .peak-card *) {
+.peak-site-nav .peak-site-mega :is(h2, h3, h4, h5, h6):not(article *, .peak-card *) {
   margin-block-end: calc(var(--pico-spacing) * 0.5);
   color: var(--pico-h6-color);
   font-size: 0.75rem;
@@ -545,26 +545,26 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
  * Pico pulls every link in a nav's li out by its padding, and makes its buttons smaller. No
  * specificity, so a component's own rules win.
  */
-:where(.site-nav .site-mega) :where(a:not(.site-mega li a, [role="button"])) {
+:where(.peak-site-nav .peak-site-mega) :where(a:not(.peak-site-mega li a, [role="button"])) {
   display: inline;
   margin: 0;
   padding: 0;
 }
 
-:where(.site-nav .site-mega) :where(button, [role="button"]) {
+:where(.peak-site-nav .peak-site-mega) :where(button, [role="button"]) {
   margin: 0;
   padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
 }
 
 /*
- * A panel that folds with the menu (2.0.5): the same .site-mega in a <details class="dropdown">,
+ * A panel that folds with the menu (2.0.5): the same .peak-site-mega in a <details class="dropdown">,
  * for a panel that can't be written twice (ids, forms):
- *   <li><details class="dropdown"><summary class="site-dropdown-toggle">Products</summary>
- *     <div class="site-mega"><div class="container">…</div></div></details></li>
+ *   <li><details class="dropdown"><summary class="peak-site-dropdown-toggle">Products</summary>
+ *     <div class="peak-site-mega"><div class="container">…</div></div></details></li>
  * In the bar it lies under the header, in the open mobile menu it opens in place: a popover can't,
  * it is always lifted out of the page. Without anchor positioning it assumes the header's height.
  */
-.site-nav details.dropdown > .site-mega {
+.peak-site-nav details.dropdown > .peak-site-mega {
   position: fixed;
   z-index: var(--peak-z-dropdown);
   inset-inline: 0;
@@ -579,23 +579,23 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 }
 
 @supports (top: anchor(bottom)) {
-  .site-nav details.dropdown > .site-mega {
+  .peak-site-nav details.dropdown > .peak-site-mega {
     inset-block-start: anchor(--peak-site-header bottom, var(--peak-mega-offset, 4rem));
     max-block-size: calc(100dvh - anchor(--peak-site-header bottom, var(--peak-mega-offset, 4rem)));
   }
 }
 
-.site-nav .site-menu-popover:popover-open details.dropdown:has(> .site-dropdown-toggle) {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown:has(> .peak-site-dropdown-toggle) {
   display: block;
   margin-block: calc(var(--pico-nav-link-spacing-vertical) * -1);
 }
 
 /* A dropdown menu is as wide as its links: room for the panel's content as well */
-.site-nav:not([data-peak-menu-kind]) .site-menu-popover:popover-open:has(details[open] > .site-mega) {
+.peak-site-nav:not([data-peak-menu-kind]) .peak-site-menu-popover:popover-open:has(details[open] > .peak-site-mega) {
   inline-size: 24rem;
 }
 
-.site-nav .site-menu-popover:popover-open details.dropdown > .site-mega {
+.peak-site-nav .peak-site-menu-popover:popover-open details.dropdown > .peak-site-mega {
   position: static;
   max-block-size: none;
   overflow: visible;
@@ -616,16 +616,16 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 /*
  * Collapsible sidebar (docs: site/pages/navigation.html#collapsible-sidebar): data-peak-collapsed on the
  * sidebar narrows it to --peak-sidebar-collapsed-width and its .peak-sidebar-nav to icons. A
- * .site-sidebar-toggle with command="--peak-collapse" (peak-commands.js) toggles it.
+ * .peak-site-sidebar-toggle with command="--peak-collapse" (peak-commands.js) toggles it.
  * .peak-sidebar-nav.icons shows the icons only, always. A link's text stays for screen readers
  * (font-size 0); a link without an <i> shows its first letter. Nested lists and group labels are
  * hidden while collapsed.
  */
-:is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] {
+:is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] {
   --peak-sidebar-width: var(--peak-sidebar-collapsed-width, 4rem);
 }
 
-.site-sidebar-toggle {
+.peak-site-sidebar-toggle {
   display: inline-grid;
   place-items: center;
   min-inline-size: 2.75rem;
@@ -639,14 +639,13 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   line-height: 1;
 }
 
-/* Collapsed, the toggle sits centered above the icons */
-:is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] > .site-sidebar-toggle {
-  display: grid;
-  margin-inline: auto;
+/* Collapsed, the icons line up under the toggle, which stays where it was clicked (B161) */
+:is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed]:has(> .peak-site-sidebar-toggle) .peak-sidebar-nav {
+  max-inline-size: 2.75rem;
 }
 
 /* As the menu's close button (B51): the text color, and no ring for a mouse click (:focus-visible has the outline) */
-.site-sidebar-toggle:is(:hover, :active, :focus) {
+.peak-site-sidebar-toggle:is(:hover, :active, :focus) {
   --pico-background-color: transparent;
   --pico-border-color: transparent;
   background: transparent;
@@ -654,7 +653,7 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   box-shadow: none;
 }
 
-.site-sidebar-toggle:focus-visible {
+.peak-site-sidebar-toggle:focus-visible {
   outline: var(--pico-outline-width) solid var(--pico-primary-focus);
   box-shadow: none;
 }
@@ -664,27 +663,27 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
  * pair of icons of a panel that closes and opens: the first shows while open, the second while
  * collapsed, and neither turns.
  */
-.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] {
+.peak-site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] {
   rotate: 180deg;
 }
 
-.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] + [aria-hidden="true"] {
+.peak-site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"] + [aria-hidden="true"] {
   rotate: none;
 }
 
-.site-sidebar-toggle:not([aria-expanded="false"]) > [aria-hidden="true"] + [aria-hidden="true"],
-.site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"]:has(+ [aria-hidden="true"]) {
+.peak-site-sidebar-toggle:not([aria-expanded="false"]) > [aria-hidden="true"] + [aria-hidden="true"],
+.peak-site-sidebar-toggle[aria-expanded="false"] > [aria-hidden="true"]:has(+ [aria-hidden="true"]) {
   display: none;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a {
   gap: 0;
   padding-inline: 0;
   font-size: 0;
   text-align: center;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > i {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > i {
   display: inline-block;
   float: none;
   margin: 0;
@@ -695,7 +694,7 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
 
 /* A badge after the text (a count) is read with it, not shown: at font-size 0 its padding was
    left as a sliver beside the icon (B54) */
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > .peak-badge {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a > .peak-badge {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -706,18 +705,18 @@ nav details.dropdown > summary:not([role], .site-dropdown-toggle, .site-menu-pop
   white-space: nowrap;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) a:not(:has(> i))::first-letter {
   font-size: 1rem;
   font-weight: 600;
 }
 
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) ul ul {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) ul ul {
   display: none;
 }
 
 /* A section's title is hidden like a group label; the links of an open section stay, as icons */
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) details > summary,
-:is(.peak-sidebar-nav.icons, :is(.site-sidebar, :scope.site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) details > summary,
+:is(.peak-sidebar-nav.icons, :is(.peak-site-sidebar, :scope.peak-site-sidebar)[data-peak-collapsed] .peak-sidebar-nav) > :is(h2, h3, h4, h5, h6, p) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;

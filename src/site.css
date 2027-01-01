@@ -11,13 +11,13 @@
  * Blades pads a header, a main and a footer directly in the body (3.1.5 and later). The site header
  * has its nav's own padding, and what stays clear of a sticky one counts on its height (below).
  */
-.site-header,
-:scope.site-header {
+.peak-site-header,
+:scope.peak-site-header {
   padding-block: 0;
 }
 
 /* The same padding for a main anywhere, as beside a sidebar */
-.site-main {
+.peak-site-main {
   padding-block: var(--pico-block-spacing-vertical);
 }
 
@@ -25,50 +25,50 @@
  * A site header that is the first thing in the main, as where a page builder can only add to the
  * page's content (2.0.5): it sits at the top of the page, and the main's padding goes below it.
  */
-.site-main:has(> .site-header:first-child) {
+.peak-site-main:has(> .peak-site-header:first-child) {
   padding-block-start: 0;
 }
 
-.site-main > .site-header:first-child {
+.peak-site-main > .peak-site-header:first-child {
   margin-block-end: var(--pico-block-spacing-vertical);
 }
 
 /*
  * A main that starts or ends with a band, a cover slider or a picture across the window: its color
  * or picture meets the header and the footer, without a strip of page background between them.
- * Beside a sidebar .site-main keeps its padding, so that the two start at the same height.
+ * Beside a sidebar .peak-site-main keeps its padding, so that the two start at the same height.
  */
-:is(main, .site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):first-child) {
+:is(main, .peak-site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):first-child) {
   padding-block-start: 0;
 }
 
-:is(main, .site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):last-child) {
+:is(main, .peak-site-main):not(.peak-with-sidebar > *):has(> :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width):last-child) {
   padding-block-end: 0;
 }
 
-.site-nav :is(ul, ol) {
+.peak-site-nav :is(ul, ol) {
   flex-wrap: wrap;
 }
 
 /* The current page, or a section of this page in view (peak-scrollspy.js on a one-page site) */
-.site-nav :is(a, summary)[aria-current="page"],
-.site-nav a:is([aria-current="true"], [aria-current="location"]) {
+.peak-site-nav :is(a, summary)[aria-current="page"],
+.peak-site-nav a:is([aria-current="true"], [aria-current="location"]) {
   font-weight: bold;
 }
 
-.site-title {
+.peak-site-title {
   font-weight: bold;
   letter-spacing: var(--peak-heading-tracking);
   text-decoration: none;
 }
 
-.site-subtitle {
+.peak-site-subtitle {
   margin-inline-start: 0.5rem;
   font-weight: normal;
   color: var(--pico-muted-color);
 }
 
-.nav-sticky {
+.peak-nav-sticky {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--peak-z-sticky);
@@ -84,11 +84,11 @@
  * --peak-header-height on :root yourself. An overlay header scrolls away: nothing to keep clear,
  * unless it is sticky too (further down).
  */
-:scope:has(.nav-sticky:not([data-peak-nav-style="overlay"])) {
+:scope:has(.peak-nav-sticky:not([data-peak-nav-style="overlay"])) {
   --_peak-header: var(--peak-header-height, 4rem);
 }
 
-:scope:has(.nav-sticky:not([data-peak-nav-style="overlay"]) .peak-tab-nav) {
+:scope:has(.peak-nav-sticky:not([data-peak-nav-style="overlay"]) .peak-tab-nav) {
   --_peak-header: var(--peak-header-height, 7rem);
 }
 
@@ -99,13 +99,13 @@
  * which drops Blades' gap (its <i> floats), so those get a margin instead: in a details dropdown,
  * a popover menu (ul[popover]) and a mega menu (B50).
  */
-.site-nav summary > i,
-.site-nav :is(details, ul[popover], .site-mega) li a > i {
+.peak-site-nav summary > i,
+.peak-site-nav :is(details, ul[popover], .peak-site-mega) li a > i {
   margin-inline-end: 0.375ch;
   font-style: normal;
 }
 
-.site-nav i > :is(img, svg) {
+.peak-site-nav i > :is(img, svg) {
   display: inline-block;
   block-size: 1.25em;
   inline-size: auto;
@@ -113,7 +113,7 @@
 }
 
 /* An image or SVG in the site title is a logo next to the text */
-.site-title:has(> :is(img, svg)) {
+.peak-site-title:has(> :is(img, svg)) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -124,14 +124,14 @@
  * text then slid under the subtitle on narrow screens. The logo keeps its size; the title never
  * gets narrower than its content, and the subtitle wraps instead.
  */
-.site-title > :is(img, svg) {
+.peak-site-title > :is(img, svg) {
   flex: none;
   block-size: var(--peak-logo-size);
   inline-size: auto;
   max-inline-size: none;
 }
 
-.site-nav li > .site-title {
+.peak-site-nav li > .peak-site-title {
   flex: none;
 }
 
@@ -140,12 +140,12 @@
  * of room, as on a phone beside the menu button and the scheme switch. Kept at its full width,
  * it ran under them (B56).
  */
-.site-nav li > .site-title:only-child {
+.peak-site-nav li > .peak-site-title:only-child {
   flex: 0 1 auto;
   min-inline-size: min-content;
 }
 
-.site-subtitle {
+.peak-site-subtitle {
   min-inline-size: 0;
 }
 
@@ -154,7 +154,7 @@
  * the image's bottom edge: the subtitle beside it, aligned to that baseline, sat low. Centering
  * the item puts title, logo and subtitle on one line, as the links beside them are.
  */
-.site-nav li:has(> .site-title > :is(img, svg)) {
+.peak-site-nav li:has(> .peak-site-title > :is(img, svg)) {
   display: flex;
   align-items: center;
 }
@@ -162,12 +162,12 @@
 /*
  * Footer: after <main>, a rule above it, muted and a little smaller. Its own padding,
  * larger than Blades' body > footer has. When Peak applies only to stacks with the class peak, the
- * footer is a scope root itself, and inside @scope a plain .site-footer only matches descendants:
- * hence :scope.site-footer (which never matches in the global build, where :scope is :root).
+ * footer is a scope root itself, and inside @scope a plain .peak-site-footer only matches descendants:
+ * hence :scope.peak-site-footer (which never matches in the global build, where :scope is :root).
  * Pico gives paragraphs and lists color: var(--pico-color), so the muted color is set there too.
  */
-.site-footer,
-:scope.site-footer {
+.peak-site-footer,
+:scope.peak-site-footer {
   --pico-color: var(--pico-muted-color);
   padding-block: calc(var(--pico-spacing) * 2);
   border-block-start: var(--pico-border-width) solid var(--pico-muted-border-color);
@@ -175,7 +175,7 @@
   font-size: 0.9em;
 }
 
-:is(.site-footer, :scope.site-footer) > :last-child {
+:is(.peak-site-footer, :scope.peak-site-footer) > :last-child {
   margin-block-end: 0;
 }
 
@@ -202,33 +202,33 @@
 }
 
 /* The sidebar (Sidebar › Sidebar nav) lines up with main's padding */
-.site-sidebar,
-:scope.site-sidebar {
+.peak-site-sidebar,
+:scope.peak-site-sidebar {
   padding-block: var(--pico-block-spacing-vertical);
 }
 
 /*
  * Pico knows a breadcrumb only by its English name, nav[aria-label="breadcrumb"]: a translated one
- * lost its look. .site-breadcrumb has all of it, whatever the nav is called (B149). The divider is
+ * lost its look. .peak-site-breadcrumb has all of it, whatever the nav is called (B149). The divider is
  * drawn for the eye only: as plain content a screen reader reads "greater than" after each link.
  */
-.site-breadcrumb {
+.peak-site-breadcrumb {
   align-items: center;
   justify-content: start;
   margin-block-end: var(--pico-typography-spacing-vertical);
   font-size: 0.875em;
 }
 
-.site-breadcrumb ul li:not(:first-child) {
+.peak-site-breadcrumb ul li:not(:first-child) {
   margin-inline-start: var(--pico-nav-link-spacing-horizontal);
 }
 
-.site-breadcrumb ul li a {
+.peak-site-breadcrumb ul li a {
   margin: calc(var(--pico-nav-link-spacing-vertical) * -1) 0;
   margin-inline-start: calc(var(--pico-nav-link-spacing-horizontal) * -1);
 }
 
-.site-breadcrumb ul li:not(:last-child)::after {
+.peak-site-breadcrumb ul li:not(:last-child)::after {
   display: inline-block;
   position: absolute;
   inline-size: calc(var(--pico-nav-link-spacing-horizontal) * 4);
@@ -239,18 +239,18 @@
   white-space: nowrap;
 }
 
-:is(.site-breadcrumb, nav[aria-label="breadcrumb"]) ul li:not(:last-child)::after {
+:is(.peak-site-breadcrumb, nav[aria-label="breadcrumb"]) ul li:not(:last-child)::after {
   content: var(--pico-nav-breadcrumb-divider);
   content: var(--pico-nav-breadcrumb-divider) / "";
 }
 
 /* Blades' own divider for right-to-left pages */
-:is(.site-breadcrumb, nav[aria-label="breadcrumb"]):dir(rtl) ul li:not(:last-child)::after {
+:is(.peak-site-breadcrumb, nav[aria-label="breadcrumb"]):dir(rtl) ul li:not(:last-child)::after {
   content: "\\";
   content: "\\" / "";
 }
 
-.site-breadcrumb a[aria-current]:not([aria-current="false"]) {
+.peak-site-breadcrumb a[aria-current]:not([aria-current="false"]) {
   background-color: transparent;
   color: inherit;
   text-decoration: none;
@@ -270,14 +270,14 @@
   color-scheme: dark;
 }
 
-.site-nav select.peak-scheme {
+.peak-site-nav select.peak-scheme {
   inline-size: auto;
   margin: 0;
   padding-block: calc(var(--pico-form-element-spacing-vertical) * 0.5);
 }
 
 /* Nav alignment: links right after the title instead of at the far end */
-.site-nav[data-peak-nav-align="start"] {
+.peak-site-nav[data-peak-nav-align="start"] {
   justify-content: flex-start;
   gap: calc(var(--pico-nav-element-spacing-horizontal) * 4);
 }
@@ -289,7 +289,7 @@
  * no horizontal scrollbar, no 100vw, and unlike a clip-path it clips nothing, so a <details>
  * dropdown or a tooltip can hang out of the header.
  */
-:is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
+:is(.peak-site-header, :scope.peak-site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
   --_peak-nav-bg: var(--peak-bg);
   background-color: var(--_peak-nav-bg);
   border-image:
@@ -297,7 +297,7 @@
     fill 0 / 0 / 0 100vmax var(--pico-border-width);
 }
 
-:is(.site-header, :scope.site-header)[data-peak-nav-style="surface"] {
+:is(.peak-site-header, :scope.peak-site-header)[data-peak-nav-style="surface"] {
   --_peak-nav-bg: var(--peak-surface);
 }
 
@@ -306,10 +306,10 @@
  * cover image) instead of above it. It leaves the flow, so the picture starts at the top of the
  * page and the header spans the viewport. It is drawn in the dark scheme's colors on a dark fade,
  * so the title and links read on any picture.
- * The menus it opens are dark too. It scrolls away with the page, unless it is .nav-sticky too
+ * The menus it opens are dark too. It scrolls away with the page, unless it is .peak-nav-sticky too
  * (below).
  */
-:is(.site-header, :scope.site-header)[data-peak-nav-style="overlay"] {
+:is(.peak-site-header, :scope.peak-site-header)[data-peak-nav-style="overlay"] {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
@@ -320,13 +320,13 @@
 
 /* The picture under an overlay header starts at the top of the page: main's block padding left a
    strip of page background above it (B92) */
-:scope:has(.site-header[data-peak-nav-style="overlay"]) .site-main {
+:scope:has(.peak-site-header[data-peak-nav-style="overlay"]) .peak-site-main {
   padding-block-start: 0;
 }
 
 /*
- * A sticky overlay header (.nav-sticky too, 2.0.4): it stays in view, transparent over the picture
- * the page starts with (the first child of <main> or .site-main), and turns solid, in the page's
+ * A sticky overlay header (.peak-nav-sticky too, 2.0.4): it stays in view, transparent over the picture
+ * the page starts with (the first child of <main> or .peak-site-main), and turns solid, in the page's
  * background and colors, as that picture's end passes under it (fading over the last 2rem). CSS
  * only: a scroll-driven animation on the picture's view timeline, so it switches where the picture
  * ends, whatever its height. Fixed, not sticky: it stays out of the flow, and the picture keeps
@@ -346,22 +346,22 @@
  */
 @media screen {
   @supports (animation-timeline: view()) {
-    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky):has(:is(main, .site-main) > :first-child) {
+    :scope:has(.peak-site-header[data-peak-nav-style="overlay"].peak-nav-sticky):has(:is(main, .peak-site-main) > :first-child) {
       --_peak-header: var(--peak-header-height, 4rem);
       --_peak-page-bg: var(--pico-background-color);
       timeline-scope: --peak-nav-picture;
     }
 
-    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky .peak-tab-nav):has(:is(main, .site-main) > :first-child) {
+    :scope:has(.peak-site-header[data-peak-nav-style="overlay"].peak-nav-sticky .peak-tab-nav):has(:is(main, .peak-site-main) > :first-child) {
       --_peak-header: var(--peak-header-height, 7rem);
     }
 
-    :scope:has(.site-header[data-peak-nav-style="overlay"].nav-sticky) :is(main, .site-main) > :first-child {
+    :scope:has(.peak-site-header[data-peak-nav-style="overlay"].peak-nav-sticky) :is(main, .peak-site-main) > :first-child {
       --peak-cover-offset: 0px;
       view-timeline: --peak-nav-picture block;
     }
 
-    :scope:has(:is(main, .site-main) > :first-child) .site-header[data-peak-nav-style="overlay"].nav-sticky {
+    :scope:has(:is(main, .peak-site-main) > :first-child) .peak-site-header[data-peak-nav-style="overlay"].peak-nav-sticky {
       position: fixed;
       background: linear-gradient(oklch(0.12 0 0 / calc(0.6 - 0.6 * var(--_peak-nav-solid))), oklch(0.12 0 0 / 0));
       background-color: color-mix(in oklab, var(--_peak-page-bg) calc(100% * var(--_peak-nav-solid)), transparent);
@@ -396,11 +396,11 @@
  * block, so a heading above its links (a footer column) stays above them. .stacked puts one link
  * per line, for columns side by side in a grid.
  */
-.site-footer-nav {
+.peak-site-footer-nav {
   display: block;
 }
 
-.site-footer-nav ul {
+.peak-site-footer-nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
@@ -409,30 +409,30 @@
   list-style: none;
 }
 
-.site-footer-nav.stacked ul {
+.peak-site-footer-nav.stacked ul {
   flex-direction: column;
   align-items: start;
 }
 
-.site-footer-nav li {
+.peak-site-footer-nav li {
   margin: 0;
   padding: 0;
 }
 
-.site-footer-nav a {
+.peak-site-footer-nav a {
   color: inherit;
 }
 
 /* On a link, --pico-color is the link color: the current page takes the text color instead */
-.site-footer-nav a[aria-current="page"] {
+.peak-site-footer-nav a[aria-current="page"] {
   color: var(--peak-text);
 }
 
-.site-footer-text {
+.peak-site-footer-text {
   margin-block-end: 0;
 }
 
-.site-back-to-top {
+.peak-site-back-to-top {
   margin-block: calc(var(--pico-spacing) * 0.5) 0;
 }
 
@@ -441,7 +441,7 @@
  * turns while the menu is open. The link color comes from data-peak-link-style, as Pico's
  * .secondary/.contrast classes would turn a button into a filled one.
  */
-.site-nav .site-dropdown-toggle {
+.peak-site-nav .peak-site-dropdown-toggle {
   --_peak-link: var(--pico-primary);
   --_peak-link-hover: var(--pico-primary-hover);
   display: inline-flex;
@@ -459,36 +459,36 @@
 }
 
 /* On a summary: Pico's nav details already make up for its height */
-.site-nav summary.site-dropdown-toggle {
+.peak-site-nav summary.peak-site-dropdown-toggle {
   margin-block: 0;
 }
 
-.site-nav .site-dropdown-toggle[data-peak-link-style="secondary"],
-.site-nav[data-peak-link-style="secondary"] .site-dropdown-toggle:not([data-peak-link-style]) {
+.peak-site-nav .peak-site-dropdown-toggle[data-peak-link-style="secondary"],
+.peak-site-nav[data-peak-link-style="secondary"] .peak-site-dropdown-toggle:not([data-peak-link-style]) {
   --_peak-link: var(--pico-secondary);
   --_peak-link-hover: var(--pico-secondary-hover);
 }
 
-.site-nav .site-dropdown-toggle[data-peak-link-style="contrast"],
-.site-nav[data-peak-link-style="contrast"] .site-dropdown-toggle:not([data-peak-link-style]) {
+.peak-site-nav .peak-site-dropdown-toggle[data-peak-link-style="contrast"],
+.peak-site-nav[data-peak-link-style="contrast"] .peak-site-dropdown-toggle:not([data-peak-link-style]) {
   --_peak-link: var(--pico-contrast);
   --_peak-link-hover: var(--pico-contrast-hover);
 }
 
-.site-nav .site-dropdown-toggle:is(:hover, :focus-visible) {
+.peak-site-nav .peak-site-dropdown-toggle:is(:hover, :focus-visible) {
   color: var(--_peak-link-hover);
 }
 
-.site-nav .site-dropdown-toggle:focus-visible {
+.peak-site-nav .peak-site-dropdown-toggle:focus-visible {
   outline: var(--pico-outline-width) solid var(--pico-primary-focus);
   outline-offset: 0;
 }
 
-.site-nav .site-dropdown-toggle[aria-current="page"] {
+.peak-site-nav .peak-site-dropdown-toggle[aria-current="page"] {
   font-weight: bold;
 }
 
-.site-nav .site-dropdown-toggle::after {
+.peak-site-nav .peak-site-dropdown-toggle::after {
   content: "";
   inline-size: 1rem;
   block-size: 1rem;
@@ -496,8 +496,8 @@
   transition: transform var(--pico-transition);
 }
 
-.site-nav .site-dropdown-toggle:has(+ :popover-open)::after,
-.site-nav details[open] > .site-dropdown-toggle::after {
+.peak-site-nav .peak-site-dropdown-toggle:has(+ :popover-open)::after,
+.peak-site-nav details[open] > .peak-site-dropdown-toggle::after {
   transform: rotate(180deg);
 }
 
@@ -506,8 +506,8 @@
  * link (2.0.5). Only the bar's own links: not the title, a button, a link with a color class, or
  * what a dropdown or a panel holds.
  */
-.site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) .site-menu-popover > ul > li > a:not([role="button"], .site-title, .secondary, .contrast),
-.site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) > ul > li > a:not([role="button"], .site-title, .secondary, .contrast) {
+.peak-site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) .peak-site-menu-popover > ul > li > a:not([role="button"], .peak-site-title, .secondary, .contrast),
+.peak-site-nav:is([data-peak-link-style="secondary"], [data-peak-link-style="contrast"]) > ul > li > a:not([role="button"], .peak-site-title, .secondary, .contrast) {
   --pico-color: var(--_peak-bar-link);
 
   &:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
@@ -515,23 +515,23 @@
   }
 }
 
-.site-nav[data-peak-link-style="secondary"] {
+.peak-site-nav[data-peak-link-style="secondary"] {
   --_peak-bar-link: var(--pico-secondary);
   --_peak-bar-link-hover: var(--pico-secondary-hover);
 }
 
-.site-nav[data-peak-link-style="contrast"] {
+.peak-site-nav[data-peak-link-style="contrast"] {
   --_peak-bar-link: var(--pico-contrast);
   --_peak-bar-link-hover: var(--pico-contrast-hover);
 }
 
 /*
- * A search field in the bar: <li class="site-search">, a form or a widget. An input asks for about 20
+ * A search field in the bar: <li class="peak-site-search">, a form or a widget. An input asks for about 20
  * characters of its own, half the bar. Siteweiser's widget ([data-siteweiser-search])
  * draws its field in a shadow DOM: its custom properties inherit into it, so it follows Peak's colors
  * and the scheme. It is empty until its script ran, so it keeps the field's height (the bar doesn't jump).
  */
-.site-search [data-siteweiser-search] {
+.peak-site-search [data-siteweiser-search] {
   --sw-accent: var(--pico-primary);
   --sw-bg: var(--pico-background-color);
   --sw-text: var(--pico-color);
@@ -540,12 +540,12 @@
   font-size: 0.9375rem;
 }
 
-.site-search > :is(form, [data-siteweiser-search]) {
+.peak-site-search > :is(form, [data-siteweiser-search]) {
   inline-size: 14rem;
   max-inline-size: 100%;
 }
 
-.site-nav .site-menu-popover:popover-open .site-search > :is(form, [data-siteweiser-search]) {
+.peak-site-nav .peak-site-menu-popover:popover-open .peak-site-search > :is(form, [data-siteweiser-search]) {
   inline-size: 100%;
   /* A dropdown menu is as wide as its content, of which 100% is no measure */
   min-inline-size: min(16rem, 70vw);

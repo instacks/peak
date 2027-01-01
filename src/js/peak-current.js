@@ -2,7 +2,7 @@
  * peak-current.js: marks the links to the page you are on (docs:
  * site/pages/navigation.html#current-page). Load it anywhere on the page (defer is fine).
  *
- *   <nav class="site-nav" aria-label="Main" data-peak-current>
+ *   <nav class="peak-site-nav" aria-label="Main" data-peak-current>
  *     <ul><li><a href="/">Home</a></li><li><a href="/shop/">Shop</a></li></ul>
  *   </nav>
  *

@@ -27,7 +27,7 @@
   const theme = load();
   for (const [name, value] of Object.entries(theme)) root.style.setProperty(name, value);
 
-  const headerList = document.querySelector(".docs-header .site-nav > ul:last-child");
+  const headerList = document.querySelector(".docs-header .peak-site-nav > ul:last-child");
   if (Object.keys(theme).length && headerList && document.body.dataset.page !== "customize") {
     const li = document.createElement("li");
     li.innerHTML = '<a class="peak-badge accent docs-custom-theme" href="customize.html">Custom theme</a>';

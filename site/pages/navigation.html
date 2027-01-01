@@ -24,24 +24,24 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h2>Site header</h2>
 <p>
-  The <code>site-*</code> classes style a site's chrome. They're optional: a page that doesn't use
+  The <code>peak-site-*</code> classes style a site's chrome. They're optional: a page that doesn't use
   them is unaffected.
 </p>
 <ul>
-  <li><code>.site-header</code> around the navigation; <code>.nav-sticky</code> keeps it at the top while scrolling.</li>
-  <li><code>.site-nav</code> on the <code>&lt;nav&gt;</code>: wrapping lists, the current page in bold.</li>
+  <li><code>.peak-site-header</code> around the navigation; <code>.peak-nav-sticky</code> keeps it at the top while scrolling.</li>
+  <li><code>.peak-site-nav</code> on the <code>&lt;nav&gt;</code>: wrapping lists, the current page in bold.</li>
   <li><code>role="button"</code> on a link in the bar draws it as a button, in line with the other links.</li>
-  <li><code>.site-title</code> for the brand link, with an optional logo image or SVG (height <code>--peak-logo-size</code>) and <code>.site-subtitle</code> after it.</li>
+  <li><code>.peak-site-title</code> for the brand link, with an optional logo image or SVG (height <code>--peak-logo-size</code>) and <code>.peak-site-subtitle</code> after it.</li>
   <li><code>data-peak-nav-style="surface"</code> or <code>"bordered"</code> on the header gives it a background (and a bottom rule) that runs to the viewport edges; <code>"overlay"</code> lays it <a href="#overlay">over a picture</a>.</li>
   <li><code>data-peak-nav-align="start"</code> on the nav puts the links right after the title.</li>
 </ul>
 <peak-example>
-  <header class="site-header" data-peak-nav-style="surface">
-    <nav class="site-nav" data-peak-nav-align="start">
+  <header class="peak-site-header" data-peak-nav-style="surface">
+    <nav class="peak-site-nav" data-peak-nav-align="start">
       <ul>
         <li>
-          <a href="#site-header" class="site-title contrast"><img src="assets/favicon.svg" alt=""> Peak</a>
-          <small class="site-subtitle">CSS framework</small>
+          <a href="#site-header" class="peak-site-title contrast"><img src="assets/favicon.svg" alt=""> Peak</a>
+          <small class="peak-site-subtitle">CSS framework</small>
         </li>
       </ul>
       <ul>
@@ -75,13 +75,13 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
     --peak-header-height: 5rem;
   }
 </style>
-<header class="site-header nav-sticky">…</header>
+<header class="peak-site-header peak-nav-sticky">…</header>
 </peak-code>
 
 <h3 id="header-in-main">Inside the main</h3>
 <p>
-  Some page builders can only add to the page's content. A <code>.site-header</code> that is the first
-  thing in <code>.site-main</code> works there, too: the main's padding goes below it instead of
+  Some page builders can only add to the page's content. A <code>.peak-site-header</code> that is the first
+  thing in <code>.peak-site-main</code> works there, too: the main's padding goes below it instead of
   above, and it can be sticky. Keep it a direct child of the main: in a wrapper of its own it sticks
   only as long as the wrapper is in view. (<a href="#overlay">Over a picture</a> needs the header outside.)
 </p>
@@ -93,21 +93,21 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <a href="layout.html#backdrop">backdrop</a> band or a cover image. It leaves the flow, spans the
   viewport and is drawn in the dark scheme's colors on a dark fade, so the title and the links read
   on any picture, in both schemes; the menus it opens are dark too. It scrolls away with the page.
-  <code>.site-main</code> loses its top padding, so the picture starts at the top of the page.
+  <code>.peak-site-main</code> loses its top padding, so the picture starts at the top of the page.
   Use it on pages that start with a picture.
 </p>
 <peak-code lang="html">
-<header class="site-header" data-peak-nav-style="overlay">
-  <nav class="site-nav container">…</nav>
+<header class="peak-site-header" data-peak-nav-style="overlay">
+  <nav class="peak-site-nav container">…</nav>
 </header>
-<main class="site-main">
+<main class="peak-site-main">
   <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
   <div class="container">…</div>
 </main>
 </peak-code>
 <p id="overlay-sticky">
-  With <code>.nav-sticky</code> too, it stays in view: transparent over the picture, the first
-  child of <code>&lt;main&gt;</code> or <code>.site-main</code>, and solid in the page's background
+  With <code>.peak-nav-sticky</code> too, it stays in view: transparent over the picture, the first
+  child of <code>&lt;main&gt;</code> or <code>.peak-site-main</code>, and solid in the page's background
   and colors once the picture's end has passed under it, fading over the last 2rem. CSS only, on the picture's view timeline, so it
   switches where the picture ends, whatever its height; the picture keeps the whole screen, and
   <a href="#header-height">what stays clear of a sticky header</a> counts it, by
@@ -118,10 +118,10 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   its own. See the <a href="examples/photo.html">photographer example</a>.
 </p>
 <peak-code lang="html">
-<header class="site-header nav-sticky" data-peak-nav-style="overlay">
-  <nav class="site-nav container">…</nav>
+<header class="peak-site-header peak-nav-sticky" data-peak-nav-style="overlay">
+  <nav class="peak-site-nav container">…</nav>
 </header>
-<main class="site-main">
+<main class="peak-site-main">
   <div class="peak-slider cover" data-peak-slider aria-label="Recent work">…</div>
   <div class="container">…</div>
 </main>
@@ -135,11 +135,11 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   (<code>display: contents</code>) and the links are a normal row.
 </p>
 <peak-example preview-class="tall">
-  <nav class="site-nav" data-peak-menu="1024">
-    <ul><li><a href="#mobile-menu" class="site-title contrast">Brand</a></li></ul>
-    <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
-      <div class="site-menu-popover" id="demo-menu" popover>
+  <nav class="peak-site-nav" data-peak-menu="1024">
+    <ul><li><a href="#mobile-menu" class="peak-site-title contrast">Brand</a></li></ul>
+    <div class="peak-site-menu" data-peak-anchor>
+      <button type="button" class="peak-site-menu-toggle outline secondary" popovertarget="demo-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="peak-site-menu-popover" id="demo-menu" popover>
         <ul>
           <li><a href="#mobile-menu" aria-current="page">Home</a></li>
           <li><a href="#mobile-menu">Products</a></li>
@@ -162,16 +162,16 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   close it, no JavaScript. Drawers and sheets slide in from their edge and dim the page.
 </p>
 <p>
-  A <code>.site-menu-close</code> button first in the popover closes it from inside the panel. It
+  A <code>.peak-site-menu-close</code> button first in the popover closes it from inside the panel. It
   only shows in these kinds; in the bar and in the dropdown it's hidden.
 </p>
 <peak-example preview-class="tall">
-  <nav class="site-nav" data-peak-menu="1024" data-peak-menu-kind="drawer">
-    <ul><li><a href="#menu-kinds" class="site-title contrast">Brand</a></li></ul>
-    <div class="site-menu" data-peak-anchor>
-      <button type="button" class="site-menu-toggle outline secondary" popovertarget="demo-drawer-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
-      <div class="site-menu-popover" id="demo-drawer-menu" popover>
-        <button type="button" class="site-menu-close" popovertarget="demo-drawer-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+  <nav class="peak-site-nav" data-peak-menu="1024" data-peak-menu-kind="drawer">
+    <ul><li><a href="#menu-kinds" class="peak-site-title contrast">Brand</a></li></ul>
+    <div class="peak-site-menu" data-peak-anchor>
+      <button type="button" class="peak-site-menu-toggle outline secondary" popovertarget="demo-drawer-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="peak-site-menu-popover" id="demo-drawer-menu" popover>
+        <button type="button" class="peak-site-menu-close" popovertarget="demo-drawer-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
           <li><a href="#menu-kinds" aria-current="page">Home</a></li>
           <li><a href="#menu-kinds">Products</a></li>
@@ -187,7 +187,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <p>Two ways to give a link sub-pages:</p>
 <ul>
   <li>Pico's <code>&lt;details class="dropdown"&gt;</code>, drawn like a small select field (Pico's look, kept as it is).</li>
-  <li>A <code>.site-dropdown-toggle</code> button and a <code>ul[popover]</code> in the same <code>&lt;li&gt;</code>: drawn as a link with a chevron that turns while open, and anchored (see <a href="overlays.html#menus">Menus</a>). Its color follows <code>data-peak-link-style</code> (<code>secondary</code> or <code>contrast</code>).</li>
+  <li>A <code>.peak-site-dropdown-toggle</code> button and a <code>ul[popover]</code> in the same <code>&lt;li&gt;</code>: drawn as a link with a chevron that turns while open, and anchored (see <a href="overlays.html#menus">Menus</a>). Its color follows <code>data-peak-link-style</code> (<code>secondary</code> or <code>contrast</code>).</li>
 </ul>
 <p>
   In an open <a href="#mobile-menu">mobile menu</a>, a <code>&lt;details&gt;</code> dropdown opens in
@@ -195,7 +195,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   over them. For a header that folds into a mobile menu, prefer <code>&lt;details&gt;</code>.
 </p>
 <peak-example preview-class="tall visible">
-  <nav class="site-nav">
+  <nav class="peak-site-nav">
     <ul><li><strong>Brand</strong></li></ul>
     <ul>
       <li>
@@ -208,7 +208,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
         </details>
       </li>
       <li>
-        <button type="button" class="site-dropdown-toggle" data-peak-link-style="secondary" popovertarget="nav-sub">Popover</button>
+        <button type="button" class="peak-site-dropdown-toggle" data-peak-link-style="secondary" popovertarget="nav-sub">Popover</button>
         <ul id="nav-sub" popover>
           <li><a href="#dropdowns-in-the-bar">Poster CMS</a></li>
           <li><a href="#dropdowns-in-the-bar">Gallery</a></li>
@@ -219,29 +219,29 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 </peak-example>
 
 <p>
-  <code>.site-dropdown-toggle</code> works on the <code>&lt;summary&gt;</code>, too: a
+  <code>.peak-site-dropdown-toggle</code> works on the <code>&lt;summary&gt;</code>, too: a
   <code>&lt;details&gt;</code> dropdown drawn as a link. And <code>data-peak-link-style</code> on
-  the <code>.site-nav</code> sets the color of all its links and toggles at once; the title, buttons and links
+  the <code>.peak-site-nav</code> sets the color of all its links and toggles at once; the title, buttons and links
   with a color class of their own keep theirs.
 </p>
 
 <h3 id="mega-menu">Mega menu</h3>
 <p>
-  <code>.site-mega</code> on a <code>&lt;div popover&gt;</code> after a
-  <code>.site-dropdown-toggle</code> is a panel across the whole width, right under the
-  <code>.site-header</code>, for a large site's sections in columns. A <code>.container</code>
+  <code>.peak-site-mega</code> on a <code>&lt;div popover&gt;</code> after a
+  <code>.peak-site-dropdown-toggle</code> is a panel across the whole width, right under the
+  <code>.peak-site-header</code>, for a large site's sections in columns. A <code>.container</code>
   inside lines its content up with the page; group headings are small labels, the lists one link
   per line. Where anchor positioning is missing (older browsers) the panel sits
   <code>--peak-mega-offset</code> from the top of the screen: set it to the header's height.
 </p>
 <peak-example preview-class="visible">
-  <header class="site-header">
-    <nav class="site-nav">
+  <header class="peak-site-header">
+    <nav class="peak-site-nav">
       <ul><li><strong>Brand</strong></li></ul>
       <ul>
         <li>
-          <button type="button" class="site-dropdown-toggle" data-peak-link-style="secondary" popovertarget="demo-mega">Products</button>
-          <div class="site-mega" id="demo-mega" popover>
+          <button type="button" class="peak-site-dropdown-toggle" data-peak-link-style="secondary" popovertarget="demo-mega">Products</button>
+          <div class="peak-site-mega" id="demo-mega" popover>
             <div class="container peak-grid">
               <div><h3>Stacks</h3><ul><li><a href="#mega-menu">Poster CMS</a></li><li><a href="#mega-menu">Gallery</a></li><li><a href="#mega-menu">Peak</a></li></ul></div>
               <div><h3>Themes</h3><ul><li><a href="#mega-menu">Summit</a></li><li><a href="#mega-menu">Basecamp</a></li></ul></div>
@@ -257,19 +257,19 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 <p>Open Products: the panel spans the window under this example's header.</p>
 <p>
   A popover floats over the links of an open mobile menu instead of opening in place: in a header
-  that folds, put the <code>.site-mega</code> into a <code>&lt;details class="dropdown"&gt;</code>
+  that folds, put the <code>.peak-site-mega</code> into a <code>&lt;details class="dropdown"&gt;</code>
   instead. In the bar it is the same panel under the header; in the folded menu it opens in place, below
   its label.
 </p>
 <peak-example preview-class="visible">
-  <header class="site-header">
-    <nav class="site-nav" data-peak-link-style="secondary">
+  <header class="peak-site-header">
+    <nav class="peak-site-nav" data-peak-link-style="secondary">
       <ul><li><strong>Brand</strong></li></ul>
       <ul>
         <li>
           <details class="dropdown">
-            <summary class="site-dropdown-toggle">Services</summary>
-            <div class="site-mega">
+            <summary class="peak-site-dropdown-toggle">Services</summary>
+            <div class="peak-site-mega">
               <div class="container peak-grid" style="--peak-cols: 2">
                 <div><h3>Studio</h3><ul><li><a href="#mega-menu">Kitchens</a></li><li><a href="#mega-menu">Tables</a></li></ul></div>
                 <div><p>Not sure what you need?</p><p><a href="#mega-menu" role="button">Book a visit</a></p></div>
@@ -291,7 +291,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <code>data-peak-current</code> on the nav, or on any list of links.
 </p>
 <peak-code lang="html">
-  &lt;nav class="site-nav" aria-label="Main" data-peak-current&gt;
+  &lt;nav class="peak-site-nav" aria-label="Main" data-peak-current&gt;
     &lt;ul&gt;
       &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
       &lt;li&gt;&lt;a href="/shop/"&gt;Shop&lt;/a&gt;&lt;/li&gt;
@@ -310,12 +310,12 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h3 id="search-in-the-bar">Search in the bar</h3>
 <p>
-  <code>.site-search</code> on the <code>&lt;li&gt;</code> that holds a search field: a form of yours with an
+  <code>.peak-site-search</code> on the <code>&lt;li&gt;</code> that holds a search field: a form of yours with an
   <a href="forms.html">input</a>, or the site search of <a href="https://siteweiser.com/">Siteweiser</a>. The field is
   14rem wide in the bar and fills a folded menu, and Siteweiser's takes Peak's colors and follows the scheme.
 </p>
 <peak-code lang="html">
-  &lt;li class="site-search"&gt;&lt;div data-siteweiser-search data-mode="dropdown"&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="peak-site-search"&gt;&lt;div data-siteweiser-search data-mode="dropdown"&gt;&lt;/div&gt;&lt;/li&gt;
 </peak-code>
 
 <h2>Sidebar navigation</h2>
@@ -351,15 +351,15 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 </peak-example>
 <p>
   Put it in a <a href="grids.html#sidebar-layout"><code>.peak-with-sidebar</code></a> layout.
-  <code>.site-sidebar</code> on the <code>&lt;aside&gt;</code> lines it up with <code>.site-main</code>,
+  <code>.peak-site-sidebar</code> on the <code>&lt;aside&gt;</code> lines it up with <code>.peak-site-main</code>,
   which gives the main content its block padding.
 </p>
 <peak-code lang="html">
   <div class="container peak-with-sidebar sticky">
-    <aside class="site-sidebar">
+    <aside class="peak-site-sidebar">
       <nav class="peak-sidebar-nav" aria-label="Pages">…</nav>
     </aside>
-    <main class="site-main">…</main>
+    <main class="peak-site-main">…</main>
   </div>
 </peak-code>
 
@@ -398,21 +398,22 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h3 id="collapsible-sidebar">Collapsible sidebar</h3>
 <p>
-  <code>data-peak-collapsed</code> on a <code>.site-sidebar</code> narrows it to
+  <code>data-peak-collapsed</code> on a <code>.peak-site-sidebar</code> narrows it to
   <code>--peak-sidebar-collapsed-width</code> (4rem) and its sidebar navigation to icons: the
   <code>&lt;i&gt;</code> before each link's text, or the first letter of a link without one. The
   text stays for screen readers; nested lists and group labels are hidden. A
-  <code>.site-sidebar-toggle</code> button with <code>command="--peak-collapse"</code> toggles it
+  <code>.peak-site-sidebar-toggle</code> button with <code>command="--peak-collapse"</code> toggles it
   (<code>peak-commands.js</code> or <code>peak.js</code>, see <a href="getting-started.html#scripts">Scripts</a>) and keeps its
   <code>aria-expanded</code> in step; an <code>aria-hidden</code> glyph in it turns around while
   collapsed. With two of them, such as the two icons below, the first shows while the sidebar is
-  open and the second while it is collapsed. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
+  open and the second while it is collapsed. The button
+  stays in its place, and the icons line up under it. With <code>data-peak-collapse="remember"</code> the sidebar stays as it was left on
   the next pages. <code>.peak-sidebar-nav.icons</code> shows the icons only, always.
 </p>
 <peak-example>
   <div class="peak-with-sidebar" style="--peak-sidebar-width: 12rem">
-    <aside class="site-sidebar" id="demo-sidebar">
-      <button type="button" class="site-sidebar-toggle" command="--peak-collapse" commandfor="demo-sidebar" aria-label="Collapse the sidebar"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m16 15-3-3 3-3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m14 9 3 3-3 3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span></button>
+    <aside class="peak-site-sidebar" id="demo-sidebar">
+      <button type="button" class="peak-site-sidebar-toggle" command="--peak-collapse" commandfor="demo-sidebar" aria-label="Collapse the sidebar"><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m16 15-3-3 3-3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span class="peak-icon" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M9 3v18'/%3E%3Cpath d='m14 9 3 3-3 3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span></button>
       <nav class="peak-sidebar-nav" aria-label="Workspace">
         <ul>
           <li><a href="#collapsible-sidebar"><i>🏠</i> Dashboard</a></li>
@@ -499,13 +500,13 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h2>Breadcrumb</h2>
 <p>
-  <code>.site-breadcrumb</code> on a <code>&lt;nav&gt;</code>: the way to the current page, small, with
+  <code>.peak-site-breadcrumb</code> on a <code>&lt;nav&gt;</code>: the way to the current page, small, with
   space below. Name it in the page's language (<code>aria-label="Brotkrümel"</code>). Pico's
   <code>nav[aria-label="breadcrumb"]</code>, at text size, works too, but only with that English
   name. Screen readers don't read the dividers.
 </p>
 <peak-example>
-  <nav aria-label="breadcrumb" class="site-breadcrumb">
+  <nav aria-label="breadcrumb" class="peak-site-breadcrumb">
     <ul>
       <li><a href="#breadcrumb">Home</a></li>
       <li><a href="#breadcrumb">Stacks</a></li>
@@ -548,16 +549,16 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h2>Light/dark switch</h2>
 <p>
-  A <code>button.peak-scheme</code> in the nav, in an <code>li.site-scheme</code> (left out in print).
+  A <code>button.peak-scheme</code> in the nav, in an <code>li.peak-site-scheme</code> (left out in print).
   A <code>select.peak-scheme</code> is drawn compact there.
   See <a href="theming.html#scheme-switch">A light/dark switch</a>.
 </p>
 <peak-example>
-  <nav class="site-nav">
+  <nav class="peak-site-nav">
     <ul><li><strong>Brand</strong></li></ul>
     <ul>
       <li><a href="#light-dark-switch">Docs</a></li>
-      <li class="site-scheme">
+      <li class="peak-site-scheme">
         <button type="button" class="peak-scheme" aria-label="Dark mode"></button>
       </li>
     </ul>
@@ -566,13 +567,13 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
 
 <h2>Footer</h2>
 <p>
-  <code>.site-footer</code>: a rule above, muted and a little smaller. Inside it,
-  <code>.site-footer-nav</code> lays out a row of links, <code>.site-footer-text</code> holds the
-  copyright and <code>.site-back-to-top</code> a link back up.
+  <code>.peak-site-footer</code>: a rule above, muted and a little smaller. Inside it,
+  <code>.peak-site-footer-nav</code> lays out a row of links, <code>.peak-site-footer-text</code> holds the
+  copyright and <code>.peak-site-back-to-top</code> a link back up.
 </p>
 <peak-example>
-  <footer class="site-footer">
-    <nav class="site-footer-nav" aria-label="Footer">
+  <footer class="peak-site-footer">
+    <nav class="peak-site-footer-nav" aria-label="Footer">
       <ul>
         <li><a href="#footer">Home</a></li>
         <li><a href="#footer" aria-current="page">Products</a></li>
@@ -580,8 +581,8 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
         <li><a href="#footer">Privacy</a></li>
       </ul>
     </nav>
-    <p class="site-footer-text">© 2026 Example. All rights reserved.</p>
-    <p class="site-back-to-top"><a href="#top">Back to top ↑</a></p>
+    <p class="peak-site-footer-text">© 2026 Example. All rights reserved.</p>
+    <p class="peak-site-back-to-top"><a href="#top">Back to top ↑</a></p>
   </footer>
 </peak-example>
 <p>
@@ -589,16 +590,16 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
   <code>.stacked</code> to put one link per line:
 </p>
 <peak-example>
-  <footer class="site-footer">
+  <footer class="peak-site-footer">
     <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
-      <nav class="site-footer-nav stacked" aria-labelledby="footer-col-product">
+      <nav class="peak-site-footer-nav stacked" aria-labelledby="footer-col-product">
         <p id="footer-col-product"><strong>Product</strong></p>
         <ul>
           <li><a href="#footer">Features</a></li>
           <li><a href="#footer">Pricing</a></li>
         </ul>
       </nav>
-      <nav class="site-footer-nav stacked" aria-labelledby="footer-col-legal">
+      <nav class="peak-site-footer-nav stacked" aria-labelledby="footer-col-legal">
         <p id="footer-col-legal"><strong>Legal</strong></p>
         <ul>
           <li><a href="#footer">Imprint</a></li>
@@ -606,7 +607,7 @@ description: The site header, a mobile menu without JavaScript, dropdowns, sideb
         </ul>
       </nav>
     </div>
-    <p class="site-footer-text">© 2026 Example.</p>
+    <p class="peak-site-footer-text">© 2026 Example.</p>
   </footer>
 </peak-example>
 <p>When printing, the header, sidebar, breadcrumb, footer links, skip link and scheme switch are left out.</p>

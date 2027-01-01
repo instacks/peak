@@ -20,10 +20,10 @@ const js = files(path.join(root, "src", "js"), ".js")
   .join("\n");
 const data = JSON.parse(readFileSync(path.join(root, "classes.json"), "utf8"));
 const listed = Object.fromEntries(data.groups.flatMap((g) => Object.entries(g.classes)));
-const own = (c) => /^(peak|site)-/.test(c);
+const own = (c) => /^peak-/.test(c);
 
 test("classes.json lists every class in src, and no other", () => {
-  const inSrc = new Set(css.match(/\.(?:peak|site)-[a-z0-9-]+/g).map((c) => c.slice(1)));
+  const inSrc = new Set(css.match(/\.peak-[a-z0-9-]+/g).map((c) => c.slice(1)));
   assert.deepEqual([...inSrc].filter((c) => !listed[c]).sort(), [], "missing from classes.json");
   assert.deepEqual(Object.keys(listed).filter((c) => !inSrc.has(c)).sort(), [], "not in src");
   const all = data.groups.flatMap((g) => Object.keys(g.classes));
@@ -42,10 +42,10 @@ test("classes.json lists every modifier of a class, and only those", () => {
       else if (owner) (found[owner] ??= new Set()).add(c);
     }
   }
-  for (const [, list, mod] of css.matchAll(/:is\(((?:\.(?:peak|site)-[a-z0-9-]+,?\s*)+)\)\.([a-z][a-z0-9-]*)/g)) {
-    for (const c of list.match(/(?:peak|site)-[a-z0-9-]+/g)) add(c, mod);
+  for (const [, list, mod] of css.matchAll(/:is\(((?:\.peak-[a-z0-9-]+,?\s*)+)\)\.([a-z][a-z0-9-]*)/g)) {
+    for (const c of list.match(/peak-[a-z0-9-]+/g)) add(c, mod);
   }
-  for (const [, c, list] of css.matchAll(/\.((?:peak|site)-[a-z0-9-]+):is\(((?:\.[a-z][a-z0-9-]*,?\s*)+)\)/g)) {
+  for (const [, c, list] of css.matchAll(/\.(peak-[a-z0-9-]+):is\(((?:\.[a-z][a-z0-9-]*,?\s*)+)\)/g)) {
     for (const m of list.match(/[a-z][a-z0-9-]*/g)) if (!own(m)) add(c, m);
   }
   // Classes Peak combines with but doesn't own as modifiers: Pico's and page builders' own
@@ -81,8 +81,16 @@ test("classes.json: attributes, commands, knobs and scripts exist", () => {
   assert.deepEqual(problems, []);
 });
 
+test("every class of Peak's own starts with peak-", () => {
+  const names = data.groups.flatMap((g) => Object.keys(g.classes));
+  assert.ok(names.length > 100, "found them");
+  assert.deepEqual(names.filter((n) => !n.replace(/^\./, "").startsWith("peak-")), []);
+  // The names before 2.1
+  assert.deepEqual([...new Set((css + js).match(/\.(?:site-[a-z-]+|nav-sticky)/g) ?? [])], []);
+});
+
 test("data attributes and commands of Peak's own start with peak", () => {
-  // Blades' and Pico's names, and the search widget the nav gives its colors (.site-search)
+  // Blades' and Pico's names, and the search widget the nav gives its colors (.peak-site-search)
   const upstream = new Set(["data-theme", "data-tooltip", "data-placement", "data-compact", "data-caption", "data-siteweiser-search"]);
   const code = js.replace(/\/\*[\s\S]*?\*\/|(?<=\s)\/\/.*/g, "");
   const attrs = [...(css + code).matchAll(/(?<![\w-])data-[a-z][a-z-]*/g)].map((m) => m[0]);
