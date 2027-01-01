@@ -674,6 +674,8 @@
  */
 .peak-masonry {
   --_peak-gap: var(--peak-gap, var(--pico-grid-column-gap));
+  /* Blades makes every [role="group"], a labelled gallery too, a flex row: no columns (B159) */
+  display: block;
   columns: var(--peak-grid-min) var(--peak-cols, 3);
   column-gap: var(--_peak-gap);
 }

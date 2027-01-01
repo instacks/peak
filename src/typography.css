@@ -337,11 +337,11 @@ figure > blockquote + figcaption {
  * room follows --peak-header-height (site.css); --peak-scroll-offset sets it outright. A sticky tab
  * navigation in the page (.peak-tab-nav.sticky) adds its row.
  */
-:scope:has(.nav-sticky) [id] {
+:scope:has(.peak-nav-sticky) [id] {
   scroll-margin-block-start: var(--peak-scroll-offset, calc(var(--peak-header-height, 4rem) + 1rem));
 }
 
-:scope:has(.nav-sticky .peak-tab-nav) [id] {
+:scope:has(.peak-nav-sticky .peak-tab-nav) [id] {
   scroll-margin-block-start: var(--peak-scroll-offset, calc(var(--peak-header-height, 7rem) + 1.5rem));
 }
 

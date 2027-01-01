@@ -70,17 +70,17 @@ button.peak-scheme:not([aria-pressed]) {
 
 /* In a bar it takes one line's height, so it is level with the links and the bar no taller, and its
    icon ends where the bar's content does */
-.site-nav button.peak-scheme {
+.peak-site-nav button.peak-scheme {
   margin-block: calc((1lh - 2.5rem) / 2);
   vertical-align: top;
 }
 
-.site-nav > ul:last-child > li:last-child > button.peak-scheme:last-child,
-.site-nav > .site-menu:last-child > .site-menu-popover > ul > li:last-child > button.peak-scheme:last-child {
+.peak-site-nav > ul:last-child > li:last-child > button.peak-scheme:last-child,
+.peak-site-nav > .peak-site-menu:last-child > .peak-site-menu-popover > ul > li:last-child > button.peak-scheme:last-child {
   margin-inline-end: calc((var(--peak-icon-size, 1.25rem) - 2.5rem) / 2);
 }
 
 /* In a folded menu its icon starts where the links do */
-.site-nav .site-menu-popover:popover-open button.peak-scheme {
+.peak-site-nav .peak-site-menu-popover:popover-open button.peak-scheme {
   margin-inline-start: calc((var(--peak-icon-size, 1.25rem) - 2.5rem) / 2);
 }

@@ -148,7 +148,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
     await page.evaluate(() => {
       document.getElementById("mega-list").insertAdjacentHTML("beforeend", '<li><a href="#x" id="mega-icon"><i>★</i> Favorites</a></li>');
-      document.getElementById("mega-toggle").closest("li").insertAdjacentHTML("afterend", '<li><button type="button" class="site-dropdown-toggle" popovertarget="sub" id="sub-toggle">More</button><ul id="sub" popover><li><a href="#x" id="sub-icon"><i>★</i> Favorites</a></li></ul></li>');
+      document.getElementById("mega-toggle").closest("li").insertAdjacentHTML("afterend", '<li><button type="button" class="peak-site-dropdown-toggle" popovertarget="sub" id="sub-toggle">More</button><ul id="sub" popover><li><a href="#x" id="sub-icon"><i>★</i> Favorites</a></li></ul></li>');
     });
     const gap = (id) =>
       page.evaluate((id) => {
@@ -178,15 +178,17 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       return range.getBoundingClientRect().left - a.firstElementChild.getBoundingClientRect().right;
     });
     assert.ok(gap >= 4, `a gap between icon and text: ${gap}`);
+    const open = await rect(page, "side-toggle");
     await page.evaluate(() => document.getElementById("side").setAttribute("data-peak-collapsed", ""));
     const side = await rect(page, "side");
     near(side.width, 4 * rem, "4rem", 4);
     assert.equal(await style(page, "side-icon", "fontSize"), "0px");
     const icon = await page.evaluate(() => document.querySelector("#side-icon > i").getBoundingClientRect().toJSON());
     assert.ok(icon.width > 10 && icon.left >= side.left && icon.right <= side.right, "the icon shows, inside the sidebar");
-    near(icon.left + icon.width / 2, side.left + side.width / 2, "centered", 3);
     const toggle = await rect(page, "side-toggle");
-    near(toggle.left + toggle.width / 2, side.left + side.width / 2, "the toggle centered above them", 3);
+    assert.equal(toggle.left, open.left, "the toggle stays where it was clicked (B161)");
+    assert.equal(toggle.top, open.top);
+    near(icon.left + icon.width / 2, toggle.left + toggle.width / 2, "the icons line up under it", 3);
     assert.equal(await style(page, "side-plain", "fontSize", "::first-letter"), `${rem}px`, "a link without an icon shows its first letter");
     assert.ok((await rect(page, "side-plain")).height > 10);
     assert.equal(await style(page, "nested", "display"), "none", "nested lists hidden");

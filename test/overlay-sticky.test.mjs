@@ -1,4 +1,4 @@
-// A sticky overlay header (2.0.4): .nav-sticky on a data-peak-nav-style="overlay" header keeps it
+// A sticky overlay header (2.0.4): .peak-nav-sticky on a data-peak-nav-style="overlay" header keeps it
 // in view, transparent over the first picture, solid in the page's colors once the picture has
 // passed under it (a scroll-driven animation on the picture's view timeline). Both builds.
 import { test, before, after } from "node:test";
@@ -104,16 +104,16 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await page.close();
   });
 
-  test(`${file}: in print, without .nav-sticky or without a first picture, it lies over the page and scrolls away`, async () => {
+  test(`${file}: in print, without .peak-nav-sticky or without a first picture, it lies over the page and scrolls away`, async () => {
     const page = await openFixture(browser, "overlay-sticky.html", file, { height: H, media: "print" });
     assert.equal((await at(page, 0)).position, "absolute", "print");
     await page.emulateMedia({ media: "screen" });
-    await page.evaluate(() => document.getElementById("header").classList.remove("nav-sticky"));
+    await page.evaluate(() => document.getElementById("header").classList.remove("peak-nav-sticky"));
     let state = await at(page, H);
     assert.equal(state.position, "absolute", "not sticky");
     assert.ok(state.top < -H / 2, "scrolled away");
     await page.evaluate(() => {
-      document.getElementById("header").classList.add("nav-sticky");
+      document.getElementById("header").classList.add("peak-nav-sticky");
       document.getElementById("main").replaceChildren();
     });
     assert.equal((await at(page, 0)).position, "absolute", "no picture to follow");

@@ -5,7 +5,7 @@ Status: **done** (steps 1–7) (23 Nov 2026): the builder, the gallery page
 blog index and post, shop listing and product page), each checked at 390px and 1280px in light
 and dark in Chromium (Safari wasn't available). They found B24–B36 (`docs/PLAN.md` §5; all fixed
 in `src/` with tests except the B33 note) and added a few small APIs (`--peak-media-min`,
-`.site-footer-nav.stacked`, `.peak-hide-below-*`/`-from-*`, sidebar-nav group labels, the
+`.peak-site-footer-nav.stacked`, `.peak-hide-below-*`/`-from-*`, sidebar-nav group labels, the
 current link chip), so the next release is a minor one. Follow-up (1.3.0): `article.peak-prose`,
 fields in clusters, `.peak-card.featured` and `.peak-rating` were built and the examples use
 them; an icon button and a scroll-snap row are deferred, charts and a +/− stepper won't be
@@ -141,7 +141,7 @@ page. Gallery titles read "Kind: page" ("Club: events"; a site's first page just
 `<title>`s "Page · Name · Kind example" (a first page "Name · Kind example"); the menu button shows
 "Menu" next to its icon on every page; every footer ends with the invented-name notice, "More Peak
 examples" and "Back to top" (the documentation pages had none); the restaurant's menu and booking pages
-got the home page's footer; pages that start with a breadcrumb or text use `main.site-main` (only
+got the home page's footer; pages that start with a breadcrumb or text use `main.peak-site-main` (only
 pages that open with a full-width band or slider leave its padding out); a speaker page marks
 "Speakers" as its section (`aria-current="true"`); the conference's announcement banner sits above the header, as on the club and landing pages and in the docs. It found B90.
 
@@ -199,10 +199,10 @@ each (the listing and the detail page are different layouts).
 
 A docs page already has a site header, a sidebar, `<main>`, a table of contents and a footer
 (`layout()` in `scripts/docs.mjs`). An example inside `<peak-example>` would nest a second
-`.site-header` and `<main>` in it, its `h2`s would go into the docs' table of contents (the heading
+`.peak-site-header` and `<main>` in it, its `h2`s would go into the docs' table of contents (the heading
 pass only skips `h2`/`h3` *inside* `<peak-example>`, but ids still have to be unique per page), and
 it would be squeezed into the content column. The point of these examples is how the page chrome
-(`.site-header`, `.site-main`, `.peak-with-sidebar`, drawer, `.site-footer`) fits together, so each
+(`.peak-site-header`, `.peak-site-main`, `.peak-with-sidebar`, drawer, `.peak-site-footer`) fits together, so each
 example is a complete HTML document of its own.
 
 ### 2. Where the files go
@@ -272,9 +272,9 @@ contents), the description, a live preview, and actions:
   `closedby`, `<details name>` for accordions and tabs. A toast is shown by a button with
   `popovertarget` (toasts are `popover="manual"`, see `src/components/toast.css`).
 - Every page: `lang`, `<meta name="viewport">`, `<meta name="color-scheme" content="light dark">`,
-  a `.peak-skip-link` to `#content`, a `.site-header` with `.site-nav`, the mobile menu
-  (`.site-menu-toggle` / `.site-menu-popover`, see `site/pages/navigation.html`), a
-  `.site-footer`. Navigation links between the example pages work (blog ↔ post, shop ↔ product,
+  a `.peak-skip-link` to `#content`, a `.peak-site-header` with `.peak-site-nav`, the mobile menu
+  (`.peak-site-menu-toggle` / `.peak-site-menu-popover`, see `site/pages/navigation.html`), a
+  `.peak-site-footer`. Navigation links between the example pages work (blog ↔ post, shop ↔ product,
   every page → back to the docs gallery `../examples.html`); other links go to `#`.
 - Placeholder content is neutral and invented (no real brands, people or products). Images: reuse
   `site/assets/landscape.svg` and `product.svg` (`../assets/…`); add more SVG placeholders there if
@@ -307,18 +307,18 @@ Theme: default hue, maybe a display font input.
 - Testimonials: cards with `.peak-media` + `.peak-avatar`, `blockquote`.
 - FAQ: `.peak-accordion` (`<details name>`).
 - CTA: `.peak-band primary` with a short form (email input + button, `role="group"`).
-- Footer: `.site-footer-nav` columns, `.site-footer-text`, `.site-back-to-top`.
+- Footer: `.peak-site-footer-nav` columns, `.peak-site-footer-text`, `.peak-site-back-to-top`.
 
 ### 2. Admin dashboard (`dashboard.html`)
 
 Theme: lower `--peak-density`, neutral/low chroma, smaller radius.
 
-- Header: `.site-header` (sticky, `.nav-sticky`), search input, a user menu on a `.peak-avatar`
+- Header: `.peak-site-header` (sticky, `.peak-nav-sticky`), search input, a user menu on a `.peak-avatar`
   button (`ul[popover]`).
 - Layout: `.container-fluid` + `.peak-with-sidebar` with `.peak-sidebar-nav` (sections, current
   item `aria-current="page"`, counts as `.peak-badge`); on phones the nav also opens as a
   `.peak-drawer start` (same pattern as the docs' drawer in `layout()`).
-- Main: `.site-breadcrumb`; `h1` + `.peak-cluster` of actions; `.peak-tabs` for the period
+- Main: `.peak-site-breadcrumb`; `h1` + `.peak-cluster` of actions; `.peak-tabs` for the period
   (Today / 7 days / 30 days).
 - KPIs: `.peak-stats`.
 - "Goals": native `<meter>` / `<progress>` rows. **No chart**: Peak has no chart component; note
@@ -349,7 +349,7 @@ Theme: serif heading font (if there is an input for it), warmer hue.
 
 ### 3b. Blog post (`blog-post.html`)
 
-- `.site-breadcrumb` (Blog › Category).
+- `.peak-site-breadcrumb` (Blog › Category).
 - Article header: eyebrow, `h1`, `.peak-lead`, author row (`.peak-media` + `.peak-avatar`, name,
   date, reading time).
 - `.peak-with-sidebar sticky`: the article body in `.peak-prose` (paragraphs, `h2`/`h3` with
@@ -358,14 +358,14 @@ Theme: serif heading font (if there is an input for it), warmer hue.
   (wraps above the article on phones).
 - After the article: tags as `.peak-chip`s, author card, previous/next links (cards like the docs
   pager), related posts in `.peak-grid-auto`.
-- `.site-back-to-top`, footer.
+- `.peak-site-back-to-top`, footer.
 
 ### 4a. Shop listing (`shop.html`)
 
 Theme: warm hue, larger `--peak-radius`.
 
 - Header with a cart button (count `.peak-badge`) that opens the cart drawer.
-- `.site-breadcrumb`; `h1` + result count; sort `<select>`.
+- `.peak-site-breadcrumb`; `h1` + result count; sort `<select>`.
 - `.peak-with-sidebar`: filters in the aside: `<details>` groups (category checkboxes, price range
   `input[type=range]`, color radios), "Apply"; active filters as removable `.peak-chip`s above the
   grid.
@@ -378,7 +378,7 @@ Theme: warm hue, larger `--peak-radius`.
 
 ### 4b. Product page (`product.html`)
 
-- `.site-breadcrumb`.
+- `.peak-site-breadcrumb`.
 - `.peak-switcher` (or `.peak-grid`): image(s) on one side, details on the other: `h1`, price,
   rating as text for now, short description, variant choice (radios styled as `.peak-chip`s or a
   `<fieldset>`), size `<select>`, quantity `input[type=number]`, "Add to cart" button that shows a

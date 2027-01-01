@@ -21,11 +21,11 @@ body.docs {
   background-color: var(--peak-bg);
 }
 
-.docs-header .site-nav {
+.docs-header .peak-site-nav {
   min-block-size: var(--docs-header-height);
 }
 
-.docs-header .site-title {
+.docs-header .peak-site-title {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -33,12 +33,12 @@ body.docs {
   font-size: 1.125rem;
 }
 
-.docs-header .site-title img {
+.docs-header .peak-site-title img {
   inline-size: 1.75rem;
   block-size: 1.75rem;
 }
 
-.docs-header li:has(> .site-title) {
+.docs-header li:has(> .peak-site-title) {
   display: flex;
   align-items: center;
 }
@@ -694,7 +694,7 @@ body.docs {
   background-color: var(--peak-surface-sunken);
 }
 
-.docs-home-footer .site-title {
+.docs-home-footer .peak-site-title {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

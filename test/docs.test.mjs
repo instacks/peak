@@ -55,7 +55,7 @@ test("every Peak and site class in src is documented", () => {
     .map((f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""))
     .join("\n");
   const classes = new Set(source.match(/\.(?:peak|site)-[a-z0-9-]+/g).map((c) => c.slice(1)));
-  classes.add("nav-sticky");
+  classes.add("peak-nav-sticky");
   const missing = [...classes].filter((c) => !mentioned(c));
   assert.deepEqual(missing, [], `undocumented classes: ${missing.join(", ")}`);
 });
@@ -188,7 +188,7 @@ test("imprint and privacy policy: linked from every docs footer, listed nowhere 
     assert.ok(!readFileSync(path.join(out, "llms.txt"), "utf8").includes(file), `${file}: not in llms.txt`);
   }
   for (const file of docs) {
-    const footer = html[file].match(/<footer class="(?:docs-footer|site-footer docs-home-footer)">[\s\S]*?<\/footer>/)?.[0];
+    const footer = html[file].match(/<footer class="(?:docs-footer|peak-site-footer docs-home-footer)">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer, `${file}: a footer`);
     for (const link of ["imprint.html", "privacy.html"]) assert.ok(footer.includes(`href="${link}"`), `${file}: footer links ${link}`);
   }
@@ -497,7 +497,7 @@ test("for tools and language models: tokens.json, classes.json, llms.txt, llms-f
   assert.doesNotMatch(prose, /<peak-|\u0000|<\/?[a-z][a-z0-9-]*[\s>]/, "Markdown, no HTML outside code");
   // Every fence closes, and examples come as HTML code
   assert.equal((full.match(/^```/gm) ?? []).length % 2, 0, "fences are balanced");
-  assert.match(full, /```html\n<nav class="site-nav" data-peak-menu="1024">/);
+  assert.match(full, /```html\n<nav class="peak-site-nav" data-peak-menu="1024">/);
   assert.match(full, /\| `\.peak-card` \| A card's look/, "the class reference as a table");
   assert.match(full, /\| `--peak-hue` \| `250` \|/, "the inputs as a table");
 });

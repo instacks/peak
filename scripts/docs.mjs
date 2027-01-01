@@ -566,23 +566,23 @@ function headerLinks(page) {
 // The home layout: the body is a run of full-width sections; a footer with link columns
 function homeMain(body) {
   const column = (id, title, links) =>
-    `<nav class="site-footer-nav stacked" aria-labelledby="footer-${id}"><p id="footer-${id}"><strong>${title}</strong></p><ul>` +
+    `<nav class="peak-site-footer-nav stacked" aria-labelledby="footer-${id}"><p id="footer-${id}"><strong>${title}</strong></p><ul>` +
     links.map(([href, text]) => `<li><a href="${href}">${text}</a></li>`).join("") +
     `</ul></nav>`;
   return `<main id="content" class="docs-home container" tabindex="-1" style="--peak-section-spacing: clamp(3rem, 7vw, 5rem)">
 ${body}
 </main>
-<footer class="site-footer docs-home-footer">
+<footer class="peak-site-footer docs-home-footer">
 <div class="container">
 <div class="peak-grid-auto" style="--peak-grid-min: 9rem">
-<div class="docs-home-brand"><p><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak CSS</a></p><p><small class="peak-text-muted">Modern CSS for semantic HTML. Version ${esc(pkg.version)}, MIT licensed.</small></p></div>
+<div class="docs-home-brand"><p><a class="peak-site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak CSS</a></p><p><small class="peak-text-muted">Modern CSS for semantic HTML. Version ${esc(pkg.version)}, MIT licensed.</small></p></div>
 ${column("docs", "Docs", [["getting-started.html", "Getting started"], ["theming.html", "Theming"], ["cards.html", "Components"], ["customize.html", "Customizer"]])}
 ${column("reference", "Reference", [["tokens.html", "Tokens"], ["classes.html", "Class reference"], ["examples.html", "Examples"], ["accessibility.html", "Accessibility"]])}
 ${column("project", "Project", [[repoUrl, "GitHub"], [`https://www.npmjs.com/package/${pkg.name}`, "npm"], [`${repoUrl}/releases`, "Releases"], [`${repoUrl}/issues`, "Issues"]])}
 ${column("about", "About", [["why.html", "Why Peak"], ["vs-pico.html", "Peak vs Pico"], ["vs-bootstrap.html", "Peak vs Bootstrap"], ["vs-tailwind.html", "Peak vs Tailwind"]])}
 ${column("tools", "For tools", [["llms.txt", "llms.txt"], ["llms-full.txt", "llms-full.txt"], ["tokens.json", "tokens.json"], ["classes.json", "classes.json"]])}
 </div>
-<p class="site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself. ${legalLinks}</p>
+<p class="peak-site-footer-text">Built on <a href="https://blades.dev/">Blades CSS</a>, a maintained fork of <a href="https://picocss.com/">Pico CSS</a>. This site is styled by Peak itself. ${legalLinks}</p>
 </div>
 </footer>
 `;
@@ -644,11 +644,11 @@ ${SEARCH_SCRIPT}
 ${page.file === "index.html" ? jsonLd() : ""}</head>
 <body id="top" class="docs" data-page="${page.file.replace(/\.html$/, "")}">
 <a class="peak-skip-link" href="#content">Skip to content</a>
-<header class="site-header docs-header" data-peak-nav-style="bordered">
-<nav class="site-nav container-fluid" aria-label="Site">
+<header class="peak-site-header docs-header" data-peak-nav-style="bordered">
+<nav class="peak-site-nav container-fluid" aria-label="Site">
 <ul>
 <li><button type="button" class="docs-menu-button secondary outline" command="show-modal" commandfor="docs-drawer" aria-label="Open the page list"><span class="peak-icon menu" aria-hidden="true"></span></button></li>
-<li><a class="site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a></li>
+<li><a class="peak-site-title" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Peak</a></li>
 </ul>
 <ul>
 <li class="docs-header-search">${searchBox("header")}</li>
@@ -724,7 +724,7 @@ function jsonLd() {
     isBasedOn: { "@type": "SoftwareSourceCode", name: "Blades CSS", url: "https://blades.dev/", "codeRepository": "https://github.com/open-sveti/blades" },
     hasPart: [
       { "@type": "Dataset", name: "Peak inputs (tokens.json)", url: `${siteUrl}tokens.json`, encodingFormat: "application/json", "description": "Machine-readable JSON specification of all --peak-* CSS custom property inputs for Peak CSS, including types, default values, ranges, units, and documentation.", "license": license, creator: author },
-      { "@type": "Dataset", name: "Peak classes (classes.json)", url: `${siteUrl}classes.json`, encodingFormat: "application/json", "description": "Machine-readable JSON reference of all Peak CSS utility and component classes (peak-*, site-*), including modifiers, data attributes, custom property knobs, and scripts.", "license": license, creator: author },
+      { "@type": "Dataset", name: "Peak classes (classes.json)", url: `${siteUrl}classes.json`, encodingFormat: "application/json", "description": "Machine-readable JSON reference of all Peak CSS utility and component classes (peak-*, peak-site-*), including modifiers, data attributes, custom property knobs, and scripts.", "license": license, creator: author },
     ],
   };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n`;
@@ -850,7 +850,7 @@ function llmsTxt(pages, examples) {
 
 > ${pkg.description}
 
-Peak (npm: \`${pkg.name}\`, version ${pkg.version}, ${pkg.license}) is a CSS framework: one stylesheet over semantic HTML, styled further with \`peak-*\` classes (page chrome: \`site-*\`) and themed with \`--peak-*\` custom properties (inputs) that generate the palette, type scale and spacing. It needs no build step. Small optional scripts (all in \`peak.js\`) remember the light/dark choice, add commands (\`--peak-dismiss\`, \`--peak-collapse\`, \`--peak-load\`), build tables from CSV and drive sliders and lightboxes. A scoped build (\`peak.scoped.min.css\`) styles only what's inside \`.peak\`.
+Peak (npm: \`${pkg.name}\`, version ${pkg.version}, ${pkg.license}) is a CSS framework: one stylesheet over semantic HTML, styled further with \`peak-*\` classes (page chrome: \`peak-site-*\`) and themed with \`--peak-*\` custom properties (inputs) that generate the palette, type scale and spacing. It needs no build step. Small optional scripts (all in \`peak.js\`) remember the light/dark choice, add commands (\`--peak-dismiss\`, \`--peak-collapse\`, \`--peak-load\`), build tables from CSV and drive sliders and lightboxes. A scoped build (\`peak.scoped.min.css\`) styles only what's inside \`.peak\`.
 
 - Every class, modifier, data attribute and command: ${siteUrl}classes.json (also \`${pkg.name}/classes.json\`)
 - Every input, with default, range and description: ${siteUrl}tokens.json (also \`${pkg.name}/tokens.json\`)

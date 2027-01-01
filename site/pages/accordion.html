@@ -136,15 +136,15 @@ description: Both from the details element, with no JavaScript. Accordions anima
 </peak-example>
 <p>
   The same row can link to the sections of a long page (Talks, Workshops, Rooms) and stay in view:
-  put it in the sticky site header, after the <code>.site-nav</code>, and add
+  put it in the sticky site header, after the <code>.peak-site-nav</code>, and add
   <code>data-peak-scrollspy</code> to mark the section being read (<a href="navigation.html#scrollspy">Scrollspy</a>).
   A sticky header that holds a tab nav is taller, so a section jumped to keeps more room below it
   (8.5rem instead of 5rem). Both follow the <a href="navigation.html#header-height">header's
   height</a> (<code>--peak-header-height</code>: 1rem or 1.5rem more); <code>--peak-scroll-offset</code>
   sets that room outright.
 </p>
-<pre><code>&lt;header class="site-header nav-sticky"&gt;
-  &lt;nav class="site-nav container"&gt;…&lt;/nav&gt;
+<pre><code>&lt;header class="peak-site-header peak-nav-sticky"&gt;
+  &lt;nav class="peak-site-nav container"&gt;…&lt;/nav&gt;
   &lt;nav class="peak-tab-nav container" data-peak-scrollspy aria-label="On this page"&gt;
     &lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#talks&quot;&gt;Talks&lt;/a&gt;&lt;/li&gt; …&lt;/ul&gt;
   &lt;/nav&gt;
@@ -158,7 +158,7 @@ description: Both from the details element, with no JavaScript. Accordions anima
   the header and the row.
 </p>
 <peak-code lang="html">
-<main class="site-main">
+<main class="peak-site-main">
   <section class="peak-hero">…</section>
   <nav class="peak-tab-nav sticky container" data-peak-scrollspy aria-label="On this page">
     <ul><li><a href="#talks">Talks</a></li> …</ul>

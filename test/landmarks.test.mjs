@@ -22,7 +22,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       const out = { header: pad("header"), band: pad("main"), gap: $("band").getBoundingClientRect().top - $("header").getBoundingClientRect().bottom };
       $("main").append($("band"));
       out.bandLast = pad("main");
-      $("main").classList.add("site-main");
+      $("main").classList.add("peak-site-main");
       out.siteMainLast = pad("main");
       $("main").prepend($("band"));
       out.siteMainFirst = pad("main");
@@ -41,20 +41,20 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
       layout.replaceWith(main);
       $("band").remove();
       out.siteMainText = pad("main");
-      main.classList.remove("site-main");
+      main.classList.remove("peak-site-main");
       out.plain = pad("main");
       return out;
     });
-    assert.deepEqual(r.header, [false, false], ".site-header: only its nav's padding");
+    assert.deepEqual(r.header, [false, false], ".peak-site-header: only its nav's padding");
     assert.ok(Math.abs(r.gap) < 0.5, `the band meets the header: ${r.gap}`);
     assert.equal(r.band[0], false, "a band first");
     assert.equal(r.bandLast[1], false, "a band last");
-    assert.deepEqual(r.siteMainFirst, [false, true], "a band first in .site-main");
-    assert.deepEqual(r.siteMainLast, [true, false], "a band last in .site-main");
-    assert.deepEqual(r.picture, [false, true], "a picture across the window first in .site-main");
+    assert.deepEqual(r.siteMainFirst, [false, true], "a band first in .peak-site-main");
+    assert.deepEqual(r.siteMainLast, [true, false], "a band last in .peak-site-main");
+    assert.deepEqual(r.picture, [false, true], "a picture across the window first in .peak-site-main");
     assert.deepEqual(r.narrowPicture, [true, true], "a picture in the container keeps its distance");
-    assert.deepEqual(r.sidebar, [true, true], ".site-main beside a sidebar keeps its padding");
-    assert.deepEqual(r.siteMainText, [true, true], ".site-main that starts and ends with text");
+    assert.deepEqual(r.sidebar, [true, true], ".peak-site-main beside a sidebar keeps its padding");
+    assert.deepEqual(r.siteMainText, [true, true], ".peak-site-main that starts and ends with text");
     // The global build only: in the scoped one Blades' rule can't reach the body from inside .peak
     if (file === "peak.css") assert.deepEqual([r.band[1], r.bandLast[0], ...r.plain], [true, true, true, true], "elsewhere Blades' padding");
     await page.close();

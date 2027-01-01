@@ -730,6 +730,9 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B156 | Low | A built-in Stacks text block in a `.peak-list` item kept its paragraph's margin: about a line too much space below each item's text, above the line between the items. | `stacks.css` | **Fixed** in 2.0.13. |
 | B157 | Low | `.peak-lead`, the `.peak-text-*` colors and a muted item of a check list didn't reach a built-in Stacks text block inside them: its paragraphs have a color of their own. | `stacks.css` | **Fixed** in 2.0.13: such a block takes the color of the element around it. |
 | B158 | Low | A centered `.peak-lead` was left of the middle where its container is wider than the measure (the pricing page of the SaaS example): the text was centered in its box, but not the box. | `typography.css` | **Fixed** in 2.0.13. |
+| B159 | Medium | A `.peak-masonry` with `role="group"` (a labelled gallery) lost its columns: Blades makes every group an `inline-flex` row, so all items stood in one row, wider than a phone. | `layout.css` | **Fixed** in 2.1.0. |
+| B160 | Medium | On paper with margins (A4 with 10 mm: 718px) `.container` took its width for small screens, 510px: a third of the paper stayed empty, and a sidebar layout (the printable CV) wrapped into one column. | `media.css` | **Fixed** in 2.1.0: in print only `--peak-container-max` limits it. |
+| B161 | Low | The sidebar's collapse button jumped 11px to the side when clicked: collapsed it was centered above the icons, open it stood at the start. | `nav.css` | **Fixed** in 2.1.0: the button stays, the icons line up under it. |
 
 ---
 
@@ -845,6 +848,8 @@ What else a visitor can see:
 **2.0.12 (1 Jan 2027):** a dialog or a popover written inside a row or a grid opens in the middle of the screen again (B155, `test/grids.test.mjs`). CSS only, nothing renamed: a patch release.
 
 **2.0.13 (1 Jan 2027):** three fixes: text blocks from Stacks in lists and in colored elements (B156, B157), and a centered lead text (B158). New: a sidebar's collapse button can hold two icons, one for the open sidebar and one for the collapsed (`src/nav.css`, `test/navshell.test.mjs`). Nothing renamed: a patch release.
+
+**2.1.0 (1 Jan 2027):** every class of Peak's own starts with `peak-`: the 20 `site-*` classes are `peak-site-*`, `nav-sticky` is `peak-nav-sticky` (earlier entries here keep the old names). A breaking change in a minor release, decided by the owner: 2.0 is days old and has no users outside inStacks, so the old names are gone without aliases. And three fixes: a masonry wall with `role="group"` keeps its columns (B159), a printed page uses the paper between its margins (B160), and the sidebar's collapse button stays in its place (B161).
 
 **2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 29 bug fixes (B111 to B138 and B144 in §6), no new or renamed API: a patch release. In the CSS five fixes: a gap in two-level menus (B139), and what the first run of the suite in Firefox and WebKit found (B140 to B142 and B145: the scoped build's tabs in Firefox showed every panel; masonry cards had twice the space in Safari). Known: seams in Safari (B143). In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 

@@ -44,7 +44,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
   test(`${file}: without a sticky header nothing is taken off; the tab nav sticks at the top`, async () => {
     const page = await openFixture(browser, "header.html", file, { height: H });
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-    await page.evaluate(() => document.getElementById("header").classList.remove("nav-sticky"));
+    await page.evaluate(() => document.getElementById("header").classList.remove("peak-nav-sticky"));
     near((await rect(page, "cover")).height, H, "the cover: the whole screen");
     await page.evaluate(() => window.scrollTo(0, document.getElementById("two").offsetTop));
     near((await rect(page, "tabs")).top, -0.5 * rem, "the tab nav's padding above the screen");
@@ -52,7 +52,7 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     // A header with a tab nav row assumes 7rem
     await page.evaluate(() => {
       const header = document.getElementById("header");
-      header.classList.add("nav-sticky");
+      header.classList.add("peak-nav-sticky");
       header.append(Object.assign(document.createElement("nav"), { className: "peak-tab-nav", innerHTML: "<ul><li><a href='#one'>One</a></li></ul>" }));
       window.scrollTo(0, 0);
     });

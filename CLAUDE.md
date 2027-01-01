@@ -14,7 +14,7 @@ PLAN Appendix A.
 src/peak.css            entry, global build: layer order + imports (no rules here)
 src/peak.scoped.css     entry, scoped build (see below)
 tokens.json             single source for the --peak-* inputs (ranges, labels, editor hints); in the npm package
-classes.json            every peak-/site- class: summary, modifiers, attributes, knobs, docs anchor;
+classes.json            every class: summary, modifiers, attributes, knobs, docs anchor;
                         in the npm package; test/classes.test.mjs checks it against src/
 src/inputs.css          GENERATED from tokens.json: @property + :root defaults (never scoped)
 src/tokens.css          semantic --peak-* tokens and the --pico-* bridge
@@ -54,7 +54,7 @@ src/nav.css             peak.components: mobile menu (popover, per-breakpoint bl
 src/scoped.css          rules for the scoped build only
 src/popover-anchor.css  popovers, menus, tooltips and CSS anchor positioning
 src/starting-style.css  @starting-style entry/exit transitions for dialog and popover
-src/site.css            site chrome classes (.site-nav, .site-main…), stable names for themes
+src/site.css            site chrome classes (.peak-site-nav, .peak-site-main…)
 index.html              manual test page (loads dist/peak.css)
 test/*.test.mjs         node:test + Playwright checks; fixtures in test/fixtures/ (live.test.mjs: the
                         scripts in dialogs, with content added later, two of a kind)
@@ -248,8 +248,8 @@ full-width Peak sections with no page list or table of contents; `<peak-facts>` 
   across pages): small opt-in utility scripts, no dependencies, and the CSS side must work
   without them.
 - New classes are prefixed `peak-` (`.peak-badge`); Pico's variant names (`.secondary`,
-  `.outline`…) stay unprefixed and only apply together with a Peak class. Existing `.site-*`
-  names are kept stable for themes and custom CSS written against them.
+  `.outline`…) stay unprefixed and only apply together with a Peak class. `peak-site-*`
+  is the page chrome (header, nav, sidebar, footer).
 - Data attributes and custom commands are prefixed too: `data-peak-*`, `--peak-*`. The exceptions
   are Blades' own (`data-theme`, `data-tooltip`, `data-placement`, `data-compact`, `data-caption` on
   code); `test/classes.test.mjs` checks both.

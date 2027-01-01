@@ -135,11 +135,11 @@
    * (unlike shadows): a fill behind the system's text colors. The header keeps a rule below.
    */
   .peak-band,
-  :is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
+  :is(.peak-site-header, :scope.peak-site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
     border-image-source: none;
   }
 
-  :is(.site-header, :scope.site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
+  :is(.peak-site-header, :scope.peak-site-header):is([data-peak-nav-style="surface"], [data-peak-nav-style="bordered"]) {
     border-block-end: 1px solid CanvasText;
   }
 }
@@ -155,8 +155,14 @@
     color-scheme: light;
   }
 
-  :is(.site-header, :scope.site-header, .site-sidebar, :scope.site-sidebar),
-  :is(.peak-skip-link, .site-menu-toggle, .site-scheme, .site-footer-nav, .site-back-to-top, .site-breadcrumb) {
+  /* A4 inside its margins is narrower than a tablet: the container took a phone's width, two thirds of the
+     paper, and a sidebar layout wrapped (B160) */
+  .container {
+    max-width: var(--peak-container-max);
+  }
+
+  :is(.peak-site-header, :scope.peak-site-header, .peak-site-sidebar, :scope.peak-site-sidebar),
+  :is(.peak-skip-link, .peak-site-menu-toggle, .peak-site-scheme, .peak-site-footer-nav, .peak-site-back-to-top, .peak-site-breadcrumb) {
     display: none;
   }
 
