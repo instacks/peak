@@ -663,6 +663,11 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     assert.ok(parseFloat(await style(page, "s-callout", "paddingTop")) > 0);
     // The box's padding is the space below its last text: no paragraph margin on top (B39)
     for (const id of ["s-callout-last", "p-callout-last", "p-panel-last"]) assert.equal(await style(page, id, "marginBottom"), "0px", id);
+    // A word written as a paragraph in a row: no space of its own, so it sits beside the badge (B154)
+    assert.equal(await style(page, "p-cluster-last", "marginBottom"), "0px");
+    assert.notEqual(await style(page, "p-cluster-other", "marginBottom"), "0px", "only the built-in text stacks");
+    const middles = await page.evaluate(() => ["p-cluster-badge", "p-cluster-last"].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.top + r.height / 2; }));
+    assert.ok(Math.abs(middles[0] - middles[1]) <= 2, `badge at ${middles[0]}, word at ${middles[1]}`);
     assert.equal(await style(page, "s-hide-below", "display"), "block");
     assert.equal(await style(page, "s-hide-from", "display"), "none", "over Stacks' display: block");
     assert.notEqual(await style(page, "s-band", "borderImageSource"), "none", "the band's full-width background survives Stacks' border: 0");

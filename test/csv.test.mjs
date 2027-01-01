@@ -95,5 +95,10 @@ test("peak-csv.js: group rows, yes/no marks with their labels, data-peak-label f
   await page.setViewportSize({ width: 390, height: 800 });
   const before = await page.evaluate(() => getComputedStyle(document.querySelector("#compare tbody tr:nth-child(2) td"), "::before").content);
   assert.equal(before, '"Basic"');
+  // An empty cell would be a label without a value (B153); in a wide table it holds its column
+  const empty = () => page.evaluate(() => getComputedStyle(document.querySelector("#compare tbody tr:nth-child(2) td:last-child")).display);
+  assert.equal(await empty(), "none");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  assert.equal(await empty(), "table-cell");
   await page.close();
 });
