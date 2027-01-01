@@ -26,12 +26,12 @@
  * gallery's thumbnail sets its own margin, which took the gap's place in columns and was added to
  * it in Safari's grid-lanes (B82, B145).
  */
-.peak-masonry > * {
+.peak-masonry > :where(:not(dialog, [popover])) {
   margin-block: 0 var(--peak-gap, var(--pico-grid-row-gap));
 }
 
 @supports (display: grid-lanes) {
-  .peak-masonry > * {
+  .peak-masonry > :where(:not(dialog, [popover])) {
     margin-block: 0;
   }
 }

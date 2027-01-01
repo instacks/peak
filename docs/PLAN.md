@@ -726,6 +726,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B152 | Medium | A `.peak-table` inside `.peak-prose` had two scroll boxes: the wrapper and the table itself (`.peak-prose table`). On a narrow screen the table scrolled, which the keyboard couldn't reach (the wrapper takes the focus), and `.sticky-header` didn't stick at any width. | `typography.css` | **Fixed** in 2.0.8: the prose rule leaves tables inside `.peak-table` alone (`test/tables.test.mjs`). |
 | B153 | Medium | A stacked table listed its empty cells, too: in a Markdown schedule, which can't join cells, a coffee break was followed by the bare labels of the other rooms. Found in an export of the Stacks theme. | `components/table.css` | **Fixed** in 2.0.11: an empty cell is left out while the table is stacked. |
 | B154 | Low | A word in a built-in Stacks text block inside a `.peak-cluster` kept its paragraph's margin, about 20px below it: it sat above the middle of the row, and the next block too far away. | `stacks.css` | **Fixed** in 2.0.11: the block's last element has no margin there, as on a plain page. |
+| B155 | Medium | A dialog with `closedby`, or a popover without an anchor, directly in a row, a grid, a switcher or masonry cards opened at the top of the screen instead of its middle, and a dialog at the end of a callout at the bottom: the layout resets its items' margins, which center it. | `layout.css`, `utilities.css`, `components/dialog.css` | **Fixed** in 2.0.12: a modal dialog keeps its own margins anywhere, and a popover isn't treated as an item of the layout. |
 
 ---
 
@@ -837,6 +838,8 @@ What else a visitor can see:
 **2.0.10 (31 Dec 2026):** the light/dark icon is flush with the edge in a nav whose links fold into a `.site-menu`, too: with the bar's end, and with the links in the open menu (`src/components/scheme.css`, `test/scheme.test.mjs`). 2.0.9 did this only for a list directly in the `.site-nav`. Nothing renamed: a patch release.
 
 **2.0.11 (1 Jan 2027):** two fixes: a stacked table leaves out its empty cells (B153), and a word in a Stacks text block sits in the middle of a `.peak-cluster` (B154). CSS only, nothing renamed: a patch release.
+
+**2.0.12 (1 Jan 2027):** a dialog or a popover written inside a row or a grid opens in the middle of the screen again (B155, `test/grids.test.mjs`). CSS only, nothing renamed: a patch release.
 
 **2.0.2 (25 Dec 2026):** a review of every script in `src/js`: 29 bug fixes (B111 to B138 and B144 in §6), no new or renamed API: a patch release. In the CSS five fixes: a gap in two-level menus (B139), and what the first run of the suite in Firefox and WebKit found (B140 to B142 and B145: the scoped build's tabs in Firefox showed every panel; masonry cards had twice the space in Safari). Known: seams in Safari (B143). In short: messages and toasts work while a modal dialog is open; content added after the page has loaded is started; forms, filters, sliders, the lightbox, the section nav and the stand-in for older browsers handle the cases their tests now list (`test/live.test.mjs`). What a site may notice: two groups of chips on one list now narrow it down together, and an embed host that is remembered loads its other embeds on the same page. Two shared modules in `src/js/lib/` are bundled into each script, not published on their own.
 
