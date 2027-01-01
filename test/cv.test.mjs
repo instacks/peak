@@ -137,6 +137,23 @@ for (const build of ["global", "scoped"]) {
     }
   });
 
+  // Only Safari knows the keyword; here the condition is replaced, as if the browser did
+  test(`${build}: printed in Safari, where a pixel is a point, text is three quarters as large (B162)`, async () => {
+    const page = await open(build);
+    const screen = await rem(page);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await rem(page), screen, "no other browser takes the rule");
+    await page.route(/\.css/, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replaceAll(/@supports \(font:\s*-apple-system-body\)/g, "@supports (display: block)") });
+    });
+    await page.reload();
+    assert.ok(Math.abs((await rem(page)) - screen * 0.75) < 0.01, `${await rem(page)}px, on screen ${screen}px`);
+    await page.emulateMedia({ media: "screen" });
+    assert.equal(await rem(page), screen, "on screen as before");
+    await page.done();
+  });
+
   test(`${build}: on screen the sections keep their space, and the address isn't shown`, async () => {
     const page = await open(build);
     assert.equal(px(await style(page, "spaced", "marginBottom")), 8 * (await rem(page)));

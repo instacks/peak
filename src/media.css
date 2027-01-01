@@ -155,6 +155,16 @@
     color-scheme: light;
   }
 
+  /* Safari prints a CSS pixel as a point (1/72 inch), other browsers as 1/96: text came out a third larger and an
+     A4 page is only about 560px wide, where a sidebar layout wraps. Three quarters give the size and the lines
+     of the others. Width queries and vw still see the window in print, so only Safari's own system font
+     keyword tells it apart (B162) */
+  @supports (font: -apple-system-body) {
+    :where(:scope, :host):where(:not([data-compact])) {
+      --pico-font-size: calc(0.75 * clamp(var(--peak-font-size-min), 0.875rem + 0.5vw, var(--peak-font-size-max)));
+    }
+  }
+
   /* A4 inside its margins is narrower than a tablet: the container took a phone's width, two thirds of the
      paper, and a sidebar layout wrapped (B160) */
   .container {

@@ -733,6 +733,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B159 | Medium | A `.peak-masonry` with `role="group"` (a labelled gallery) lost its columns: Blades makes every group an `inline-flex` row, so all items stood in one row, wider than a phone. | `layout.css` | **Fixed** in 2.1.0. |
 | B160 | Medium | On paper with margins (A4 with 10 mm: 718px) `.container` took its width for small screens, 510px: a third of the paper stayed empty, and a sidebar layout (the printable CV) wrapped into one column. | `media.css` | **Fixed** in 2.1.0: in print only `--peak-container-max` limits it. |
 | B161 | Low | The sidebar's collapse button jumped 11px to the side when clicked: collapsed it was centered above the icons, open it stood at the start. | `nav.css` | **Fixed** in 2.1.0: the button stays, the icons line up under it. |
+| B162 | Medium | Safari prints a CSS pixel as a point, other browsers as 1/96 inch: text came out a third larger, and on A4 (about 560px wide there) a sidebar layout wrapped. A CV of two pages took four. Seen in Safari 26, measured with WebKitGTK's print. | `media.css` | **Fixed** in 2.1.1: in print the page's text size is three quarters in Safari. |
 
 ---
 
@@ -848,6 +849,8 @@ What else a visitor can see:
 **2.0.12 (1 Jan 2027):** a dialog or a popover written inside a row or a grid opens in the middle of the screen again (B155, `test/grids.test.mjs`). CSS only, nothing renamed: a patch release.
 
 **2.0.13 (1 Jan 2027):** three fixes: text blocks from Stacks in lists and in colored elements (B156, B157), and a centered lead text (B158). New: a sidebar's collapse button can hold two icons, one for the open sidebar and one for the collapsed (`src/nav.css`, `test/navshell.test.mjs`). Nothing renamed: a patch release.
+
+**2.1.1 (1 Jan 2027):** one fix: Safari prints text as large as the other browsers do (B162).
 
 **2.1.0 (1 Jan 2027):** every class of Peak's own starts with `peak-`: the 20 `site-*` classes are `peak-site-*`, `nav-sticky` is `peak-nav-sticky` (earlier entries here keep the old names). A breaking change in a minor release, decided by the owner: 2.0 is days old and has no users outside inStacks, so the old names are gone without aliases. And three fixes: a masonry wall with `role="group"` keeps its columns (B159), a printed page uses the paper between its margins (B160), and the sidebar's collapse button stays in its place (B161).
 
