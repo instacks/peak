@@ -1,7 +1,7 @@
 ---
 title: Documentation: changelog
 description: Release notes of the same app as a timeline: versions with dates and anchors, badges for new, changed and fixed, short lists, a list of versions that marks the one being read, a filter by kind as chips and a subscribe callout.
-order: 12
+order: 13
 uses: elements.html badges.html callouts.html navigation.html typography.html
 ---
 <!doctype html>
@@ -38,7 +38,7 @@ uses: elements.html badges.html callouts.html navigation.html typography.html
 <a class="peak-skip-link" href="#content">Skip to content</a>
 
 <header class="peak-site-header peak-nav-sticky" data-peak-nav-style="bordered">
-  <nav class="peak-site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+  <nav class="peak-site-nav container" data-peak-menu="1280" data-peak-menu-kind="drawer" aria-label="Site">
     <ul>
       <li>
         <a class="peak-site-title contrast" href="docs-home.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Tallyfox</a>
@@ -51,7 +51,18 @@ uses: elements.html badges.html callouts.html navigation.html typography.html
         <button type="button" class="peak-site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
           <li><a href="docs-home.html" class="secondary">Home</a></li>
-          <li><a href="docs-article.html" class="secondary">Guides</a></li>
+          <li>
+            <details class="dropdown">
+              <summary class="peak-site-dropdown-toggle" data-peak-link-style="secondary">Guides</summary>
+              <div class="peak-site-mega">
+                <div class="container peak-grid" style="--peak-cols: 3">
+                  <div><p><a href="docs-guides.html">All guides</a></p></div>
+                  <div><h3>Use Tallyfox</h3><ul><li><a href="#">Getting started</a></li><li><a href="#">Keyboard shortcuts</a></li></ul></div>
+                  <div><h3>Extend it</h3><ul><li><a href="#">How plugins work</a></li><li><a href="docs-article.html">Writing a plugin</a></li><li><a href="#">The manifest</a></li></ul></div>
+                </div>
+              </div>
+            </details>
+          </li>
           <li><a href="docs-api.html" class="secondary">API</a></li>
           <li><a href="docs-changelog.html" class="secondary" aria-current="page">Changelog</a></li>
           <li><a href="../examples.html" class="secondary">All examples</a></li>
@@ -171,7 +182,7 @@ uses: elements.html badges.html callouts.html navigation.html typography.html
     <nav class="peak-site-footer-nav stacked" aria-labelledby="footer-docs">
       <p id="footer-docs"><strong>Docs</strong></p>
       <ul>
-        <li><a href="docs-article.html">Guides</a></li>
+        <li><a href="docs-guides.html">Guides</a></li>
         <li><a href="docs-api.html">API reference</a></li>
         <li><a href="docs-changelog.html">Changelog</a></li>
       </ul>

@@ -136,6 +136,15 @@ headings, a light paper background, generous spacing, set only through inputs. I
 `.peak-meters`, `dl.timeline.compact`, `--peak-content-min`, the page-break classes,
 `.peak-print-urls` and the `--peak-print` command (§7.3), and found B83–B89.
 
+What the eight sites left out (2 Jan 2027, Peak 2.1.2): a remembered banner first in the restaurant's home page (it found
+B163); "Add to calendar" as a menu on the conference's; the studio's headings in a font file of its own (Archivo, OFL,
+`site/assets/archivo.woff2`); a mega menu that folds with the phone menu in the documentation, and `docs-guides.html`,
+an overview of the guides; in the SaaS site a navigation with a panel of icons, grouped links and a search field,
+`saas-search.html`, where that field leads without a search service, a video that loads only when played (drawn for it, 12 s)
+and a popover beside the plans; in the photographer's a shop, `photo-prints.html` (cards with prices, filter chips, a
+sold-out print) and `photo-print.html` (an order form, size chips, a drawer, tabs), and pages that fade into each other.
+The theme block may hold `@font-face` and `@view-transition` besides the inputs: only the page itself can declare them.
+
 Review of the eight sites (19 Dec 2026, Peak 1.9.5): the same chrome everywhere, checked page by
 page. Gallery titles read "Kind: page" ("Club: events"; a site's first page just "Club") and
 `<title>`s "Page · Name · Kind example" (a first page "Name · Kind example"); the menu button shows

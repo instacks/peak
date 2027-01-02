@@ -1,7 +1,7 @@
 ---
 title: SaaS: changelog
 description: The changelog of the same product: releases with version, date and category badges, a screenshot with a caption, the changes as a list, a subscribe form and the list of releases beside them that marks the one being read, and pagination.
-order: 28
+order: 29
 uses: badges.html typography.html elements.html grids.html forms.html navigation.html cards.html
 ---
 <!doctype html>
@@ -31,7 +31,7 @@ uses: badges.html typography.html elements.html grids.html forms.html navigation
 <body id="top">
 <a class="peak-skip-link" href="#content">Skip to content</a>
 <header class="peak-site-header peak-nav-sticky" data-peak-nav-style="bordered">
-  <nav class="peak-site-nav container" data-peak-menu="1024" data-peak-menu-kind="drawer" aria-label="Site">
+  <nav class="peak-site-nav container" data-peak-menu="1280" data-peak-menu-kind="drawer" aria-label="Site">
     <ul>
       <li><a class="peak-site-title contrast" href="saas-features.html"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Pathline</a></li>
     </ul>
@@ -40,11 +40,52 @@ uses: badges.html typography.html elements.html grids.html forms.html navigation
       <div class="peak-site-menu-popover" id="site-menu" popover>
         <button type="button" class="peak-site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
         <ul>
-          <li><a href="saas-features.html" class="secondary">Features</a></li>
+          <li>
+            <details class="dropdown">
+              <summary class="peak-site-dropdown-toggle" data-peak-link-style="secondary">Product</summary>
+              <div class="peak-site-mega">
+                <div class="container peak-grid" style="--peak-cols: 3; --peak-cols-md: 1">
+                  <div>
+                    <h3>See</h3>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#funnels">Funnels</a><br><small class="peak-text-muted">Where people drop off</small></span></p>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#paths">User paths</a><br><small class="peak-text-muted">The routes they take</small></span></p>
+                  </div>
+                  <div>
+                    <h3>Watch</h3>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'/%3E%3Cpath d='m19 9-5 5-4-4-3 3'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#trends">Trends</a><br><small class="peak-text-muted">This week against the last</small></span></p>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3Cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#alerts">Alerts</a><br><small class="peak-text-muted">Before customers notice</small></span></p>
+                  </div>
+                  <div>
+                    <h3>Trust</h3>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E%3Cpath d='M15 8V2'/%3E%3Cpath d='M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 8V2'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#integrations">Integrations</a><br><small class="peak-text-muted">More than 40 tools</small></span></p>
+                    <p class="peak-cluster align-start" style="--peak-gap: 0.5rem"><span class="peak-icon peak-text-primary" style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span><span><a href="saas-features.html#security">Security</a><br><small class="peak-text-muted">Data stays in the EU</small></span></p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
           <li><a href="saas-pricing.html" class="secondary">Pricing</a></li>
           <li><a href="saas-customers.html" class="secondary">Customers</a></li>
-          <li><a href="saas-changelog.html" aria-current="page" class="secondary">Changelog</a></li>
-          <li><a href="../examples.html" class="secondary">All examples</a></li>
+          <li>
+            <details class="dropdown">
+              <summary class="peak-site-dropdown-toggle" data-peak-link-style="secondary" aria-current="page">Resources</summary>
+              <ul>
+                <li class="peak-menu-label">Read</li>
+                <li><a href="saas-changelog.html" aria-current="page">Changelog</a></li>
+                <li><a href="saas-customers.html#kestrel">The Kestrel story</a></li>
+                <li class="peak-menu-label">Ask</li>
+                <li><a href="saas-pricing.html#faq">Questions about pricing</a></li>
+                <li><a href="mailto:hello@example.com">Write to us</a></li>
+                <li class="peak-menu-label">Peak</li>
+                <li><a href="../examples.html">All examples</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="peak-site-search">
+            <form role="search" action="saas-search.html" aria-label="Search the site">
+              <input type="search" name="q" placeholder="Search" aria-label="Search">
+            </form>
+          </li>
           <li><a href="saas-pricing.html#plans" role="button">Start free trial</a></li>
         </ul>
       </div>

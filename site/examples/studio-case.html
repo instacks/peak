@@ -1,7 +1,7 @@
 ---
 title: Design studio: case study
 description: A case study of the invented design studio: a full-width cover image under the title, the project facts as a small definition list, the challenge and the solution in prose with images that break out of the text column, a before/after pair, a gallery that opens a lightbox, the client's quote and the next project.
-order: 16
+order: 17
 uses: layout.html typography.html grids.html slider.html elements.html badges.html data.html
 ---
 <!doctype html>
@@ -16,6 +16,13 @@ uses: layout.html typography.html grids.html slider.html elements.html badges.ht
 <link rel="stylesheet" href="../assets/peak.min.css">
 <script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
+  /* Archivo, SIL Open Font License: ../assets/archivo-OFL.txt */
+  @font-face {
+    font-family: "Archivo";
+    src: url("../assets/archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
   :root {
     --peak-hue: 32;
     --peak-chroma: 0.21;
@@ -27,7 +34,7 @@ uses: layout.html typography.html grids.html slider.html elements.html badges.ht
     --peak-surface-dark: #171717;
     --peak-heading-light: #0c0c0c;
     --peak-font-family: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
-    --peak-font-family-heading: "Helvetica Neue", "Arial Nova", Arial, "Nimbus Sans", sans-serif;
+    --peak-font-family-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --peak-heading-font-weight: 800;
     --peak-subheading-font-weight: 700;
     --peak-heading-tracking: -0.035em;

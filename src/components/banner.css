@@ -22,6 +22,15 @@
   font-size: 0.9375em;
 }
 
+/* First in the main (site.css): the main's distance from what follows, and none from a band or a picture (B163) */
+:is(main, .peak-site-main):not(.peak-with-sidebar > *) > .peak-banner:first-child {
+  margin-block-end: var(--pico-block-spacing-vertical);
+}
+
+:is(main, .peak-site-main):not(.peak-with-sidebar > *) > .peak-banner:first-child:has(+ :is(.peak-band, .peak-slider.cover, .peak-backdrop.peak-full-width)) {
+  margin-block-end: 0;
+}
+
 .peak-banner[hidden] {
   display: none;
 }

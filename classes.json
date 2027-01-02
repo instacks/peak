@@ -26,7 +26,7 @@
           "on": "nav",
           "attributes": {
             "data-peak-nav-align": "\"start\": the links right after the title",
-            "data-peak-menu": "\"576\", \"768\" or \"1024\": fold the links into `.peak-site-menu-toggle` below that viewport width",
+            "data-peak-menu": "\"576\", \"768\", \"1024\" or \"1280\": fold the links into `.peak-site-menu-toggle` below that viewport width",
             "data-peak-menu-kind": "\"drawer\", \"drawer-start\", \"fullscreen\", \"sheet-top\" or \"sheet-bottom\": open the folded menu as an overlay"
           },
           "docs": "navigation.html#site-header"

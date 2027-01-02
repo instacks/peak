@@ -1,7 +1,7 @@
 ---
 title: Design studio: contact
 description: The contact page of the invented design studio: contact details beside a project form with chips for the services, a map that loads on request, and the team as cards with avatars, roles and links.
-order: 17
+order: 18
 uses: forms.html grids.html elements.html badges.html cards.html layout.html
 ---
 <!doctype html>
@@ -16,6 +16,13 @@ uses: forms.html grids.html elements.html badges.html cards.html layout.html
 <link rel="stylesheet" href="../assets/peak.min.css">
 <script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
+  /* Archivo, SIL Open Font License: ../assets/archivo-OFL.txt */
+  @font-face {
+    font-family: "Archivo";
+    src: url("../assets/archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
   :root {
     --peak-hue: 32;
     --peak-chroma: 0.21;
@@ -27,7 +34,7 @@ uses: forms.html grids.html elements.html badges.html cards.html layout.html
     --peak-surface-dark: #171717;
     --peak-heading-light: #0c0c0c;
     --peak-font-family: Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
-    --peak-font-family-heading: "Helvetica Neue", "Arial Nova", Arial, "Nimbus Sans", sans-serif;
+    --peak-font-family-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --peak-heading-font-weight: 800;
     --peak-subheading-font-weight: 700;
     --peak-heading-tracking: -0.035em;

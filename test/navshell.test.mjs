@@ -18,6 +18,38 @@ const W = 390;
 const H = 800;
 
 for (const file of ["peak.css", "peak.scoped.css"]) {
+  test(`${file}: data-peak-menu folds the links below each of its widths, 1280 included (2.1.2)`, async () => {
+    const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
+    for (const at of [576, 768, 1024, 1280]) {
+      await page.evaluate((at) => document.getElementById("nav").setAttribute("data-peak-menu", at), at);
+      for (const width of [at - 1, at]) {
+        await page.setViewportSize({ width, height: H });
+        assert.equal((await style(page, "toggle", "display")) !== "none", width < at, `${at}: the button at ${width}px`);
+        assert.equal(await page.evaluate(() => document.getElementById("first-link").getClientRects().length > 0), width >= at, `${at}: the links at ${width}px`);
+      }
+    }
+    await page.close();
+  });
+
+  // B164: Pico's space below a form and its fields made the header about 20px taller
+  test(`${file}: a search form in the bar sits on the links' line`, async () => {
+    const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H });
+    const at = (field) =>
+      page.evaluate((field) => {
+        document.getElementById("search")?.remove();
+        const li = Object.assign(document.createElement("li"), { id: "search", className: "peak-site-search" });
+        li.innerHTML = `<form role="search">${field}</form>`;
+        const link = document.getElementById("first-link");
+        link.closest("ul").append(li);
+        const middle = (r) => (r.top + r.bottom) / 2;
+        return middle(li.querySelector("input").getBoundingClientRect()) - middle(link.getBoundingClientRect());
+      }, field);
+    const input = '<input type="search" aria-label="Search">';
+    near(await at(input), 0, "an input");
+    near(await at(`<div class="peak-input">${input}</div>`), 0, "an input in .peak-input");
+    await page.close();
+  });
+
   test(`${file}: menu kinds: the open mobile menu as a drawer, full screen or sheet, with its close button`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: W, height: H, reducedMotion: "reduce" });
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));

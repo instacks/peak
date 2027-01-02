@@ -1,8 +1,8 @@
 ---
 title: Conference
-description: The home page of an invented two-day conference: a hero with the dates, the place, a "Get tickets" button and a countdown to the opening (peak-countdown.js), speakers as a grid of avatars, a teaser of both days, the venue with a map that loads on request, sponsors by tier and the FAQ in vertical tabs.
-order: 18
-uses: layout.html grids.html elements.html callouts.html cards.html badges.html data.html accordion.html navigation.html typography.html
+description: The home page of an invented two-day conference: a hero with the dates, the place, a "Get tickets" button and a countdown to the opening (peak-countdown.js), speakers as a grid of avatars, a teaser of both days and a menu that adds them to a calendar, the venue with a map that loads on request, sponsors by tier and the FAQ in vertical tabs.
+order: 19
+uses: layout.html grids.html elements.html callouts.html cards.html badges.html data.html accordion.html navigation.html typography.html overlays.html
 ---
 <!doctype html>
 <html lang="en">
@@ -180,7 +180,19 @@ uses: layout.html grids.html elements.html callouts.html cards.html badges.html 
           </dl>
         </article>
       </div>
-      <p><a href="event-schedule.html" role="button" class="secondary">The full programme</a></p>
+      <div class="peak-cluster">
+        <a href="event-schedule.html" role="button" class="secondary">The full programme</a>
+        <div data-peak-anchor>
+          <button type="button" class="secondary outline" popovertarget="add-to-calendar">Add to calendar</button>
+          <ul id="add-to-calendar" popover>
+            <li class="peak-menu-label">Both days, 17 and 18 June</li>
+            <li><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kiteline%20Conf%202027&amp;dates=20270617/20270619&amp;location=The%20Tram%20Depot%2C%20Quayside%204%2C%20Harbourside" target="_blank" rel="noopener">Google Calendar</a></li>
+            <li><a href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Kiteline%20Conf%202027&amp;startdt=2027-06-17&amp;enddt=2027-06-19&amp;allday=true&amp;location=The%20Tram%20Depot%2C%20Quayside%204%2C%20Harbourside" target="_blank" rel="noopener">Outlook.com</a></li>
+            <li><hr></li>
+            <li><a href="event-schedule.html"><span class="peak-icon " style="--peak-icon: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></span> All times</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="venue" aria-labelledby="venue-title">

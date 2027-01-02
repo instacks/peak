@@ -1,5 +1,5 @@
 /*
- * Mobile menu (docs: site/pages/navigation.html): <nav data-peak-menu="576|768|1024"> with
+ * Mobile menu (docs: site/pages/navigation.html): <nav data-peak-menu="576|768|1024|1280"> with
  *   <div class="peak-site-menu" data-peak-anchor>
  *     <button class="peak-site-menu-toggle" popovertarget="site-menu">Menu</button>
  *     <div class="peak-site-menu-popover" id="site-menu" popover><ul>…links…</ul></div>
@@ -77,6 +77,24 @@
   }
 
   .peak-site-nav[data-peak-menu="1024"] .peak-site-menu-popover[popover]:popover-open {
+    display: block;
+  }
+}
+
+@media (width < 1280px) {
+  .peak-site-nav[data-peak-menu="1280"] .peak-site-menu {
+    display: block;
+  }
+
+  .peak-site-nav[data-peak-menu="1280"] .peak-site-menu-toggle {
+    display: inline-flex;
+  }
+
+  .peak-site-nav[data-peak-menu="1280"] .peak-site-menu-popover[popover]:not(:popover-open) {
+    display: none;
+  }
+
+  .peak-site-nav[data-peak-menu="1280"] .peak-site-menu-popover[popover]:popover-open {
     display: block;
   }
 }
