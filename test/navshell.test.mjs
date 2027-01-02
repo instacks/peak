@@ -18,7 +18,7 @@ const W = 390;
 const H = 800;
 
 for (const file of ["peak.css", "peak.scoped.css"]) {
-  test(`${file}: data-peak-menu folds the links below each of its widths, 1280 included (2.2.0)`, async () => {
+  test(`${file}: data-peak-menu folds the links below each of its widths, 1280 included (2.1.2)`, async () => {
     const page = await openFixture(browser, "navshell.html", file, { width: 1280, height: H, reducedMotion: "reduce" });
     for (const at of [576, 768, 1024, 1280]) {
       await page.evaluate((at) => document.getElementById("nav").setAttribute("data-peak-menu", at), at);

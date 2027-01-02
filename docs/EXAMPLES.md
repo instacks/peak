@@ -136,7 +136,7 @@ headings, a light paper background, generous spacing, set only through inputs. I
 `.peak-meters`, `dl.timeline.compact`, `--peak-content-min`, the page-break classes,
 `.peak-print-urls` and the `--peak-print` command (§7.3), and found B83–B89.
 
-What the eight sites left out (2 Jan 2027, Peak 2.2.0): a remembered banner first in the restaurant's home page (it found
+What the eight sites left out (2 Jan 2027, Peak 2.1.2): a remembered banner first in the restaurant's home page (it found
 B163); "Add to calendar" as a menu on the conference's; the studio's headings in a font file of its own (Archivo, OFL,
 `site/assets/archivo.woff2`); a mega menu that folds with the phone menu in the documentation, and `docs-guides.html`,
 an overview of the guides; in the SaaS site a navigation with a panel of icons, grouped links and a search field,
