@@ -11,6 +11,45 @@ before(async () => {
 after(() => browser?.close());
 
 for (const file of ["peak.css", "peak.scoped.css"]) {
+  test(`${file}: a banner that starts the main (B163)`, async () => {
+    const page = await openFixture(browser, "landmarks.html", file);
+    const r = await page.evaluate(() => {
+      const $ = (id) => document.getElementById(id);
+      const [main, band] = [$("main"), $("band")];
+      main.classList.add("peak-site-main");
+      main.insertAdjacentHTML("afterbegin", '<div class="peak-banner" id="news"><p>News</p></div>');
+      const text = Object.assign(document.createElement("p"), { textContent: "Text", id: "after" });
+      const box = (e) => e.getBoundingClientRect();
+      // Above the banner (or what is first once it is closed), and between the banner and what follows
+      const gaps = (next) => {
+        $("news").after(next);
+        const open = [box($("news")).top - box($("header")).bottom, box(next).top - box($("news")).bottom];
+        $("news").hidden = true;
+        const closed = box(next).top - box($("header")).bottom;
+        $("news").hidden = false;
+        return [...open, closed].map(Math.round);
+      };
+      const spacing = (() => {
+        main.append(text);
+        const probe = document.createElement("div");
+        probe.style.blockSize = "var(--pico-block-spacing-vertical)";
+        main.append(probe);
+        const size = Math.round(box(probe).height);
+        probe.remove();
+        return size;
+      })();
+      const out = { spacing, band: gaps(band), text: gaps(text) };
+      band.className = "peak-backdrop peak-full-width";
+      out.picture = gaps(band);
+      return out;
+    });
+    assert.ok(r.spacing > 0);
+    assert.deepEqual(r.band, [0, 0, 0], "before a band");
+    assert.deepEqual(r.picture, [0, 0, 0], "before a picture across the window");
+    assert.deepEqual(r.text, [0, r.spacing, r.spacing], "before text");
+    await page.close();
+  });
+
   test(`${file}: the block padding of a header, a main and a footer in the body`, async () => {
     const page = await openFixture(browser, "landmarks.html", file);
     const r = await page.evaluate(() => {

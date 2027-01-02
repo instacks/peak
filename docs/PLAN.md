@@ -734,6 +734,7 @@ that Lightning CSS itself compiled, so it never sees CSS written by Stacks or by
 | B160 | Medium | On paper with margins (A4 with 10 mm: 718px) `.container` took its width for small screens, 510px: a third of the paper stayed empty, and a sidebar layout (the printable CV) wrapped into one column. | `media.css` | **Fixed** in 2.1.0: in print only `--peak-container-max` limits it. |
 | B161 | Low | The sidebar's collapse button jumped 11px to the side when clicked: collapsed it was centered above the icons, open it stood at the start. | `nav.css` | **Fixed** in 2.1.0: the button stays, the icons line up under it. |
 | B162 | Medium | Safari prints a CSS pixel as a point, other browsers as 1/96 inch: text came out a third larger, and on A4 (about 560px wide there) a sidebar layout wrapped. A CV of two pages took four. Seen in Safari 26, measured with WebKitGTK's print. | `media.css` | **Fixed** in 2.1.1: in print the page's text size is three quarters in Safari. |
+| B163 | Low | A banner at the top of a page's content didn't meet the header, and a band or a picture after it didn't meet the banner: strips of page background between them. Found in the restaurant template. | `site.css` | **Fixed** in 2.1.2, tested in `test/landmarks.test.mjs`. |
 
 ---
 
@@ -849,6 +850,8 @@ What else a visitor can see:
 **2.0.12 (1 Jan 2027):** a dialog or a popover written inside a row or a grid opens in the middle of the screen again (B155, `test/grids.test.mjs`). CSS only, nothing renamed: a patch release.
 
 **2.0.13 (1 Jan 2027):** three fixes: text blocks from Stacks in lists and in colored elements (B156, B157), and a centered lead text (B158). New: a sidebar's collapse button can hold two icons, one for the open sidebar and one for the collapsed (`src/nav.css`, `test/navshell.test.mjs`). Nothing renamed: a patch release.
+
+**2.1.2 (2 Jan 2027):** one fix: a banner that starts a page meets the header and the band or picture after it (B163). CSS only, nothing renamed: a patch release.
 
 **2.1.1 (1 Jan 2027):** one fix: Safari prints text as large as the other browsers do (B162).
 
