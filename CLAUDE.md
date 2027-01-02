@@ -219,7 +219,8 @@ full-width Peak sections with no page list or table of contents; `<peak-facts>` 
   classes there to make an example look right. Fix Peak instead (that is how B17–B19 were
   found).
 - `site/examples/*.html` are whole pages (plan and rules: `docs/EXAMPLES.md`). Their only CSS is
-  one `<style data-peak-theme>` that sets `--peak-*` inputs on `:root`, plus `style` attributes
+  one `<style data-peak-theme>` that sets `--peak-*` inputs on `:root` (and holds what only a page can
+  declare: a font file's `@font-face`, `@view-transition`), plus `style` attributes
   that set `--peak-*` knobs; the builder fails on anything else, and they never load `docs.css`
   or `docs.js`. Their only JavaScript is Peak's own, `../assets/peak.min.js`, where a component
   needs it. If an example needs more, fix Peak or log the gap in PLAN (B24–B36 came from

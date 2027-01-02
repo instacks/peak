@@ -1,7 +1,7 @@
 ---
 title: Photographer
 description: The home page of an invented landscape and portrait photographer, dark by default: a full-screen slider of recent photographs under a header that lies over it, with phone crops of each picture; the series as large image cards with their titles over the photographs; a short about with a portrait; a contact link. A thin heading font, square corners and no shadows, set only through inputs.
-order: 30
+order: 32
 uses: slider.html cards.html layout.html navigation.html theming.html grids.html
 ---
 <!doctype html>
@@ -16,6 +16,12 @@ uses: slider.html cards.html layout.html navigation.html theming.html grids.html
 <link rel="stylesheet" href="../assets/peak.min.css">
 <script src="../assets/peak.min.js"></script>
 <style data-peak-theme>
+  /* The pages fade into each other, in browsers that can */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
   :root {
     --peak-hue: 70;
     --peak-chroma: 0.03;
@@ -38,7 +44,7 @@ uses: slider.html cards.html layout.html navigation.html theming.html grids.html
 <body id="top">
 <a class="peak-skip-link" href="#content">Skip to content</a>
 <header class="peak-site-header peak-nav-sticky" data-peak-nav-style="overlay">
-  <nav class="peak-site-nav container" data-peak-menu="768" data-peak-menu-kind="fullscreen" aria-label="Site">
+  <nav class="peak-site-nav container" data-peak-menu="1024" data-peak-menu-kind="fullscreen" aria-label="Site">
     <ul>
       <li><a class="peak-site-title contrast" href="photo.html">Ada Morrow</a></li>
     </ul>
@@ -49,6 +55,7 @@ uses: slider.html cards.html layout.html navigation.html theming.html grids.html
         <ul>
           <li><a href="photo.html#series" aria-current="page" class="secondary">Work</a></li>
           <li><a href="photo-series.html" class="secondary">Northern Coast</a></li>
+          <li><a href="photo-prints.html" class="secondary">Prints</a></li>
           <li><a href="photo-about.html" class="secondary">About</a></li>
           <li><a href="photo-about.html#booking" class="secondary">Book a shoot</a></li>
           <li><a href="../examples.html" class="secondary">All examples</a></li>
@@ -157,6 +164,7 @@ uses: slider.html cards.html layout.html navigation.html theming.html grids.html
     <nav class="peak-site-footer-nav stacked" aria-label="Footer">
       <ul>
         <li><a href="photo.html#series">Series</a></li>
+        <li><a href="photo-prints.html">Prints</a></li>
         <li><a href="photo-about.html">About and prices</a></li>
         <li><a href="photo-about.html#booking">Book a shoot</a></li>
         <li><a href="mailto:studio@example.com">studio@example.com</a></li>

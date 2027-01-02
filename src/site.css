@@ -549,6 +549,12 @@
   font-size: 0.9375rem;
 }
 
+/* A form in the bar keeps Pico's space below its last field, and the bar would grow by it (B164) */
+.peak-site-nav li > form,
+.peak-site-nav li > form > :last-child {
+  margin-block-end: 0;
+}
+
 .peak-site-search > :is(form, [data-siteweiser-search]) {
   inline-size: 14rem;
   max-inline-size: 100%;

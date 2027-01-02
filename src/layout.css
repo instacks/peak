@@ -589,6 +589,14 @@
     grid-column: span 2;
   }
 
+  /*
+   * Never more than the grid's own columns (--peak-cols-md: 1 on a tablet): a span added an empty column and its gap, and the
+   * page scrolled sideways (B165). Not for an item that is a grid itself: it would read its own count.
+   */
+  .peak-grid > .peak-span-2:not(.peak-grid) {
+    grid-column: span min(2, var(--_peak-cols));
+  }
+
   .peak-row-span-2 {
     grid-row: span 2;
   }
@@ -597,6 +605,10 @@
 @container peak-grid (width >= 47rem) {
   .peak-span-3 {
     grid-column: span 3;
+  }
+
+  .peak-grid > .peak-span-3:not(.peak-grid) {
+    grid-column: span min(3, var(--_peak-cols));
   }
 }
 

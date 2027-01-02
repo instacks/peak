@@ -94,6 +94,27 @@ for (const file of ["peak.css", "peak.scoped.css"]) {
     await phone.close();
   });
 
+  // B165: the span added a second, empty column, and the page scrolled sideways
+  test(`${file}: a span takes no more columns than --peak-cols-md leaves`, async () => {
+    const widths = async (width) => {
+      const page = await openFixture(browser, "grids.html", file, { width });
+      const r = await page.evaluate(() =>
+        [2, 3].map((n) => {
+          const grid = Object.assign(document.createElement("div"), { className: "peak-grid", innerHTML: `<div class="peak-span-${n}">A</div><div>B</div>` });
+          grid.style.cssText = "--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 3rem";
+          document.getElementById("g-align-end-item").closest(".peak-grid").before(grid);
+          return [grid.firstChild.getBoundingClientRect().width / grid.getBoundingClientRect().width, grid.scrollWidth - grid.clientWidth];
+        }),
+      );
+      await page.close();
+      return r;
+    };
+    for (const [share, over] of await widths(900)) assert.ok(Math.abs(share - 1) < 0.01 && over === 0, `one column on a tablet: ${share}, ${over}px too wide`);
+    const [two, three] = await widths(1280);
+    assert.ok(two[0] > 0.6 && two[0] < 0.7, `two of three columns: ${two[0]}`);
+    assert.ok(Math.abs(three[0] - 1) < 0.01, `three of three: ${three[0]}`);
+  });
+
   test(`${file}: .reverse-stacked reverses grid, cluster, media and sidebar only once stacked`, async () => {
     const wide = await openFixture(browser, "grids.html", file);
     const [w1, w3] = [await rect(wide, "rev-1"), await rect(wide, "rev-3")];

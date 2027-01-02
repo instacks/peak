@@ -1,0 +1,157 @@
+---
+title: Photographer: prints
+description: A small shop on the photographer's site: prints as cards with a badge, the series, a price and a struck-through old one, a sold-out print, chips that filter by series and keep the choice in the address, and facts about paper, delivery and returns. The pages of this site fade into each other.
+order: 34
+uses: cards.html badges.html grids.html navigation.html layout.html utilities.html
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Prints · Ada Morrow · Photographer example</title>
+<meta name="description" content="Signed prints on cotton paper by Ada Morrow, in editions of fifteen.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  /* The pages fade into each other, in browsers that can */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+  :root {
+    --peak-hue: 70;
+    --peak-chroma: 0.03;
+    --peak-neutral-chroma: 0;
+    --peak-bg-light: #f6f5f2;
+    --peak-bg-dark: #0e0e0e;
+    --peak-surface-dark: #171717;
+    --peak-font-family-heading: "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+    --peak-heading-font-weight: 300;
+    --peak-display-weight: 200;
+    --peak-heading-tracking: -0.01em;
+    --peak-display-size-max: 5rem;
+    --peak-radius: 0;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 5rem;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="peak-site-header peak-nav-sticky" data-peak-nav-style="overlay">
+  <nav class="peak-site-nav container" data-peak-menu="1024" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="peak-site-title contrast" href="photo.html">Ada Morrow</a></li>
+    </ul>
+    <div class="peak-site-menu" data-peak-anchor>
+      <button type="button" class="peak-site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="peak-site-menu-popover" id="site-menu" popover>
+        <button type="button" class="peak-site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="photo.html#series" class="secondary">Work</a></li>
+          <li><a href="photo-series.html" class="secondary">Northern Coast</a></li>
+          <li><a href="photo-prints.html" aria-current="page" class="secondary">Prints</a></li>
+          <li><a href="photo-about.html" class="secondary">About</a></li>
+          <li><a href="photo-about.html#booking" class="secondary">Book a shoot</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><button type="button" class="peak-scheme" aria-label="Dark mode"></button></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-band peak-backdrop fade" aria-labelledby="page-title">
+    <img src="../assets/photo-shore.svg" srcset="../assets/photo-shore-s.svg 800w, ../assets/photo-shore.svg 1600w" sizes="100vw" width="1600" height="1000" alt="">
+    <div class="peak-hero">
+      <p class="peak-eyebrow">Printed by hand in Orrin</p>
+      <h1 id="page-title" class="peak-display">Prints</h1>
+      <p class="peak-lead">Cotton paper, signed and numbered, in editions of fifteen. I print each one when you order it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-prints">
+    <h2 id="all-prints">All prints</h2>
+    <p class="peak-cluster" style="--peak-gap: 0.5rem" role="group" aria-label="Show prints from" data-peak-filter="print-list" data-peak-filter-url data-peak-filter-status="{shown} of {total} prints">
+      <button type="button" class="peak-chip" data-peak-filter-value="" aria-pressed="true">All</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Northern Coast" aria-pressed="false">Northern Coast</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Dry Country" aria-pressed="false">Dry Country</button>
+      <button type="button" class="peak-chip" data-peak-filter-value="Still Water" aria-pressed="false">Still Water</button>
+    </p>
+    <div class="peak-grid" id="print-list" style="--peak-cols: 3; --peak-cols-md: 2; --peak-cols-sm: 1">
+      <article class="peak-card peak-lift" data-peak-tags="Northern Coast">
+        <img src="../assets/photo-fjord-s.svg" width="800" height="500" alt="A fjord at first light, the sun low over dark ridges and still water" loading="lazy">
+        <p><span class="peak-badge accent">New</span></p>
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">First light</a></h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card peak-lift" data-peak-tags="Northern Coast">
+        <img src="../assets/photo-cliffs-s.svg" width="800" height="500" alt="Grey sea cliffs in calm water under a pale sky" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">The Hesk cliffs</a></h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card peak-lift" data-peak-tags="Dry Country">
+        <img src="../assets/photo-dunes-s.svg" width="800" height="500" alt="Red dunes under a setting sun" loading="lazy">
+        <p><span class="peak-badge warning">Last three</span></p>
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">Evening in the dry country</a></h3>
+        <p><small class="peak-text-muted">Dry Country</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €140</strong> <s class="peak-text-muted">€180</s></p>
+      </article>
+      <article class="peak-card peak-lift" data-peak-tags="Still Water">
+        <img src="../assets/photo-lake-s.svg" width="800" height="500" alt="A still lake below low hills" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">Tarn above the coast road</a></h3>
+        <p><small class="peak-text-muted">Still Water</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card peak-lift" data-peak-tags="Northern Coast">
+        <img src="../assets/photo-ridge-s.svg" width="800" height="500" alt="Layered ridges in blue dusk with a pale moon" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">Blue hour</a></h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card unavailable" data-peak-tags="Northern Coast">
+        <img src="../assets/photo-harbour-s.svg" width="800" height="500" alt="Fishing boats in a dark harbour at night" loading="lazy">
+        <p><span class="peak-badge secondary">Sold out</span></p>
+        <h3 class="peak-h5 peak-mb-0">Orrin harbour, two hours after midnight</h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>€420</strong></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1; --peak-gap: 3rem" aria-label="Good to know">
+    <div><h2 class="peak-h5">Paper</h2><p class="peak-text-muted">Cotton, 310 g/m², without brighteners. It keeps its colors for a lifetime behind glass.</p></div>
+    <div><h2 class="peak-h5">Delivery</h2><p class="peak-text-muted">Rolled in a tube or flat in a board, within ten working days. Free from €300.</p></div>
+    <div><h2 class="peak-h5">Returns</h2><p class="peak-text-muted">Thirty days, in the packaging it came in. A damaged print is replaced.</p></div>
+  </section>
+</main>
+<footer class="peak-site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Ada Morrow</p>
+      <p><small class="peak-text-muted">Landscape and portrait photography from the northern coast. An invented photographer.</small></p>
+    </div>
+    <nav class="peak-site-footer-nav stacked" aria-label="Footer">
+      <ul>
+        <li><a href="photo.html#series">Series</a></li>
+        <li><a href="photo-prints.html">Prints</a></li>
+        <li><a href="photo-about.html">About and prices</a></li>
+        <li><a href="photo-about.html#booking">Book a shoot</a></li>
+        <li><a href="mailto:studio@example.com">studio@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="peak-site-footer-text">Photographs © 2026 Ada Morrow, an invented name. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="peak-site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

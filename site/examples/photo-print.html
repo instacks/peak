@@ -1,0 +1,238 @@
+---
+title: Photographer: a print
+description: One print of the photographer's shop: the picture with more views that open a lightbox, price and copies left, size chips, frame and quantity in an order form that checks itself, a drawer that helps with the size, tabs for the picture, the specification and reviews, and more prints.
+order: 35
+uses: slider.html forms.html dialogs.html accordion.html data.html cards.html callouts.html badges.html grids.html layout.html
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>First light · Ada Morrow · Photographer example</title>
+<meta name="description" content="First light, a signed print by Ada Morrow.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/peak.min.css">
+<script src="../assets/peak.min.js"></script>
+<style data-peak-theme>
+  /* The pages fade into each other, in browsers that can */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+  :root {
+    --peak-hue: 70;
+    --peak-chroma: 0.03;
+    --peak-neutral-chroma: 0;
+    --peak-bg-light: #f6f5f2;
+    --peak-bg-dark: #0e0e0e;
+    --peak-surface-dark: #171717;
+    --peak-font-family-heading: "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+    --peak-heading-font-weight: 300;
+    --peak-display-weight: 200;
+    --peak-heading-tracking: -0.01em;
+    --peak-display-size-max: 5rem;
+    --peak-radius: 0;
+    --peak-shadow-strength: 0;
+    --peak-section-spacing: 5rem;
+    --peak-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body id="top">
+<a class="peak-skip-link" href="#content">Skip to content</a>
+<header class="peak-site-header peak-nav-sticky" data-peak-nav-style="overlay">
+  <nav class="peak-site-nav container" data-peak-menu="1024" data-peak-menu-kind="fullscreen" aria-label="Site">
+    <ul>
+      <li><a class="peak-site-title contrast" href="photo.html">Ada Morrow</a></li>
+    </ul>
+    <div class="peak-site-menu" data-peak-anchor>
+      <button type="button" class="peak-site-menu-toggle outline secondary" popovertarget="site-menu"><span class="peak-icon menu" aria-hidden="true"></span> Menu</button>
+      <div class="peak-site-menu-popover" id="site-menu" popover>
+        <button type="button" class="peak-site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close the menu"><span class="peak-icon close" aria-hidden="true"></span></button>
+        <ul>
+          <li><a href="photo.html#series" class="secondary">Work</a></li>
+          <li><a href="photo-series.html" class="secondary">Northern Coast</a></li>
+          <li><a href="photo-prints.html" aria-current="true" class="secondary">Prints</a></li>
+          <li><a href="photo-about.html" class="secondary">About</a></li>
+          <li><a href="photo-about.html#booking" class="secondary">Book a shoot</a></li>
+          <li><a href="../examples.html" class="secondary">All examples</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><button type="button" class="peak-scheme" aria-label="Dark mode"></button></li>
+    </ul>
+  </nav>
+</header>
+<main id="content" class="container" tabindex="-1">
+  <section class="peak-band peak-backdrop fade" aria-labelledby="page-title">
+    <img src="../assets/photo-fjord.svg" srcset="../assets/photo-fjord-s.svg 800w, ../assets/photo-fjord.svg 1600w" sizes="100vw" width="1600" height="1000" alt="">
+    <div class="peak-hero">
+      <p class="peak-eyebrow">Print · Northern Coast</p>
+      <h1 id="page-title" class="peak-display">First light</h1>
+      <p class="peak-lead">Varne Fjord on a morning in January, thirty seconds at f/11.</p>
+    </div>
+  </section>
+
+  <section class="peak-grid" style="--peak-cols: 2; --peak-cols-md: 1; --peak-gap: 3rem" aria-labelledby="choose">
+    <div>
+      <figure>
+        <img src="../assets/photo-fjord.svg" width="1600" height="1000" alt="A fjord at first light, the sun low over dark ridges and still water">
+        <figcaption>First light, Varne Fjord, 2025.</figcaption>
+      </figure>
+      <div class="peak-grid-auto" style="--peak-grid-min: 6rem; --peak-gap: 0.75rem" id="views" data-peak-gallery aria-label="More from the same morning">
+        <picture data-peak-caption="The Hesk cliffs, an hour later.">
+          <source type="image/svg+xml" srcset="../assets/photo-cliffs-s.svg 800w, ../assets/photo-cliffs.svg 1600w" sizes="(width >= 1024px) 15vw, 33vw">
+          <img src="../assets/photo-cliffs.svg" width="1600" height="1000" alt="Grey sea cliffs in calm water under a pale sky" loading="lazy">
+        </picture>
+        <picture data-peak-caption="The way back along the shore.">
+          <source type="image/svg+xml" srcset="../assets/photo-shore-s.svg 800w, ../assets/photo-shore.svg 1600w" sizes="(width >= 1024px) 15vw, 33vw">
+          <img src="../assets/photo-shore.svg" width="1600" height="1000" alt="A wide grey shore at low tide" loading="lazy">
+        </picture>
+        <picture data-peak-caption="The ridges behind the fjord, the evening before.">
+          <source type="image/svg+xml" srcset="../assets/photo-ridge-s.svg 800w, ../assets/photo-ridge.svg 1600w" sizes="(width >= 1024px) 15vw, 33vw">
+          <img src="../assets/photo-ridge.svg" width="1600" height="1000" alt="Layered ridges in blue dusk with a pale moon" loading="lazy">
+        </picture>
+      </div>
+    </div>
+    <div>
+      <h2 id="choose" class="peak-visually-hidden">Choose your print</h2>
+      <p class="peak-cluster"><strong class="peak-h3 peak-mb-0 peak-tabular">€180</strong> <span class="peak-badge success">11 of 15 left</span></p>
+      <p>The first picture of the series, and the one that hangs in my own kitchen. The print shows more of the dark ridges than a screen can.</p>
+      <!-- The example sends nothing: method="dialog" outside a dialog goes nowhere. A real site posts the form to its form service. -->
+      <form method="dialog" data-peak-validate data-peak-toast="ordered" aria-label="Order the print First light">
+        <fieldset class="peak-cluster" style="--peak-gap: 0.5rem">
+          <legend>Size</legend>
+          <label class="peak-chip"><input type="radio" name="size" value="30x40" checked> 30 × 40 cm, €180</label>
+          <label class="peak-chip"><input type="radio" name="size" value="60x80"> 60 × 80 cm, €420</label>
+        </fieldset>
+        <div class="grid">
+          <label>Frame
+            <select name="frame">
+              <option>No frame</option>
+              <option>Oak, €90 more</option>
+              <option>Black ash, €90 more</option>
+            </select>
+          </label>
+          <label>Quantity <input type="number" name="quantity" min="1" max="3" value="1" required></label>
+        </div>
+        <div class="grid">
+          <label>Name <input type="text" name="name" autocomplete="name" required></label>
+          <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <button type="submit">Order this print</button>
+      </form>
+      <p><button type="button" class="secondary outline" command="show-modal" commandfor="sizes">Which size fits my wall?</button></p>
+      <div class="peak-callout success">
+        <strong>You pay after I have answered</strong>
+        <p>I confirm the number of your print and send an invoice. Delivery within ten working days, returns free for thirty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-print">
+    <h2 id="about-print">About this print</h2>
+    <div class="peak-tabs">
+      <details name="print" open>
+        <summary>The picture</summary>
+        <div class="peak-prose">
+          <p>I had been to this place eleven times. In January the sun comes through the gap between the ridges for about four minutes, if there is no cloud, and on this morning there was none. The water is still because the tide was turning.</p>
+          <p>It opens the series <a href="photo-series.html">Northern Coast</a>.</p>
+        </div>
+      </details>
+      <details name="print">
+        <summary>Specification</summary>
+        <table class="striped">
+          <tbody>
+            <tr><th scope="row">Paper</th><td>Cotton, 310 g/m²</td></tr>
+            <tr><th scope="row">Ink</th><td>Twelve pigment inks</td></tr>
+            <tr><th scope="row">Edition</th><td>15 in both sizes together</td></tr>
+            <tr><th scope="row">Signature</th><td>On the back, with its number</td></tr>
+            <tr><th scope="row">White border</th><td>3 cm on each side</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details name="print">
+        <summary>Reviews</summary>
+        <div class="peak-grid" style="--peak-cols: 2; --peak-cols-sm: 1">
+          <figure class="peak-mb-0">
+            <p><span class="peak-rating" style="--peak-rating: 5" role="img" aria-label="5 out of 5"></span></p>
+            <blockquote>It hangs across from the window and changes all day. The blacks are deeper than I expected.</blockquote>
+            <figcaption>Hana Sato, bought 60 × 80 cm</figcaption>
+          </figure>
+          <figure class="peak-mb-0">
+            <p><span class="peak-rating" style="--peak-rating: 4" role="img" aria-label="4 out of 5"></span></p>
+            <blockquote>Packed like a museum piece. I should have taken the larger one.</blockquote>
+            <figcaption>Omar Farouk, bought 30 × 40 cm</figcaption>
+          </figure>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also">
+    <h2 id="also">You may also like</h2>
+    <div class="peak-grid" style="--peak-cols: 3; --peak-cols-md: 1">
+      <article class="peak-card peak-lift">
+        <img src="../assets/photo-cliffs-s.svg" width="800" height="500" alt="Grey sea cliffs in calm water under a pale sky" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">The Hesk cliffs</a></h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card peak-lift">
+        <img src="../assets/photo-lake-s.svg" width="800" height="500" alt="A still lake below low hills" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">Tarn above the coast road</a></h3>
+        <p><small class="peak-text-muted">Still Water</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+      <article class="peak-card peak-lift">
+        <img src="../assets/photo-ridge-s.svg" width="800" height="500" alt="Layered ridges in blue dusk with a pale moon" loading="lazy">
+        <h3 class="peak-h5 peak-mb-0"><a class="peak-card-link contrast" href="photo-print.html">Blue hour</a></h3>
+        <p><small class="peak-text-muted">Northern Coast</small></p>
+        <p class="peak-mb-0 peak-tabular"><strong>from €180</strong></p>
+      </article>
+    </div>
+    <p><a href="photo-prints.html" role="button" class="secondary outline">All prints</a></p>
+  </section>
+</main>
+<dialog class="peak-drawer" id="sizes" closedby="any" aria-labelledby="sizes-title">
+  <article>
+    <header>
+      <button aria-label="Close" rel="prev" command="close" commandfor="sizes"></button>
+      <h2 id="sizes-title" class="peak-h4 peak-mb-0">Sizes</h2>
+    </header>
+    <dl class="peak-leaders">
+      <div><dt>30 × 40 cm</dt><dd>€180</dd><dd>For a shelf, a desk or a row of pictures. Framed it is 42 × 52 cm.</dd></div>
+      <div><dt>60 × 80 cm</dt><dd>€420</dd><dd>For a wall of its own, seen from two meters or more. Framed it is 74 × 94 cm.</dd></div>
+    </dl>
+    <p>Not sure? Send me a photo of the wall, and I put the picture on it.</p>
+  </article>
+</dialog>
+<div id="ordered" class="peak-toast success" popover="manual" role="status" data-peak-toast-duration="8000">
+  <strong>Thank you.</strong> This is an example page, so nothing was sent; on a real site you'd hear back within two days.
+  <button rel="prev" aria-label="Close" popovertarget="ordered" popovertargetaction="hide"></button>
+</div>
+<footer class="peak-site-footer container">
+  <div class="peak-grid-auto" style="--peak-grid-min: 12rem">
+    <div>
+      <p class="peak-h4 peak-mb-0">Ada Morrow</p>
+      <p><small class="peak-text-muted">Landscape and portrait photography from the northern coast. An invented photographer.</small></p>
+    </div>
+    <nav class="peak-site-footer-nav stacked" aria-label="Footer">
+      <ul>
+        <li><a href="photo.html#series">Series</a></li>
+        <li><a href="photo-prints.html">Prints</a></li>
+        <li><a href="photo-about.html">About and prices</a></li>
+        <li><a href="photo-about.html#booking">Book a shoot</a></li>
+        <li><a href="mailto:studio@example.com">studio@example.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="peak-site-footer-text">Photographs © 2026 Ada Morrow, an invented name. <a href="../examples.html">More Peak examples</a>.</p>
+  <p class="peak-site-back-to-top"><a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>
